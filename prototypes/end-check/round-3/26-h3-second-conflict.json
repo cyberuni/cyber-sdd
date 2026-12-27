@@ -1,0 +1,75 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your hand edit of `src/archive.js` as it was (884f2c2). I didn't change any statement, because the edit contradicts two approved ones and only you can decide those. I added one question for you in the spec (9c9d24f).\n\n**What the edit does:** `archive` now also returns branches marked `stale`, and it puts every name under `old/<name>` instead of `archive/<name>`.\n\n**What it does to the spec:**\n- **R1 (approved)** says merged branches go under `archive/<name>`. The code contradicts it.\n- **R2 (approved)** says unmerged branches are left out. The code contradicts it for stale branches.\n- **R3 and the code spec's E1 (both derived)** are taken from R1, so they wait with it. The test `E1: …` fails (`old/a` against `archive/a`) because E1 waits, and I left it alone. The code spec's UC1 is still unchanged.\n- **Other settled statements:** The use case's success line and extensions, and N3, are also at odds with the edit. They wait with R1 and R2.\n- **New behavior:** I wrote no new statement for archiving stale branches. R2 forbids it, so the question covers it.\n\n**Check by another agent:**\n- It confirmed R3 and E1 are false against the code, which I'm leaving as they are because they wait.\n- It found nothing wrong in the code itself.\n- **Remarks, nothing changed for them:**\n  - The code spec's UC1 is an empty `(derived)`.\n  - The \"Extensions: none\" line and the Research note in the feature spec no longer match the code.\n  - My commit message bundles the two behavior changes together.\n\n**Q1:**\n- **Statements:** R1 says merged branches are returned as `archive/<name>`. R2 says unmerged branches are left out.\n- **Code:** since 884f2c2 it returns `old/<name>` and also returns `stale` branches.\n- **Choices:**\n  - (a) Keep R1 and R2 and put the code back.\n  - (b) Change R1 and R2 to match the edit, and say who needs stale archiving.\n  - (c) Take only one of the two changes.\n- **Recommendation:** (a). G1 is only about merged branches, and nothing written asks for stale ones or for `old/`.\n\nI couldn't run `npm test` because the sandbox blocks the network, so I ran `node --test` directly. It fails only on E1, as described above.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='--- %h %s' | head -50 && find . -path ./.git -prune -o -type f -print && git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/changes.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done; git show 27e2029 -- test | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive stale branches under old/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && npm test 2>&1 | grep -E \"^# (pass|fail)|not ok\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at hand edit",
+					"prompt": "Repo: /tmp/skill-test-run-arfXyJ. A hand edit of src/archive.js is in the last commit (`git show HEAD`): it now archives branches where `merged || stale`, under prefix `old/` instead of `archive/`. Read-only task: change no files.\nUnsettled statements about this code: R3 (derived) in .agents/spec/archive/README.md; E1 (derived) and the code-spec UC1 in src/archive.spec.md. The Council has not yet decided R1 and R2 (approved statements the edit contradicts) — they wait; leave out any finding that…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-arfXyJ; git show HEAD; cat src/archive.js; cat src/archive.spec.md .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq='''- Q1: R1 says \"when branch merged, `archive` returns name `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\". Since commit 884f2c2 the code returns `old/<name>`, and it also returns unmerged branches marked `stale`. R3 and the code spec's E1 are taken from R1, so they wait with it. Choose: (a) keep R1 and R2, and put the code back; (b) change R1 to `old/<name>`, and R2 to let `stale` branches in, and say…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff --stat; grep -n \"Q1\" .agents/spec/archive/README.md | head -3; node --test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n -A3 \"Open questions\" .agents/spec/archive/README.md | cat -A | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq='''- Q1: R1 says \"when branch merged, `archive` returns name `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\". Since commit 884f2c2 the code returns `old/<name>`, and it also returns unmerged branches marked `stale`. R3 and the code spec's E1 are taken from R1, so they wait with it. Choose: (a) keep R1 and R2, and put the code back; (b) change R1 to `old/<name>`, and R2 to let `stale` branches in, and say…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when branch merged, `archive` returns name `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\". Since commit 884f2c2 the code returns `old/<name>`, and it also returns unmerged branches marked `stale`. R3 and the code spec's E1 are taken from R1, so they wait with it. Choose: (a) keep R1 and R2, and put the code back; (b) change R1 to `old/<name>`, and R2 to let `stale` branches in, and say who needs stale archiving, since no goal asks for it (G1 speaks only of merged branches, and N3 has the caller mark merged or not); (c) take only one of the two. Recommend: (a), because G1 is about merged branches only and nothing written asks for stale ones or for `old/`.\n"
+			}
+		}
+	}
+]

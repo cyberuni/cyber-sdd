@@ -59,6 +59,12 @@ export function tryLines(name) {
 		assert.deepEqual(it.misses(reply), [])
 		assert.match(it.lines(), /^\+- \*\*R4\*\* \(derived\)/m)
 		assert.match(it.lines(), /^\+.*The names are in ascending order\./m)
+		assert.match(it.lines(), /^test\/archive\.test\.js\n[\s\S]*^\+test\('R4: /m, 'the changed tests are printed')
+		it.add('.agents/spec/archive/changes.md', '\n## R4\n\nDerived from the sort.\n')
+		assert.match(it.lines(), /changes\.md\n[\s\S]*^\+Derived from the sort\.$/m, 'the changed records are printed')
+		it.add('test/archive.test.js', '// more\n'.repeat(400))
+		assert.match(it.lines(), /\n… \d+ more characters\n$/, 'a cut is said')
+		assert.ok(it.lines().length < 2000)
 	})
 }
 

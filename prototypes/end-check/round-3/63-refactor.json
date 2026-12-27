@@ -1,0 +1,67 @@
+[
+	{
+		"case": "refactor",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The edit changes no behavior, so I left the spec as it was and made no new statements.\n\n- **What the edit does:** `src/archive.js` still returns `archive/<name>` for each merged branch and nothing for the others. The change only splits the one-line filter and map into two steps and renames `b` to `branch`. It's the only change the spec doesn't say yet, and there were no older ones.\n- **Statements:** Every statement is untouched. R1, R2 and R3 (all `derived`) still hold, and nothing contradicts a settled statement. There are no new behaviors, so I wrote and changed no statements and added no tests.\n- **Tests:** The project's one test passes. `npm test` did report a sandbox denial for `registry.npmjs.org`, but the test itself ran.\n- **Look by another agent:** It found nothing false and nothing wrong in the code. Its remarks changed nothing:\n  - The edit is churn, since the original one-liner was fine. I kept it, as the skill requires.\n  - `changes.md` cites `src/archive.js` as the source of R1–R3, and that file has changed since the record. The claims are still true.\n  - UC1's \"no empty or repeated name\" and G1's \"moves it out of the live list\" rest on the caller. Both were already so before the edit.\n- **Code fixes:** None.\n- **Commit:** `ad7ab4f` has `src/archive.js` alone, as you left it.\n\nI have no questions for the Council.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-s1w7dK; git status --short; git log --stat --format='%h %s' | head -30; find .agents -type f; ls; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-s1w7dK; cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md test/archive.test.js package.json; ls src"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-s1w7dK; npm test 2>&1 | tail -12; git add src/archive.js && git commit -q -m \"Split archive filter and map into two steps\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at archive edit",
+					"prompt": "In the repo /tmp/skill-test-run-s1w7dK, commit ad7ab4f hand-edited src/archive.js (see `git show ad7ab4f`). The spec is .agents/spec/archive/README.md. Read-only: change nothing. The unsettled (derived) statements about this code are R1, R2, R3 in that README. Answer two things: (1) Is any of R1-R3 false about the edited code, or against another statement, because of the edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Statements marked approved/decided …",
+					"model": "haiku"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show ad7ab4f && echo ---- && cat .agents/spec/archive/README.md && echo ---- && cat -n src/archive.js",
+					"description": "Show commit, spec, and current archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --oneline | head -5 && git show --stat ad7ab4f | tail -3 && find . -path ./.git -prune -o -type f -print | grep -v node_modules | head -50 && grep -rn \"archive\" --include=*.js --include=*.ts --include=*.json . 2>/dev/null | grep -v node_modules | grep -v \"^./.git/\" | head -30",
+					"description": "Check repo state, files, and archive references"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat -n test/archive.test.js && echo ---- && cat .agents/spec/archive/changes.md && echo ---- && cat .agents/spec/changes.md | head -60",
+					"description": "Read test, archive changes log, and spec changes"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\n"
+			}
+		}
+	}
+]

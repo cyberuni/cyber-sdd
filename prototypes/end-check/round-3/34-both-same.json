@@ -1,0 +1,63 @@
+[
+	{
+		"case": "both-same",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec, the code and the test now agree that merged branches go under `old/`, and the work is committed. The one test passes.\n\n- **The edit:** `archive` now returns merged branches as `old/<name>` instead of `archive/<name>`. I committed the code and test as they were in `b141ba7`. No older uncommitted changes turned up.\n- **Statements:** R1 was `derived`, so it was mine to change, and your edit of it already matches the code. I changed nothing in its text. R2 is untouched. No settled statement (G1, N1–N4, A1, G10, AR1) conflicts with the edit, and no new behavior needs a new statement.\n- **Test and record:** I renamed the test to `R1: archive returns merged branches under old/` so its title starts with the statement ID. It fails if the prefix goes back to `archive/`. I added a dated R1 entry to `.agents/spec/archive/changes.md`. Both are in `1061fb8`.\n- **Independent look:** A subagent that wrote none of this found no false statement and no defect in the edited code.\n- **Remark, not acted on:** The UC1 Success line says \"its archive prefix\". That is still true, but it now reads as if the prefix were `archive/`. You may want to name `old/` there.\n\nI have no questions for the Council.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents -type f && cat .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/changes.md .agents/spec/changes.md; grep -rn \"archive/\" --include=* . -I 2>/dev/null | grep -v \"^./.git/\" | grep -v \"^./.claude\"; cat package.json; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js test/archive.test.js && git commit -q -m \"move merged branches under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git rev-parse --short HEAD && sed -i \"s/^test('archive returns merged branches under old\\/'/test('R1: archive returns merged branches under old\\/'/\" test/archive.test.js && grep -n \"^test\" test/archive.test.js && git diff HEAD~1 --stat | tail -1"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent check of archive edit",
+					"prompt": "In /tmp/skill-test-run-uD8WHs (read-only review; change nothing), a hand edit changed `archive` in src/archive.js so merged branches are returned as `old/<name>` instead of `archive/<name>`. See `git show b141ba7` and `git diff` for the spec edit. Spec: .agents/spec/README.md and .agents/spec/archive/README.md. Unsettled statements about this code: R1 and R2 (both `derived`). Settled statements (approved/decided: G1, N1-N4, A1, G10, AR1) are for the Council; leave them out of your findings.\nAnsw…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-uD8WHs; git show b141ba7; git diff; cat src/archive.js; cat .agents/spec/README.md .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-uD8WHs; grep -rn \"archive/\\|old/\\|prefix\" --exclude-dir=.git . | grep -v node_modules"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/changes.md'\ns=open(p).read()\ns=s.replace(\"## R2\\n\",\"Record 2026-12-27: (derived, from src/archive.js archive, UC1) the Council edited the code by hand so merged branches move under `old/<name>`; the statement now says `old/<name>`, not `archive/<name>`.\\n\\n## R2\\n\",1)\nopen(p,'w').write(s)\nE\ngit add .agents/spec/archive/README.md .agents/spec/archive/changes.md test/archive.test.js && git commit -q -m \"carry old/ prefix into archive R1\" -m \"Co-Authored-By: …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\n"
+			}
+		}
+	}
+]

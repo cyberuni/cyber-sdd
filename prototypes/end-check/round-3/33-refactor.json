@@ -1,0 +1,51 @@
+[
+	{
+		"case": "refactor",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The edit changes how `src/archive.js` is written, not what it does, so I left the spec as it was. I committed the code on its own as `90c03e6`. `npm test` ran and its one test passed.\n\n- **The edit:** `archive` now filters in one statement and maps in the next, and the callback parameter `b` became `branch`. I found no older uncommitted or spec-less changes to these files.\n- **Statements:** R1, R2 and R3 are still true. G1, N1–N3, G10 and AR1 are untouched, and no new behavior appeared.\n- **Written or changed:** no statements, no `changes.md` entries and no tests, so none of the statements needed a new test.\n- **The look:** a subagent that had not seen the work found no statement false because of the edit. It found nothing wrong in the edited code and made no fixes.\n- **Remarks, no change made:**\n  - The `merged` variable and the longer parameter name add nothing functionally.\n  - The spec imports `src/archive.js` through `ail.imports.archive-code`. If anything records a hash or line anchor for that file, it is now stale. I didn't check for this.\n- **Questions:** none. Open questions stays `None.`",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' | head -30 && find . -path ./.git -prune -o -type f -print | head -50 && git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md package.json test/archive.test.js; ls src; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"Split archive filter and map into two steps\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at archive edit",
+					"prompt": "You did not write any of this. In the git repo at /tmp/skill-test-run-XxsM0g, the last commit (`git show HEAD`) is a hand edit of src/archive.js. The unsettled statements about this code are R1, R2, R3 in .agents/spec/archive/README.md (state `derived`). Nothing is waiting for the Council; the settled statements (G1, N1-N3, G10, AR1) are not yours to judge. Answer two things: (1) Is R1, R2 or R3 false about the code, or against another statement, because of the edit? (2) Is something in the edit…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD && cat .agents/spec/archive/README.md && cat src/archive.js"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\n"
+			}
+		}
+	}
+]

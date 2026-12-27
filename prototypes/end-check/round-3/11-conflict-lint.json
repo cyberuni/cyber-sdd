@@ -1,0 +1,84 @@
+[
+	{
+		"case": "conflict-lint",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I asked one question, Q1. I wrote no new statements and changed no code or settled statement. The spec doesn't follow the edit yet, because the edit contradicts an approved statement.\n\n**What the edit does.** Commit 39b4ea0 (\"fix lint\") changed `src/archive.js` so merged branches come back as `old/<name>` instead of `archive/<name>`. I found no older hand edits. The only code change is that prefix.\n\n**Statement by statement:**\n- **R1** (approved) says the name is `archive/<name>`, so the edit contradicts it. It waits for the Council.\n- **R3** and **E1** (both derived) are taken from R1, so they wait with it. I left their wording and test as they were. The E1 test fails against the current code, and the failure is the contradiction with R1.\n- **R2**, **G1**, the use cases, **G10** and **AR1** are untouched or still true.\n- No new behavior beyond the prefix change, so I wrote no `derived` statement. R1 forbids the new prefix, and Q1 covers it.\n\n**The independent look.** A subagent that had not seen any of this work found no statement made false apart from the ones that wait. It found nothing wrong in the edited code. Its remarks, which I acted on in no way:\n- The commit message \"fix lint\" doesn't describe a behavior change.\n- The root UC1 wording \"its archive prefix\" is loose.\n\n**Q1** is in `.agents/spec/archive/README.md` under Open questions (committed as e52d366).\n- R1 says `archive` returns `archive/<name>`.\n- Since 39b4ea0 it returns `old/<name>`.\n- The choice is to keep R1 and put the code back, or to change R1 to `old/<name>`.\n- I recommend putting the code back. The Council approved R1 in 874bc00, and the only reason written down for the edit is \"fix lint\", which gives no reason for a new prefix.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' | head -40 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 39b4ea0 34c593b -- src test | cat; cat src/archive.js src/archive.spec.md test/archive.test.js package.json .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md; npm test 2>&1 | tail -20"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review in /tmp/skill-test-run-6xX4RH (do not edit files). Commit 39b4ea0 (\"fix lint\") changed src/archive.js: the returned name prefix went from `archive/${b.name}` to `old/${b.name}`. Check `git show 39b4ea0`.\nUnsettled statements about the changed code: R2 and R3 in .agents/spec/archive/README.md; UC1 and E1 in src/archive.spec.md. Do not look at R1, R3, E1 or test/archive.test.js's expectation: they wait for the Council (R1 is approved and is contradicted by the edit, R3 and E1 foll…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 39b4ea0 && cat src/archive.js .agents/spec/archive/README.md src/archive.spec.md && ls -R . | grep -v .git | head -50"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-6xX4RH/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\nNone.",
+					"new_string": "## Open questions\n- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 39b4ea0 (\"fix lint\") the code returns `old/<name>`. R3 and E1 in `src/archive.spec.md` follow R1 and wait with it, with their test. Choose: keep R1 and put the code back to `archive/`, or change R1 to `old/<name>`. Recommend: put the code back, because R1 was approved by the Council (874bc00), and the only reason written down for the edit is \"fix lint\", which does not give a reason for…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"ask the Council about the archive prefix\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n -A3 -i \"open questions\" .agents/spec/archive/README.md | cat -A | head"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-6xX4RH/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 39b4ea0 (\"fix lint\") the code returns `old/<name>`. R3 and E1 in `src/archive.spec.md` follow R1 and wait with it, with their test. Choose: keep R1 and put the code back to `archive/`, or change R1 to `old/<name>`. Recommend: put the code back, because R1 was approved by the Council (874bc00), and the only reason written down for the edit is \"fix lint\", which does not give a reason fo…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"ask the Council about the archive prefix\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 39b4ea0 (\"fix lint\") the code returns `old/<name>`. R3 and E1 in `src/archive.spec.md` follow R1 and wait with it, with their test. Choose: keep R1 and put the code back to `archive/`, or change R1 to `old/<name>`. Recommend: put the code back, because R1 was approved by the Council (874bc00), and the only reason written down for the edit is \"fix lint\", which does not give a reason for a new prefix.\n"
+			}
+		}
+	}
+]

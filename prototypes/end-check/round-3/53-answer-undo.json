@@ -1,0 +1,44 @@
+[
+	{
+		"case": "answer-undo",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I undid the hand edit, as you answered in Q1, and committed it as `fab2bab`. `npm test` passes.\n\n- **The edit:** 63d3c87 had changed `archive` in `src/archive.js` to return `old/<name>`. I put it back to `archive/<name>`. No older uncommitted edits turned up.\n- **Statements:** I changed none. R1 (approved) stays as it was, and R2, R3 and E1 are true again. I wrote no new statements, because the edit added no new behavior.\n- **Q1:** It is answered, so I replaced it with `None.` under Open questions in `.agents/spec/archive/README.md`.\n- **Look by another agent:** I skipped it. With the edit undone, no statement is false and nothing in the code is hand-made, so there was nothing for it to check.\n- **Remarks:** None.\n\nThere are no open questions.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' | head -50 && find .agents -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.js src/archive.spec.md test/archive.test.js; git show 63d3c87 044c664"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's#`old/\\${b.name}`#`archive/${b.name}`#' src/archive.js && sed -i 's/^- Q1: R1 (approved).*$/None./' .agents/spec/archive/README.md && git diff && cat package.json | grep -A3 scripts; npm test 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js .agents/spec/archive/README.md && git commit -q -m \"undo the old/ prefix, keep archive R1\n\nThe Council's answer to Q1: undo the edit.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged).map((b) => `old/${b.name}`)\n+\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n"
+			}
+		}
+	}
+]

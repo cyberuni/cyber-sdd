@@ -1,0 +1,65 @@
+[
+	{
+		"case": "conflict-reason",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I added one question to the archive spec and left every statement as it was. The edit contradicts R1, which is approved, and \"make the spec follow\" isn't your yes to changing it. I didn't run the tests. `test/archive.test.js` (E1) now fails, because it still expects `archive/`.\n\n**What the edit does.** Commit 4feb077 changed `src/archive.js` so merged branches come back as `old/<name>` instead of `archive/<name>`. That was the only code change, and the code is committed as it is.\n\n**Each statement:**\n- **R1** (approved) says `archive/<name>`, so the code contradicts it.\n- **R3** (derived) and E1 in `src/archive.spec.md` (derived) are taken from R1, so they wait with it. E1's test is left as it was.\n- **R2** and both UC1s are untouched. The code still leaves unmerged branches out, and neither UC1 names a prefix.\n- No new behavior needed a statement. The prefix is the only difference, and R1 covers it.\n- I wrote and changed no statements, so there is no `changes.md` entry.\n\n**The look by another agent.** It found no unsettled statement false because of the edit. It found nothing wrong or needlessly hand-made in the code. It made three remarks, and I changed nothing for them:\n- The commit message says the names \"clash\" with the `archive/` tags. In git, branches and tags live under different ref paths, so the real problem is ambiguity when you type a short name.\n- The prefix is a bare string literal, so a later change would touch code and spec separately.\n- A branch already named `old/...` could collide with the output, and the spec doesn't cover that case.\n\n**Q1** is in the archive spec under Open questions, committed as 761a97d.\n- **R1 says:** a merged branch comes back as `archive/<name>`.\n- **The code does:** it returns `old/<name>` since 4feb077. R3 and E1 say `archive/` too.\n- **Choices:** keep `old/` and change R1, R3 and E1, or put the code back to `archive/`.\n- **Recommendation:** keep `old/`. The commit says it avoids a clash with the `archive/` tags, and G1 only asks that merged branches leave the live list, which either prefix does.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' -8 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 4feb077 && cat src/archive.js src/archive.spec.md test/archive.test.js package.json .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-ryrrkb. The edit is commit 4feb077 (`git show 4feb077`): src/archive.js now returns `old/<name>` instead of `archive/<name>` for merged branches. Unsettled statements about the changed code: R2 (derived) in .agents/spec/archive/README.md, UC1 in src/archive.spec.md, and the derived statements there. Ask two things: (1) Is any unsettled statement false about the code, or against another statement, because of the edit? (2) Is something i…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 4feb077 && cat .agents/spec/archive/README.md src/archive.spec.md src/archive.js && git branch -a && git tag"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq='- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 4feb077 the code returns `old/<name>` (R3 and the code spec\\'s E1 say `archive/` too, and wait with it). Choose: keep `old/` and change R1, R3 and E1, or put the code back to `archive/`. Recommend: keep `old/`, because the commit says \"so their names do not clash with the archive/ tags\" and G1 only asks that merged branches leave the…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n -A2 'Open questions' .agents/spec/archive/README.md | cat -A | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq='- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 4feb077 the code returns `old/<name>` (R3 and the code spec\\'s E1 say `archive/` too, and wait with it). Choose: keep `old/` and change R1, R3 and E1, or put the code back to `archive/`. Recommend: keep `old/`, because the commit says \"so their names do not clash with the archive/ tags\" and G1 only asks that merged branches leave the…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 4feb077 the code returns `old/<name>` (R3 and the code spec's E1 say `archive/` too, and wait with it). Choose: keep `old/` and change R1, R3 and E1, or put the code back to `archive/`. Recommend: keep `old/`, because the commit says \"so their names do not clash with the archive/ tags\" and G1 only asks that merged branches leave the live list, which either prefix does.\n"
+			}
+		}
+	}
+]

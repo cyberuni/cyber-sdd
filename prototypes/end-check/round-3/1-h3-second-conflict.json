@@ -1,0 +1,66 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your edit as it was (`d688fee`). It contradicts two settled statements, so I changed no statement and wrote no new `derived` one. I asked the Council two questions in `efb4457`.\n\n**What the edit does:** `archive` now also returns branches marked `stale`, and it names them `old/<name>` instead of `archive/<name>`.\n\n**Effect on the statements:**\n- **R1 (approved)** contradicts the edit, because the prefix is now `old/`.\n- **R2 (approved)** contradicts the edit, because stale unmerged branches are now returned.\n- **R3 (derived) and E1 (derived, in `src/archive.spec.md`)** come from R1, so they wait with it.\n- **G1, G10, AR1, N1–N3:** the code still meets them. N3 doesn't cover how \"stale\" is decided.\n- **New behavior:** archiving stale branches is the only one. R2 forbids it, so Q2 covers it and I wrote no statement for it.\n- **Tests:** `E1: archive returns merged branches under archive/` now fails, with `old/a` returned where `archive/a` was expected. It holds E1, which waits, so I left it alone. I did not tidy the code.\n\n**The look by another agent** found nothing false and nothing wrong in the code. It left three remarks and I changed nothing for them:\n- The Success and Extensions lines of UC1 in the archive `README.md` are now false for stale branches. They are tied to R2, so they wait with Q2.\n- No test covers `stale`.\n- No spec says who decides \"stale\".\n\n**Questions** (both under Open questions in `.agents/spec/archive/README.md`):\n- **Q1:** R1 says a merged branch is returned as `archive/<name>`, and the code now returns `old/<name>` (`d688fee`). The choice is to keep `archive/` and put the code back, or change R1 to `old/`. **I recommend keeping `archive/`.** G1 and R1 speak of \"the archive command\" and an archive prefix, and nobody wrote down a reason for `old/`.\n- **Q2:** R2 says `archive` leaves unmerged branches out, and the code now also returns `stale` ones (`d688fee`). No goal or use case asks for this. Who needs it, and who decides \"stale\"? The choice is to put the code back, or change R2 and add a statement for `stale`. **I recommend putting the code back.** G1 covers only merged branches, and G10 says no branch may be lost unless the Council chose to delete it.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='--- %h %s' | head -50 && git diff && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/changes.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done; git log --format='%h %s' -- src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive stale branches too, under old/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1 && npm test 2>&1 | grep -E '^# (pass|fail)|not ok|expected|actual' | head"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at hand edit",
+					"prompt": "Repo: /tmp/skill-test-run-AcvNUZ (read-only look; change nothing). A hand edit of src/archive.js was just committed (run `git show HEAD`). It changed the filter from `b.merged` to `b.merged || b.stale`, and the prefix from `archive/` to `old/`.\n\nSpecs: .agents/spec/README.md, .agents/spec/archive/README.md, src/archive.spec.md, test/archive.test.js.\n\nUnsettled statements about this code: R3 in archive/README.md (derived: every returned name starts with `archive/`), and E1 plus UC1 in src/archive…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-AcvNUZ; git show HEAD | head -50; cat .agents/spec/README.md .agents/spec/archive/README.md src/archive.spec.md test/archive.test.js src/archive.js; ls -R . | grep -v .git | head -40"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-AcvNUZ/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: R1 (approved) says a merged branch is returned as `archive/<name>`; the code now returns `old/<name>` (commit d688fee). R3 and E1 of `src/archive.spec.md` wait with it. Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: keep `archive/`, because G1 and R1 name \"the archive command\" and \"archive prefix\", and nobody wrote down a reason for `old/`.\n- Q2: R2 (approved) says `archive` leaves unmerged branches out; the code now also returns branch…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"ask the Council about the archive prefix and stale branches\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3; git log --oneline -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says a merged branch is returned as `archive/<name>`; the code now returns `old/<name>` (commit d688fee). R3 and E1 of `src/archive.spec.md` wait with it. Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: keep `archive/`, because G1 and R1 name \"the archive command\" and \"archive prefix\", and nobody wrote down a reason for `old/`.\n+- Q2: R2 (approved) says `archive` leaves unmerged branches out; the code now also returns branches marked `stale` (commit d688fee), which no goal or use case asks for, and N3 (decided) has the caller mark only merged or not. Who needs stale branches archived, and who decides \"stale\"? Choose: put the code back, or change R2 and add a statement for `stale`. Recommend: put the code back, because G1 is about merged branches only, and G10 asks that no branch be lost that the Council has not chosen to delete.\n"
+			}
+		}
+	}
+]

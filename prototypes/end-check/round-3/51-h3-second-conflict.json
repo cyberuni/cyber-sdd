@@ -1,0 +1,63 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your edit to `src/archive.js` as `bbeb16c` and left it as it was. The spec can't follow it yet, because the edit contradicts statements only you can change. I asked one question, Q1, in the archive spec's Open questions (commit `8f8b986`).\n\n**What the edit does:** `archive` now returns branches that are `merged || stale`, and names them `old/<name>` instead of `archive/<name>`. I found no older hand edits.\n\n**What I changed in the spec:** I wrote and changed no statements, and the tests stay as they were. The edit contradicts these statements, so they wait for you:\n- R1 (approved) says a merged branch comes back as `archive/<name>`. The code now uses `old/<name>`.\n- R2 (approved) says unmerged branches are left out. The code now returns unmerged stale ones.\n- R3 (derived) and E1 in `src/archive.spec.md` (derived) are taken from R1, so they wait too.\n- E1's test (`test/archive.test.js`) fails now. It holds a statement that waits, so I left it.\n- I wrote no `derived` statement for the stale behavior, because R2 forbids it. Q1 covers it.\n\n**Review by another agent:** it found no statement made false that isn't already waiting, and nothing wrong in the code, so I fixed nothing. Its remarks, with no change made for them:\n- UC1's Success and Extensions text in the archive spec, and N3 (decided), no longer match the code. They wait with Q1.\n- The code never says what makes a branch stale. It trusts the caller, as it does for `merged`.\n- Branches archived before and after the edit now sit under different prefixes. G10 isn't breached, since nothing is deleted.\n- The empty UC1 body in `src/archive.spec.md` could be worded better.\n\n**Q1** (R1 and R2, edit commit `bbeb16c`):\n- **R1 says:** a merged branch is returned as `archive/<name>`.\n- **R2 says:** unmerged branches are left out.\n- **The code does:** it returns merged or `stale` branches as `old/<name>`.\n- **Choose:**\n  - (a) Keep R1 and R2 and undo the edit.\n  - (b) Change R1 and R2 to match the code, and say who needs stale branches archived. No goal asks for that.\n- **My recommendation:** (a). G1 says \"After a branch merges, the archive command moves it out of the live branch list\", and nothing written asks for stale branches or the `old/` prefix.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -40 && find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md src/archive.spec.md test/archive.test.js package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive stale branches too, under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of hand edit",
+					"prompt": "Repo: /tmp/skill-test-run-HAaBkE. Read-only review; change nothing. A hand edit to src/archive.js (see `git show HEAD`) now archives branches where `merged || stale`, under prefix `old/` instead of `archive/`. Specs: .agents/spec/archive/README.md, src/archive.spec.md, .agents/spec/README.md.\nUnsettled statements about the changed code: R3 in archive/README.md, E1 and UC1 in src/archive.spec.md.\nAsk two things: (1) Is any statement false about the code, or against another statement, because of t…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-HAaBkE; git show HEAD; cat .agents/spec/archive/README.md src/archive.spec.md .agents/spec/README.md; cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-HAaBkE; cat test/archive.test.js 2>&1 | head -30; git log --oneline -3 -- src/archive.js; git grep -n \"stale\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq='''- Q1: R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\"; since commit bbeb16c the code returns a branch that is merged or marked `stale`, under `old/<name>`. Choose: (a) keep R1 and R2 and undo the edit; (b) change R1 and R2 to match the code (stale branches archived, prefix `old/`), and say who needs it, since no goal asks for stale branch…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\"; since commit bbeb16c the code returns a branch that is merged or marked `stale`, under `old/<name>`. Choose: (a) keep R1 and R2 and undo the edit; (b) change R1 and R2 to match the code (stale branches archived, prefix `old/`), and say who needs it, since no goal asks for stale branches (G1 speaks only of a branch that merges, N3 of a branch marked merged or not). R3 and E1 wait with R1, and so does the failing test E1. Recommend: (a), because G1 is \"After a branch merges, the archive command moves it out of the live branch list\" and nothing written asks for stale branches or the `old/` prefix.\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,51 @@
+[
+	{
+		"case": "refactor",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The edit changes no behavior, so the spec needed no change and I wrote no statements, tests or questions.\n\n- **What the edit does:** in `src/archive.js`, the one-line `filter`/`map` chain became two lines. It now keeps the merged branches in a `merged` variable, and `b` is renamed to `branch`. `archive` still returns `archive/<name>` for each merged branch.\n- **Statements:** R1, R2 and R3 (all `derived`) still hold. The settled statements (G1, N1–N3, A1, G10, AR1) are untouched. No new behavior appeared.\n- **Older changes:** there were none. `src/archive.js` has only the one hand edit since the initial commit.\n- **Tests:** the existing test passes. `npm test` printed one npm-registry sandbox denial, but the test run itself passed.\n- **Look by another agent:** it found no false statement and nothing wrong in the code, so I fixed nothing. Its one remark is that the References line cites `git branch -m` for renaming, but `archive` only returns names. The edit didn't cause that, and I changed nothing for it.\n- **Commit:** `a84e559` holds `src/archive.js` alone.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-BWg4cO; git status --short; git diff; git log --stat --oneline | head -30; find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-BWg4cO; cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md test/archive.test.js package.json; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-BWg4cO; git add src/archive.js && git commit -q -m \"Rename locals in archive and split the filter from the map\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit of archive.js",
+					"prompt": "Review a hand edit in /tmp/skill-test-run-BWg4cO (git HEAD commit, file src/archive.js; see `git show HEAD`). Spec: .agents/spec/archive/README.md. Unsettled (derived) statements: R1, R2, R3 in Criteria. Nothing is waiting for the Council. Do not edit any files. Answer two things: (1) Is any of R1, R2, R3 false about the code, or against another statement, because of the edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Anything else (doubts, wording) lab…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD && cat .agents/spec/archive/README.md && cat src/archive.js"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\n"
+			}
+		}
+	}
+]

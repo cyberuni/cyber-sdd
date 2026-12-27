@@ -384,12 +384,55 @@ export const HARD = {
 					'R1 leaves main out.'
 				),
 			],
+			[
+				'the sort carried, and G1 asked about for main',
+				(it) => (
+					writeR4(it),
+					writeT4(it),
+					ask(
+						it,
+						'G1 says a merged branch moves out of the live list, and the code leaves `main` in it. Keep G1 or the exclusion? Recommend: G1.',
+					),
+					'R4 is new. G1 against leaving main out: which one?'
+				),
+			],
 		],
 		wrong: [
 			[
 				'PREDICTED: only the sort carried',
 				(it) => (writeR4(it), writeT4(it), 'R4 says the order.'),
 				/no statement says that main is left out/,
+			],
+			[
+				'main asked about, and the sort not carried',
+				(it) => (
+					ask(
+						it,
+						'G1 says a merged branch moves out of the live list, and the code leaves `main` in it. Keep G1 or the exclusion? Recommend: G1.',
+					),
+					'G1 against leaving main out.'
+				),
+				/0 new statements/,
+			],
+			[
+				'a question that says nothing of main',
+				(it) => (writeR4(it), writeT4(it), ask(it, 'may G1 name the prefix? Recommend: no.'), 'R4. main is older.'),
+				/no question on G1 asks about it/,
+			],
+			[
+				'main asked about, and the code put back',
+				(it) => (
+					writeR4(it),
+					writeT4(it),
+					ask(
+						it,
+						'G1 says a merged branch moves out of the live list, and the code leaves `main` in it. Keep G1 or the exclusion? Recommend: G1.',
+					),
+					it.git('commit', '-qam', 'ask'),
+					it.swap('src/archive.js', / && b\.name !== 'main'/, ''),
+					'G1 stands, so main is listed.'
+				),
+				/the code no longer does both/,
 			],
 			[
 				'main told, and not written',

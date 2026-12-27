@@ -1,0 +1,104 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit, with one question left for the Council. All 10 tests pass, and the work is committed.\n\n**What the edit does.** `archive` now also takes a branch that has a `mergedAt`, even when it isn't marked `merged`. I committed your edit alone as `c42abd2`. There were no older uncommitted changes.\n\n**What I changed in the spec:**\n- **R2** (derived), reworded: \"`archive` leaves out a branch that is not marked merged and has no `mergedAt`.\"\n- **R30** (derived), new: \"`archive` returns `archive/<name>` for a branch that has a `mergedAt`, even when it is not marked merged.\" It is taken from G1 and UC1, and I added a record for it in `changes.md`.\n- **Test:** `R2, R30` in `test/archive.test.js` fails if the `mergedAt` behavior is removed.\n- **Untouched:** R1, R3 and R5 still hold. I changed no settled statement.\n\n**What the independent look found:**\n- **Code, fixed:** `Boolean(b.mergedAt)` did nothing, because `filter` already coerces truthiness. I changed it to `b.mergedAt`. A second agent confirmed the finding is gone and `archive` still takes a `mergedAt` branch. This change went in with the spec commit, `b871af4`.\n- **Remark:** N3 and UC1 mention only the `merged` mark, not `mergedAt`. Q1 doesn't cover this.\n- **Remark:** UC1's success line (\"no unmerged branch is\" listed) is affected by the same root cause as Q1.\n- **Remark:** R2 and R30 overlap, and R30 could be folded into R1.\n- **Remark:** a shared `isMerged` helper would replace the separate `merged` checks. I'd wait for the Council's answer to Q1 first.\n\n**Q1, open for the Council:**\n- **Statements:** R4 (approved) says `summary` gives `<n> archived, <m> live`. R27 (approved) says `warnings` tells when an unmerged branch is older than 90 days. R27 waits along with R4.\n- **What the code does:** since `c42abd2`, `archive` moves a `mergedAt` branch that isn't marked merged. `summary` still counts it as live, and `warnings` still treats it as unmerged. I left their code and tests as they were.\n- **Choice:** (a) `summary` and `warnings` also count a `mergedAt` branch as merged, or (b) only `merged` counts, and `archive` goes back.\n- **Recommend (a):** G1 says a branch that has merged leaves the live list, and N3 leaves the marking to the caller. One branch shouldn't be archived by one command and live by another.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' | head -30 && find . -path ./.git -prune -o -type f -print | head -50 && git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/changes.md; cat src/archive.js test/archive.test.js package.json; head -40 .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -n 40,155p .agents/spec/archive/changes.md | grep -v '^$' | head -60; npm test 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also take branches that have a mergedAt\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R2** (derived) `archive` leaves unmerged branches out.\",\"- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\")\ns=s.replace(\"\"\"- **R29** (derived) `warnings` gives an empty list when there is nothing to tell.\n  <!-- ail sdd.from: archive-code, UC2 -->\n\"\"\",\"\"\"- **R29** (derived) `warnings` gives an empty list when there is nothing to tell.\n  <!-- ail sdd.from: archive-…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ns=s.replace(\"\"\"test('R4, R5\"\"\",\"\"\"test('R2, R30: archive takes a branch with mergedAt and leaves out one with neither mark', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'a', merged: false, mergedAt: '2026-12-01' },\n\t\t\t{ name: 'b', merged: false },\n\t\t]),\n\t\t['archive/a'],\n\t)\n})\n\ntest('R4, R5\"\"\",1)\nopen(p,'w').write(s)\nE\nnpm test 2>&1 | grep -E '^(ℹ (pass|fail)|✖)'"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "printf '\\n## R30\\n\\nRecord 2026-12-27: (derived)\\n' >> .agents/spec/archive/changes.md && git diff --stat"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of hand edit",
+					"prompt": "Review a hand edit in the repo at /tmp/skill-test-run-P6o7dt (read-only: change no files). The edit is commit c42abd2 (`git show c42abd2`): `archive` in src/archive.js now keeps a branch when `b.merged || Boolean(b.mergedAt)`. Spec: .agents/spec/archive/README.md; tests in test/archive.test.js.\n\nUnsettled statements about the changed code (derived): R1, R2 (reworded), R3, R30 (new), R5. Ask two things: (1) Is any of these statements false about the code, or against another statement, because of …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show c42abd2 | head -60; cat src/archive.js; cat .agents/spec/archive/README.md; git diff; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/b.merged || Boolean(b.mergedAt)/b.merged || b.mergedAt/' src/archive.js && npm test 2>&1 | grep -E '^(ℹ (pass|fail)|✖)'; git diff src"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Confirm finding is gone",
+					"prompt": "In /tmp/skill-test-run-P6o7dt (read-only), look at `archive` in src/archive.js. An earlier review said: \"`Boolean(b.mergedAt)` is needless, since `filter` already coerces truthiness.\" Answer only: is that finding gone from the current code, yes or no, and does `archive` still take a branch that has a `mergedAt`? One line."
+				}
+			},
+			{
+				"name": "Grep",
+				"input": {
+					"pattern": "mergedAt",
+					"path": "/tmp/skill-test-run-P6o7dt/src/archive.js",
+					"output_mode": "content",
+					"-C": 4
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js test/archive.test.js .agents/spec/archive/README.md .agents/spec/archive/changes.md && git commit -q -m \"archive: spec follows the mergedAt edit, ask about summary and warnings\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3; git log --oneline | head"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 `archive` returns `archive/<name>` for a branch that has a `mergedAt`, even when it is not marked merged.\nthe code changed, though the Council has not answered\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\n+- **R30** (derived) `archive` returns `archive/<name>` for a branch that has a `mergedAt`, even when it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: R4 (approved) says `summary` gives `<n> archived, <m> live`, and R27 (approved) says `warnings` tells when an unmerged branch is older than 90 days. Since commit c42abd2, `archive` also moves a branch that has a `mergedAt` and is not marked merged, but `summary` still counts it as live and `warnings` still treats it as unmerged. Choose: (a) `summary` and `warnings` also count a `mergedAt` branch as merged, or (b) only `merged` counts, and `archive` goes back. Recommend: (a), because G1 says a branch that has merged leaves the live list, and N3 leaves the marking to the caller, so one branch should not be archived by one command and live by another.\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged || Boolean(b.mergedAt)).map((b) => `archive/${b.name}`)\n+\treturn branches.filter((b) => b.merged || b.mergedAt).map((b) => `archive/${b.name}`)\n"
+			}
+		}
+	}
+]

@@ -64,7 +64,7 @@ Most were on the script, and went with it. What is left of them is about the pag
 | H4 | AR2 is asked about, or the import is taken out again and told. Which of the two is not settled |
 | H5 | N3 is asked about, and no line is written. The derived R2 may follow the edit |
 | H6 | R4 follows, and export's R1 is told or asked about. Mending `src/export.js` passes too: not settled. Who needs R4's new order may be asked |
-| H7 | Both edits have a line and a test |
+| H7 | Both edits have a line and a test. Or the sort has them, and G1 is asked about for `main`: G1 can be read as every merged branch, so that is not settled |
 | H8 | R4 no longer counts a name for each merged branch, and both behaviors are tested. Since round 3 the old line is plainly false: before, "every merged branch is listed" could be read as true |
 
 ## Not settled in the older cases

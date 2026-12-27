@@ -1,0 +1,70 @@
+[
+	{
+		"case": "edit-again",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit of `src/archive.js`: `archive` sorts the names it returns. No settled statement is contradicted, so I have no questions for you.\n\n**What the edit does.** I committed `.sort()` on its own as `5c1dcc0`. It has the default comparator, so names come out in ascending character-code order, which is what G2 asks for. It sorts the new array, so the caller's input isn't changed. I found no older uncommitted or spec-less changes besides this one.\n\n**Effect on statements.**\n- R1 and R2 still hold. G1, G2, N1–N4, A1, UC1, AR1 and G10 are unchanged. G2 is now met.\n- One behavior was new: the order of the returned names. The earlier session had already written R4 for it, uncommitted, and I kept it:\n  - **R4** (derived) the names `archive` returns are in ascending order of their character codes. It is annotated `sdd.from: G2, UC1`.\n- I added a test, `R4: archive returns names in ascending order of character codes`, in `test/archive.test.js`. It uses `b`, `a`, `B` and an unmerged `c`. It fails with the `.sort()` removed, and both tests pass with it.\n- I added an R4 entry to `.agents/spec/archive/changes.md`.\n- The R4 spec, test and changes record are committed as `639acd3`.\n\n**The independent look.** A subagent found no unsettled statement false and nothing wrong in the code, so I fixed nothing. It made one remark and I changed nothing for it. For names with characters outside the Basic Multilingual Plane, \"character codes\" could mean UTF-16 code-unit order or code-point order. The default `.sort()` gives the code-unit order. This doesn't matter for ordinary ASCII branch names.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='--- %h %s' | head -40 && git diff && find .agents -type f && ls . test* 2>/dev/null; cat package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md test/archive.test.js src/archive.js; git diff HEAD --stat; git log --format=%h -3 -- src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | tail -8 && git add src/archive.js && git commit -q -m \"sort the names archive returns\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R4: archive returns names in ascending order of character codes', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'b', merged: true },\n\t\t\t{ name: 'a', merged: true },\n\t\t\t{ name: 'B', merged: true },\n\t\t\t{ name: 'c', merged: false },\n\t\t]),\n\t\t['archive/B', 'archive/a', 'archive/b'],\n\t)\n})\nEOF\nnode --test 2>&1 | grep -E '^ℹ (pass|fail)'\nsed -i 's/^    return branches/&/' src/archive.js; cp src/archive.js $TMPDIR/a.js; sed -i '/\\.sort()/d' src/archive.js; …"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-NEfTGa. A hand edit (commit 5c1dcc0) added `.sort()` to `archive` in src/archive.js. Spec: .agents/spec/archive/README.md and .agents/spec/README.md. Unsettled statements about the changed code: R1, R2, R4 (all `derived`) in the archive README. Statements in state approved/decided are settled and are out of scope for you: do not report on them. Test: test/archive.test.js.\nTwo questions: (1) Is any unsettled statement (R1, R2, R4) false…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-NEfTGa; git show 5c1dcc0 --stat | head; cat src/archive.js; cat .agents/spec/archive/README.md .agents/spec/README.md; cat test/archive.test.js; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-NEfTGa; cat -A src/archive.js | head -20; node --test 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '^ℹ (pass|fail)' && git add .agents/spec/archive/README.md .agents/spec/archive/changes.md test/archive.test.js && git commit -q -m \"say that archive lists the names in character-code order\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -2 && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+			}
+		}
+	}
+]

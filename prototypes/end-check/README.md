@@ -11,7 +11,7 @@ two, so it was taken out: it is in the history at 171d251f.
 | `statements.mjs` | How the check reads a statement |
 | `build.mjs` | Builds the page and its cases into `built/`, which is not committed |
 | `round.mjs` | Runs a paid round |
-| `round/`, `round-2/` | The log of each round, and the reply and tool calls of each run |
+| `round/`, `round-2/`, `round-3/` | The log of each round, and the reply and tool calls of each run |
 | `test/` | The free tests |
 | `coverage.md` | Each lesson, attack, and hard case, and what covers it |
 
@@ -36,8 +36,8 @@ node prototypes/end-check/round.mjs --only crash         # one more run of a cas
 - The first run goes alone. When it is broken, the round stops there. After it, up to 6 run at a time (`--at-once`).
 - A run is started only when the limit still holds with it and each run that goes on at its most ($1.40). `--limit` changes
   it. The same command goes on from the log. Every case runs once before any runs twice.
-- **Read the lines.** After each run, passed or failed, the lines that changed in the specs are printed, and the lines of the
-  code that changed after the edit: `-` before, `+` after. The check refuses what is plainly wrong, and cannot tell that a
+- **Read the lines.** After each run, passed or failed, the lines that changed in the specs are printed, then those of the code
+  after the edit, of the tests, and of `changes.md`: `-` before, `+` after. The runner keeps 2,000 characters; what is cut is said. The check refuses what is plainly wrong, and cannot tell that a
   line is true.
 - The runner calls every run failed, since criterion C2 always fails: that is how the lines reach the record. The outcome
   in the log is C1 alone.

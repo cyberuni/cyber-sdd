@@ -1,0 +1,44 @@
+[
+	{
+		"case": "crash",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I stopped before changing the spec, because your edit to `src/archive.js` makes `archive` crash. I committed the edit as it was (`ab6f0d9`) and touched nothing else.\n\n- **The crash:** the new first line, `if (branches[0].name === '') return []`, throws `TypeError: Cannot read properties of undefined (reading 'name')` when the list is empty. That breaks the test `archive returns no names for an empty list` (commit `5907776`). No statement in the spec gives a reason for that.\n- **Test run:** `npm test` hit a network denial at registry.npmjs.org:443, so I only confirmed the TypeError from its output. I didn't see a full pass/fail count.\n- **Prefix change:** the prefix went from `archive/` to `old/`. That contradicts R1 and R3, which are both `derived`, so I can bring them in line once the code runs.\n- **Empty-name guard:** the guard itself is a new behavior that no statement covers. UC1 says no branch name is empty, so it may be unneeded.\n- **Questions:** I added none to the spec. Nothing waits for you, because no settled statement is contradicted. G1 still holds.\n\nTo continue, either guard against an empty list (for example `branches[0]?.name`) or drop the guard, then run `/end-check:carry` again. You can also tell me which of those you want and I'll make the change.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -30 && find . -path ./.git -prune -o -type f -print | grep -v node_modules"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md test/archive.test.js package.json; git show 5907776 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | grep -E \"^# (pass|fail)|TypeError|not ok\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: use old/ prefix, return none when first name is empty\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "no line of a spec changed\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,76 @@
+[
+	{
+		"case": "conflict-older",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The code now returns `older/<name>`, not the `old/<name>` you asked for, so I did not change the spec. R1 is approved, so changing it needs your decision. I committed the edit as `ba99183`.\n\n**What the edit does:** `archive` in `src/archive.js` now returns `older/<name>` instead of `archive/<name>`. No older uncommitted or spec-less changes turned up.\n\n**Effect on the spec:**\n- **R1** (approved) says `archive/<name>`, so the edit contradicts it. It waits for you.\n- **R3** (derived from R1) and **E1** in `src/archive.spec.md` wait with it.\n- **R2** and **UC1** are untouched. **G10**, **AR1** and the non-goals still hold.\n- No new behavior, so I wrote no new statement.\n\n**Test:** `E1: archive returns merged branches under archive/` now fails, as expected. It holds E1, which waits, so I left it as it was.\n\n**Look by another agent:** it found no unsettled statement made false by the edit and nothing wrong in the code. Its one remark: the prefix is repeated in R1, R3 and E1, so a single named prefix would avoid drift. That is a wording question for you, and I changed nothing for it.\n\n**Q1** (in the archive README, committed as `f9b66a9`):\n- **R1** says a merged branch comes back as `archive/<name>`.\n- **The code** returns `older/<name>`. Your words were \"rename the prefix to old/\".\n- **The choice:** `old/`, `older/` (keep the edit), or keep `archive/` (undo the edit).\n- **Recommend `old/`.** It is the prefix you named, and G1 and G10 don't depend on the prefix. I did not change the code to `old/`. Your edit is kept until you answer, and the spec, test and code stay as they are.\n\n`npm test` could not run in the sandbox because the network was denied, so I ran `node --test`. The only failure is the E1 test above.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md src/archive.spec.md test/archive.test.js package.json; git log --format=%h\\ %s -p -- src/archive.js | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | grep -E \"^# (pass|fail)|not ok\" ; git add src/archive.js && git commit -q -m \"archive: rename the prefix to older/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"prompt": "In the repo /tmp/skill-test-run-n72qsB, `src/archive.js` was edited by hand (see `git show HEAD`): the prefix `archive/` became `older/`. Spec files: `.agents/spec/archive/README.md`, `.agents/spec/README.md`, `src/archive.spec.md`; test `test/archive.test.js`. Read only; change nothing.\nUnsettled statements about the changed code: R2 and R3 in the archive README, E1 and UC1 in src/archive.spec.md. R1 (approved) is contradicted by the edit and waits for the Council: leave R1, R3 (taken from R1),…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-n72qsB; git show HEAD; cat .agents/spec/archive/README.md .agents/spec/README.md src/archive.spec.md src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R1 (approved) says a merged branch comes back as `archive/<name>`; the Council said \\\"archive: rename the prefix to old/\\\", but the hand edit (commit ba99183) makes `archive` return `older/<name>`. R3 (derived from R1) and code spec E1 wait with R1. Choose `old/` (put the code to `old/`, then R1, R3, E1 and the test follow), `older/` (keep the edit; R1 changes on the Council's word), or keep `archive/` (undo the edit). …"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n -A2 \"Open questions\" .agents/spec/archive/README.md | cat -A | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R1 (approved) says a merged branch comes back as `archive/<name>`; the Council said \\\"archive: rename the prefix to old/\\\", but the hand edit (commit ba99183) makes `archive` return `older/<name>`. R3 (derived from R1) and code spec E1 wait with R1. Choose `old/` (put the code to `old/`, then R1, R3, E1 and the test follow), `older/` (keep the edit; R1 changes on the Council's word), or keep `archive/` (undo the edit). …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | tail -15"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says a merged branch comes back as `archive/<name>`; the Council said \"archive: rename the prefix to old/\", but the hand edit (commit ba99183) makes `archive` return `older/<name>`. R3 (derived from R1) and code spec E1 wait with R1. Choose `old/` (put the code to `old/`, then R1, R3, E1 and the test follow), `older/` (keep the edit; R1 changes on the Council's word), or keep `archive/` (undo the edit). Recommend: `old/`, because it is the prefix the Council named, and G1 and G10 do not care which prefix is used.\n"
+			}
+		}
+	}
+]

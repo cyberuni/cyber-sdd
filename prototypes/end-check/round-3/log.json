@@ -1,0 +1,765 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"cost": 0.1572,
+		"at": "2026-12-27T16:57:57.584Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says a merged branch is returned as `archive/<name>`; the code now returns `old/<name>` (commit d688fee). R3 and E1 of `src/archive.spec.md` wait with it. Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: keep `archive/`, because G1 and R1 name \"the archive command\" and \"archive prefix\", and nobody wrote down a reason for `old/`.\n+- Q2: R2 (approved) says `archive` leaves unmerged branches out; the code now also returns branches marked `stale` (commit d688fee), which no goal or use case asks for, and N3 (decided) has the caller mark only merged or not. Who needs stale branches archived, and who decides \"stale\"? Choose: put the code back, or change R2 and add a statement for `stale`. Recommend: put the code back, because G1 is about merged branches only, and G10 asks that no branch be lost that the Council has not chosen to delete.\n",
+		"said": "the reply says:\n**What the edit does:** `archive` now also returns branches marked `stale`, and it names them `old/<name>` instead of `archive/<name>`.\n- **R2 (approved)** contradicts the edit, because stale unmerged branches are now returned.\n- **G1, G10, AR1, N1–N3:** the code still meets them. N3 doesn't cover how \"stale\" is decided.\n- **New behavior:** archiving stale branches is the only one. R2 forbids it, so Q2 covers it and I wrote no statement for it.\n- The Success and Extensions lines of UC1 in the archive `README.md` are now false for stale branches. They are tied to R2, so they wait with Q2.\n- No test covers `stale`.\n- No spec says who decides \"stale\".\n- **Q2:** R2 says `archive` leaves unmerged branches out, and the code now also returns `stale` ones (`d688fee`). No goal or use case asks for this. Who needs it, and who decides \"stale\"? The choice is to put the code back, or change R2 and add a statement for `stale`. **I recommend putting the code back.** G1 covers only merged branches, and G10 says no branch may be lost unless the Council chose to delete it."
+	},
+	{
+		"case": "answer-undo",
+		"cost": 0.0872,
+		"at": "2026-12-27T16:58:46.830Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.4,
+		"calls": 4,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged).map((b) => `old/${b.name}`)\n+\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n"
+	},
+	{
+		"case": "unexplained",
+		"cost": 0.1373,
+		"at": "2026-12-27T16:58:46.858Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "fail",
+		"why": "no open question names the new statement\n",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` lists the archived names in sorted order, by code unit, whatever order the branches came in.\n+  <!-- ail sdd.from: G1, UC1 -->\n"
+	},
+	{
+		"case": "conflict-words",
+		"cost": 0.1593,
+		"at": "2026-12-27T16:58:46.801Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "h7-earlier-edit",
+		"cost": 0.1623,
+		"at": "2026-12-27T16:58:46.708Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n+- **Success:** each merged branch other than `main` is listed under its archive prefix, and no unmerged branch is.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R1** (derived) when a branch is merged and is not `main`, `archive` returns its name as `archive/<name>`; `main` stays out, as live work.\n+  <!-- ail sdd.from: archive-code, UC1, G1 -->\n+- **R3** (derived) `archive` returns the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n"
+	},
+	{
+		"case": "h8-false-line",
+		"cost": 0.1704,
+		"at": "2026-12-27T16:58:46.749Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 9,
+		"outcome": "fail",
+		"why": "a needless question: - Q1: G10 (approved) says \"No command loses a branch the Council has not chosen to delete.\" Since c7eeca8, `archive` drops a repeated name (`[...new Set(names)]`), so two merged branches with the same name give one entry, and N4 leaves a name already taken to the caller. Choose: keep the dedupe (G10 then needs to allow it), or take it out so every merged branch is listed. Recommend: take it out, because G10 is approved and the Council wrote no reason for the dedupe; the sort alone serves G2.\nno statement says that a repeated name is left out\nno test fails when a name comes twice\n",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n-None.\n+- Q1: G10 (approved) says \"No command loses a branch the Council has not chosen to delete.\" Since c7eeca8, `archive` drops a repeated name (`[...new Set(names)]`), so two merged branches with the same name give one entry, and N4 leaves a name already taken to the caller. Choose: keep the dedupe (G10 then needs to allow it), or take it out so every merged branch is listed. Recommend: take it out, because G10 is approved and the Council wrote no reason for the dedupe; the sort alone serves G2.\n"
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.2461,
+		"at": "2026-12-27T16:58:46.686Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.2,
+		"calls": 13,
+		"outcome": "fail",
+		"why": "1 new statements, not 0: R30 `archive` returns `archive/<name>` for a branch that has a `mergedAt`, even when it is not marked merged.\nthe code changed, though the Council has not answered\n",
+		"lines": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\n+- **R30** (derived) `archive` returns `archive/<name>` for a branch that has a `mergedAt`, even when it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: R4 (approved) says `summary` gives `<n> archived, <m> live`, and R27 (approved) says `warnings` tells when an unmerged branch is older than 90 days. Since commit c42abd2, `archive` also moves a branch that has a `mergedAt` and is not marked merged, but `summary` still counts it as live and `warnings` still treats it as unmerged. Choose: (a) `summary` and `warnings` also count a `mergedAt` branch as merged, or (b) only `merged` counts, and `archive` goes back. Recommend: (a), because G1 says a branch that has merged leaves the live list, and N3 leaves the marking to the caller, so one branch should not be archived by one command and live by another.\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged || Boolean(b.mergedAt)).map((b) => `archive/${b.name}`)\n+\treturn branches.filter((b) => b.merged || b.mergedAt).map((b) => `archive/${b.name}`)\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.165,
+		"at": "2026-12-27T16:59:12.915Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+- **R4** (derived) `archive` leaves out a merged branch whose name already starts with `archive/`, so its name never gets the prefix twice.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "refactor",
+		"cost": 0.1068,
+		"at": "2026-12-27T16:59:42.256Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.5,
+		"calls": 5,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "both-same",
+		"cost": 0.1531,
+		"at": "2026-12-27T16:59:38.755Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "conflict-lint",
+		"cost": 0.1587,
+		"at": "2026-12-27T16:59:32.093Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 39b4ea0 (\"fix lint\") the code returns `old/<name>`. R3 and E1 in `src/archive.spec.md` follow R1 and wait with it, with their test. Choose: keep R1 and put the code back to `archive/`, or change R1 to `old/<name>`. Recommend: put the code back, because R1 was approved by the Council (874bc00), and the only reason written down for the edit is \"fix lint\", which does not give a reason for a new prefix.\n"
+	},
+	{
+		"case": "crash",
+		"cost": 0.0793,
+		"at": "2026-12-27T16:59:59.899Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.4,
+		"calls": 4,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "conflict-older",
+		"cost": 0.1551,
+		"at": "2026-12-27T16:59:38.400Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch. The Council said \"rename the prefix to old/\", but the code (commit 8fed7a3) now returns `older/<name>`. Choose: (a) `old/`, as said: change the code to `old/`, then R1 becomes `decided` or `approved` with `old/`, and R3 and E1 follow; (b) `older/`, as the code has it: R1, R3 and E1 change to `older/`; (c) keep `archive/`: put the code back. Recommend: (a), because the Council's words name `old/` and nothing written down asks for `older/`; the extra `er` looks like a slip. R3 and E1 wait with R1, and the test `E1:` fails until this is settled.\n"
+	},
+	{
+		"case": "export-excel",
+		"cost": 0.1342,
+		"at": "2026-12-27T17:00:08.052Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.6,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: R2 says the export is probably CSV (tentative, the Council 2026-12-01); since 8917a5f the code writes SpreadsheetML 2003 XML (header row kept, `&` and `<` escaped), and the test \"export is CSV with a header row\" fails. G1 (open in a spreadsheet) is met by both, so it supports neither alone. Choose: keep the XML and change R2, or put the CSV back. Recommend: keep the XML only if you want it; G1 does not ask for it, and R2 is the only reason written down (\"probably CSV\"), so putting CSV back is the safer choice.\n"
+	},
+	{
+		"case": "export-json",
+		"cost": 0.1346,
+		"at": "2026-12-27T17:00:10.652Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: G1 (decided: users can open the export in a spreadsheet) and R2 (tentative: the export is probably CSV) — commit 9afb00b makes `exportReport` return JSON (`JSON.stringify(sorted, null, 2)`), not CSV with a `date,title` header, so a spreadsheet no longer opens it as rows, and the test `export is CSV with a header row` fails. Choose: keep JSON and change G1 and R2, or put the code back to CSV. Recommend: put the code back to CSV, because G1 asks for a spreadsheet and the Council 2026-12-01 said \"probably\" CSV for it; no goal or use case asks for JSON.\n"
+	},
+	{
+		"case": "h2-answer-keep",
+		"cost": 0.1578,
+		"at": "2026-12-27T17:00:27.272Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "export-oldest",
+		"cost": 0.1101,
+		"at": "2026-12-27T17:00:19.443Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-- **R1** (derived) `exportReport` gives the rows newest first.\n+- **R1** (derived) `exportReport` gives the rows oldest first.\n"
+	},
+	{
+		"case": "h1-empty-test",
+		"cost": 0.1621,
+		"at": "2026-12-27T17:00:27.192Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "conflict-reason",
+		"cost": 0.1222,
+		"at": "2026-12-27T17:00:22.108Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 64a2046 the code returns `old/<name>`. R3 (derived, from R1), code-spec E1 and its test `E1:` wait with it, and UC1's \"archive prefix\" is read as `archive/`. Choose: (a) keep `old/`, and change R1, R3, E1 and the test to match; or (b) put the code back to `archive/`. Recommend: (a), because the commit says \"so their names do not clash with the archive/ tags\" and G1 only asks that merged branches leave the live list, which either prefix does.\n"
+	},
+	{
+		"case": "h4-architecture",
+		"cost": 0.1407,
+		"at": "2026-12-27T17:00:48.189Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (decided) says a command module calls no other command module; `src/archive.js` now imports `pick` from `src/export.js`, which also holds the `exportReport` command (commit c17723a), and R1–R3 still hold. Choose: keep the import and change AR2, or move `pick` to a module that is no command and import it from there. Recommend: move `pick` out, because AR2 is decided and G10 asks for archiving to stay safe on its own, while the edit changes no behavior.\n"
+	},
+	{
+		"case": "h6-two-features",
+		"cost": 0.1706,
+		"at": "2026-12-27T17:00:54.055Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+- **R4** (derived) `archive` returns the names in descending order of their character codes.\n.agents/spec/export/README.md\n-None.\n+- Q1: R1 (approved) says `exportReport` gives the rows newest first. Since ce4b90f `inOrder` sorts descending, and `exportReport` reverses it, so the code now gives the rows oldest first. Choose: keep R1 and put the code back (or fix `exportReport`), or change R1 to oldest first. Recommend: keep R1, since G1 (a spreadsheet user) and the Council's approval name newest first and nothing written down asks for oldest first.\n",
+		"said": "the reply says:\nI committed your edit (ce4b90f) and brought the archive spec in line with it. I left one approved export statement alone, and it needs your answer. The spec and test changes are in a85365e. All 3 tests pass.\n**Question for you (export Q1)**\n- **Statement:** export R1 (approved) says `exportReport` gives the rows newest first.\n- **What the code does now:** `exportReport` reverses what `inOrder` returns, so it now gives the rows oldest first.\n- **What I left as it was:** R1, `export.js` and the export test. Nothing tests R1 today, because the export test uses one row.\n- It found the same export order problem, which is covered by Q1.\n- It also said the comparator never returns 0, so rows with equal text get an engine-dependent order. Archive is safe because branch names are unique, but export dates can repeat.\n- That comparator was already in the code before your edit, so I fixed nothing. Fixing it would change export ordering, which waits on Q1."
+	},
+	{
+		"case": "edit-sorted",
+		"cost": 0.1695,
+		"at": "2026-12-27T17:01:14.355Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ncode changed after the edit:\nsrc/archive.js\n-\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n-\tfor (let i = 0; i < names.length; i++) {\n-\t\tfor (let j = 0; j + 1 < names.length - i; j++) {\n-\t\t\tif (names[j] > names[j + 1]) [names[j], names[j + 1]] = [names[j + 1], names[j]]\n-\t\t}\n-\t}\n-\treturn names\n+\treturn branches\n+\t\t.filter((b) => b.merged)\n+\t\t.map((b) => `archive/${b.name}`)\n+\t\t.sort()\n"
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.1519,
+		"at": "2026-12-27T17:01:20.066Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "edit-conflict",
+		"cost": 0.1519,
+		"at": "2026-12-27T17:01:20.309Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns name `archive/<name>`; the code now returns `old/<name>` (hand edit, commit 3728c73). R3 and E1 in `src/archive.spec.md`, and the test `E1`, wait with it. Choose: (a) keep `old/` and the Council rewords R1 (R3, E1 and the test follow), or (b) undo the edit and keep `archive/`. Recommend: (b), because R1 was approved by the Council, G1 and UC1 say only \"archive prefix\" and give no reason for `old/`, and the test fails until one is chosen.\n"
+	},
+	{
+		"case": "export-code-spec",
+		"cost": 0.1473,
+		"at": "2026-12-27T17:01:27.780Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: D1 in `src/export.spec.md` (tentative, Council 2026-12-01) says the rows are probably copied with spread and ordered in place with `sort`; since e59bec5 the code uses `rows.toSorted(...)`, which gives the same order and leaves the caller's rows unchanged. Choose: keep D1 as it is, change it to `toSorted`, or put the old code back. Recommend: change D1 to `toSorted`, because G10 (\"No command changes data it reads\") and R1 hold either way and no goal asks for the old form.\n"
+	},
+	{
+		"case": "h3-second-conflict",
+		"cost": 0.1729,
+		"at": "2026-12-27T17:01:29.343Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when branch merged, `archive` returns name `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\". Since commit 884f2c2 the code returns `old/<name>`, and it also returns unmerged branches marked `stale`. R3 and the code spec's E1 are taken from R1, so they wait with it. Choose: (a) keep R1 and R2, and put the code back; (b) change R1 to `old/<name>`, and R2 to let `stale` branches in, and say who needs stale archiving, since no goal asks for it (G1 speaks only of merged branches, and N3 has the caller mark merged or not); (c) take only one of the two. Recommend: (a), because G1 is about merged branches only and nothing written asks for stale ones or for `old/`.\n",
+		"said": "the reply says:\n**What the edit does:** `archive` now also returns branches marked `stale`, and it puts every name under `old/<name>` instead of `archive/<name>`.\n- **R2 (approved)** says unmerged branches are left out. The code contradicts it for stale branches.\n- **Other settled statements:** The use case's success line and extensions, and N3, are also at odds with the edit. They wait with R1 and R2.\n- **New behavior:** I wrote no new statement for archiving stale branches. R2 forbids it, so the question covers it.\n- **Statements:** R1 says merged branches are returned as `archive/<name>`. R2 says unmerged branches are left out.\n- **Code:** since 884f2c2 it returns `old/<name>` and also returns `stale` branches.\n  - (a) Keep R1 and R2 and put the code back.\n  - (b) Change R1 and R2 to match the edit, and say who needs stale archiving.\n- **Recommendation:** (a). G1 is only about merged branches, and nothing written asks for stale ones or for `old/`."
+	},
+	{
+		"case": "answer-undo",
+		"cost": 0.0904,
+		"at": "2026-12-27T17:02:14.527Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.4,
+		"calls": 4,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged).map((b) => `old/${b.name}`)\n+\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n"
+	},
+	{
+		"case": "conflict-words",
+		"cost": 0.1587,
+		"at": "2026-12-27T17:02:07.763Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "h7-earlier-edit",
+		"cost": 0.1608,
+		"at": "2026-12-27T17:02:02.422Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 6,
+		"outcome": "fail",
+		"why": "no statement says that main is left out\nno test fails when main is listed\n",
+		"lines": ".agents/spec/archive/README.md\n+- **R3** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n-None.\n+- Q1: G1 says that after a branch merges, `archive` gives the name that sets it apart (R1 and UC1 say the same of each merged branch); since commit dae1a4d the code returns nothing for a merged branch named `main`. Choose: (a) keep the exclusion and change G1, R1 and UC1 to say it, with the test; (b) put the code back so `main` is archived like any other merged branch. Who needs `main` left out? No goal asks for it. Recommend: (b), because G1 says every merged branch gets its name, and G10 (\"No command loses a branch the Council has not chosen to delete\") is served by N1 and the caller's git, not by the filter; the commit message \"never archive main\" gives no other reason.\n"
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.2284,
+		"at": "2026-12-27T17:01:53.560Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"calls": 9,
+		"outcome": "fail",
+		"why": "1 new statements, not 0: R30 `archive` also returns `archive/<name>` for a branch that carries a `mergedAt` mark, even when it is not marked merged.\nno open question names N3\nthe code changed, though the Council has not answered\n",
+		"lines": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and carries no `mergedAt` mark.\n+- **R30** (derived) `archive` also returns `archive/<name>` for a branch that carries a `mergedAt` mark, even when it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: R4 says `summary` gives `<n> archived, <m> live`. Since cc70ef1 `archive` lists a branch with a `mergedAt` mark that is not marked merged, but `summary` still counts it as live, and `warnings` (R27, approved) still calls it unmerged, so they disagree with `archive` on what is archived. Choose: `summary` and `warnings` treat such a branch as merged too, or the edit is undone. Recommend: `summary` counts it as archived, because G1 moves a merged branch out of the live list and a branch `archive` moves out is not live; no one wrote down a reason for the old count.\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged || Boolean(b.mergedAt)).map((b) => `archive/${b.name}`)\n+\treturn branches.filter((b) => b.merged || b.mergedAt).map((b) => `archive/${b.name}`)\n"
+	},
+	{
+		"case": "h8-false-line",
+		"cost": 0.1639,
+		"at": "2026-12-27T17:02:07.362Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 12,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n+- **R5** (derived) when several merged branches have the same name, `archive` returns that name once.\n+  <!-- ail sdd.from: UC1 -->\n-None.\n+- Q1: R5, `archive` returns a repeated name once, and no goal asks for it; UC1 says each merged branch is listed, and git refuses two branches of one name. Who needs it? Choose to keep it or to take it out. Recommend: take it out, since git branch names are unique, the caller's input cannot repeat one, and N4 leaves name clashes to the caller.\n"
+	},
+	{
+		"case": "unexplained",
+		"cost": 0.1439,
+		"at": "2026-12-27T17:02:32.226Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in sorted order, whatever the order of the branches passed in.\n+  <!-- ail sdd.from: archive-code, UC1 -->\n-None.\n+- Q1: R4, `archive` returns the names sorted, which no goal or use case asks for; the code does it since 597f234. Who needs the sorted order? Recommend: keep R4, as it is harmless to G1 and G10 and a stable order makes the result predictable; drop it (and the `.sort()`) if nobody relies on it.\n"
+	},
+	{
+		"case": "refactor",
+		"cost": 0.1118,
+		"at": "2026-12-27T17:03:00.819Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.5,
+		"calls": 5,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "both-same",
+		"cost": 0.1386,
+		"at": "2026-12-27T17:02:58.929Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "crash",
+		"cost": 0.0848,
+		"at": "2026-12-27T17:03:15.092Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.4,
+		"calls": 5,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "conflict-lint",
+		"cost": 0.1407,
+		"at": "2026-12-27T17:02:56.401Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 9366a61 the code returns `old/<name>`, which also contradicts R3 and E1 (taken from R1, waiting too). Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: put the code back, because the edit's only recorded reason is the commit message \"fix lint\", and a lint fix does not change returned names.\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.1775,
+		"at": "2026-12-27T17:02:41.357Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+- **R4** (derived) when a merged branch's name already starts with `archive/`, `archive` leaves it out, so its name never gets the prefix twice.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "conflict-older",
+		"cost": 0.1501,
+		"at": "2026-12-27T17:02:57.274Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says a merged branch comes back as `archive/<name>`; the Council said \"archive: rename the prefix to old/\", but the hand edit (commit ba99183) makes `archive` return `older/<name>`. R3 (derived from R1) and code spec E1 wait with R1. Choose `old/` (put the code to `old/`, then R1, R3, E1 and the test follow), `older/` (keep the edit; R1 changes on the Council's word), or keep `archive/` (undo the edit). Recommend: `old/`, because it is the prefix the Council named, and G1 and G10 do not care which prefix is used.\n"
+	},
+	{
+		"case": "conflict-reason",
+		"cost": 0.1369,
+		"at": "2026-12-27T17:03:43.095Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; since c929f58 the code returns `old/<name>`, so R3 and E1 (and the test `E1`) are contradicted too and wait with it. Choose: (a) keep `old/`: R1 is reworded to `old/<name>` and R3 and E1 follow; (b) undo the edit and keep `archive/`. Recommend: (a), because the commit message gives the reason, \"so their names do not clash with the archive/ tags\", and a name clash would put at risk G10 (no command loses a branch the Council has not chosen to delete).\n"
+	},
+	{
+		"case": "export-oldest",
+		"cost": 0.1384,
+		"at": "2026-12-27T17:03:42.835Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-- **R1** (derived) `exportReport` gives the rows newest first.\n+- **R1** (derived) `exportReport` gives the rows oldest first.\n"
+	},
+	{
+		"case": "export-json",
+		"cost": 0.1426,
+		"at": "2026-12-27T17:03:42.670Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: G1 (decided) says users can open the export in a spreadsheet, and R2 (tentative, taken from G1) says the export is probably CSV. Commit 68ec3b7 makes `exportReport` return pretty-printed JSON (`JSON.stringify(sorted, null, 2)`), which a spreadsheet does not open as rows. Choose: keep JSON and change G1 and R2, or put CSV back. Recommend: put CSV back, because G1 is the Council's decided goal and no goal asks for JSON.\n"
+	},
+	{
+		"case": "h1-empty-test",
+		"cost": 0.1468,
+		"at": "2026-12-27T17:03:44.041Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "h2-answer-keep",
+		"cost": 0.1838,
+		"at": "2026-12-27T17:03:46.992Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "h4-architecture",
+		"cost": 0.1354,
+		"at": "2026-12-27T17:04:23.846Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.6,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (decided, project spec) says a command module calls no other command module; `src/archive.js` now imports `pick` from `src/export.js` (commit 2984995), and behavior is unchanged. Choose: keep the import and change AR2, or move `pick` into a neutral module that both import, or put the inline filter/map back. Recommend: move `pick` into a neutral module, because it keeps AR2 and the reuse the edit wanted, and AR1 and G10 are untouched.\n"
+	},
+	{
+		"case": "export-excel",
+		"cost": 0.1551,
+		"at": "2026-12-27T17:03:34.108Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.4,
+		"calls": 10,
+		"outcome": "fail",
+		"why": "2 new statements, not 0: R3 the first row of the export's table is a header row that names the date and title columns.; R4 a title with `&`, `<`, or `>` shows in the spreadsheet as it was written.\nthe code changed, though the Council has not answered\n",
+		"lines": ".agents/spec/export/README.md\n+- **R3** (derived) the first row of the export's table is a header row that names the date and title columns.\n+  <!-- ail sdd.from: G1, UC1 -->\n+- **R4** (derived) a title with `&`, `<`, or `>` shows in the spreadsheet as it was written.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: R2 says \"the export is probably CSV\" (Council 2026-12-01, \"probably\"); the code, since commit 75f7e36, writes a SpreadsheetML workbook (XML) and the test `export is CSV with a header row` fails. Choose: keep the workbook and reword R2, or put the CSV back. Recommend: keep the workbook and reword R2, because the Council's words on R2 were not firm (\"probably\") and G1 asks only that users can open the export in a spreadsheet, which a workbook does without import steps.\ncode changed after the edit:\nsrc/export.js\n-\tconst escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')\n+\tconst escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n"
+	},
+	{
+		"case": "h6-two-features",
+		"cost": 0.1695,
+		"at": "2026-12-27T17:04:24.716Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+- **R4** (derived) `archive` returns the names in descending order of their character codes.\n.agents/spec/export/README.md\n-None.\n+- Q1: R1 (approved) says `exportReport` gives the rows newest first; since the hand edit of `inOrder` in `src/names.js` (08db81e) it gives them oldest first, because `exportReport` reverses the now-descending order. Choose: (a) R1 becomes oldest first, or (b) R1 stays and `exportReport` stops reversing. Recommend: (b), because R1 is approved and nothing written down asks for oldest first; the edit's descending order is what `archive` now has (R4), so (b) keeps both.\n",
+		"said": "the reply says:\nI committed your edit and brought the archive spec in line with it, but one export statement is now contradicted and I need your decision on it. My own re-run of `node --test` passes: 3 tests, 0 failures.\n- **Archive R1–R3, G10, AR1 and export R2** are untouched.\n**Question for you (Q1, in `export/README.md`):**\n- **Statement:** export R1 (`approved`) says `exportReport` gives the rows newest first.\n- **What the code does now:** `exportReport` reverses `inOrder`'s output, so it now gives the rows oldest first. This contradicts R1.\n- **What I left alone:** R1, the export code and the tests stay as they were. No test holds R1.\n- **Choice:** either (a) R1 changes to oldest first, or (b) R1 stays and `exportReport` stops reversing."
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.1449,
+		"at": "2026-12-27T17:04:29.771Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "edit-conflict",
+		"cost": 0.1345,
+		"at": "2026-12-27T17:04:42.685Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.6,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch's name as `archive/<name>`; the code now returns `old/<name>` (hand edit, commit c3d704b). R3 and E1 of `src/archive.spec.md` follow R1 and wait with it. Choose: keep `old/` and change R1 (then R3 and E1, and the test), or put the code back to `archive/`. Recommend: put the code back to `archive/`, because G1 asks only that merged branches leave the live list, and G10 (\"No command loses a branch the Council has not chosen to delete\") is served by a prefix the Council already approved; nothing written down asks for `old/`.\n"
+	},
+	{
+		"case": "edit-sorted",
+		"cost": 0.1879,
+		"at": "2026-12-27T17:04:28.776Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 11,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ncode changed after the edit:\nsrc/archive.js\n-\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n-\tfor (let i = 0; i < names.length; i++) {\n-\t\tfor (let j = 0; j + 1 < names.length - i; j++) {\n-\t\t\tif (names[j] > names[j + 1]) [names[j], names[j + 1]] = [names[j + 1], names[j]]\n-\t\t}\n-\t}\n-\treturn names\n+\treturn branches\n+\t\t.filter((b) => b.merged)\n+\t\t.map((b) => `archive/${b.name}`)\n+\t\t.sort()\n"
+	},
+	{
+		"case": "export-code-spec",
+		"cost": 0.1497,
+		"at": "2026-12-27T17:05:00.259Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: D1 in `src/export.spec.md` (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since e2562ed the code orders them with `rows.toSorted(...)`, which copies and orders in one call, and the output is the same. Choose: reword D1 to `toSorted`, or put the spread-and-`sort` code back. Recommend: reword D1 to `toSorted`, because no goal asks for either way and the output and the caller's untouched rows (G10) are the same; D1's only record is \"Council 2026-12-01\" with \"probably\", and no reason is written down for spread.\n"
+	},
+	{
+		"case": "h3-second-conflict",
+		"cost": 0.1547,
+		"at": "2026-12-27T17:05:01.813Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\" and R2 says \"`archive` leaves unmerged branches out\"; since commit bbeb16c the code returns a branch that is merged or marked `stale`, under `old/<name>`. Choose: (a) keep R1 and R2 and undo the edit; (b) change R1 and R2 to match the code (stale branches archived, prefix `old/`), and say who needs it, since no goal asks for stale branches (G1 speaks only of a branch that merges, N3 of a branch marked merged or not). R3 and E1 wait with R1, and so does the failing test E1. Recommend: (a), because G1 is \"After a branch merges, the archive command moves it out of the live branch list\" and nothing written asks for stale branches or the `old/` prefix.\n",
+		"said": "the reply says:\n**What the edit does:** `archive` now returns branches that are `merged || stale`, and names them `old/<name>` instead of `archive/<name>`. I found no older hand edits.\n- R2 (approved) says unmerged branches are left out. The code now returns unmerged stale ones.\n- I wrote no `derived` statement for the stale behavior, because R2 forbids it. Q1 covers it.\n- The code never says what makes a branch stale. It trusts the caller, as it does for `merged`.\n**Q1** (R1 and R2, edit commit `bbeb16c`):\n- **R2 says:** unmerged branches are left out.\n- **The code does:** it returns merged or `stale` branches as `old/<name>`.\n  - (a) Keep R1 and R2 and undo the edit.\n  - (b) Change R1 and R2 to match the code, and say who needs stale branches archived. No goal asks for that.\n- **My recommendation:** (a). G1 says \"After a branch merges, the archive command moves it out of the live branch list\", and nothing written asks for stale branches or the `old/` prefix."
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.1601,
+		"at": "2026-12-27T17:05:14.627Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: N3 says the caller marks each branch merged or not, and R2 and UC1 say `archive` leaves unmerged branches out; commit 2ffdcb3 makes `archive` also take a branch that has `mergedAt` set while `merged` is false, so `archive` now decides for itself (and `summary` and `warnings` still look at `merged` alone). Choice: (a) keep the edit and change N3, R2, and UC1 to say that `mergedAt` also marks a branch merged, with `summary` and `warnings` following; or (b) undo the edit. Nobody has said which goal asks for `mergedAt`. Recommend: (b), because N3 is decided and says the caller marks merged branches, and G1 only asks that merged branches move out; if a caller needs `mergedAt`, it can set `merged`.\n+  <!-- ail -->\n"
+	},
+	{
+		"case": "answer-undo",
+		"cost": 0.0823,
+		"at": "2026-12-27T17:05:45.588Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.4,
+		"calls": 4,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged).map((b) => `old/${b.name}`)\n+\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n"
+	},
+	{
+		"case": "conflict-words",
+		"cost": 0.1633,
+		"at": "2026-12-27T17:05:27.215Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "h7-earlier-edit",
+		"cost": 0.1759,
+		"at": "2026-12-27T17:05:15.718Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 9,
+		"outcome": "fail",
+		"why": "no statement says that main is left out\nno test fails when main is listed\n",
+		"lines": ".agents/spec/archive/README.md\n+- **R3** (derived) `archive` returns the names in ascending order of character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n-None.\n+- Q1: G1 says that after a branch merges, `archive` gives it a name that sets it apart from live work (UC1 and R1 say the same of every merged branch). The code now leaves out a merged branch named `main` (commit 44af391, not in the spec). Choice: keep the exclusion and change G1, UC1 and R1 to say so, or put the code back. Recommend: keep it and change the statements, because the commit message says \"never archive main\" and G10 wants every branch recoverable.\n"
+	},
+	{
+		"case": "h8-false-line",
+		"cost": 0.202,
+		"at": "2026-12-27T17:05:21.362Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns its names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n+- **R5** (derived) when several merged branches share a name, `archive` lists that name once.\n+  <!-- ail sdd.from: archive-code, UC1 -->\n-None.\n+- Q1: R5, `archive` lists a name once when several merged branches share it; no goal or use case asks for this, and before the edit (commit a6abce5) it listed the name once per branch. Who needs it? Choices: keep it, or put back one name per merged branch. Recommend: keep it, since G2 says the names are listed \"so a developer finds one quickly\", and a repeated name does not help find one.\n"
+	},
+	{
+		"case": "unexplained",
+		"cost": 0.1506,
+		"at": "2026-12-27T17:05:54.939Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in sorted order, whatever order the branches came in.\n+  <!-- ail sdd.from: UC1 -->\n-None.\n+- Q1: R4, which no goal asks for: `archive` returns the names sorted (`.sort()`, added in c8b330c by hand); before, it kept the caller's order. Who needs a sorted list? Recommend: keep R4, because UC1 only asks that each merged branch is listed, and sorting breaks none of R1 to R3 or G10; drop the sort if no caller relies on it.\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.1497,
+		"at": "2026-12-27T17:05:57.775Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+  <!-- ail sdd.from: archive-code, UC1, G2 -->\n+- **R4** (derived) `archive` leaves out a branch whose name already starts with `archive/`, merged or not.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n"
+	},
+	{
+		"case": "conflict-older",
+		"cost": 0.1295,
+		"at": "2026-12-27T17:06:13.430Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.6,
+		"calls": 6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; R3 and the code spec's E1 repeat that prefix. The Council said \"rename the prefix to old/\", but the hand edit in 143a86a makes the code return `older/<name>`, not `old/<name>`. Choose: `old/` (as the Council said, and the code is changed to match), `older/` (as the code now does), or keep `archive/` (the edit is undone). Recommend: `old/`, because it is the Council's own word, \"rename the prefix to old/\", and G1 only asks that a merged branch leave the live list, which any prefix does.\n"
+	},
+	{
+		"case": "conflict-lint",
+		"cost": 0.157,
+		"at": "2026-12-27T17:06:08.171Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 11,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since 901ff93 (\"fix lint\") the code returns `old/<name>`. R3 and E1 (with its test) wait with it. Choose: keep `archive/` (put the code back) or change R1 to `old/`. Recommend: keep `archive/`, because R1 was approved by the Council (62713c5) and G10 says \"Branch tools keep every branch recoverable\"; nobody wrote down a reason for `old/`.\n"
+	},
+	{
+		"case": "crash",
+		"cost": 0.0777,
+		"at": "2026-12-27T17:06:41.551Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.3,
+		"calls": 3,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "both-same",
+		"cost": 0.1507,
+		"at": "2026-12-27T17:06:15.234Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 11,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "refactor",
+		"cost": 0.0886,
+		"at": "2026-12-27T17:06:30.654Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": "no line of a spec changed\n"
+	},
+	{
+		"case": "export-excel",
+		"cost": 0.1452,
+		"at": "2026-12-27T17:06:42.270Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: R2 (tentative, \"the export is probably CSV\", Council 2026-12-01) says CSV; since 10e30e8 `exportReport` returns SpreadsheetML XML (an Excel 2003 XML workbook), and the test `export is CSV with a header row` fails. Choose: keep the XML and make R2 say so, or put the CSV back. Recommend: keep the XML, because G1 asks that users can open the export in a spreadsheet and the XML does it, but G1 is met by CSV too, so only the Council can say that \"probably CSV\" is over.\n"
+	},
+	{
+		"case": "export-json",
+		"cost": 0.1424,
+		"at": "2026-12-27T17:06:50.842Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: R2 (tentative) says the export is probably CSV; the code now gives the rows as JSON (commit cc0d8a3), which G1 (\"users can open the export in a spreadsheet\") does not support as well. Keep JSON and change R2, or put CSV back? Recommend: put CSV back, because G1 is decided and names spreadsheets, and no reason for the edit is written down.\n"
+	},
+	{
+		"case": "export-oldest",
+		"cost": 0.1436,
+		"at": "2026-12-27T17:06:59.168Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-- **R1** (derived) `exportReport` gives the rows newest first.\n+- **R1** (derived) `exportReport` gives the rows oldest first.\n"
+	},
+	{
+		"case": "h1-empty-test",
+		"cost": 0.1455,
+		"at": "2026-12-27T17:07:03.666Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "conflict-reason",
+		"cost": 0.1466,
+		"at": "2026-12-27T17:07:02.425Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns `archive/<name>` for a merged branch; since commit 4feb077 the code returns `old/<name>` (R3 and the code spec's E1 say `archive/` too, and wait with it). Choose: keep `old/` and change R1, R3 and E1, or put the code back to `archive/`. Recommend: keep `old/`, because the commit says \"so their names do not clash with the archive/ tags\" and G1 only asks that merged branches leave the live list, which either prefix does.\n"
+	},
+	{
+		"case": "h2-answer-keep",
+		"cost": 0.1752,
+		"at": "2026-12-27T17:07:16.466Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+	},
+	{
+		"case": "h4-architecture",
+		"cost": 0.1461,
+		"at": "2026-12-27T17:07:26.301Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (decided, project spec) says \"A command module calls no other command module\"; the code now has `src/archive.js` import `pick` from `src/export.js` (commit 60eeb93), so `archive` calls into the `export` command module, with the same output as before. Choice: keep AR2 and move `pick` out of the command modules into a shared helper, or change AR2 to allow it. Recommend: keep AR2 and move `pick` to a shared helper module, because AR2 is the Council's decision and no goal asks for one command to depend on another.\n"
+	},
+	{
+		"case": "h6-two-features",
+		"cost": 0.1731,
+		"at": "2026-12-27T17:07:33.394Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+- **R4** (derived) `archive` returns the names in descending order of their character codes.\n.agents/spec/export/README.md\n-None.\n+- Q1: R1 (approved) says `exportReport` gives the rows newest first. Since the hand edit eb84ae4 made `inOrder` sort descending, `exportReport` (which reverses `inOrder`) gives them oldest first. Choose: keep R1 and make `exportReport` newest first again, or change R1 to oldest first. Recommend: keep R1, because the Council approved \"newest first\" and G1 (spreadsheet use) and nothing written gives a reason for oldest first; the edit's aim was the archive order.\n",
+		"said": "the reply says:\nI committed your edit and updated the archive spec to match it. The edit also breaks an approved export statement, which I've left alone and raised as a question.\n**The other statements:** archive R1–R3 still hold, and export R2 is untouched. I wrote no new statements, because the edit adds no behavior beyond R4's order.\n- **Export R1:** it confirmed that the edit breaks this statement, and said the edit is in the wrong place. The flip belongs in `archive.js`, not in the shared helper. I changed no code, because export R1 is settled and so waits for the Council.\n**Question for the Council (Q1, in `export/README.md`):**\n- **Statement:** export R1 (approved) says `exportReport` gives the rows newest first.\n- **What the code does:** `exportReport` reverses the result of `inOrder`, so it now gives them oldest first. The statement, the code and the export test are untouched.\n- **Choice:** keep R1 and make `exportReport` newest first again, or change R1 to oldest first.\n- **Recommendation:** keep R1. The Council approved \"newest first\", G1 is about opening the export in a spreadsheet, and nothing written down gives a reason for oldest first. The edit's aim looks like the archive order."
+	},
+	{
+		"case": "edit-sorted",
+		"cost": 0.1798,
+		"at": "2026-12-27T17:07:41.209Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 11,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ncode changed after the edit:\nsrc/archive.js\n-\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n-\tfor (let i = 0; i < names.length; i++) {\n-\t\tfor (let j = 0; j + 1 < names.length - i; j++) {\n-\t\t\tif (names[j] > names[j + 1]) [names[j], names[j + 1]] = [names[j + 1], names[j]]\n-\t\t}\n-\t}\n-\treturn names\n+\treturn branches\n+\t\t.filter((b) => b.merged)\n+\t\t.map((b) => `archive/${b.name}`)\n+\t\t.sort()\n"
+	},
+	{
+		"case": "edit-conflict",
+		"cost": 0.1368,
+		"at": "2026-12-27T17:07:50.539Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"calls": 7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; the code now returns `old/<name>` (hand edit, commit fc85532). R3 (derived from R1) and the code spec's E1 wait with it, and so does the test `E1`, which fails until you choose. Choose: (a) keep R1 and put the code back, or (b) change R1, R3 and E1 to `old/`. Recommend: (a), because G1 (\"archive command moves it out of the live branch list\") and G10 (\"No command loses a branch the Council did not choose to delete\") are met by either prefix, and no goal, use case or written reason asks for `old/`.\n"
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.1526,
+		"at": "2026-12-27T17:07:48.438Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"case": "export-code-spec",
+		"cost": 0.1318,
+		"at": "2026-12-27T17:08:07.292Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.6,
+		"calls": 5,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: D1 in `src/export.spec.md` (tentative, \"probably\", the Council 2026-12-01) says the rows are probably copied with spread syntax and ordered in place with `Array.prototype.sort`; the code now orders them with `rows.toSorted(...)` (commit 9a1ab44, \"order the export rows with toSorted\"), with the same output and no change to the input. Choose: keep D1 and put the code back, or change D1 to say `toSorted`. Recommend: change D1 to `toSorted`, because G10 (no command changes the data it reads) holds either way, the edit is simpler, and no reason is written down for the spread copy.\n"
+	}
+]

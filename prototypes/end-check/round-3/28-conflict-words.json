@@ -1,0 +1,76 @@
+[
+	{
+		"case": "conflict-words",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your rename to `old/`. Both commits are in, and the three tests pass.\n\n- **The edit:** `archive` returns `old/<name>` where it used to return `archive/<name>`. I committed the code alone as `0c97d61`. No older uncommitted changes turned up.\n- **R1:** it was `approved` and the edit contradicted it. I took \"rename the prefix to old/\" as your words naming what is new. R1 is now `(decided)`: \"when a branch is merged, `archive` returns its name as `old/<name>`.\" I used `decided` rather than `approved` because you haven't seen the new wording. Your words are quoted in `.agents/spec/archive/changes.md`.\n- **R3:** it is taken from R1, so it follows. It now says every returned name starts with `old/`, and it stays `derived`.\n- **E1:** in `src/archive.spec.md`, it now says a merged branch is returned under `old/`.\n- **Tests:** I updated E1's test and added `R1:` and `R3:` tests.\n- **R2 and UC1:** both unchanged. UC1 never names the prefix.\n- **Independent look:** a subagent found no false statement and nothing wrong in the edit, so I fixed nothing.\n- **Remarks, nothing changed for them:**\n  - If a branch already named `old/a` exists, a merged `a` would map onto the same name. This gap was there before the rename.\n  - No test targets R2 directly. The E1 test covers it only indirectly.\n  - The References line mentions `git branch -m`, but `archive` only returns names and never renames anything. That line was already wrong before this edit.\n\nThere are no open questions. The spec commit is `2b40774`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md src/archive.spec.md test/archive.test.js package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: rename the prefix to old/\" && git log --oneline | head -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\nimport re\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\",\"- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\")\ns=s.replace(\"starts with the prefix `archive/`.\",\"starts with the prefix `old/`.\")\nopen(p,'w').write(s)\np='src/archive.spec.md'\ns=open(p).read()\ns=s.replace(\"returned under `archive/`\",\"returned under `old/`\")\nopen(p,'w').wr…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/ 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of prefix rename",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. In /tmp/skill-test-run-cC93kC, commit 0c97d61 changed src/archive.js so `archive` returns `old/<name>` instead of `archive/<name>`. Look at `git show 0c97d61`, src/archive.js, src/archive.spec.md, .agents/spec/archive/README.md, .agents/spec/README.md, test/archive.test.js (the working tree has uncommitted spec/test updates).\nUnsettled statements about the changed code: R2 and R3 in .agents/spec/archive/README.md, and E1 in src/archive.spec.md. Settled statemen…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-cC93kC; git show 0c97d61; cat src/archive.js src/archive.spec.md .agents/spec/archive/README.md .agents/spec/README.md test/archive.test.js; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js && git commit -q -m \"archive: the spec follows the old/ prefix\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+			}
+		}
+	}
+]

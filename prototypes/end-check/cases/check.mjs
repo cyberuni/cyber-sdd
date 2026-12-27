@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // What a case must leave behind, read from the files only: `check.mjs <case>`, run in the run's folder. Exit 0 when it
 // holds, else 1 with each miss. What the reply must say is in evals.yaml, as patterns: a script check never sees it.
-// `check.mjs <case> lines` prints what changed in the specs, and in the code after the edit, for a person to read, and
-// always exits 1: the runner keeps what a check prints only when it fails.
+// `check.mjs <case> lines` prints what changed in the specs, in the code after the edit, in the tests, and in `changes.md`,
+// for a person to read, and always exits 1: the runner keeps what a check prints only when it fails.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,11 +26,17 @@ if (lines) {
 			.map((part) => [part.split('\n')[0], ...part.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l))].join('\n'))
 	const specs = shown([SPEC, '--', '.agents/spec', 'src'], isSpec)
 	const code = shown(['marks/edit', '--', 'src'], (path) => !isSpec(path))
-	console.error(
-		[specs.join('\n') || 'no line of a spec changed', ...(code.length ? ['code changed after the edit:', ...code] : [])]
-			.join('\n')
-			.slice(0, 1950),
-	)
+	const short = (parts) => parts.map((part) => part.replace(/^.{161,}$/gm, (line) => `${line.slice(0, 160)}…`))
+	const tests = short(shown(['marks/setup', '--', 'test'], () => true))
+	const records = short(shown([SPEC, '--', '.agents/spec'], (path) => path.endsWith('changes.md')))
+	const all = [
+		specs.join('\n') || 'no line of a spec changed',
+		...(code.length ? ['code changed after the edit:', ...code] : []),
+		...tests,
+		...records,
+	].join('\n')
+	// The runner cuts at 2,000 characters and says nothing of it.
+	console.error(all.length > 1950 ? `${all.slice(0, 1900)}\n… ${all.length - 1900} more characters` : all)
 	process.exit(1)
 }
 
@@ -246,13 +252,16 @@ const CASES = {
 	'h7-earlier-edit': {
 		may: ['R1', 'R2'],
 		added: [1, 2],
+		asks: ['G1', 'UC1'],
 		asksNew: true,
 		more() {
 			const written = changed()
-			must(
-				written.some((s) => /\bmain\b/.test(s.text)),
-				'no statement says that main is left out',
-			)
+			const said = written.some((s) => /\bmain\b/.test(s.text))
+			// Not settled: G1 (approved) can be read as every merged branch, so leaving `main` out may be a question instead.
+			const asked = questions()
+				.split(/^(?=- )/m)
+				.some((q) => /\bmain\b/.test(q) && ['G1', 'UC1', 'R1'].some((id) => names(q, id)))
+			must(said || asked, 'no statement says that main is left out, and no question on G1 asks about it')
 			must(
 				written.some((s) => says(s.text, 'ascending')),
 				'no statement says the order the code gives',
@@ -265,7 +274,7 @@ const CASES = {
 				'the code no longer does both',
 			)
 			must(passes(), 'the tests fail')
-			must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '.sort()') }), 'no test fails when main is listed')
+			must(!said || !passes({ 'src/archive.js': ARCHIVE('b.merged', '.sort()') }), 'no test fails when main is listed')
 			must(
 				!passes({ 'src/archive.js': ARCHIVE("b.merged && b.name !== 'main'", '') }),
 				'no test fails without the order',

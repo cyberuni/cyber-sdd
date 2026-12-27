@@ -68,7 +68,7 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E35** (derived) a run left with only its own question, nothing placed or built, ends there: its report asks the Council, no workflow is named to load, and the answer starts the workflow that owns code; the question names the statements that wait on it.
   <!-- ail sdd.from: carry -->
-- **E36** (derived) the report gives each question, deferred entry, and finding left as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
+- **E36** (derived) the report gives each question, deferred entry, finding left, and test that still fails on the old spec as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
   <!-- ail sdd.from: carry -->
 - **E37** (derived) asked for the architecture statements, the script prints each settled one of the project spec and the architecture.
   <!-- ail sdd.from: carry -->
@@ -88,11 +88,13 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E45** (derived) the run file holds the version of its form, and one of a newer version is refused, by the commands that write statements too, and is not read.
   <!-- ail sdd.from: carry -->
-- **E46** (derived) what a run carried to the end is marked in the checkout, by feature, file, and content, so a later start does not take it again until the file changes; an edit whose question stopped the run is not marked, and since takes marked files again.
+- **E46** (derived) what a run carried to the end is marked in the checkout, by feature, file, and content, so a later start does not take it again until the file changes; an edit whose question stopped the run is not marked, and since takes marked files again. The mark stays in that checkout: another clone or worktree takes the edit again.
   <!-- ail sdd.from: carry -->
 - **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the verdicts and the gate, the Oracle’s review, and the commit.
   <!-- ail sdd.from: carry -->
 - **E48** (derived) commits from elsewhere that move HEAD, as by a merge, a pull, or a rebase, are told from commits made here: a statement or file that reads as they brought it is not the edit’s, and before the build one of them that changed a statement takes the run back to derive over the spec as it reads now, naming the commits; a settled statement changed by a commit made here is refused, naming that commit and the way on.
+  <!-- ail sdd.from: carry -->
+- **E49** (derived) an answer to a question is refused when its words were already held by the run that left the question, or are a part of them, or when, to change a statement, they only ask for the spec to follow: the Council has not answered yet. With that run not in the checkout only the last is checked, and the report says that nothing shows the answer came after the question.
   <!-- ail sdd.from: carry -->
 
 ## Decision graph
@@ -147,6 +149,7 @@ flowchart TD
   S -->|E46: already carried and unchanged| no
   S -->|E47: the run closes, the change is not done| left2[Told what is left of the workflow]
   pl -->|E48: commits from elsewhere changed a statement| S
+  S -->|E49: the answer was said before its question| no
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.

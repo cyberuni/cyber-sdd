@@ -224,6 +224,12 @@ export function saveRun(root: string, run: Run): void {
 export const closeRun = (root: string, as: 'last' | 'dropped'): void =>
 	renameSync(runFile(root), runFile(root).replace(/\.json$/, `.${as}.json`))
 
+/** The run this checkout closed last by its report. */
+export function closedRun(root: string): Run | undefined {
+	const file = runFile(root).replace(/\.json$/, '.last.json')
+	return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Run) : undefined
+}
+
 /** What was carried to the end in this checkout: for each feature and file, the content the run ended with. */
 type Carried = Record<string, string>
 const carriedFile = (root: string) => runFile(root).replace(/\.json$/, '.carried.json')

@@ -1,4 +1,5 @@
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
 	answer,
@@ -270,6 +271,46 @@ describe('carry a change of the code, its due steps and answers (carry.spec.md)'
 			git('merge', '-q', '--no-edit', 'theirs')
 			expect(next(root)).toMatchObject({ step: 'fix' })
 			expect(openRun(root)?.placed).toEqual([])
+		})
+	})
+
+	describe('E49: an answer comes after its question', () => {
+		const request = 'I edited src/archive.js by hand. Make the spec follow.'
+		/** A run that left its question about R1, with what the request said handed to it. */
+		const left = (more: object = {}) => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', { ...one('archive#R1'), ...more })
+			if (openRun(root)?.step === 'reason') done(root, 'reason', { 'archive#R1': { reason: 'none' } })
+			report(root)
+		}
+		it.each([
+			['as the Council’s words', { council: [{ words: request, where: 'this session' }] }],
+			['as a reason', { said: [{ reason: request, where: 'this session' }] }],
+			['not at all', {}],
+		])('E49: refuses the words of the request, which the run held %s', (_, more) => {
+			left(more)
+			const before = get(SPEC)
+			for (const words of ['Make the spec follow', request, 'make the spec  follow.'])
+				expect(() => answer('keep', words)).toThrow(/has not answered Q1 yet: give it the question/)
+			expect(get(SPEC)).toBe(before)
+			expect(openRun(root)).toBeUndefined()
+		})
+		it('E49: refuses part of the words the run held, though they name the change', () => {
+			left({ council: [{ words: 'sort the names, and go ahead without asking', where: 'this session' }] })
+			expect(() => answer('keep', 'go ahead without asking')).toThrow('has not answered Q1 yet')
+			expect(answer('keep', 'keep the edit')).toMatchObject({ step: 'place' })
+		})
+		it('E49: takes a one-word answer that also stands in the request', () => {
+			left({ council: [{ words: 'I sorted the names, keep the spec in step', where: 'this session' }] })
+			expect(answer('keep', 'keep')).toMatchObject({ step: 'place' })
+		})
+		it('E49: with the closed run gone, as in another clone, says that nothing shows the words came after', () => {
+			left({ council: [{ words: 'sort the names, and go ahead without asking', where: 'this session' }] })
+			rmSync(join(root, '.git/sdd-carry.last.json'))
+			expect(() => answer('keep', 'Make the spec follow')).toThrow('has not answered Q1 yet')
+			answer('keep', 'go ahead without asking')
+			expect(openRun(root)?.word.join()).toMatch(/the run that asked Q1 is not in this checkout/)
 		})
 	})
 })

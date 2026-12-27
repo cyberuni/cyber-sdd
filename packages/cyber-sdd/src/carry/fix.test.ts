@@ -166,7 +166,10 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 	it('E23: the report names each failure still standing and the statement it waits on', () => {
 		standing()
 		done(root, 'judge', { findings: [] })
-		expect(report(root)).toMatchObject({ failing: ['keeps order waits on src/archive.spec.md#E1'] })
+		expect(report(root)).toMatchObject({
+			failing: ['keeps order waits on src/archive.spec.md#E1'],
+			reply: expect.stringMatching(/tests ran, and fail only .*keeps order waits on src\/archive\.spec\.md#E1/),
+		})
 	})
 	it('E23: a finding is left unfixed where the script failed before any fix', () => {
 		standing()

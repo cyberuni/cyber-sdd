@@ -192,6 +192,8 @@ The Council agreed that such a run ends at the question (O326, 2026-12-26).
 
 Added after replies reworded or lost what the script had written (paid run, 2026-12-26).
 
+The failing tests were in the report and not in the text the agent pastes, so replies left them out (2026-12-26).
+
 ## E37
 
 Added after a review that never found the statement the change departed from (paid run, 2026-12-26).
@@ -238,6 +240,8 @@ Added with F49 (2026-12-26).
 
 An edit that contradicts nothing was taken again by every start (D-R10, 2026-12-26). The mark stays in the checkout: a record that travels with the repository is the seal work’s.
 
+Marks in one checkout are right for this release and not complete: tracked records are designed in cyber-truss#140 (F51, 2026-12-26).
+
 ## E47
 
 In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 2026-12-26).
@@ -245,3 +249,7 @@ In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 20
 ## E48
 
 With another session’s change to a settled statement merged in, the run said to put it back and could not go on (2026-12-26).
+
+## E49
+
+An agent could close the run on its question and answer it at once with the words of the request, which `derive` refuses (F50, 2026-12-26). Words the agent never handed to the run and that name something else still pass: the report lists the answer as the agent’s word.

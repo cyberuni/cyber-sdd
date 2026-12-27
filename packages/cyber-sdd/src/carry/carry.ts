@@ -34,7 +34,6 @@ import {
 	type Planned,
 	PROJECT_SPEC,
 	pathOf,
-	type Reason,
 	Refusal,
 	type Run,
 	runFile,
@@ -45,6 +44,7 @@ import {
 	worktree,
 	writing,
 } from './run.js'
+import { afterQuestion, commitReasons, councilWords, KEPT, namesWhatIsNew, quotable, saidReasons } from './words.js'
 
 export { Refusal }
 
@@ -387,75 +387,9 @@ function step_(run: Run): Next {
 	}
 }
 
-/** The subject of the run’s own commit of an edit, which gives no reason for it. */
-const KEPT = 'chore: keep the edit as written, before the run changes code'
-
-/** A reason as it is quoted: one line, no angle bracket, so none of it can pass for an annotation, and not too long. */
-function quotable(words: string): string {
-	const line = words.replaceAll('<', '‹').replaceAll('>', '›').replace(/\s+/g, ' ').trim()
-	return line.length > 300 ? `${line.slice(0, 300)}…` : line
-}
-
-/** A test file, by where it is or how it is named. */
-const TEST_FILE = /(^|\/)(tests?|__tests__)\/|\.test\.[^/]+$/
-
-/** The messages of the commits that changed these files since the specs did; a commit of tests alone explains code only
-    when the run has no other file. */
-function commitReasons(root: string, base: Record<string, string>, files: string[]): Reason[] {
-	const out = new Map<string, Reason>()
-	const code = files.filter((f) => !TEST_FILE.test(f))
-	const paths = code.length ? code : files
-	for (const codeSince of new Set(Object.values(base))) {
-		const log = git(root, 'log', '--format=%x01%h%x00%B', `${codeSince}..HEAD`, '--', ...paths) ?? ''
-		for (const entry of log.split('\u0001').filter(Boolean)) {
-			const [from = '', message = ''] = entry.split('\u0000')
-			if (!message.startsWith(KEPT))
-				out.set(from, { from, text: quotable(message.replace(/^(Signed-off|Co-Authored)-[Bb]y:.*$/gim, '')) })
-		}
-	}
-	return [...out.values()]
-}
-
-function saidReasons(said: unknown): Reason[] {
-	if (said === undefined) return []
-	const all = Array.isArray(said) ? (said as { reason?: unknown; where?: unknown }[]) : [{}]
-	return all.map((s, i) => {
-		if (typeof s.reason !== 'string' || !s.reason.trim() || typeof s.where !== 'string' || !s.where.trim())
-			throw new Refusal('said takes [{"reason":"<why the change was made>","where":"<where it was said>"}]')
-		return { from: `said ${i + 1}`, text: quotable(`${s.reason} (${s.where})`) }
-	})
-}
-
-function councilWords(said: unknown): NonNullable<Run['council']> {
-	if (said === undefined) return []
-	const all = Array.isArray(said) ? (said as { words?: unknown; where?: unknown }[]) : [{}]
-	return all.map((s, i) => {
-		if (typeof s.words !== 'string' || !s.words.trim() || typeof s.where !== 'string' || !s.where.trim())
-			throw new Refusal('council takes [{"words":"<the Council’s own words>","where":"<where it said them>"}]')
-		return { from: `council ${i + 1}`, words: s.words.trim(), where: s.where.trim() }
-	})
-}
-
 /** The settled statements an asked conflict touches, highest first: each may have the Council's words to answer it. */
 const settledOf = (run: Run, p: Planned): string[] =>
 	[p.matches as string, ...p.waiting].filter((r) => isSettled(statementAt(run, r)?.state ?? ''))
-
-/** Words that say nothing of what is new: they stand in any request. */
-const COMMON = new Set(
-	'a an the of to and or not no is are be been was it its as in on by with for from that this these now instead than then so if i you we my your our me hand edited edit changed change changes make made follow spec code file files update please returns return still each every all any'.split(
-		' ',
-	),
-)
-
-const wordsOf = (text: string): string[] =>
-	(text.toLowerCase().match(/[\p{L}\p{N}_][\p{L}\p{N}_./-]*/gu) ?? []).map((w) => w.replace(/[.-]+$/, ''))
-
-/** F27: whether the words name something the new statement says and the old one does not. */
-function namesWhatIsNew(words: string, now: string, old: string, files: string[]): boolean {
-	const known = new Set([...wordsOf(old), ...files.map((f) => f.toLowerCase()), ...COMMON])
-	const fresh = new Set(wordsOf(now).filter((w) => !known.has(w)))
-	return wordsOf(words).some((w) => fresh.has(w))
-}
 
 function reason(run: Run, answers: Answers): string | undefined {
 	const known = (run.reasons ?? []).map((r) => r.from)
@@ -831,6 +765,7 @@ export function start(
 	if (answer && asked_) {
 		const { choice, q } = answer as { choice: 'keep' | 'undo' | 'other'; q: string }
 		const words = answer.words as string
+		const unproven = afterQuestion(root, q, `${nameOf(asked_.path)} ${q}`, words, files, choice !== 'undo')
 		fresh.answer = { q, choice, words, path: asked_.path, ref: asked_.ref }
 		fresh.step = choice === 'keep' ? 'place' : 'answer'
 		// A code spec is read into the run only when a statement of it is named.
@@ -840,7 +775,7 @@ export function start(
 		}
 		if (choice === 'keep') fresh.planned = kept(fresh, asked_, { words, where: `the answer to ${q}`, asks: 'same' })
 		if (choice === 'undo' && files.length > 0) fresh.answer.edit = keepTree(root)
-		fresh.word.push('what the answer asks')
+		fresh.word.push('what the answer asks', ...(unproven ? [unproven] : []))
 	}
 	refresh(root, fresh)
 	return advance(root, fresh)
@@ -1357,13 +1292,15 @@ function undone({ putBack, left, tree }: NonNullable<Run['undo']>): string {
 }
 
 /** The reply's finished text: each question, each deferred entry, and each finding left, as the agent pastes them. */
-function replyOf(root: string, run: Run, deferred: string[]): string | undefined {
+function replyOf(root: string, run: Run, deferred: string[], failing: string[]): string | undefined {
 	const out = [...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`), ...deferred.map((d) => `Question ${d}`)]
 	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
 	if (left)
 		out.push(
 			`${left}. The code stands as it was edited. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.`,
 		)
+	if (failing.length > 0)
+		out.push(`The project’s tests ran, and fail only where they still hold the old spec: ${failing.join('; ')}.`)
 	if (run.undo) out.push(undone(run.undo))
 	if (run.answer?.edit)
 		out.push(
@@ -1405,7 +1342,7 @@ export function report(root: string): Report {
 			(p) =>
 				`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${sentence(p.text)} Keep the statement and undo the edit, or change the statement to what the code does? ${advice(run, p, p.matches as string)} The statement and the code are left as they are. ${theEdit(root, run)}`,
 		)
-	const reply = replyOf(root, run, deferred)
+	const reply = replyOf(root, run, deferred, failing)
 	return {
 		features,
 		placed,
@@ -1423,7 +1360,7 @@ export function report(root: string): Report {
 		reply,
 		tell: [
 			reply
-				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code.' : ''}`
+				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code. Only what the Council says after reading the question answers it.' : ''}`
 				: '',
 			run.held === undefined && !heldByQuestionAlone(run)
 				? 'This closes the run, not the change: the workflow that owns code still has the project criteria’s verdicts and `rules.mjs gate`, their Write to spec-controller, the Oracle’s review, and the commit to do before it hands off.'

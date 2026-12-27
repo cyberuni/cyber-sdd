@@ -33,8 +33,8 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 - **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph; or a list of such changes.
 - **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
-- **E48** (derived) a use case’s field bullet with no state, addressed as `<path>#UC1 Success`, takes a new text, written after its label over all the lines it wraps; it is given no state, a state, why, or reference for it is refused, and its record gets a paragraph only when one is given, under the use case’s entry.
-  <!-- ail sdd.from: spec-integrity#R402 -->
+- **E48** (derived) a use case’s field bullet with no state, addressed as `<path>#UC1 Success`, takes a new text, written after its label over all the lines it wraps; it is given no state, and a state, why, or reference for it is refused. Its record gets a paragraph only when one is given and the use case carries a state on its heading or on a field: with none, no entry is written, since folder-check E32 refuses it, and the result says so under `kept`.
+  <!-- ail sdd.from: spec-integrity#R402; sdd.why: a walk through the commands for cyber-sdd#443: the entry it wrote failed `check`, so the spec could not be recorded ready -->
 
 ## Decision graph
 

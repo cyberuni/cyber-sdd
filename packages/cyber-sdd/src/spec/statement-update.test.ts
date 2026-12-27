@@ -418,6 +418,15 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			put(DESIGN, body('- **Success:** listed.'))
 			run({ text: 'in order.' }, name())
 			expect(existsSync(at(RECORD)) ? get(RECORD) : '').not.toContain('## UC1')
+			// V2 refuses an entry of a use case that carries no state, so none is written.
+			expect(run({ text: 'sorted.', record: 'G2 asks for it.' }, name())).toMatchObject({
+				kept: [expect.stringContaining('UC1 carries no state')],
+			})
+			expect(existsSync(at(RECORD)) ? get(RECORD) : '').not.toContain('## UC1')
+			put(
+				DESIGN,
+				body('- **Success:** listed.').replace('**UC1** — One\n', '**UC1** — One (A1)\n<!-- ail -->\n\n(derived)\n'),
+			)
 			run({ text: 'in ascending order.', record: 'G2 asks for it.' }, name())
 			expect(get(RECORD)).toMatch(/## UC1\n\nG2 asks for it\.\n$/)
 		})

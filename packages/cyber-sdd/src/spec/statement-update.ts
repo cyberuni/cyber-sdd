@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
 import { carryRefusal } from '../carry/guard.js'
 import { type Committed, commitEdits } from './commit.js'
+import { entries } from './conservative.js'
 import { recordFileOf } from './create.js'
 import { type RecordName, readEntries } from './entries.js'
 import type { Files } from './files.js'
@@ -403,7 +404,10 @@ function changePlainField(at: PlainField, input: UpdateInput, session: Session, 
 	const recordFile = recordFileOf(abs)
 	const recordBefore = reading.fs.exists(recordFile) ? reading.fs.read(recordFile) : undefined
 	const edits: Edit[] = [{ path: abs, before, after: lines.join('\n') }]
-	if (input.record?.trim())
+	// A use case with a state nowhere has no record entry, and `check` refuses one (folder-check.spec.md E32, V2).
+	const useCase = /UC\d+/.exec(at.heading)?.[0] ?? at.heading
+	const stated = [...entries(before).byId.values()].some((e) => e.id === useCase || e.useCase === useCase)
+	if (input.record?.trim() && stated)
 		edits.push({
 			path: recordFile,
 			before: recordBefore,
@@ -429,7 +433,12 @@ function changePlainField(at: PlainField, input: UpdateInput, session: Session, 
 			record: reading.shown(recordFile),
 			changes: ['text'],
 			entries: [],
-			kept: [],
+			kept:
+				input.record?.trim() && !stated
+					? [
+							`the record paragraph is not written: ${useCase} carries no state, so it has no record entry. When it says why a statement changed, give it with that statement`,
+						]
+					: [],
 			files: result.files,
 			registry: result.registry,
 		},

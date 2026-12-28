@@ -733,6 +733,8 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 			const decidedBy = ['Council 2026-12-28 {O1}']
 			for (const left of [
 				'[case] R1: C4 a; [case] R5: C4 vague a\\|b',
+				// The cell of a finding on `C:\\x|y\\`, its last backslash next to the end of the cell.
+				'[case] R5: C4 vague C:\\\\x\\|y\\\\',
 				'[case] R1: C4 a; [data-case] Q5: R5: C4 may lose data',
 			]) {
 				const before = get(DESIGN)

@@ -720,7 +720,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R309
 
-- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-limit`, `round-wording-passes`, `fault-text-stands`.
+- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-limit`, `round-wording-passes`, `fault-text-stands`, `waiting-named-again`.
   <!-- ail sdd.from: spec-judge -->
 - **R309.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`, `src/verdicts/rounds.test.ts#E18`.
   <!-- ail sdd.from: rounds -->

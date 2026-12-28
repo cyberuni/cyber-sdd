@@ -44,6 +44,8 @@ cyber-sdd#413: a finding may carry its label, and a rethink carries how the earl
 
 cyber-sdd#445: each finding has a label, a rethink can be the second, and a closing read has its own cell.
 
+cyber-sdd#445: see E13.
+
 ## E3
 
 From cyber-sdd#280.
@@ -101,6 +103,14 @@ cyber-sdd#413: the judge of the next round looks for an outcome moved out by mis
 cyber-sdd#413: the Council at the stop sees which findings are about outcomes.
 
 cyber-sdd#445: the judge labels each finding (parent R343), and what waits for the Council fails no round (parent R309).
+
+cyber-sdd#445: a round recorded after the one that asked dropped the question, so a review could pass or stop without naming it. The Council, 2026-12-28 (Q204): "if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included." The finding is in no count, so a new count still starts with none (E5).
+
+cyber-sdd#445, from the cold judge of the spec: a wording note under the same question pushed the case out, and nothing said what a question kept open does (parent K14).
+
+cyber-sdd#445, from the second round of the cold judge: the rule was a list of exceptions, and left out a case returned again under a question the Council kept open. It goes by the question's own state now.
+
+cyber-sdd#445, from the third round of the cold judge: when a finding that already waits leaves, and that a question which only confirms an assumed statement holds none.
 
 ## E14
 

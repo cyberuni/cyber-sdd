@@ -258,6 +258,119 @@ describe('the rounds of a spec review', () => {
 		expect(rounds(target()).waiting).toBeUndefined()
 		expect(ready()).toBe('haiku')
 	})
+	describe('E13: a finding that waits for the Council stays in view until it is answered', () => {
+		const spec = (body: string, ...questions: string[]) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\n${body}\n\n## Open questions\n\n${questions.map((q) => `- ${q}\n`).join('')}`,
+			)
+		const Q5 = 'Q5: Refuse it, or warn?'
+		const waits = { waiting: ['Q5'], next: expect.stringMatching(/Q5/), left: expect.stringContaining(asked.text) }
+
+		it('in a review that passes: after each later round, then gone once answered, with a closing read of the answer', () => {
+			spec('one', Q5)
+			expect(read(asked, ...cases(1))).toMatchObject({ findings: [1], unchanged: true, ...waits })
+			spec('two', Q5)
+			expect(rounds(target())).toMatchObject({ next: expect.stringMatching(/^round 2 may start.*Q5/) })
+			expect(read()).toMatchObject({ findings: [1, 0], passed: true, ...waits })
+			expect(ready).toThrow(/left 1 finding/)
+			spec('three', Q5)
+			expect(rounds(target())).toMatchObject({ closing: true, ...waits })
+			expect(read(wording)).toMatchObject({
+				passed: true,
+				...waits,
+				left: '[data-case] Q5: C4 R9 a branch never merged; [wording] C4 R4 says it twice',
+			})
+			// Only the round that found it adds it to what the count found.
+			expect(text().match(/Q5: C4 R9/g)).toHaveLength(2)
+			spec('three, and a branch never merged is refused', 'None open.')
+			const answered = rounds(target())
+			expect(answered).toMatchObject({ closing: true, next: expect.stringMatching(/^a closing read is due/) })
+			expect(answered.waiting).toBeUndefined()
+			expect(answered.next).not.toContain('Q5')
+			expect(ready).toThrow()
+			const last = read()
+			expect(last).toMatchObject({ passed: true, next: expect.stringMatching(/no round is needed/) })
+			expect(last.left).toBeUndefined()
+			expect(ready()).toBe('haiku')
+		})
+		it('in a review that stops: at the stop, after answers to the rest, then gone once answered', () => {
+			set(1)
+			spec('one', Q5)
+			read(asked, ...cases(1))
+			spec('two', Q5)
+			expect(rounds(target())).toMatchObject({ closing: true, ...waits })
+			expect(read(...cases(1))).toMatchObject({ stop: true, ...waits, next: expect.stringMatching(/^stop.*Q5/) })
+			// The Council answers the other one only.
+			spec('three', Q5)
+			expect(recordRound(target(), { council: '#9 Q50', as: 'answers' })).toMatchObject({ closing: true, ...waits })
+			expect(read()).toMatchObject({ stop: true, passed: false, ...waits })
+			spec('three, and a branch never merged is refused', 'None open.')
+			const answered = recordRound(target(), { council: '#9 Q51', as: 'answers' })
+			expect(answered).toMatchObject({ closing: true, stop: false })
+			expect(answered.waiting).toBeUndefined()
+			expect(read()).toMatchObject({ passed: true, stop: false })
+			expect(ready()).toBe('haiku')
+		})
+		it('in a new count, which starts with no round and no rethink', () => {
+			spec('one', Q5)
+			read(asked, ...cases(1))
+			for (const as of ['more-rounds', 'direction'] as const) {
+				const again = recordRound(target(), { council: '#9 Q50', as })
+				expect(again).toMatchObject({ findings: [], failed: 0, grade: 'all', ...waits })
+				expect(again.left).toBe('[data-case] Q5: C4 R9 a branch never merged')
+			}
+			expect(read()).toMatchObject({ findings: [0], ...waits })
+		})
+		it('once when a later reading returns it again', () => {
+			spec('one', Q5)
+			read(asked)
+			spec('two', Q5)
+			expect(read({ text: 'Q5: C4 R9 as before', label: 'data-case' })).toMatchObject({
+				waiting: ['Q5'],
+				left: '[data-case] Q5: C4 R9 as before',
+			})
+			spec('three', Q5)
+			// What is not to answer takes the place of nothing.
+			expect(read({ text: 'Q5: C3 the question is loosely worded', label: 'wording' })).toMatchObject({
+				waiting: ['Q5'],
+				left: '[data-case] Q5: C4 R9 as before; [wording] Q5: C3 the question is loosely worded',
+			})
+		})
+		it('among what the Council accepts, and not when it only kept the question open', () => {
+			spec('one', Q5)
+			read(asked, ...cases(1))
+			spec('two', Q5)
+			read(...cases(1))
+			spec('two', "Q5: (kept open by the Council's choice) Refuse it?", "Q8: (kept open by the Council's choice) How?")
+			const by = '#9 Q50'
+			expect(() => judgeCell(target(), 'haiku', ['Q5', 'Q8'], { by, left: ['Q8'] })).toThrow(/each of the 2/)
+			expect(acceptance(judgeCell(target(), 'haiku', ['Q5', 'Q8'], { by, left: ['Q5', 'Q8'] }))?.left).toEqual([
+				'Q5',
+				'Q8',
+			])
+			expect(rounds(target()).waiting).toBeUndefined()
+			recordRound(target(), rethink)
+			spec('three', "Q5: (kept open by the Council's choice) Refuse it?")
+			expect(read().waiting).toBeUndefined()
+			expect(ready()).toBe('haiku')
+		})
+	})
+	it('E13: a case under a question the Council kept open is recorded, and neither waits nor is to answer', () => {
+		run(1, 1)
+		recordRound(target(), rethink)
+		const body =
+			"# Archive\n\nkept\n\n## Open questions\n\n- Q5: (kept open by the Council's choice) Refuse it, or warn?\n"
+		writeFileSync(join(root, SPEC), body)
+		const state = read(asked)
+		expect(state).toMatchObject({
+			findings: [1, 1, 0],
+			passed: true,
+			left: "[data-case, stands: the question is kept open by the Council's choice] Q5: C4 R9 a branch never merged",
+		})
+		expect(state.waiting).toBeUndefined()
+		expect(ready()).toBe('haiku')
+	})
 	it('E13: a finding waits only under a question the spec holds open', () => {
 		edit()
 		for (const q of ['Q6', 'Q7'])
@@ -364,8 +477,8 @@ describe('the rounds of a spec review', () => {
 		expect(recordRound(target(), { stands: 1, why: 'the program is wrong' })).toMatchObject({ passed: true })
 		edit()
 		expect(read(asked)).toMatchObject({ stop: true, waiting: ['Q5'] })
+		writeFileSync(join(root, SPEC), '# Archive\n\nA branch never merged is refused.\n')
 		recordRound(target(), { council: '#9 Q51', as: 'answers' })
-		edit()
 		expect(read()).toMatchObject({ passed: true })
 	})
 	it.each([

@@ -261,6 +261,8 @@ general: read those two first.
   <!-- ail sdd.from: E82, E85 -->
 - **E177** (derived) a gap the independent reader found is a finding of the round, and the judge labels it as it does its own: the reader runs first, and the judge's brief carries its gaps. A gap the judge did not label is recorded as a case with data at risk.
   <!-- ail sdd.from: project-spec#R343, E165 -->
+- **E178** (derived) while a finding waits for the Council, `spec-controller` does not stop for the answer: it goes on with the review, and each return of a round, of a review that passed, and of one that stopped names that finding again, with its two results and its recommendation, until the spec holds the answer, or the Council chose to keep the question open.
+  <!-- ail sdd.from: project-spec#{R309, R345}, E160 -->
 
 ### Placement
 
@@ -312,6 +314,7 @@ flowchart TD
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   code -->|E176: what a change of the code, other than a direct edit, means| topdown[Compared from the top down]
   Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
+  Rd -->|E178: a finding waits for the Council| wa[Each return names it again until it is answered]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -773,8 +776,8 @@ flowchart TD
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (approved) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after a reading that left nothing to answer (parent R343), with no text changed since, and a spec with neither is not called ready. What is to answer counts until a later reading no longer returns it, it is written under Open questions, or, for a program fault or a contested finding, the answer that the text stands is recorded.
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25, cyber-sdd#445 {Q210, O456} -->
+- **E141** (approved) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after a reading that left nothing to answer (parent R343), with no text changed since, and a spec with neither is not called ready. What is to answer counts until a later reading no longer returns it, or, for a program fault or a contested finding, the answer that the text stands is recorded. What waits for the Council is written under Open questions and fails no round, and the spec is not ready while it waits (parent R309).
+  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25, cyber-sdd#445 {Q210, O456}, Council 2026-12-28 Q204 -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.

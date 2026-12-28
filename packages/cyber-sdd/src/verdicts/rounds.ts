@@ -45,7 +45,7 @@ type Rounds = {
 	/** The findings the last reading left, each with its label, and the model of its judge. */
 	left?: string
 	judge?: string
-	/** The open questions that hold what waits for the Council. */
+	/** The questions, still open in the spec, that hold what waits for the Council, whichever round found it (E13). */
 	waiting?: string[]
 	/** The spec still reads as the last reading graded it, though that reading left the agent something to answer. */
 	unchanged: boolean
@@ -158,6 +158,23 @@ const isToAnswer = (f: Kept): boolean => !f.stands && (f.label === undefined || 
 const isAgents = (f: Kept): boolean => isToAnswer(f) && f.question === undefined
 const isCouncils = (f: Kept): boolean => isToAnswer(f) && f.question !== undefined
 
+/** The IDs of the questions the spec holds open for the Council, or of those the Council chose to keep open. */
+const questionsIn = (target: Target, kind: 'open' | 'kept'): Set<string | undefined> =>
+	new Set(
+		openQuestions(read(readFileSync(target.spec, 'utf8')))
+			.filter((q) => q.kind === kind)
+			.map((q) => q.id),
+	)
+
+/** E13: the findings of the row that wait under a question the spec still holds open, as `Left` writes them. */
+function stillWaiting(target: Target, row: Row | undefined): string[] {
+	const open = questionsIn(target, 'open')
+	return listed(row?.Left, '; ').filter((item) => {
+		const finding = keptOf(item)
+		return isCouncils(finding) && open.has(finding.question)
+	})
+}
+
 /** What the `Closing` cell holds where the Council's answers came (E5). */
 const ANSWERED = 'answered'
 /** Between two rethinks of one cell; a rethink of an earlier version holds none, so it stays one. */
@@ -180,11 +197,12 @@ function standing(target: Target, row: Row | undefined): Standing {
 	const reads = listed(row?.Closing, ',')
 	const lastReadDue = spent && (reads.length === 0 || reads.at(-1) === ANSWERED)
 	const left = reads.at(-1) === ANSWERED ? [] : listed(row?.Left, '; ').map(keptOf)
-	const waiting = left.filter(isCouncils).map((f) => f.question as string)
+	const councils = left.filter(isCouncils).length
+	const waiting = [...new Set(stillWaiting(target, row).map((item) => keptOf(item).question as string))]
 	// Before the last round that may fail, the count is the row's, since an earlier version labeled no finding (E18).
 	const agents = reads.length > 0 ? left.filter(isAgents).length : (findings.at(-1) ?? 0)
-	const toAnswer = agents + waiting.length
-	const stop = spent && !lastReadDue && toAnswer > 0 && (!reads.includes(ANSWERED) || waiting.length > 0)
+	const toAnswer = agents + councils
+	const stop = spent && !lastReadDue && toAnswer > 0 && (!reads.includes(ANSWERED) || councils > 0)
 	const showed = listed(row?.Showed, NEXT_LINE)
 	const rethinks = listed(row?.Assumption, NEXT_LINE).map((assumption, i) => ({ assumption, showed: showed[i] ?? '' }))
 	const rethinkDue = !spent && Math.floor(failed / RETHINK_AFTER) > rethinks.length
@@ -195,7 +213,7 @@ function standing(target: Target, row: Row | undefined): Standing {
 	const closing = !stop && (spent ? !passed || editedSince : editedSince)
 	const round = findings.length + reads.filter((r) => r !== ANSWERED).length + 1
 	const moved = heldIn(dirname(target.spec))
-	const next = stop
+	const step = stop
 		? NEXT_STOP
 		: rethinkDue
 			? NEXT_RETHINK
@@ -206,8 +224,12 @@ function standing(target: Target, row: Row | undefined): Standing {
 					: !passed
 						? `round ${round} may start`
 						: waiting.length > 0
-							? `the round passed, and the spec waits for the Council on ${waiting.join(', ')}: write its answer into the spec, which a closing read then reads`
+							? 'the round passed, and the spec is not ready'
 							: 'the review passed: no round is needed'
+	const next =
+		waiting.length > 0
+			? `${step}. It waits for the Council on ${waiting.join(', ')}: name each again in your return, with its two results and the recommendation, and write the answer into the spec when it comes, which a closing read then reads`
+			: step
 	return {
 		file: target.file,
 		spec: specFrom(target.root, dirname(resolve(target.root, target.file)), target.spec),
@@ -266,9 +288,9 @@ const joined = (by: string, ...parts: (string | undefined)[]): string => parts.f
 
 /** E13: refuses a finding that waits for the Council under an ID the spec does not hold open. */
 function requireOpen(target: Target, findings: Kept[]): void {
-	const questions = openQuestions(read(readFileSync(target.spec, 'utf8'))).filter((q) => q.kind === 'open')
+	const open = questionsIn(target, 'open')
 	for (const { question } of findings.filter(isCouncils))
-		if (!questions.some((q) => q.id === question))
+		if (!open.has(question))
 			throw new Error(
 				`${question} is no question the spec holds open: write it under Open questions first, or leave the ID out when the agent answers the finding; nothing was written`,
 			)
@@ -281,17 +303,29 @@ function roundRow(target: Target, { key, row, state }: Open, entry: { findings: 
 	if (!namesJudge(entry.judge.trim())) throw new Error("--judge is the model of the round's judge")
 	// E4, E5, E9: refused here too, for a round that ran without asking first.
 	if (state.stop || state.rethinkDue || state.unchanged) throw new Error(`${state.next}; nothing was written`)
-	const findings = entry.findings.map((f) => `[${f.label}] ${plain(f.text)}`)
+	// E13: the Council's choice to keep a question open answers a finding under it.
+	const keptOpen = questionsIn(target, 'kept')
+	const findings = entry.findings
+		.map((f) => `[${f.label}] ${plain(f.text)}`)
+		.map((item) => {
+			const f = keptOf(item)
+			return isCouncils(f) && keptOpen.has(f.question)
+				? `[${f.label}${STANDS}the question is kept open by the Council's choice] ${f.text}`
+				: item
+		})
 	const kept = findings.map(keptOf)
 	requireOpen(target, kept)
 	const agents = kept.filter(isAgents).length
+	// E13: a later round grades only what changed, so what waits from an earlier one stays, unless this one returns it again.
+	const again = new Set(kept.filter(isCouncils).map((f) => f.question))
+	const left = [...stillWaiting(target, row).filter((item) => !again.has(keptOf(item).question)), ...findings]
 	return {
 		...row,
 		Spec: key,
 		...(state.spent
-			? { Closing: joined(', ', row?.Closing, String(kept.filter(isToAnswer).length)) }
+			? { Closing: joined(', ', row?.Closing, String(left.map(keptOf).filter(isToAnswer).length)) }
 			: { Findings: [...state.findings, agents].join(', ') }),
-		Left: findings.join('; '),
+		Left: left.join('; '),
 		Found: joined('; ', row?.Found, ...findings),
 		Limit: `${state.limit} (${state.limitFrom})`,
 		Judge: entry.judge,
@@ -347,6 +381,7 @@ function councilRow(target: Target, { key, row, state }: Open, entry: Extract<Ro
 	if (entry.as !== 'answers')
 		return {
 			Spec: key,
+			Left: stillWaiting(target, row).join('; '),
 			Council: entry.council,
 			...stampOf(repoOf(target)),
 		}

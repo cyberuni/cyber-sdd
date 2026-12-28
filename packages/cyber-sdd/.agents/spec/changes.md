@@ -2230,6 +2230,8 @@ From cyber-sdd#280.
 
 cyber-sdd#445: the tests follow the new rules of the review.
 
+Updated through the command: text.
+
 ## R309.2
 
 From cyber-sdd#280.

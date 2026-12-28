@@ -2,7 +2,7 @@
 
 # Readiness
 
-<!-- ail depends: #readiness, judge.md, reader.md -->
+<!-- ail depends: #readiness, judge.md, reader.md, write.md#decide-or-ask -->
 
 Spec readiness is the check a spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
@@ -21,7 +21,9 @@ return, and leave it out of the findings the round records.
    or you are unsure, run the independent reader first ([`reader.md`](reader.md)). Then run one round of the spec judge,
    as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Before you
    record the round, write under Open questions each finding the Council must answer, with its two results and a
-   recommendation ([rounds](judge.md#rounds) step 2), even when nobody can answer now. An open question is not a
+   recommendation ([rounds](judge.md#rounds) step 2), even when nobody can answer now. A case that is yours to answer, by
+   [decide or ask](write.md#decide-or-ask), gets no question, though this call may not answer it: record it with no ID, and
+   return it for Write to answer. An open question is not a
    statement: this call edits no statement and nothing else in the spec, and a question written after the round is
    recorded would let another round run on a spec nobody fixed. Then record the round with every finding of both, and the
    reader's run. Return the findings and write no row when the round left something to answer, or when it was no closing
@@ -35,7 +37,7 @@ return, and leave it out of the findings the round records.
    and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
    and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
 3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
-   its check and line. A spec that is not ready is not presented as ready, and no readiness row is recorded.
+   its check and line, and each finding that waits for the Council, again, with its two results and a recommendation. A spec that is not ready is not presented as ready, and no readiness row is recorded.
 
 Run it when a caller sends `Ready: <spec folder>`, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
 <spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
@@ -71,4 +73,5 @@ Council's word, not by the judge's pass (parent R310): say so in the return, wit
   before the spec was called ready, and what that read left that is not to answer was listed and not fixed.
 - **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
   Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
-  the agent, was answered, recorded `assumed`, and named in the reply.
+  the agent, was answered, recorded `assumed`, and named in the reply. Each case that still waited for the Council was
+  named again, with its two results and a recommendation, also when a later round did not return it.

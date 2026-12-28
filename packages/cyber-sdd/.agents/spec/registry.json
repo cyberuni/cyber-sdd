@@ -42565,6 +42565,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#445 {Q210, O456}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-28 Q204",
+							"resolved": []
 						}
 					]
 				},
@@ -43159,6 +43164,25 @@
 							"item": "E165",
 							"resolved": [
 								"skills/spec-controller/spec-controller.spec.md#E165"
+							]
+						}
+					]
+				},
+				"E178": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R309, R345}",
+							"resolved": [
+								".agents/spec/README.md#R309",
+								".agents/spec/README.md#R345"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E160",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E160"
 							]
 						}
 					]

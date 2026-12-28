@@ -446,7 +446,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R11
 
 ## E141
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It rests also on the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228, and 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with findings left is ready too (R309, R310). The draft and the checking are separate calls: asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It rests also on the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228, and 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with findings left is ready too (R309, R310). The draft and the checking are separate calls: asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes". Asked on 2026-12-28 (Q204) "Do you approve changing E141 to say that a finding waiting for you fails no round, and that the spec is not ready while it waits?", the Council answered "q204. I think the process sounds right. I will be informed about the findings in step 1 already, and the controller will continue to work, and maybe if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included."
 
 ## E143
 
@@ -727,3 +727,9 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E177
 
 From cyber-sdd#445, whose texts speak of the judge's findings alone. Options: the judge labels the reader's gaps, or each counts as a case. The judge does, since the writer may not label (parent R343) and to call each gap a case that can lose data would ask the Council about every one; the second is what is left when no judge saw the gap, as a judge that is unsure says yes.
+
+## E178
+
+From the Council, 2026-12-28 (Q204): "I will be informed about the findings in step 1 already, and the controller will continue to work, and maybe if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included."
+
+cyber-sdd#445, from the cold judge of the spec: a question kept open waits for nothing (parent K14).

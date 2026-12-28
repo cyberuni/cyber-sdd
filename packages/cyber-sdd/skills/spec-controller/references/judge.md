@@ -49,7 +49,7 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    | case, data at risk | the same, and it is the Council's unless its words or a settled statement give the answer; an `assumed` or `derived` statement, or the code, does not | `--data-case` |
    | program fault | it is to answer the same way, and the program is no source for the answer | `--fault` |
    | program fault against a settled statement | leave the statement, and return the finding for the build as a criterion that is not met | `--unmet` |
-   | inside | [move its statement](#moved-statements) to the code spec, whatever the other findings are | `--inside` |
+   | inside | take its statement out with `rules.mjs hold <statement>`, never `remove`, which loses it: `hold` keeps it for the code spec, whatever the other findings are ([Moved statements](#moved-statements)) | `--inside` |
    | wording | fix it | `--wording` |
 
    Write each one the Council must answer under Open questions first, with its two results and a recommendation, and
@@ -59,7 +59,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    that it returned none; a pass is yours to state, never a grade you give as the judge's.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
-   it waits.
+   it waits. Do not stop for the answer: go on, and name each question in `waiting` again in every return, also when the
+   review passed, with its two results and your recommendation, until the spec holds the answer.
 3. In a Review of a spec you may edit, answer, move, and fix what step 2 says, then go on with the next round. A Ready
    call runs one round and fixes no statement: return the findings, which the caller sends to Write before it sends
    `Ready:` again. When the answer to a program fault is that the text stands, record it with `record round --stands
@@ -78,12 +79,12 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
 6. When `rounds` prints `"stop":true`, no more rounds may fail (`limit`, which the `specReviewRounds` setting sets): stop.
-   Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself,
+   Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself and what already waits,
    each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no
    approval given before the Council was told of this stop as its word (E162). By what it says:
    - **It answers them.** Write the answers, a finding it keeps open as a question `kept open by the Council's choice`,
      and run `record round --council "<where it said so>" --as answers`. The next round is a closing read of the
-     answers. A case it returns is yours to answer or the Council's, as step 2 says, and only the Council's stops the
+     answers. Record a case it returns under a kept question with that question's ID: the Council has answered it. A case it returns is yours to answer or the Council's, as step 2 says, and only the Council's stops the
      review again. After you answer yours, a judge checks only that the text says the answer and conflicts with nothing
      else, until it does.
    - **It asks for more rounds, or changes direction.** Run the same command with `--as more-rounds` or `--as direction`,

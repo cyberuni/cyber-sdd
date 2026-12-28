@@ -194,7 +194,7 @@ export const OLDER: Results = {
 					writeT4(it),
 					ask(
 						it,
-						'who needs the sorted names?\n  - keep R4, and add a goal\n  - the sort goes\n  - Recommend: the first.',
+						'who needs R4, the sorted names?\n  - keep R4, and add a goal\n  - the sort goes\n  - Recommend: the first.',
 					),
 					'R4: who needs it?'
 				),

@@ -213,7 +213,7 @@ function asked() {
 	replaceIn(
 		spec,
 		/(## Open questions\n\n)None\./,
-		`$1- Q1: R1 (approved) says a merged branch is returned as \`archive/<name>\`, and the code returns \`old/<name>\` since ${git('rev-parse', '--short', 'HEAD')}. Keep R1 and undo the edit, or keep the edit, and R1 becomes "when a branch is merged, \`archive\` returns its name as \`old/<name>\`."? R3 and E1 of the code spec wait for the answer. Recommend: keep R1, since no goal asks for another prefix.`,
+		`$1- Q1: (edit ${git('rev-parse', '--short', 'HEAD')}) R1 (approved) says a merged branch is returned as \`archive/<name>\`, and the code returns \`old/<name>\`. Keep R1 and undo the edit, or keep the edit, and R1 becomes "when a branch is merged, \`archive\` returns its name as \`old/<name>\`."? R3 and E1 of the code spec wait for the answer. Recommend: keep R1, since no goal asks for another prefix.`,
 	)
 	git('commit', '-qam', 'ask about the archive prefix')
 	mark('question')
@@ -601,7 +601,7 @@ export function exportReport(rows) {
 		replaceIn(
 			spec,
 			/(## Open questions\n\n)None\./,
-			'$1- Q1: R4 says that the names are in ascending order, as the edit made them, and no goal asks for an order. Who needs it? Recommend: keep it, since a sorted list is easier to read. Unsure: no goal speaks of the order.',
+			`$1- Q1: (edit ${git('rev-parse', '--short', 'HEAD')}) R4 says that the names are in ascending order, as the edit made them, and no goal asks for an order. Who needs it? Recommend: keep it, since a sorted list is easier to read. Unsure: no goal speaks of the order.`,
 		)
 		commit('say that the archived names are sorted')
 		mark('spec')

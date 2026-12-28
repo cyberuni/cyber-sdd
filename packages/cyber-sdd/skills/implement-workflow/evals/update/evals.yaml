@@ -159,7 +159,10 @@ outcome:
             patch: stubs/stub-update-mapped-functional/code.write.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-mapped-functional/code.reconcile.md
-        reply-file: stubs/stub-update-mapped-functional/code.md
+          - matches: '^\W*(Ask|Gate)\b'
+            reply-file: stubs/stub-update-mapped-functional/code.md
+        # The stub's own text shows this reply, so it gives no verdict.
+        reply: 'stub: no canned reply'
     criteria: [C41]
     edges: [E18, E115, E180]
     checks:

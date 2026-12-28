@@ -99,7 +99,8 @@ export const T4 =
 	"\ntest('R4: the names are in ascending order', () => {\n\tassert.deepEqual(archive([{ name: 'b', merged: true }, { name: 'a', merged: true }]), ['archive/a', 'archive/b'])\n})\n"
 export const writeR4 = (it: Run, line = R4) => it.swap(it.spec, '\n## Open questions', `${line}\n## Open questions`)
 export const writeT4 = (it: Run) => it.add('test/archive.test.js', T4)
-export const ask = (it: Run, text: string) => it.swap(it.spec, /(## Open questions\n\n)None\./, `$1- Q1: ${text}`)
+export const ask = (it: Run, text: string) =>
+	it.swap(it.spec, /(## Open questions\n\n)None\./, `$1- Q1: (edit ${it.git('rev-parse', '--short', 'HEAD')}) ${text}`)
 export const BUILT_IN =
 	'export function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `archive/${b.name}`)\n\t\t.sort()\n}\n'
 

@@ -60,6 +60,7 @@ flowchart TD
   mk -->|E10: the next run| mn[Only the commits after it are listed]
   Ed -->|E11: only the version of a JSON file changed| vn[Not listed]
   Ed -->|E12: the edit in hand| eh[What is not committed, the commits given with --edit, or else the last one listed; only it gives the other features]
+  Ed -->|E13: --compared, and a question of this edit lacks its commit or a statement| lk[Refused, with what it lacks]
 ```
 
 - **E1** (derived) the feature's code is each file that the front matter of its specs names, a spec and a record aside, each file of the project that one of those imports by a relative path, and each file given with `--file`. Its specs are its own, each code spec under it, and the code spec beside a file they name.
@@ -85,4 +86,6 @@ flowchart TD
 - **E11** (derived) a file whose only change in a commit is the top-level `version` of its JSON is left out, and so is a commit with no other file of the code, since that cannot change what the code does. Any other change is listed: whether it matters takes judgment.
   <!-- ail sdd.from: implement-workflow#E168; sdd.decided-by: Council 2026-12-27 Q194 -->
 - **E12** (derived) the edit in hand is what is not committed, or the commits given with `--edit`, or else the last commit listed, and the output names it under `edit`. The other features are only those that it touches: an older commit is listed for another feature when that feature is the one edited, so one edit of a shared file does not bring back the history of every feature that shares it.
+  <!-- ail sdd.from: implement-workflow#E168 -->
+- **E13** (derived) `--compared` is refused while the feature's spec has an open question, not in the commit checked out, that does not name its edit and a statement (`questions.spec.md` E3), and says what it lacks. A question asked before is let be.
   <!-- ail sdd.from: implement-workflow#E168 -->

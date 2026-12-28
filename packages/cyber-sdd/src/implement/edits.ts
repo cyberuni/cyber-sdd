@@ -7,6 +7,7 @@ import { readEntries } from '../spec/entries.js'
 import { git, read } from '../spec/markdown.js'
 import { isRecordPath, recordFileOf } from '../spec/record.js'
 import { specFiles } from '../spec/resolve.js'
+import { lacks, questionsIn } from './questions.js'
 
 type Edit = { commit: string; subject: string; files: string[] }
 
@@ -68,6 +69,13 @@ export function markCompared(
 	if (!isFile(join(root, `.agents/spec/${feature}/README.md`))) throw noSpec(feature)
 	const head = git(root, 'rev-parse', '--verify', 'HEAD')?.trim()
 	if (!head) throw new Error('no commit is checked out: commit the code first')
+	// E13: a question this edit leaves is one the commit checked out does not hold.
+	const spec = `.agents/spec/${feature}/README.md`
+	const asked = new Set(questionsIn(git(root, 'show', `HEAD:./${spec}`) ?? '').map((q) => q.id))
+	const lacking = questionsIn(readFileSync(join(root, spec), 'utf8'))
+		.filter((q) => !asked.has(q.id))
+		.flatMap((q) => lacks(q) ?? [])
+	if (lacking.length > 0) throw new Error(`${lacking.join('; ')}. Nothing was marked`)
 	const file = recordOf(feature)
 	const path = join(root, file)
 	const text = isFile(path) ? readFileSync(path, 'utf8') : '# Changes\n\nThe record of the statements of `README.md`.\n'

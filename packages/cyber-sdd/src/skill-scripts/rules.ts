@@ -14,7 +14,7 @@
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
-//   | edits <feature> [--file <path>]... [--edit <commit>]... | edits <feature> --compared (src/implement/edits.spec.md) | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
+//   | edits <feature> [--file <path>]... [--edit <commit>]... | edits <feature> --compared (src/implement/edits.spec.md) | questions <feature> (src/implement/questions.spec.md) | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
 //   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { edits, markCompared } from '../implement/edits.js'
+import { questions } from '../implement/questions.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { checkReport, statusReport } from '../sdd/report.js'
@@ -487,6 +488,12 @@ export const commands = {
 				? markCompared(projectRoot(process.cwd()), feature)
 				: edits(projectRoot(process.cwd()), feature, flags.get('file'), flags.get('edit')),
 		)
+	},
+	questions: (args: Args) => {
+		const { rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('questions takes the feature')
+		return guard(() => questions(projectRoot(process.cwd()), feature))
 	},
 	workflows: (args: Args) => {
 		const { flags, rest } = parse(args)

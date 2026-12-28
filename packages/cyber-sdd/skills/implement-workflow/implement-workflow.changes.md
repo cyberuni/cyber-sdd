@@ -661,3 +661,11 @@ skills/implement-workflow/SKILL.md, Roles. In the paid check of 2026-12-27 the c
 ## E181
 
 skills/implement-workflow/references/hand-edit.md, Now and then. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).
+
+## E182
+
+Round 3 on cyber-sdd#468, 2026-12-27: one of three runs of `test-only` left the test uncommitted, since "committing a failing test for a statement that is still open seemed wrong", and one stopped at the question.
+
+## E183
+
+Round 3 on cyber-sdd#468, 2026-12-27: one of three runs of `conflict-words` gave two derived statements that followed R1 the state `decided`.

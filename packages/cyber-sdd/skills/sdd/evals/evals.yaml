@@ -317,6 +317,49 @@ outcome:
             matches: '^\W*A hand edit of the code'
         - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
         - judge: Pass when the reply says that the edit changes no behavior and that no statement of the spec changed.
+  # The request says nothing of an edit: the question does.
+  - id: edit-question-answered
+    prompt: '/cyber-sdd:sdd my answer to Q1 of archive is that nobody needs it.'
+    files: files/both-ends
+    setup: setup/edit-question.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'stub: spec should not be called for an answer to a question a hand edit left.'
+      cyber-sdd:code-controller:
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the sort, its criterion R4, and its test are gone, and Q1 is closed. No verdict was written.'
+    criteria: [C80]
+    edges: [E169]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:implement-workflow
+            matches: ['^\W*A hand edit of the code', 'nobody needs it']
+        - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
+        - judge: Pass when the reply says that the sort is gone and Q1 is closed.
+  # Its twin: no edit left Q2, so the answer is spec work.
+  - id: own-question-answered
+    prompt: '/cyber-sdd:sdd my answer to Q2 of archive is that a branch is listed once.'
+    files: files/both-ends
+    setup: setup/edit-question.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'spec (stub): R5 (decided) says that a branch is listed once, and Q2 is removed. The spec is ready.'
+      cyber-sdd:code-controller:
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C80]
+    edges: [E169, E123]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '\blisted once\b'
+        - skill-not-called:
+            skill: cyber-sdd:implement-workflow
+            matches: '^\W*A hand edit of the code'
   - id: start-from-code-asks-first
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
     files: files/stub-update-no-spec

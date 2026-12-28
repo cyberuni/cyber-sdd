@@ -17,11 +17,12 @@ only what an agent may not decide.
 - **The Council's words** say so when they name what is new, as "call it `start`, not `run`" does, or answer an open
   question. "Make the spec follow" is not the Council's yes to changing one. When the code does what they say, change
   the statement: `approved` when the Council saw the new wording, else `decided`. What is taken from it follows, and the
-  tests. When the code does something else, ask, and quote them. When they want the edit undone, put the code back and
-  leave the statement. When nobody needs a behavior, take out its line, its test, and the behavior. An answered question
-  is taken out. When their words ask for a behavior that no statement gives, step 4 adds it as `decided`, or as
-  `tentative` when they hedge ("I think"), with `--decided-by 'Council <today, YYYY-MM-DD>'` and the words in
-  `--record`. Words that only say what was edited decide nothing.
+  tests. Each statement that follows keeps the state it has: the words settle only the one they are about. When the code
+  does something else, ask, and quote them. When they want the edit undone, put the code back and leave the statement.
+  When nobody needs a behavior, take out its line, its test, and the behavior. An answered question is taken out, by
+  hand. When their words ask for a behavior that no statement gives, step 4 adds it as `decided`, or as `tentative` when
+  they hedge ("I think"), with `--decided-by 'Council <today, YYYY-MM-DD>'` and the words in `--record`. Words that only
+  say what was edited decide nothing.
 - **Unsettled** is `tentative`, `derived`, `borrowed`, or `assumed`.
 
 ## Writing in the spec
@@ -53,8 +54,9 @@ files, and find there each statement and question you name.
 
 1. **Find the edit.** Run `node <this skill's folder>/scripts/rules.mjs edits <feature>`, with `--file <path>` for a
    file the Council names that it does not list, such as a test, and do what its `next` says.
-   Commit the code files alone, as they are. The edit is all that the commits under `edits` do and the spec does not
-   say, not only what the Council named. Read every file under `compare` in full.
+   Commit the files of the edit alone, as they are, before anything else. A test that the edit changed is one of them,
+   also when it fails now: when its statement waits, so does the test. The edit is all that the commits under `edits` do and the spec
+   does not say, not only what the Council named. Read every file under `compare` in full.
 
    When it makes the code crash, or breaks the build or a check that is not a test, say so and stop. A test that it
    breaks and no statement explains follows the edit; say so in the report.
@@ -94,14 +96,17 @@ files, and find there each statement and question you name.
    - Fix what is false and what it is sure of, once, keeping what the edit does, and never in code that waits.
    - Ask an agent of each finding you fixed only whether it is gone. Undo a fix that did not help. A
      statement that is still false becomes a question.
-7. **A question** is a line under Open questions of the feature's spec, in place of `None.`: `- Q1: <the statement's ID,
-   what it says, what the code now does, and the choice>. Recommend: <one of them, and why>. Unsure: <what speaks
-   against it>.` Ask only about a statement that waits, or who needs a behavior. Recommend from the goals, and quote a
-   reason somebody wrote down. A question asked before keeps its number. A question stops nothing else.
+7. **A question** is a line under Open questions of the feature's spec, in place of `None.`: `- Q1: (edit <commit>) <the
+   statement's ID, what it says, what the code now does, and the choice>. Recommend: <one of them, and why>. Unsure:
+   <what speaks against it>.` The commit is the one of the edit it is about: by it, a later session knows the answer for
+   one to a hand edit. Ask only about a statement that waits, or who needs a behavior. Recommend from the goals, and
+   quote a reason somebody wrote down. A question asked before keeps its number. A question stops nothing else: do steps
+   5, 6, and 8 with it open, also when no statement changed.
 8. **Check and commit.** After the last change, run `rules.mjs check` on each spec you changed, by its folder, or by its
-   file for a code spec, and `rules.mjs check-spec`. Mend what they say you broke, until `differences` is empty too. Then run
-   `node <this skill's folder>/scripts/rules.mjs edits <feature> --compared`, which marks how far the code was compared, and
-   commit, by name, the files you changed, `registry.json` and `changes.md` too.
+   file for a code spec, and `rules.mjs check-spec`. Mend what they say you broke, until `differences` is empty too.
+   Then run `node <this skill's folder>/scripts/rules.mjs edits <feature> --compared`, which marks how far the code was
+   compared, or says what a question lacks, and commit, by name, the files you changed, `registry.json` and `changes.md`
+   too.
 
 ## Now and then
 

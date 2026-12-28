@@ -294,6 +294,8 @@ flowchart TD
   Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
   cg -->|E166: what the edit means| pass[Never worked out by the entry point: the request goes on in its own words]
   Nc -->|E168: it asks a change of a code spec| cs2[The workflow carries it to code; spec is sent no Write of it]
+  Nc2([A request about a feature that has a spec])
+  Nc2 -->|E169: it answers a question a hand edit of the code left| ah[A direct edit of the code, carried as E144 says]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -390,6 +392,8 @@ flowchart TD
   <!-- ail sdd.from: E141, E144; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E168** (derived) a change asked of a code spec, the `<name>.spec.md` beside a code file, changes the implementation set: it goes to the workflow that owns the code, and `spec-controller`, which writes no code spec, is sent no Write of it.
   <!-- ail sdd.from: implement-workflow#E180 -->
+- **E169** (derived) an answer to an open question that a hand edit of the code left is a direct edit of the code, and goes as E144 says. The entry point tells it from the question, by `rules.mjs questions` (`src/implement/questions.spec.md`), not from how the request is worded.
+  <!-- ail sdd.from: project-spec#K38, E144 -->
 
 ### Calls
 

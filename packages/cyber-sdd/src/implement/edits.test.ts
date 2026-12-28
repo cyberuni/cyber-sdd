@@ -249,6 +249,23 @@ describe('the commits of a feature code that its spec does not say yet', () => {
 		)
 		expect(() => markCompared(root, 'gone')).toThrow('.agents/spec/gone/README.md')
 	})
+	it('E13: no mark while a question this edit leaves lacks its commit or a statement, and one asked before is let be', () => {
+		const ask = (...items: string[]) =>
+			put(
+				ARCHIVE,
+				`${spec('imports.archive-code: ../../../src/archive.js')}\n## Open questions\n\n${items.join('\n')}\n`,
+			)
+		project()
+		ask('- Q1: which color?')
+		commit('asked before', {})
+		ask('- Q1: which color?', '- Q2: which prefix?')
+		expect(() => markCompared(root, 'archive')).toThrow(/^Q2 does not say which edit raised it.*Nothing was marked$/)
+		ask('- Q1: which color?', '- Q2: (edit 1a2b3c4) which prefix?')
+		expect(() => markCompared(root, 'archive')).toThrow('Q2 names no statement')
+		expect(git('status', '--porcelain', '-uall')).toBe(`M ${ARCHIVE}`)
+		ask('- Q1: which color?', '- Q2: (edit 1a2b3c4) R1 says archive/. Which prefix?')
+		expect(markCompared(root, 'archive').file).toBe(RECORD)
+	})
 	it('E10: a compared commit is not listed again, a refactor that no statement says too, and a later one is', () => {
 		project()
 		const refactor = commit('refactor', { 'src/names.js': 'export const names = 1 + 0\n' })

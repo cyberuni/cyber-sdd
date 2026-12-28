@@ -17,6 +17,6 @@ A branch that left the live list must be able to return.
 ## Criteria
 
 - **R1** (approved) `restore` returns the name of a merged branch and throws for an unmerged one.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (assumed) `restore` reuses the merged check that `archive` uses.
   <!-- ail -->

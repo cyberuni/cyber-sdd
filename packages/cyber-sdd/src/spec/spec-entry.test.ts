@@ -34,9 +34,9 @@ const TESTS = [
 ].join('\n')
 const A_TEXT = spec(
 	`  ail.implements.project-spec: ../.agents/spec/spec.md\n  ail.imports.mylib: ./mylib.spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests: [ a.test.ts ]\n`,
-	stmt('E1', 'sdd.from: lib#E1'),
-	stmt('E2', 'sdd.from: lib#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1'),
-	stmt('E3', 'sdd.from: lib'),
+	stmt('E1', 'from: lib#E1'),
+	stmt('E2', 'from: lib#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1'),
+	stmt('E3', 'from: lib'),
 )
 const change = (change: EntryChange, file = A, options = {}) =>
 	changeEntry(root, { file, cwd: root, ...change }, { history: noHistory, ...options })
@@ -250,9 +250,9 @@ describe('give an entry a new key (spec-integrity#UC32, spec-integrity#R465, spe
 		expect(r).toMatchObject({ key: 'core', record: 'imports', reference: './lib.spec.md' })
 		expect(front(A)).toContain('  ail.imports.core: ./lib.spec.md\n  ail.imports.cyber-sdd:')
 		const text = get(A)
-		expect(text).toContain('<!-- ail sdd.from: core#E1 -->')
-		expect(text).toContain('sdd.from: core#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1 -->')
-		expect(text).toContain('<!-- ail sdd.from: core -->')
+		expect(text).toContain('<!-- ail from: core#E1 -->')
+		expect(text).toContain('from: core#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1 -->')
+		expect(text).toContain('<!-- ail from: core -->')
 		expect(get('src/a.test.ts')).toBe(TESTS.replace('E1: lib#E1', 'E1: core#E1').replace('E3: lib#{', 'E3: core#{'))
 		expect(r.rewritten.map((x) => `${x.file}:${x.line} ${x.from}>${x.to}`)).toEqual([
 			`${A}:15 lib#E1>core#E1`,
@@ -273,18 +273,18 @@ describe('give an entry a new key (spec-integrity#UC32, spec-integrity#R465, spe
 		expect(get('src/a.test.ts')).toBe(TESTS)
 		const web = done({ action: 'add', into: 'imports', reference: 'https://example.com/docs/guide.md' }, B)
 		expect(web.key).toBe('guide')
-		put(B, get(B).replace(stmt('E1'), stmt('E1', 'sdd.from: guide#{E1}, other#E1')))
+		put(B, get(B).replace(stmt('E1'), stmt('E1', 'from: guide#{E1}, other#E1')))
 		expect(done({ action: 'rekey', key: 'guide', newKey: 'docs' }, B).rewritten).toEqual([
 			{ file: B, line: 12, list: 'sdd.from', from: 'guide#{E1}', to: 'docs#E1' },
 		])
-		expect(get(B)).toContain('sdd.from: docs#E1, other#E1')
+		expect(get(B)).toContain('from: docs#E1, other#E1')
 		valid()
 	})
 	it('E15: a re-key changes no item through another key, no key of another file, and no test name that only ends like the key, and re-keying back restores the file', () => {
-		put('src/c.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E1')))
+		put('src/c.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n', stmt('E1', 'from: lib#E1')))
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' })
 		expect(r.rewritten.length).toBe(5)
-		expect(get('src/c.spec.md')).toContain('sdd.from: lib#E1')
+		expect(get('src/c.spec.md')).toContain('from: lib#E1')
 		expect(get('src/a.test.ts')).toContain('mylib#E1')
 		expect(get(A)).toContain('project-spec#R1')
 		expect(done({ action: 'rekey', key: 'core', newKey: 'lib' }).key).toBe('lib')
@@ -303,7 +303,7 @@ describe('move an entry between implements: and imports: (spec-integrity#UC32.8,
 		expect(front(A)).toContain(
 			'  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n  ail.imports.project-spec: ../.agents/spec/spec.md\n',
 		)
-		expect(get(A)).toContain('sdd.from: lib#{E1, E2}, project-spec#R1')
+		expect(get(A)).toContain('from: lib#{E1, E2}, project-spec#R1')
 		valid()
 		expect(done({ action: 'move', key: 'project-spec' })).toMatchObject({ record: 'implements', from: 'imports' })
 		expect(front(A)).toContain('  ail.implements.project-spec: ../.agents/spec/spec.md\n')
@@ -432,7 +432,7 @@ describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 describe('a statement whose text opens on the next line (spec-integrity#UC32, spec-integrity#R320)', () => {
 	it('E27: a statement whose words open on the line after its ID and state is read whole by a re-key, and its lines stay', () => {
 		const wrapped =
-			'- **E4** (decided)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail sdd.from: lib#E1 -->\n'
+			'- **E4** (decided)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail from: lib#E1 -->\n'
 		put(A, `${A_TEXT}${wrapped}`)
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
 		expect(r).toMatchObject({ key: 'core', record: 'imports' })

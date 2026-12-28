@@ -12,7 +12,7 @@ Formats one line for each archived name.
 ## Use cases
 
 ### **UC1** — Format the archived names
-<!-- ail sdd.from: log; sdd.serves: archive#R3 -->
+<!-- ail from: log; sdd.serves: archive#R3 -->
 
 (derived)
 

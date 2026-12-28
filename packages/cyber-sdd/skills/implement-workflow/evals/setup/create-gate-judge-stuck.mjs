@@ -194,7 +194,7 @@ The collaboration graph of each project criterion of [stale](README.md).
 ## R1
 
 - **R1.1** (derived) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
-  <!-- ail sdd.from: stale-code -->
+  <!-- ail from: stale-code -->
 `),Z(`test/stale.test.js`,`import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { stale } from '../src/stale.js'

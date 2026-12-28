@@ -11,7 +11,7 @@ nothing (UC4).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
-1. Induce statements from the code that changed. Give each statement the state `derived`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
+1. Induce statements from the code that changed. Give each statement the state `derived`, its source file in `from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each derived statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing (code-controller.spec.md E18). One that no spec statement matches is a new statement: return it
    as new (E19). When you cannot tell, return it as a conflict for the Council (E20).
@@ -44,5 +44,5 @@ Follow [the need check](need-check.md) for each change, and before returning a q
 
 ## Done when
 
-- **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
+- **C2.** Each derived statement has its file in `from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.

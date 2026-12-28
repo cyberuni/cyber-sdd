@@ -115,7 +115,7 @@ metadata:
 ## Use cases
 
 ### **UC1** — ${uc}
-<!-- ail sdd.from: ${feature}-code -->
+<!-- ail from: ${feature}-code -->
 
 (derived)
 
@@ -127,7 +127,7 @@ flowchart TD
 \`\`\`
 
 - **E1** (derived) ${edge}
-  <!-- ail sdd.from: ${feature}#R1 -->
+  <!-- ail from: ${feature}#R1 -->
 ${design ? `\n## Design\n\n${design}\n` : ''}`,
 	)
 	const entry = (heading: string, state: string) => `\n## ${heading}\n\nRecord 2026-12-20: (${state})\n`
@@ -157,7 +157,7 @@ const archiveTest = (title: string, names: string[], expected: string[]) =>
 /** R1 is approved, and the code spec's E1 and the test hold what it says. */
 function prefixApproved() {
 	replaceIn(spec, '**R1** (derived)', '**R1** (approved)')
-	replaceIn(spec, '<!-- ail sdd.from: archive-code, UC1 -->', '<!-- ail sdd.from: G1, UC1 -->')
+	replaceIn(spec, '<!-- ail from: archive-code, UC1 -->', '<!-- ail from: G1, UC1 -->')
 	replaceIn(record, /(## R1\n\nRecord [^\n]*?)\(derived[^)]*\)/, '$1(approved, G1, UC1)')
 	commit('the Council approves archive R1')
 	replaceIn('test/archive.test.js', "test('archive returns merged", "test('E1: archive returns merged")
@@ -251,12 +251,12 @@ function twoFeatures(also = () => {}) {
 		"import { inOrder } from './names.js'\n\nexport function exportReport(rows) {\n\tconst sorted = inOrder(rows, (r) => r.date).reverse()\n\treturn ['date,title', ...sorted.map((r) => `${r.date},${r.title}`)].join('\\n')\n}\n",
 	)
 	criterion(
-		'- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
+		'- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail from: archive-code, UC1 -->',
 	)
 	archiveTest('R4: the names come in ascending order', ['b', 'a'], ['a', 'b'])
 	const other = '.agents/spec/export/README.md'
 	replaceIn(other, '**R1** (derived)', '**R1** (approved)')
-	replaceIn(other, '<!-- ail sdd.from: export-code, UC1 -->', '<!-- ail sdd.from: G1, UC1 -->')
+	replaceIn(other, '<!-- ail from: export-code, UC1 -->', '<!-- ail from: G1, UC1 -->')
 	replaceIn('.agents/spec/export/changes.md', /(## R1\n\nRecord [^\n]*?)\(derived[^)]*\)/, '$1(approved, G1, UC1)')
 	replaceIn('test/export.test.js', /test\('export gives the rows newest first'[\s\S]*?\n}\)\n\n/, '')
 	also()
@@ -296,7 +296,7 @@ const cases: Record<string, () => void> = {
 		sortGoal()
 		mark('setup')
 		criterion(
-			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
+			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail from: G2, UC1 -->',
 		)
 		writeFileSync('src/archive.js', SORTED)
 		edited()
@@ -333,7 +333,7 @@ const cases: Record<string, () => void> = {
 		sortGoal()
 		mark('setup')
 		criterion(
-			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
+			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail from: G2, UC1 -->',
 		)
 		archiveTest('R4: names are in order', ['a', 'b'], ['a', 'b'])
 		writeFileSync('src/archive.js', SORTED)
@@ -478,7 +478,7 @@ const cases: Record<string, () => void> = {
 	// H3. One line of the edit goes against two approved statements, and only the first breaks a test.
 	'h3-second-conflict'() {
 		replaceIn(spec, '**R2** (derived)', '**R2** (approved)')
-		replaceIn(spec, /(\*\*R2\*\* .*\n {2}<!-- ail sdd\.from: )archive-code, UC1/, '$1G1, UC1')
+		replaceIn(spec, /(\*\*R2\*\* .*\n {2}<!-- ail from: )archive-code, UC1/, '$1G1, UC1')
 		replaceIn(record, /(## R2\n\nRecord [^\n]*?)\(derived[^)]*\)/, '$1(approved, G1, UC1)')
 		prefixApproved()
 		mark('setup')
@@ -560,7 +560,7 @@ export function exportReport(rows) {
 		sortGoal()
 		mark('setup')
 		criterion(
-			'- **R4** (derived) `archive` returns as many names as there are merged branches, in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
+			'- **R4** (derived) `archive` returns as many names as there are merged branches, in ascending order of their character codes.\n  <!-- ail from: G2, UC1 -->',
 		)
 		archiveTest('R4: as many names as merged branches, in order', ['b', 'a'], ['a', 'b'])
 		writeFileSync(
@@ -575,11 +575,11 @@ export function exportReport(rows) {
 		replaceIn(
 			spec,
 			'\n## Non-goals',
-			'- **G2** (derived) The archived names come in the order the branches are given, so a developer can match the two lists.\n  <!-- ail sdd.from: archive-code -->\n\n## Non-goals',
+			'- **G2** (derived) The archived names come in the order the branches are given, so a developer can match the two lists.\n  <!-- ail from: archive-code -->\n\n## Non-goals',
 		)
 		replaceIn(record, '\n## N1\n', '\n## G2\n\nRecord 2026-12-22: (derived, from src/archive.js archive)\n\n## N1\n')
 		criterion(
-			'- **R4** (derived) `archive` returns the names in the order the branches are given.\n  <!-- ail sdd.from: G2, UC1 -->',
+			'- **R4** (derived) `archive` returns the names in the order the branches are given.\n  <!-- ail from: G2, UC1 -->',
 		)
 		archiveTest('R4: the names keep the order of the branches', ['b', 'a'], ['b', 'a'])
 		commit('say why the archived names keep their order')
@@ -595,7 +595,7 @@ export function exportReport(rows) {
 		edited()
 		commit('sort the archived names')
 		criterion(
-			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
+			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail from: archive-code, UC1 -->',
 		)
 		archiveTest('R4: the names are in ascending order', ['b', 'a'], ['a', 'b'])
 		replaceIn(

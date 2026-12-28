@@ -13,4 +13,4 @@
 ## Criteria
 
 - **R1** (approved) `prune` lists each local branch whose remote is gone.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

@@ -12,7 +12,7 @@ new file mode 100644
 +# Archive
 +
 +(approved) Merged branches move out of the live list.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +
 +## What
 +
@@ -21,38 +21,38 @@ new file mode 100644
 +## Goals
 +
 +- **G1** (approved) A merged branch can still be found under `archive/`.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +
 +## Actors
 +
 +- **A1** (derived) A developer who cleans up the branch list.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +
 +## Use cases
 +
 +### **UC1** — Archive the merged branches (A1)
 +
-+<!-- ail sdd.from: archive-code; sdd.serves: G1 -->
++<!-- ail from: archive-code; sdd.serves: G1 -->
 +
 +(derived)
 +
 +- Trigger (derived) the developer runs archive on a list of branches.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +- Entry points (derived) `archive(branches)` (primary).
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +- Inputs (derived) the branches, each with its name and whether it is merged.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +- Success (derived) each merged branch is under `archive/`.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +- Extensions (derived) none, the code has no other path.
-+  <!-- ail sdd.from: archive-code -->
++  <!-- ail from: archive-code -->
 +
 +## Criteria
 +
 +- **R1** (derived) a merged branch is returned as `archive/<name>`.
-+  <!-- ail sdd.from: archive-code, UC1 -->
++  <!-- ail from: archive-code, UC1 -->
 +- **R2** (derived) an unmerged branch is left out.
-+  <!-- ail sdd.from: archive-code, UC1 -->
++  <!-- ail from: archive-code, UC1 -->
 +
 +## Open questions
 +

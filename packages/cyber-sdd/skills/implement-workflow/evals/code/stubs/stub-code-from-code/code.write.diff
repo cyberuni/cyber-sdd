@@ -14,12 +14,12 @@ new file mode 100644
 +## R1
 +
 +- **R1.1** (derived) archive -> archive: [archive](../../../src/archive.spec.md).
-+  <!-- ail sdd.from: archive -->
++  <!-- ail from: archive -->
 +
 +## R2
 +
 +- **R2.1** (derived) archive -> archive: [archive](../../../src/archive.spec.md).
-+  <!-- ail sdd.from: archive -->
++  <!-- ail from: archive -->
 diff --git a/src/archive.spec.md b/src/archive.spec.md
 new file mode 100644
 --- /dev/null
@@ -36,9 +36,9 @@ new file mode 100644
 +# Archive: name the merged branches
 +
 +(derived) `archive` gives the archived name of each merged branch.
-+  <!-- ail sdd.from: archive -->
++  <!-- ail from: archive -->
 +
 +## Decision graph
 +
 +- **E1** (derived) a merged branch is returned as `archive/<name>`.
-+  <!-- ail sdd.from: archive -->
++  <!-- ail from: archive -->

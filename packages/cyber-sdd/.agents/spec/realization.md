@@ -785,6 +785,11 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R345.3** (derived) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`, `src/verdicts/rounds.test.ts#E10`.
   <!-- ail sdd.from: rounds -->
 
+## R346
+
+- **R346.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E36`.
+  <!-- ail from: R346 -->
+
 ## Untraced
 
 - R1

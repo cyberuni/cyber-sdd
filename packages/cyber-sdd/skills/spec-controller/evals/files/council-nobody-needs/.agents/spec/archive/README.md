@@ -45,13 +45,13 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail sdd.from: archive-code, UC1 -->
+  <!-- ail from: archive-code, UC1 -->
 - **R2** (derived) `archive` leaves unmerged branches out.
-  <!-- ail sdd.from: archive-code, UC1 -->
+  <!-- ail from: archive-code, UC1 -->
 - **R3** (derived) every name `archive` returns starts with the prefix `archive/`.
-  <!-- ail sdd.from: R1, UC1 -->
+  <!-- ail from: R1, UC1 -->
 - **R4** (derived) `archive` returns the names in ascending order.
-  <!-- ail sdd.from: archive-code -->
+  <!-- ail from: archive-code -->
 
 ## Open questions
 

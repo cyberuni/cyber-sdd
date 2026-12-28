@@ -17,4 +17,4 @@ Developers sometimes need a merged branch back to look at its last state.
 ## Criteria
 
 - **R1** (approved) `restore` returns the name of a merged branch and throws for an unmerged one.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

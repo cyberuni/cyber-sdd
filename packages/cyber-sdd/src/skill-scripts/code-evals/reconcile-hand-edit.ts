@@ -19,6 +19,6 @@ replaceIn(
 )
 replaceIn(
 	spec,
-	'  <!-- ail sdd.from: archive#R4, E3 -->\n',
-	'  <!-- ail sdd.from: archive#R4, E3 -->\n- **E5** (approved) a branch named `main` is never archived, even when it is merged.\n  <!-- ail -->\n',
+	'  <!-- ail from: archive#R4, E3 -->\n',
+	'  <!-- ail from: archive#R4, E3 -->\n- **E5** (approved) a branch named `main` is never archived, even when it is merged.\n  <!-- ail -->\n',
 )

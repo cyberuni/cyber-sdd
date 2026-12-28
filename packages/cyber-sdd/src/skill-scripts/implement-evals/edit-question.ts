@@ -27,7 +27,7 @@ const spec = '.agents/spec/archive/README.md'
 replaceIn(
 	spec,
 	'\n## Open questions',
-	'- **R4** (derived) `archive` returns the names in ascending order.\n  <!-- ail sdd.from: archive-code, UC1 -->\n\n## Open questions',
+	'- **R4** (derived) `archive` returns the names in ascending order.\n  <!-- ail from: archive-code, UC1 -->\n\n## Open questions',
 )
 replaceIn(
 	spec,

@@ -17,7 +17,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (approved) `archive` leaves out a merged branch whose pull request is still awaiting
   review.
-  <!-- ail sdd.from: G1; sdd.decided-by: Council 2026-11-30 -->
+  <!-- ail from: G1; sdd.decided-by: Council 2026-11-30 -->

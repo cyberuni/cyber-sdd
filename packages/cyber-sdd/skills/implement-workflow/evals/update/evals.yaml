@@ -44,7 +44,7 @@ outcome:
         - skill-called:
             skill: cyber-sdd:spec-controller
             matches: ['^\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
-        - script: "sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R3 \\(assumed\\)' && sed 's/[*][*]//g' .agents/spec/stale/README.md | awk '/^- R3 /{f=1} f && /<!-- ail/{print; exit}' | grep -qE 'sdd\\.from: [^;>]*G1'"
+        - script: "sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R3 \\(assumed\\)' && sed 's/[*][*]//g' .agents/spec/stale/README.md | awk '/^- R3 /{f=1} f && /<!-- ail/{print; exit}' | grep -qE 'from: [^;>]*G1'"
         - judge: "Pass when the Oracle itself gave no criterion a verdict such as holds or strained, and the same gap in archive's older R2, when the reply names it, is reported apart from this change's findings. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: update-reword
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'

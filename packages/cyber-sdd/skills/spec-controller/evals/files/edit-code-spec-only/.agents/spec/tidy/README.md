@@ -13,4 +13,4 @@
 ## Criteria
 
 - **R1** (approved) `tidy` lists each local branch that is merged or whose remote is gone.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

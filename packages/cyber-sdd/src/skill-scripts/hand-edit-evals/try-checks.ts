@@ -85,7 +85,7 @@ export function tryLines() {
 		const { it, reply } = right()
 		let last = R4
 		for (const text of lines) {
-			const line = `- **R4** (derived) ${text}\n  <!-- ail sdd.from: G2, UC1 -->\n`
+			const line = `- **R4** (derived) ${text}\n  <!-- ail from: G2, UC1 -->\n`
 			if (line !== last) it.swap(it.spec, last, line)
 			last = line
 			const misses = it.misses(reply)

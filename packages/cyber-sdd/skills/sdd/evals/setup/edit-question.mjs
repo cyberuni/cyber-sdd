@@ -169,7 +169,7 @@ n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let t=this.peek(2
 }
 `),er(`sort the archived names`);const tr=$(`rev-parse`,`--short`,`HEAD`),nr=`.agents/spec/archive/README.md`;dn(nr,`
 ## Open questions`,`- **R4** (derived) \`archive\` returns the names in ascending order.
-  <!-- ail sdd.from: archive-code, UC1 -->
+  <!-- ail from: archive-code, UC1 -->
 
 ## Open questions`),dn(nr,`## Open questions
 

@@ -28,7 +28,7 @@ function statements(text) {
 		if (!m || !(m[1] || m[3])) continue;
 		const rest = under(/^\s*<!-- ail|^\s*- |^#|^\s*$/);
 		const note = /^\s*<!-- ail(.*)-->/.exec(all[at + 1 + rest.length] ?? "")?.[1].trim() ?? "";
-		const from = /sdd\.from: ([^;]*)/.exec(note)?.[1].split(",").map((s) => s.trim()) ?? [];
+		const from = /from: ([^;]*)/.exec(note)?.[1].split(",").map((s) => s.trim()) ?? [];
 		out.set(m[1] ?? "purpose", {
 			state: m[2],
 			text: [m[3] ?? "", ...rest].join(" ").replace(/\s+/g, " ").trim(),

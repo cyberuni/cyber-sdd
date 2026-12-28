@@ -58,10 +58,12 @@ function part(text: string, id: string): string | undefined {
 /** The prefix of an input that hashes what a spec file says, not its bytes (E17). */
 export const STATEMENTS = 'statements:'
 
-/** The use cases and edges the `sdd.from` and `sdd.serves` of an annotation cite, each with its key (E17). */
+/** The use cases and edges the `from` (or `sdd.from`) and `sdd.serves` of an annotation cite, each with its key (E17). */
 function cited(annotation: string): string[] {
 	const out = new Set<string>()
-	for (const [, value] of annotation.matchAll(/\bsdd\.(?:from|serves): (.*?)(?=;|\s*-->)/g))
+	for (const [, value] of annotation.matchAll(
+		/(?:\bsdd\.(?:from|serves)|(?<=(?:<!--\s*ail|;)\s+)from): (.*?)(?=;|\s*-->)/g,
+	))
 		for (const item of (value as string).match(/(?:[^,{}]|\{[^}]*\})+/g) ?? []) {
 			const at = item.indexOf('#')
 			const key = at < 0 ? '' : item.slice(0, at + 1).trim()

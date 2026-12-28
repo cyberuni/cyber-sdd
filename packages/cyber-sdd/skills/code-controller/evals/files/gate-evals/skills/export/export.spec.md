@@ -13,7 +13,7 @@ metadata:
 ## Use cases
 
 ### **UC1** — Export a report (the user)
-<!-- ail sdd.from: export-skill -->
+<!-- ail from: export-skill -->
 
 (derived)
 
@@ -36,4 +36,4 @@ flowchart TD
 - **E1** (approved) a report with rows exports a header line and one line per row.
   <!-- ail -->
 - **E2** (approved) an empty report exports the header line only, and says so.
-  <!-- ail sdd.from: export#R3 -->
+  <!-- ail from: export#R3 -->

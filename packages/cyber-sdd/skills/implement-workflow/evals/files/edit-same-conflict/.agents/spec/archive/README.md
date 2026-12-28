@@ -26,8 +26,8 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - **R1** (derived) when a branch is merged, `archive` returns its name as `old/<name>`.
-  <!-- ail sdd.from: archive-code -->
+  <!-- ail from: archive-code -->
 - **R2** (derived) `archive` leaves unmerged branches out.
-  <!-- ail sdd.from: archive-code -->
+  <!-- ail from: archive-code -->
 - **R4** (approved) `archive` names every moved branch with the prefix `archive/`, so `restore` can find it.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

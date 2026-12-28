@@ -17,4 +17,4 @@ Dead branches hide the live ones.
 ## Criteria
 
 - **R1** (approved) `stale` returns the names of branches whose last commit is more than 30 days old.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

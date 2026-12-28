@@ -21,7 +21,7 @@ A moved branch must be findable again.
 ## Criteria
 
 - **R1** (approved) `restore` takes a name under `archive/` and returns the original name.
-  <!-- ail sdd.from: G1, archive#R1 -->
+  <!-- ail from: G1, archive#R1 -->
 
 ## References
 

@@ -20,7 +20,7 @@ Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-
 
 ## K5
 
-Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Induced is renamed derived; a source outside the project gives borrowed.
+Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Induced is renamed derived; a source outside the project gives borrowed. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## K6
 
@@ -452,7 +452,7 @@ Record before 2026-12-18: (tentative, "I assume", G11)
 
 ## R3
 
-Record before 2026-12-18: (approved, G11; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222)
+Record before 2026-12-18: (approved, G11; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222) On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R4
 
@@ -528,11 +528,11 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revise
 
 ## R280
 
-Directed by the Council (cyber-sdd#289 Q64 O178), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q123 O311), with agent revisions (J350, J358); serves R199, K1; from UC*, G8, A4. Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R546). The key list names `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing`, so decisions go in `sdd.decided-by` and a removal mark in `sdd.removing`.
+Directed by the Council (cyber-sdd#289 Q64 O178), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q123 O311), with agent revisions (J350, J358); serves R199, K1; from UC*, G8, A4. Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R546). The key list names `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing`, so decisions go in `sdd.decided-by` and a removal mark in `sdd.removing`. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R281
 
-Directed by the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4. At the closing check of cyber-sdd#304 (2026-12-24) the agent removed the example of a decision item, since a decision is no item of `sdd.from` or `sdd.serves` (cyber-sdd#304 Q35 O86).
+Directed by the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4. At the closing check of cyber-sdd#304 (2026-12-24) the agent removed the example of a decision item, since a decision is no item of `sdd.from` or `sdd.serves` (cyber-sdd#304 Q35 O86). On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R289
 
@@ -540,7 +540,7 @@ Directed by the Council, cyber-sdd#289 P25, revised by the agent (rounds 5 and 1
 
 ## R282
 
-Directed by the Council (cyber-sdd#289 Q66 O183), revised through 2026-12-18 (Q104 O263, Q110 O276, Q114 O288, Q116 O292, Q125 O315); serves R199, R60. A removal makes citers cite the removed ID's successor (Q145, Q151 O374; the Council on 2026-12-19, Q153 O379: "ok"); with no successor, a statement still cited is marked and each citer repaired first, as spec-integrity's rule has it (Q307 O547, Q318 O571). A renumbering gives no citer paragraph (cyber-sdd#345 Q71 O152, the Council: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
+Directed by the Council (cyber-sdd#289 Q66 O183), revised through 2026-12-18 (Q104 O263, Q110 O276, Q114 O288, Q116 O292, Q125 O315); serves R199, R60. A removal makes citers cite the removed ID's successor (Q145, Q151 O374; the Council on 2026-12-19, Q153 O379: "ok"); with no successor, a statement still cited is marked and each citer repaired first, as spec-integrity's rule has it (Q307 O547, Q318 O571). A renumbering gives no citer paragraph (cyber-sdd#345 Q71 O152, the Council: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R283
 
@@ -578,23 +578,19 @@ Directed by the Council, cyber-sdd#289 Q69 O192; serves R199, R195. Revised by t
 
 ## R286
 
-Directed by the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4. cyber-sdd#304 Q37 O91, the Council: 'code specs are also specs and agent instructions. Same logic applies.' So a code spec's use case is a statement with its upward links in its annotation's `sdd.serves`, not a visible `serves` bullet, and the reference graph covers them, as Q34 O84 requires for this release.
-
-Updated through the command: text.
+Directed by the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4. cyber-sdd#304 Q37 O91, the Council: 'code specs are also specs and agent instructions. Same logic applies.' So a code spec's use case is a statement with its upward links in its annotation's `sdd.serves`, not a visible `serves` bullet, and the reference graph covers them, as Q34 O84 requires for this release. Updated through the command: text. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R287
 
-Directed by the Council (cyber-sdd#289 Q71 P24, Q72 O197), revised 2026-12-17 and 2026-12-18 on later cyber-sdd#289 questions and by the agent; serves R280. On judge note cyber-sdd#304 F42, under the Council's 2026-12-20 rule to fix stale statements in-session, decisions go in `sdd.decided-by`, not `sdd.from`, matching spec-integrity G21 and R502. Council 2026-12-23, cyber-sdd#342 Q35 O52, Q36 O54, Q38: `sources:` goes away into `imports:`, and `sdd.from` may cite an issue or pull request; the Council approved these exact words (Q38). Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package.
+Directed by the Council (cyber-sdd#289 Q71 P24, Q72 O197), revised 2026-12-17 and 2026-12-18 on later cyber-sdd#289 questions and by the agent; serves R280. On judge note cyber-sdd#304 F42, under the Council's 2026-12-20 rule to fix stale statements in-session, decisions go in `sdd.decided-by`, not `sdd.from`, matching spec-integrity G21 and R502. Council 2026-12-23, cyber-sdd#342 Q35 O52, Q36 O54, Q38: `sources:` goes away into `imports:`, and `sdd.from` may cite an issue or pull request; the Council approved these exact words (Q38). Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R295
 
-Directed by the Council 2026-12-18 (cyber-sdd#289 Q113 O285, confirmed Q124 O313); serves R287, R3, spec-integrity#G19, which runs resolution on project and code specs (Q146 O364, Q150; Q153 O379: "ok"). Resolution follows spec-integrity's rules as the Council set them. Q331: "Look at the project as a whole and update the registry as you resolve the references. We do support relative references, just like import statement do." Q332 O603 makes a bare ID local to its file. Q335 O608 gives keys as `<key>#<ID>`. Q363 O680: "relative path works, but it is probably better if we can use import syntax to key them." Q372 O682 (grouped braces): "Let's work on that syntax to eliminate any ambiguity." Q396 O744: "shouldn't have fallback" and "The only other thing we should support is home folder, i.e. `~/<path>`." Q405 O753: "we should be compatible with the skill spec when possible." Q429 O811: "for any relative path outside the project but within the repo, use URL is the right choice." Q432 O816: "The syntax should support all format (unless it doesn't make sense for a specific case)." Q444 O846 and Q451 O864 let a key alone name the whole file. Q452 O866: "ok". cyber-sdd#304 Q3 O7: "q3 o7." (a wildcard such as `UC*` is a placeholder); Q5 O18: "The key is they are not necessarily fixed" (any list-identifier ID). cyber-sdd#342 Q36 O54 lets an issue or pull request with no label be an item.
-
-Updated through the command: text.
+Directed by the Council 2026-12-18 (cyber-sdd#289 Q113 O285, confirmed Q124 O313); serves R287, R3, spec-integrity#G19, which runs resolution on project and code specs (Q146 O364, Q150; Q153 O379: "ok"). Resolution follows spec-integrity's rules as the Council set them. Q331: "Look at the project as a whole and update the registry as you resolve the references. We do support relative references, just like import statement do." Q332 O603 makes a bare ID local to its file. Q335 O608 gives keys as `<key>#<ID>`. Q363 O680: "relative path works, but it is probably better if we can use import syntax to key them." Q372 O682 (grouped braces): "Let's work on that syntax to eliminate any ambiguity." Q396 O744: "shouldn't have fallback" and "The only other thing we should support is home folder, i.e. `~/<path>`." Q405 O753: "we should be compatible with the skill spec when possible." Q429 O811: "for any relative path outside the project but within the repo, use URL is the right choice." Q432 O816: "The syntax should support all format (unless it doesn't make sense for a specific case)." Q444 O846 and Q451 O864 let a key alone name the whole file. Q452 O866: "ok". cyber-sdd#304 Q3 O7: "q3 o7." (a wildcard such as `UC*` is a placeholder); Q5 O18: "The key is they are not necessarily fixed" (any list-identifier ID). cyber-sdd#342 Q36 O54 lets an issue or pull request with no label be an item. Updated through the command: text. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R288
 
-Directed by the Council (cyber-sdd#289 Q73 O202), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315); serves R280; from UC*, G8, A4. Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. What the migration did with an old parenthesis's reason went with it; where a reason is written stays.
+Directed by the Council (cyber-sdd#289 Q73 O202), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315); serves R280; from UC*, G8, A4. Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. What the migration did with an old parenthesis's reason went with it; where a reason is written stays. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R291
 
@@ -606,9 +602,7 @@ Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised 2026-12-18 
 
 ## R293
 
-Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised by the agent and by the Council 2026-12-18 (Q117 O303); serves R292, R56. Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". So the controllers compact the entries they leave settled, through the command.
-
-Updated through the command: text.
+Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised by the agent and by the Council 2026-12-18 (Q117 O303); serves R292, R56. Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". So the controllers compact the entries they leave settled, through the command. Updated through the command: text. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R294
 
@@ -2302,7 +2296,7 @@ The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, 
 
 ## K33
 
-The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state.
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## R311
 
@@ -2541,3 +2535,11 @@ From cyber-sdd#445.
 ## R345.3
 
 From cyber-sdd#445.
+
+## R346
+
+Placed for cyber-sdd#405, the add step of cyber-sdd#441: the maintainer's direction there is that cyber-agentkit owns the instruction language and SDD writes `from`. R280, which names the keys as these and no other, waits for the maintainer to approve a new text. On 2026-12-28 the maintainer chose to keep the two lists separate.
+
+## R346.1
+
+Placed with R346 for cyber-sdd#405.

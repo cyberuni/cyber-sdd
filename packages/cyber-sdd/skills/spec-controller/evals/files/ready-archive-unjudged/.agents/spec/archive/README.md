@@ -46,9 +46,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 ### UC1
 
 - **R1** (approved) when a branch is merged, `archive` moves it to `archive/<name>`.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (decided) an archived branch keeps its last commit.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 
 ## Open questions
 

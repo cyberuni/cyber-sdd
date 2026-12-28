@@ -17,7 +17,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R6** (assumed) `archive` calls `listBranches` in src/branches.js to read the
   branches.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

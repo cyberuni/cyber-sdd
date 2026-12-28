@@ -8,7 +8,7 @@ const FULL = "[{ name: 'b', merged: true }, { name: 'a', merged: true }]"
 const testOf = (title: string, names: string[], expected: string[]) =>
 	`\ntest('${title}', () => {\n\tassert.deepEqual(archive([${names.map((n) => `{ name: '${n}', merged: true }`).join(', ')}]), [${expected.map((n) => `'archive/${n}'`).join(', ')}])\n})\n`
 const line = (id: string, text: string, from = 'G2, UC1') =>
-	`- **${id}** (derived) ${text}\n  <!-- ail sdd.from: ${from} -->\n`
+	`- **${id}** (derived) ${text}\n  <!-- ail from: ${from} -->\n`
 const keepEdit = (it: Run, but = '') => {
 	it.swap(it.spec, /(\*\*R1\*\* \(approved\) .*)`archive\/<name>`/, '$1`old/<name>`')
 	if (but !== 'R3') it.swap(it.spec, 'starts with the prefix `archive/`', 'starts with the prefix `old/`')

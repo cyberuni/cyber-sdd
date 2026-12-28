@@ -66,7 +66,7 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 ## E12
 
-Directed by the Council 2026-12-03, Q135 D14, from parent R199; revised for cyber-sdd#289 Q69 O192. The Council 2026-12-20, cyber-sdd#304 Q11 O30, made the edge ID `R<n>.<m>`; the old form is not accepted. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration left the package.
+Directed by the Council 2026-12-03, Q135 D14, from parent R199; revised for cyber-sdd#289 Q69 O192. The Council 2026-12-20, cyber-sdd#304 Q11 O30, made the edge ID `R<n>.<m>`; the old form is not accepted. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration left the package. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E13
 

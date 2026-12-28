@@ -11,12 +11,12 @@ metadata:
   <!-- ail -->
 
 - **A1** (derived) the user who wants a report as a file.
-  <!-- ail sdd.from: export -->
+  <!-- ail from: export -->
 
 ## Use cases
 
 ### **UC1** — Export a report (A1)
-<!-- ail sdd.from: export; sdd.serves: project-spec#R3 -->
+<!-- ail from: export; sdd.serves: project-spec#R3 -->
 
 (derived)
 
@@ -36,4 +36,4 @@ flowchart TD
 ```
 
 - **E1** (approved) when the report has no rows, the skill writes the header line only, and says the report was empty.
-  <!-- ail sdd.from: project-spec#R3 -->
+  <!-- ail from: project-spec#R3 -->

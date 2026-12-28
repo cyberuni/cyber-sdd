@@ -18,4 +18,4 @@ metadata:
 ## Criteria
 
 - **R1** (approved) the report lists each branch with no push in the last 30 days.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

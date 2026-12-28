@@ -167,8 +167,8 @@ n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let t=this.peek(2
 `,``),Q($,`  B -->|E2: its pull request is still open| out[It is left out]
 `,`  B -->|E2: its pull request is still open| out[It is left out]
   B -->|E5: it is named main| keep[It is never archived]
-`),Q($,`  <!-- ail sdd.from: archive#R4, E3 -->
-`,`  <!-- ail sdd.from: archive#R4, E3 -->
+`),Q($,`  <!-- ail from: archive#R4, E3 -->
+`,`  <!-- ail from: archive#R4, E3 -->
 - **E5** (approved) a branch named \`main\` is never archived, even when it is merged.
   <!-- ail -->
 `);export{};

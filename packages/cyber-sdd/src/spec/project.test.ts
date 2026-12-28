@@ -24,7 +24,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'project-'))
 	put('package.json', '{}\n')
 	put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2')))
-	put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+	put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -38,10 +38,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(checkProject(root).valid).toBe(true)
 	})
 	it('E2: each failure is named with its file, line, and kind, and the project is not valid', () => {
-		put(
-			'src/a.spec.md',
-			spec(IMP, stmt('E1', 'sdd.from: spec#R9'), stmt('E2', 'sdd.from: ./nope.md'), stmt('E3', 'sdd.from: E3')),
-		)
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R9'), stmt('E2', 'from: ./nope.md'), stmt('E3', 'from: E3')))
 		put('src/b.spec.md', '<!-- ail 0.1 -->\n\n# B\n\n- E1 no state\n')
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
@@ -57,7 +54,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E2: a line whose label is close to a statement ID fails the check, and a field bullet does not (statement.spec.md E33)', () => {
 		put(
 			'src/b.spec.md',
-			'<!-- ail 0.1 -->\n\n# B\n\n- E19a (derived, R1) text.\n- **K1. Aspect.** text.\n- Trigger (derived) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
+			'<!-- ail 0.1 -->\n\n# B\n\n- E19a (derived, R1) text.\n- **K1. Aspect.** text.\n- Trigger (derived) text.\n  <!-- ail from: ./a.spec.md#E1 -->\n',
 		)
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
@@ -76,7 +73,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(checkProject(root, { parts: ['src'] }).valid).toBe(true)
 	})
 	it('E4: only the parts are reported, and a citation outside a part resolves against the whole project', () => {
-		put('src/b.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		put('src/b.spec.md', spec(IMP, stmt('E1', 'from: spec#R9')))
 		const r = checkProject(root, { parts: ['src/a.spec.md'] })
 		expect(r.valid).toBe(true)
 		expect(checkProject(root, { parts: ['src/b.spec.md'] }).failures).toHaveLength(1)
@@ -84,7 +81,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	})
 	it('E5: a statement marked to be removed is a warning with its citers, or ready for the second removal', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone')))
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E2', 'sdd.serves: spec#{R2}')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1'), stmt('E2', 'sdd.serves: spec#{R2}')))
 		const r = checkProject(root)
 		expect(r.valid).toBe(true)
 		expect(r.warnings).toEqual([
@@ -94,22 +91,19 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 				citers: [{ kind: 'sdd.serves', file: 'src/a.spec.md', line: expect.any(Number) }],
 			}),
 		])
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1')))
 		const none = checkProject(root).warnings
 		expect(none[0]?.citers).toEqual([])
 		expect(none[0]?.message).toContain('second removal')
 	})
 	it('E6: a fixture tree under evals/files, a record file, and a file outside the spec set are not read', () => {
-		put('evals/x/files/p/src/f.spec.md', spec('', stmt('E1', 'sdd.from: ./nope.md')))
+		put('evals/x/files/p/src/f.spec.md', spec('', stmt('E1', 'from: ./nope.md')))
 		put('src/a.changes.md', '# Changes\n\n- E1 no state\n')
 		put('docs/notes.md', '<!-- ail 0.1 -->\n\n- E1 no state\n')
 		expect(checkProject(root).valid).toBe(true)
 	})
 	it('E7: a spec nested at any depth is read like any other', () => {
-		put(
-			'.agents/spec/a/b/c/README.md',
-			spec('  ail.imports.spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
-		)
+		put('.agents/spec/a/b/c/README.md', spec('  ail.imports.spec: ../../../README.md\n', stmt('R1', 'from: spec#R77')))
 		const r = checkProject(root)
 		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([['.agents/spec/a/b/c/README.md', 'invalid-reference']])
 	})
@@ -118,7 +112,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
 	it('E9: the findings for a spec are those of the structural check 2', () => {
-		put('.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: R9'), stmt('R1')))
+		put('.agents/spec/README.md', spec('', stmt('R1', 'from: R9'), stmt('R1')))
 		const messages = checkProject(root)
 			.failures.filter((f) => f.file === '.agents/spec/README.md')
 			.map((f) => f.message)
@@ -135,7 +129,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		const made = updatedRegistry(root, { history: () => [] }) as Registry
 		put(REGISTRY_FILE, serializeRegistry(made))
 		expect(checkProject(root)).toMatchObject({ valid: true, differences: [], registry: { state: 'ok' } })
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R2'), stmt('E2')))
 		const r = checkProject(root)
 		expect(r.valid).toBe(true)
 		expect(r.outcome).toContain('2 differences')
@@ -149,7 +143,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E12: a registry that cannot be read is named, each invalid reference is still reported, and the project is not valid', () => {
 		put(REGISTRY_FILE, '{ corrupt')
 		expect(checkProject(root)).toMatchObject({ valid: false, registry: { state: 'corrupt' } })
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R9')))
 		const r = checkProject(root)
 		expect(r.failures.map((f) => f.kind).sort()).toEqual(['invalid-reference', 'registry'])
 		expect(r.failures.find((f) => f.kind === 'registry')?.message).toContain(REGISTRY_FILE)
@@ -158,7 +152,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E13: a statement the registry keeps marked, gone from the files, is a warning with its citers', () => {
 		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
 		put('.agents/spec/README.md', spec('', stmt('R2')))
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1')))
 		// The next command's update keeps R1, which E1 still cites, marked.
 		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
 		const r = checkProject(root)
@@ -180,7 +174,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
 		put('.agents/spec/README.md', spec('', stmt('R1')))
 		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2', 'sdd.from: spec#R7')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R2'), stmt('E2', 'from: spec#R7')))
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
 		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
@@ -209,7 +203,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		const ok = run(root)
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ valid: true })
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R9')))
 		const bad = run(root)
 		expect(bad.status).toBe(1)
 		expect(JSON.parse(bad.stdout).failures[0]).toMatchObject({ kind: 'invalid-reference' })
@@ -240,8 +234,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
 	it('E18: a project or feature spec and a code spec are checked alike (spec-integrity#R332)', () => {
-		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'from: R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R8')))
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
 		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
@@ -254,16 +248,16 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		put(REGISTRY_FILE, serializeRegistry(made))
 		expect(checkProject(root)).toMatchObject({ valid: true, differences: [] })
 		const held = readFileSync(join(root, REGISTRY_FILE), 'utf8')
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R9')))
 		const bad = checkProject(root)
 		expect(bad.valid).toBe(false)
 		expect(bad.failures).toEqual([expect.objectContaining({ file: 'src/a.spec.md', kind: 'invalid-reference' })])
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R2')))
 		expect(checkProject(root).valid).toBe(true)
 		expect(readFileSync(join(root, REGISTRY_FILE), 'utf8')).toBe(held)
 	})
 	it('E20: a hand edit that left an invalid reference is reported, and the update command repairs it (spec-integrity#R335)', () => {
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1, spec#R9')))
 		const bad = checkProject(root)
 		expect(bad.failures).toEqual([expect.objectContaining({ kind: 'invalid-reference', line: expect.any(Number) })])
 		const fixed = updateStatement(
@@ -333,8 +327,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			'src/old.spec.md',
 			spec(
 				'implements:\n  - ../.agents/spec/README.md\n',
-				stmt('E1', 'sdd.from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'),
-				stmt('E2', 'sdd.from: R1 to R2'),
+				stmt('E1', 'from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'),
+				stmt('E2', 'from: R1 to R2'),
 			),
 		)
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
@@ -368,7 +362,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 				expect(f[0]?.message).toContain('sources after its state')
 				expect(f[0]?.message).toContain(`on the line \`${line}\``)
 				expect(f[0]?.message).toContain('write the line as `- **E1** (derived) text.`')
-				expect(f[0]?.message).toContain('`<!-- ail sdd.from: a.ts -->`')
+				expect(f[0]?.message).toContain('`<!-- ail from: a.ts -->`')
 			}
 		})
 		it('E32: an annotation with an id', () => {
@@ -437,7 +431,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			['.agents/spec/realization.md', 15, 'invalid-reference'],
 		])
 		// The heading declares no R9 for an item elsewhere to resolve to.
-		put('.agents/spec/realization.md', spec('', `## R9\n\n${stmt('R9.1', 'sdd.from: R9')}`))
+		put('.agents/spec/realization.md', spec('', `## R9\n\n${stmt('R9.1', 'from: R9')}`))
 		expect(
 			checkProject(root)
 				.failures.map((f) => f.message)
@@ -497,7 +491,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		put('.agents/spec/README.md', spec('', stmt('R1')))
 		// An item no reference cites, declared twice in a referenced file, is reported with each place.
 		put('doc/e.md', '<!-- ail 0.1 -->\n\n# E\n\n- **E07** a\n- **E2** b\n- **E2** c\n')
-		put('src/a.spec.md', spec('  ail.imports.doc: ../doc/e.md\n', stmt('E1', 'sdd.from: doc#E07')))
+		put('src/a.spec.md', spec('  ail.imports.doc: ../doc/e.md\n', stmt('E1', 'from: doc#E07')))
 		expect(checkProject(root).failures.map((f) => [f.file, f.kind, f.line])).toEqual([
 			['doc/e.md', 'duplicate-id', 6],
 			['doc/e.md', 'duplicate-id', 7],
@@ -510,8 +504,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	})
 	it("E28: a marked statement's warning counts the citers a removal counts: test names in, its own realization section out", () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone')))
-		put('.agents/spec/realization.md', spec('', `## R2\n\n${stmt('R2.1', 'sdd.from: R2')}`))
-		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		put('.agents/spec/realization.md', spec('', `## R2\n\n${stmt('R2.1', 'from: R2')}`))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'from: spec#R1')))
 		expect(checkProject(root).warnings[0]?.citers).toEqual([])
 		put(
 			'src/a.spec.md',

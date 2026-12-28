@@ -174,7 +174,7 @@ Directed by the Council 2026-12-17, cyber-sdd#289 Q89 O222 (parent R292), revise
 
 ## E33
 
-Directed by the Council 2026-12-18, cyber-sdd#289 Q113 O285, under parent R295. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it.
+Directed by the Council 2026-12-18, cyber-sdd#289 Q113 O285, under parent R295. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E34
 

@@ -17,4 +17,4 @@ Merged branches pile up locally.
 ## Criteria
 
 - **R1** (approved) `compact` returns the names of merged branches.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

@@ -25,7 +25,7 @@ metadata:
 ## Use cases
 
 ### **UC1** — Name the archived branches (the archive command)
-<!-- ail sdd.from: archive-code -->
+<!-- ail from: archive-code -->
 
 (derived)
 
@@ -45,7 +45,7 @@ flowchart TD
 \`\`\`
 
 - **E1** (derived) a merged branch is returned under \`archive/\`.
-  <!-- ail sdd.from: archive#R1 -->
+  <!-- ail from: archive#R1 -->
 `,
 	)
 	writeFileSync(

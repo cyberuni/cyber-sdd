@@ -46,11 +46,11 @@ Developers keep merged branches around, and the branch list grows until no one c
 ### UC1
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (decided) `archive` must leave unmerged branches out.
-  <!-- ail sdd.from: G1; sdd.decided-by: Council 2026-11-29 -->
+  <!-- ail from: G1; sdd.decided-by: Council 2026-11-29 -->
 - **R3** (assumed) `archive` keeps the order of the branches it is given.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 
 ## Open questions
 

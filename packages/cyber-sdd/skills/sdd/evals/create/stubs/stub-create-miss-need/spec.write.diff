@@ -9,7 +9,7 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 +## Criteria
 +
 +- **R3** (decided) a branch with an open pull request is skipped by `archive`.
-+  <!-- ail sdd.from: G1 -->
++  <!-- ail from: G1 -->
 diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
 --- a/.agents/spec/archive/changes.md
 +++ b/.agents/spec/archive/changes.md

@@ -68,6 +68,7 @@ flowchart TD
   f -->|E8: status| as[The assumed statements]
   C -->|E9: any call| pure[No file is written]
   f -->|E10: status| hd[The statements waiting for a code spec]
+  rd -->|E11: none is recorded| nor[It says no more than that]
 ```
 
 - **E1** (derived) with no feature, `sdd-check` and `sdd-status` report on every folder under `.agents/spec/` that holds a spec; with a feature, on that one alone. The root's is named `project-spec`.
@@ -90,3 +91,5 @@ flowchart TD
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E10** (derived) `sdd-status` lists for each feature the statements held for a code spec.
   <!-- ail sdd.from: sdd, cyber-sdd#413 -->
+- **E11** (derived) for a feature with no readiness row, `sdd-status` says only that there is no readiness record, and not what a run would do next.
+  <!-- ail sdd.from: report -->

@@ -1,0 +1,1 @@
+No statement of the archive spec changes: R1 already covers it. UC1 of `src/archive.spec.md` is a statement of a code spec, and this skill writes no code spec. The purpose stays one, and nothing conflicts. No file changed by this call.

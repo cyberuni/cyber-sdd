@@ -80,3 +80,5 @@ statement derived from it and records the override; a settled one goes to the Co
   code, as derived.
 - **C44.** When the feature has a spec folder, the reply lists each of its known issues with its reason for the
   Council to pick up, and lists none when it has none.
+- **C81.** A change asked of a code spec went to the workflow that owns the code, and no `Write:` of it to
+  `spec-controller`.

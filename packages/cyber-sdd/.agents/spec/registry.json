@@ -38656,6 +38656,11 @@
 								".agents/spec/README.md#K39",
 								".agents/spec/README.md#UC3"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -38788,6 +38793,11 @@
 								".agents/spec/README.md#K38",
 								".agents/spec/README.md#K39"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -38798,6 +38808,33 @@
 							"item": "project-spec#K39",
 							"resolved": [
 								".agents/spec/README.md#K39"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E180": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E13",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E13"
+							]
+						}
+					]
+				},
+				"E181": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E20",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E20"
 							]
 						}
 					]
@@ -40513,6 +40550,17 @@
 						}
 					]
 				},
+				"E168": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E180",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E180"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -41076,6 +41124,15 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q135, D16, D17}",
+							"resolved": []
+						}
+					]
+				},
+				"R12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "plugin-manifest",
 							"resolved": []
 						}
 					]
@@ -43815,6 +43872,11 @@
 							"resolved": [
 								"skills/implement-workflow/implement-workflow.spec.md#E168"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -43870,6 +43932,65 @@
 							"item": "UC1",
 							"resolved": [
 								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
 							]
 						}
 					]
@@ -45134,6 +45255,15 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#413",
+							"resolved": []
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "report",
 							"resolved": []
 						}
 					]
@@ -55677,6 +55807,15 @@
 					]
 				},
 				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement",
+							"resolved": []
+						}
+					]
+				},
+				"E35": {
 					"references": [
 						{
 							"list": "sdd.from",

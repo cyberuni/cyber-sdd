@@ -1,0 +1,95 @@
+diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/README.md
+@@ -0,0 +1,58 @@
++---
++metadata:
++  ail: "1.0"
++  ail.imports.archive-code: ../../../src/archive.js
++---
++
++# Archive
++
++(approved) Merged branches move out of the live list.
++  <!-- ail sdd.from: archive-code -->
++
++## What
++
++Merged branches stay among the live ones, and the list grows until nobody finds live work.
++
++## Goals
++
++- **G1** (approved) A merged branch can still be found under `archive/`.
++  <!-- ail sdd.from: archive-code -->
++
++## Actors
++
++- **A1** (derived) A developer who cleans up the branch list.
++  <!-- ail sdd.from: archive-code -->
++
++## Use cases
++
++### **UC1** — Archive the merged branches (A1)
++
++<!-- ail sdd.from: archive-code; sdd.serves: G1 -->
++
++(derived)
++
++- Trigger (derived) the developer runs archive on a list of branches.
++  <!-- ail sdd.from: archive-code -->
++- Entry points (derived) `archive(branches)` (primary).
++  <!-- ail sdd.from: archive-code -->
++- Inputs (derived) the branches, each with its name and whether it is merged.
++  <!-- ail sdd.from: archive-code -->
++- Success (derived) each merged branch is under `archive/`.
++  <!-- ail sdd.from: archive-code -->
++- Extensions (derived) none, the code has no other path.
++  <!-- ail sdd.from: archive-code -->
++
++## Criteria
++
++- **R1** (derived) a merged branch is returned as `archive/<name>`.
++  <!-- ail sdd.from: archive-code, UC1 -->
++- **R2** (derived) an unmerged branch is left out.
++  <!-- ail sdd.from: archive-code, UC1 -->
++
++## Open questions
++
++None.
++
++## References
++
++- [src/archive.js](../../../src/archive.js), the code the spec is derived from.
+diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/changes.md
+@@ -0,0 +1,27 @@
++# Changes
++
++The record of the statements of `README.md` and `realization.md` (parent R292).
++
++## Section: Archive
++
++Derived from src/archive.js, not committed with a spec before. The Council, asked about the purpose: "approved".
++
++## G1
++
++Derived from src/archive.js. The Council, asked about the goal: "approved".
++
++## A1
++
++Derived from src/archive.js, which takes the branches.
++
++## UC1
++
++Derived from src/archive.js, `archive`: its input, and what it returns.
++
++## R1
++
++Derived from src/archive.js, `archive`.
++
++## R2
++
++Derived from src/archive.js, `archive`.

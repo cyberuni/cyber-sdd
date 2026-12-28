@@ -60,6 +60,7 @@ export function start(name: string) {
 		dir,
 		git,
 		own,
+		feature,
 		spec: `.agents/spec/${feature}/README.md`,
 		read: (path: string) => readFileSync(join(dir, path), 'utf8'),
 		write: (path: string, text: string) => writeFileSync(join(dir, path), text),

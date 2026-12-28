@@ -1,6 +1,8 @@
 // Test support: tries the checks of a hand-edit case on a right result and on each wrong one.
+
 import { rmSync } from 'node:fs'
 import { afterAll, describe, expect, it as test } from 'vitest'
+import { markCompared } from '../../implement/edits.js'
 import { removeSetupDirs } from '../run-setup.js'
 import { HARD } from './hard-results.js'
 import { OLDER } from './older-results.js'
@@ -51,6 +53,7 @@ function tryChecks(name: string) {
 		test.each(right)('passes: %s', (_, carry) => {
 			const it = start(name)
 			const reply = carry(it)
+			markCompared(it.dir, it.feature)
 			it.commit()
 			asWritten(it)
 			expect(it.misses(reply)).toEqual([])

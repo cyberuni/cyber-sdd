@@ -1,0 +1,1 @@
+UC1 of `src/archive.spec.md` does not say yet that the list is empty when no branch is merged. The code already does it, and no test holds it. A Write would add it. It serves archive#R1. Nothing was changed.

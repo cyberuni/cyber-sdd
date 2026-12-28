@@ -61,3 +61,7 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 ## E10
 
 cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E11
+
+src/sdd/report.ts, `readinessOf`, commit fba0d202 (cyber-sdd#390). No statement gave it; found when the commits of `sdd` were compared with the specs on 2026-12-27.

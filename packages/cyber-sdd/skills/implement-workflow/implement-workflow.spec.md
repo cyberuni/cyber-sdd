@@ -169,6 +169,8 @@ flowchart TD
   De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
   De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
   De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
+  Mp -->|E180: asked of a code spec itself| cw[Sent to code Write; spec writes no code spec]
+  De -->|E181: it also changes the code of another feature| ofe[That feature is compared with this edit alone; its older commits wait until it is edited itself]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
@@ -181,6 +183,8 @@ flowchart TD
 - **E138** (assumed) a controller's reply is what the call returns to the workflow, never the workflow's
   reply to its caller: the workflow reads it and goes on with the next step until the hand-off.
   <!-- ail sdd.from: E130; sdd.decided-by: cyber-sdd#289 F166 -->
+- **E181** (derived) for each other feature whose code a hand edit changes, only that edit is compared with the feature's specs, and what follows is carried and committed apart (E20), or filed as an issue when the feature is out of the session (E21). No older commit of that feature is taken up, and no mark says its code was compared.
+  <!-- ail sdd.from: E20 -->
 
 ### The code route
 
@@ -334,6 +338,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R112, R190}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E113** (decided) when a change, other than a direct edit (parent K38), began in the code, the workflow asks `code-controller` which project criteria it touches, by the reverse index of the realizations, and then asks for their verdicts; the workflow reads no realization itself.
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-12-27 {Q180, O400} -->
+- **E180** (derived) a change asked of a code spec is a Write to `code-controller`, never to `spec-controller`, which writes no code spec (`spec-controller.spec.md` E13).
+  <!-- ail sdd.from: spec-controller#E13 -->
 
 (decided) The workflow decides no split itself.
 <!-- ail sdd.decided-by: Council 2026-11-30 {P33, P28} -->
@@ -569,8 +575,8 @@ flowchart TD
 
 - **E167** (derived) a direct edit of the code is carried by one agent, in the session that loaded the workflow, by the page for it, `references/hand-edit.md`, with no call to a controller.
   <!-- ail sdd.from: project-spec#K38 -->
-- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and in each file the Council names, a test too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits and the specs to compare them with (`src/implement/edits.spec.md`), and the report names each one listed.
-  <!-- ail sdd.from: project-spec#{K39, UC3} -->
+- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, however many, and in each file the Council names, a test too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits since the code was last compared, leaves out those that cannot change what the code does, and gives the specs to compare them with (`src/implement/edits.spec.md`). The report names each one listed.
+  <!-- ail sdd.from: project-spec#{K39, UC3}; sdd.decided-by: Council 2026-12-27 Q194 -->
 - **E169** (derived) an edit that makes the code crash, or breaks the build or a check that is not a test, stops the work, and the report says so. A test that it breaks and no statement explains follows the edit, and the report says so.
   <!-- ail sdd.from: project-spec#K38, architecture#R7 -->
 - **E170** (derived) an edit that contradicts a settled statement, or a purpose or a goal in any state, is asked about in one question, about the highest one it contradicts. That statement, what is taken from it, its test, and that code stay as they are until the answer, and the rest goes on.
@@ -587,10 +593,10 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K39 -->
 - **E176** (derived) the Council's answer to a question the edit left is carried in the same way. The statement takes the words when they keep the edit. When they undo it, the code goes back and the statement stays, and when nobody needs a behavior, its statement, its test, and the behavior go.
   <!-- ail sdd.from: project-spec#K38, architecture#R13, spec-controller#E173 -->
-- **E177** (derived) every statement is written by SDD's script, and before the report its checks of the specs and the project's tests pass, and the work is committed.
-  <!-- ail sdd.from: project-spec#{K38, K39} -->
-- **E178** (derived) the report gives each statement written or changed, each question with a recommendation, and what was fixed. It says that no verdict was written and, when the change is not complete, says so and why.
-  <!-- ail sdd.from: project-spec#K39 -->
+- **E177** (derived) every statement is written by SDD's script, and before the report its checks of the specs and the project's tests pass, and the work is committed, with the mark of how far the code was compared, so the same commits do not come back.
+  <!-- ail sdd.from: project-spec#{K38, K39}; sdd.decided-by: Council 2026-12-27 Q194 -->
+- **E178** (derived) the report gives each statement written or changed, each question with a recommendation, and what was fixed. It says that no verdict was written and, when the change is not complete, says so and why. It names apart each behavior that an older commit brought and no statement gave, with that commit, and strongly suggests that the Council settle it or correct it. It names each other feature that was looked at for this edit alone.
+  <!-- ail sdd.from: project-spec#K39; sdd.decided-by: Council 2026-12-27 Q194 -->
 
 ### Deprecate
 

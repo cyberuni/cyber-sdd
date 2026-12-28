@@ -69,3 +69,7 @@ Record before 2026-12-21: the heading `### UC1 — Name a capability's skill`, n
 ## UC2
 
 Record before 2026-12-21: the heading `### UC2 — Ship the scripts a skill calls`, now `### **UC2** (induced) — Ship the scripts a skill calls`.
+
+## R12
+
+plugin.json, `vendors`, commit 056b4133. No statement gave it; found when the commits of `sdd` were compared with the specs on 2026-12-27.

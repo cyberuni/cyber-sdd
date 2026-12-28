@@ -21,3 +21,7 @@ Record before 2026-12-18: (derived from src/archive.js archive)
 ## Section: Archive
 
 Record before 2026-12-18: (approved) on the line "Merged branches move out of the way without…"
+
+## R1.1
+
+Record before 2026-12-18: (derived, from src/archive.js archive)

@@ -639,3 +639,7 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E167
 
 Follows the paid round on cyber-sdd#466 at 7093f4d8, F2: of six runs, three ended on the return of `spec-controller`, one sent Ready before the edit of the code, and one left what Ready wrote uncommitted.
+
+## E168
+
+skills/sdd/SKILL.md, Roles. In the paid check of 2026-12-27 a change asked of a code spec went to spec-controller, since no skill said where it goes.

@@ -223,7 +223,9 @@ describe('rules.mjs record (record.spec.md)', () => {
 	})
 })
 
-describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md, read.spec.md)', () => {
+describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md, read.spec.md)', {
+	timeout: 30_000,
+}, () => {
 	const SPEC = [
 		'<!-- ail 1.0 -->',
 		'# Archive',

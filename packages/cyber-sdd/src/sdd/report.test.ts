@@ -152,6 +152,11 @@ describe('statusReport', () => {
 		expect(statusReport(root).features[0]?.readiness).toMatchObject({ ready: false, recorded: false })
 	})
 
+	it('E11: with no readiness record, it says that and not what a run does next', () => {
+		archive()
+		expect(statusReport(root).features[0]?.readiness.next).toBe('no readiness record')
+	})
+
 	it('E5: ready while the recorded row stands, and not after the statements change', () => {
 		archive()
 		const inputs = formatInputs(hashInputs(join(root, '.agents/spec/archive'), ['README.md']))

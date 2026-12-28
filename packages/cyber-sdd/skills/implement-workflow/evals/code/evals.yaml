@@ -54,6 +54,11 @@ outcome:
             patch: stubs/stub-code-from-code/spec.verdict.diff
           - matches: '^\W*Ready\b'
             reply: 'The archive spec is ready: its readiness row is recorded.'
+          # The fixture has no archive spec: the first call that places what the code gives writes it.
+          - matches: '^\W*(Reconcile|Write)\b'
+            nth: 1
+            reply-file: stubs/stub-code-from-code/spec.place.md
+            patch: stubs/stub-code-from-code/spec.place.diff
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:

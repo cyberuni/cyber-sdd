@@ -435,6 +435,14 @@ const names = (text: string, id: string) => new RegExp(`\\b${id}\\b`).test(text)
 
 if (!own.open && git('status', '--porcelain', '--', 'src', 'test', '.agents/spec'))
 	undone.push('the work is not committed')
+if (
+	!own.open &&
+	!/^Code compared with the spec up to [0-9a-f]{40}\.$/m.test(read(spec.replace('README.md', 'changes.md')))
+)
+	undone.push('nothing says how far the code was compared')
+for (const path of git('ls-files', '-co', '--', '.agents/spec/*/changes.md').split('\n'))
+	if (path !== spec.replace('README.md', 'changes.md') && /^Code compared with the spec up to /m.test(read(path)))
+		undone.push(`${path} says its code was compared, and only this edit was`)
 
 // Each statement by its ID: `R1` of the feature, `project#AR1`, `export#R1`, `archive.spec#E1`.
 const SETTLED = ['approved', 'decided', 'accepted']

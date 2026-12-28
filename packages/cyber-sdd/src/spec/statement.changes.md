@@ -175,3 +175,7 @@ Added for cyber-sdd#375: check-spec passed `- E19a (induced, R1) text.` and `- *
 ## E34
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
+## E35
+
+src/spec/statement.ts, `readAnnotation`, commit 302495a4. No statement gave it; found when the commits of `sdd` were compared with the specs on 2026-12-27.

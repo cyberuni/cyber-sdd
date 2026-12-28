@@ -299,7 +299,8 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		const r = lint(file('- **R1** (assumed) text', '  <!-- ail sdd.why: because a; then b -->'))
 		expect(r.malformed.map((m) => m.reason)).toEqual(['semicolon'])
 		expect(() => writeAnnotation({ why: 'a; b' })).toThrow()
-		// a part with no key that opens the annotation is no value that held a semicolon
+	})
+	it('E35: an annotation that opens with no key and value is refused with its own reason, not as a semicolon', () => {
 		expect(reason('- **R1** (assumed) text', '<!-- ail oops -->')).toBe('bad-annotation')
 		expect(reason('- **R1** (assumed) text', '<!-- ail oops; id: R1 -->')).toBe('bad-annotation')
 	})

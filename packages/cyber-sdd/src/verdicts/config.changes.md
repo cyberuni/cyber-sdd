@@ -18,6 +18,8 @@ Record before 2026-12-18: (induced, from `rules.ts`)
 
 Record before 2026-12-18: (induced, from `config.ts`)
 
+cyber-sdd#445: the new setting has the bound of `flakyReruns` (parent R344).
+
 ## E1
 
 Record before 2026-12-18: (directed, from parent R175, the Council 2026-12-01, Q106; was R1, renamed by an agent 2026-12-14 to fix J134)
@@ -28,7 +30,7 @@ Record before 2026-12-18: (directed, from parent R175, the Council 2026-12-01, Q
 
 ## E3
 
-Record before 2026-12-18: (directed, from parent R172, R175; was R3, renamed by an agent 2026-12-14 to fix J134)
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." Record before 2026-12-18: (directed, from parent R172, R175; was R3, renamed by an agent 2026-12-14 to fix J134)
 
 ## E4
 
@@ -53,6 +55,8 @@ Record before 2026-12-18: (induced, from UC2 and `config.ts`; added by an agent 
 ## E8
 
 Record before 2026-12-18: (induced, from UC2.1 and `config.ts`; added by an agent 2026-12-14 to fix J134)
+
+cyber-sdd#445: the new setting has the bound of `flakyReruns` (parent R344).
 
 ## UC1
 

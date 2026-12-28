@@ -43,6 +43,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 | Key | What it changes | Default | Read by |
 | --- | --- | --- | --- |
 | `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code-controller`: gate |
+| `specReviewRounds` | how many rounds of a spec's review may fail before what is left goes to the Council, with a rethink after each second one; a whole number of at least 1; a review already open keeps the number it began with | 6 | `spec-controller`: review and readiness |
 | `mode` | `tdd` builds every change red, green, refactor, one criterion at a time, and the gate replays the steps; `default` forces no cycle | `default` | `implement-workflow`, and the gate script |
 
 ## Steps
@@ -65,7 +66,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 6. **Change a value.** Pick the scope as in step 3: the repository's file, or the user's when the request says the
    change is for the user alone. Run `node <this skill's folder>/scripts/rules.mjs config set <key> <value>`, adding `--user` for the user's
    file. It writes the key, creating the file when it is missing and keeping every other key. A value the table
-   rules out, such as a `flakyReruns` below 1, exits nonzero with a reason and writes nothing: say why, and stop. Then
+   rules out, such as a `flakyReruns` or a `specReviewRounds` below 1, exits nonzero with a reason and writes nothing: say why, and stop. Then
    run `config get <key>`, show the value and the file that answers it, and commit the file as the repository's
    conventions say.
 

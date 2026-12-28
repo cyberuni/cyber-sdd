@@ -17,15 +17,17 @@ The statements graded are the ones `Changed: <IDs>` names, with each statement t
 other text is reported and does not hold the change, unless it is a conflict with a settled statement: write it in your
 return, and leave it out of the findings the round records.
 
-1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
-   `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
-   ([`reader.md`](reader.md)); run it when unsure. Before you record the round, write under Open questions each finding
-   that needs a decision the Council has not made, with options and a recommendation
-   ([rounds](judge.md#rounds) step 2), even when nobody can answer now. An open question is not a statement: this call
-   edits no statement and nothing else in the spec, and a question written after the round is recorded would let another
-   round run on a spec nobody fixed. Then record the round with every finding of both, and the reader's run.
-   When the round leaves a finding, return the findings and write no row: the caller sends them to Write. The script
-   cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was edited after it.
+1. When `## Reader runs` in the spec's `verdicts.md` holds no run, or the purpose, goals, or non-goals changed since it,
+   or you are unsure, run the independent reader first ([`reader.md`](reader.md)). Then run one round of the spec judge,
+   as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Before you
+   record the round, write under Open questions each finding the Council must answer, with its two results and a
+   recommendation ([rounds](judge.md#rounds) step 2), even when nobody can answer now. An open question is not a
+   statement: this call edits no statement and nothing else in the spec, and a question written after the round is
+   recorded would let another round run on a spec nobody fixed. Then record the round with every finding of both, and the
+   reader's run. Return the findings and write no row when the round left something to answer, or when it was no closing
+   read and left any finding: the caller sends them to Write, and the next `Ready:` reads what changed. A closing read
+   that left nothing to answer goes on to step 2, with its other findings listed in the return and left as they are. The
+   script cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <spec folder>/verdicts.md --spec <
    spec folder> --statements <ID>,<ID> --judge "<the judge's model>"`, naming the statements graded,
    or no `--statements` for every statement; the judge's model is the one it recorded, noting same-model when no second model ran. It
@@ -49,18 +51,24 @@ statements it added or reworded.
 ## Accepted by the Council
 
 Only on the Council's own words, brought by the caller, that it accepts the spec with the findings left, given after it was told of them (E162). Write each
-finding in `left` as an open question of its own, marked `kept open by the Council's choice`, then run step 2's command with
-the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. The spec is then ready on the
+finding in `left` that is to answer as an open question of its own, marked `kept open by the Council's choice`, then run step 2's command with
+the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. It refuses the row while
+an edit outside `## Open questions` waits for a judge to read it, so have that read first. The spec is then ready on the
 Council's word, not by the judge's pass (parent R310): say so in the return, with the questions.
 
 ## Done when
 
-- **C36.** When four rounds left findings, no further round ran and no readiness row was written, and the reply gave the
-  Council the findings, each labeled as an outcome or as mechanics, what the rethink found, and the choices to accept as
-  is, keep going, or change direction.
-- **C37.** A spec the Council accepted with findings left holds each as an open question kept open, and its readiness row names
-  them and the Council's words; no spec was accepted without those words.
-- **C45.** After two rounds with findings, each earlier finding was sorted as an outcome or as mechanics, and when most were
-  mechanics their statements left the spec through `rules.mjs hold`, none by hand, a settled one only on the Council's
-  approval given when asked; a Ready call returned them instead of moving them; and the judge was given what was held,
-  and each held statement an actor would notice was returned as moved by mistake.
+- **C36.** When no more rounds may fail and the closing read left something to answer, no further round ran and no
+  readiness row was written, and the reply gave the Council, in one message, each finding to answer with its two results
+  and a recommendation, and what the rethinks found, to answer, keep open, ask for more rounds, or change direction.
+- **C37.** A spec the Council accepted with findings left holds each one that is to answer as an open question kept open,
+  and its readiness row names them and the Council's words; no spec was accepted without those words.
+- **C45.** Each finding was recorded with the label the judge gave it; the statement of each inside finding left the spec
+  through `rules.mjs hold`, none by hand, a settled one only on the Council's approval given when asked, and no other
+  statement was moved; a Ready call returned them instead of moving them; and the judge was given what was held, and each
+  held statement an actor would notice was returned as moved by mistake.
+- **C46.** Text changed after the last round, whether that one passed or was the last that may fail, was read by a judge
+  before the spec was called ready, and what that read left that is not to answer was listed and not fixed.
+- **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
+  Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
+  the agent, was answered, recorded `assumed`, and named in the reply.

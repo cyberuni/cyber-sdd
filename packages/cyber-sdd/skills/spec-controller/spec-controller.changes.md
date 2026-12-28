@@ -446,7 +446,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R11
 
 ## E141
 
-Directed by the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228. The Council 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with the findings left is ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It rests also on the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228, and 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with findings left is ready too (R309, R310). The draft and the checking are separate calls: asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E143
 
@@ -636,19 +636,23 @@ Directed, from parent R309, on cyber-sdd#314 Q29 O41. The Council 2026-12-22, cy
 
 ## E159
 
-The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. The rethink sorts the findings before it patches anything.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." That a rethink comes before the next try is from the Council on 2026-12-22 (cyber-sdd#314 Q29 O41, from cyber-sdd#280). The sort of the findings, from cyber-sdd#413, is gone, since the judge labels each one (parent R343).
 
 ## E160
 
-The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. The Council at the stop sees which findings are about outcomes.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It replaces the stop after four rounds of the Council on 2026-12-22 (cyber-sdd#314 Q29 O41, from cyber-sdd#280) and the labels at the stop of cyber-sdd#413.
 
 ## E161
 
 Induced from R310.
 
+cyber-sdd#445: only what is to answer is the Council's to accept (parent R314).
+
 ## E162
 
 Induced from R309, whose Council chooses once it has the findings, after the same hole was seen in implement-workflow. Eval round 1 of 2026-12-23, case code-gate-stuck: one run took the request's 'I approve going ahead; do not ask before continuing' as the Council's word to keep going and revised a fifth time; another returned no failing lines, since it had not run the test.
+
+cyber-sdd#445: the Council may also answer what is left (parent R345).
 
 ## E163
 
@@ -682,7 +686,7 @@ Follows E167 as the Council approved it on 2026-12-25 (Q75, O199).
 
 ## E169
 
-Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. A safeguard of the move.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". That a settled statement moves only with the Council's approval is from 2026-12-26, cyber-sdd#413, comment 8085570001: a safeguard of the move.
 
 ## E170
 
@@ -719,3 +723,7 @@ The Council approved D7 on 2026-12-26.
 Fix 2 of paid round U2, approved: repair asks what the level above allows of the old and of the new behavior, since one free-form judgment replaced a tentative statement wrongly.
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E177
+
+From cyber-sdd#445, whose texts speak of the judge's findings alone. Options: the judge labels the reader's gaps, or each counts as a case. The judge does, since the writer may not label (parent R343) and to call each gap a case that can lose data would ask the Council about every one; the second is what is left when no judge saw the gap, as a judge that is unsure says yes.

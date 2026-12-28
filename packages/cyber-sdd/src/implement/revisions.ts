@@ -21,7 +21,7 @@ export type RevisionKind = 'test' | 'judge'
 /** What a rethink writes down: the assumption the failed fixes shared, and what a test of it showed. */
 export type Rethink = { assumption: string; showed: string }
 
-export type NextTry = {
+type NextTry = {
 	/** Failed tries before the Council gets it. */
 	limit: number
 	/** The limit is reached: no try is left, and the Council gets it. */
@@ -33,10 +33,11 @@ export type NextTry = {
 const LIMIT = 4
 /** E7: where the Council said to keep going, in the commit that starts a new count. */
 const COUNCIL = /^Council:[ \t]*\S/m
+/** The failed tries before a rethink, the same for a spec's review (rounds.spec.md E4). */
 export const RETHINK_AFTER = 2
 
-/** E3, E6: two tries, a rethink, two more tries, then the Council; one count for code failures and for spec reviews. */
-export function nextTry(failed: number, rethought: boolean): NextTry {
+/** E3, E6: two tries, a rethink, two more tries, then the Council. A spec's review has its own limit (rounds.spec.md E17). */
+function nextTry(failed: number, rethought: boolean): NextTry {
 	const stop = failed >= LIMIT
 	return { limit: LIMIT, stop, rethinkDue: !stop && failed >= RETHINK_AFTER && !rethought }
 }

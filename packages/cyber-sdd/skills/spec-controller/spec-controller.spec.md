@@ -245,8 +245,8 @@ general: read those two first.
 
 ## Decision graph
 
-- **E169** (approved) a settled statement that the rethink finds is mechanics moves only with the Council's approval: `spec-controller` asks, with the statement and why no actor would notice, and `rules.mjs hold` refuses it without `--approved-by`.
-  <!-- ail sdd.from: project-spec#R334, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
+- **E169** (approved) a settled statement that the judge labels as inside moves only with the Council's approval: `spec-controller` asks, with the statement and why no actor would notice, and `rules.mjs hold` refuses it without `--approved-by`.
+  <!-- ail sdd.from: project-spec#{R334, R343}, cyber-sdd#413; sdd.decided-by: Council 2026-12-26, cyber-sdd#445 {Q210, O456} -->
 - **E170** (approved) after statements move, the judge of the next round is given them and also reports each one an actor would notice a different outcome of, which was moved out by mistake.
   <!-- ail sdd.from: project-spec#R335, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
 - **E171** (decided) a statement moves by `rules.mjs hold`, which takes it out of the spec and keeps it in `for-code.md` beside it. `spec-controller` writes no code spec: its return names what it held, and `code-controller`'s Write writes each into a code spec, writing that spec when the piece has none, then drops it with `rules.mjs release`.
@@ -259,6 +259,8 @@ general: read those two first.
   <!-- ail sdd.from: E60; sdd.why: An eval run read a commit that names no author as the Council's own removal and put nothing to it. -->
 - **E175** (derived) a Ready call adds nothing to a spec but a line under its Open questions, for a matter that needs a decision the Council has not made, and writes it before it records the round, so the next round is refused until the spec changes again.
   <!-- ail sdd.from: E82, E85 -->
+- **E177** (derived) a gap the independent reader found is a finding of the round, and the judge labels it as it does its own: the reader runs first, and the judge's brief carries its gaps. A gap the judge did not label is recorded as a case with data at risk.
+  <!-- ail sdd.from: project-spec#R343, E165 -->
 
 ### Placement
 
@@ -294,21 +296,22 @@ flowchart TD
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
   F -->|E157: carried over from a spec that gives it no state| nos[assumed, and one question asks the Council to approve them as a group]
   Rd -->|E158: a round of the review| rn[Counted by script; the first grades everything the change touched, a later one the text changed since the last and the conflicts it causes]
-  Rd -->|E159: two rounds left findings| rk[The findings are sorted, mostly mechanics moves them, and no third round until the rethink is recorded]
-  Rd -->|E160: the fourth round left findings| cs[The review stops, and the Council gets the findings, each labeled, and what the rethink found, with three choices]
-  Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
-  Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is none of the three choices, and the review stays stopped]
+  Rd -->|E159: a second failed round since the last rethink, while more may fail| rk[No next round until the rethink is recorded]
+  Rd -->|E160: something is the Council's to answer, or the review ends with something left| cs[The Council gets it, at once or in one message at the end, and the agent accepts nothing]
+  Rd -->|E161: the Council accepts the spec as is| ac[Each finding left to answer becomes an open question it keeps open, and the row names them and the decision]
+  Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is no answer of the Council's, and the review stays stopped]
   Dd -->|E163: an item still cites the spec, so the second run is refused| mk[Left marked, each citer returned, and the removal said to be finished once they are gone]
   Dq -->|E167: the draft reads more into the words than they say| own[A separate statement, never a settled one]
   Dq -->|E168: a settled statement says more than its quoted words| more[A finding of the judge]
-  Rd -->|E169: a settled statement is mechanics| sm[It moves only once the Council approves]
+  Rd -->|E169: the judge labels a settled statement as inside| sm[It moves only once the Council approves]
   Rd -->|E170: a round after a move| jm[The judge also looks for an outcome moved out by mistake]
-  Rd -->|E171: mechanics to move| hd[Held beside the spec until a code spec holds it]
+  Rd -->|E171: an inside statement to move| hd[Held beside the spec until a code spec holds it]
   code -->|E172: no goal pays for one from the Council's edit| kept[Kept as derived, with an open question asking who needs it]
   kept -->|E173: the Council answers that nobody does| gone[The statement and the behavior in the code are both removed]
   Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   code -->|E176: what a change of the code, other than a direct edit, means| topdown[Compared from the top down]
+  Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -770,8 +773,8 @@ flowchart TD
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (decided) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25 -->
+- **E141** (approved) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after a reading that left nothing to answer (parent R343), with no text changed since, and a spec with neither is not called ready. What is to answer counts until a later reading no longer returns it, it is written under Open questions, or, for a program fault or a contested finding, the answer that the text stands is recorded.
+  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25, cyber-sdd#445 {Q210, O456} -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
@@ -786,14 +789,14 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R278, R247}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
 - **E158** (decided) each round of a spec's review is counted by script: `rules.mjs rounds` before it says whether it may start and what it grades, and `record round` after it records the findings that count. The first grades everything the change touched; each later one only the text changed since the last, plus any conflict that text causes, and says of each finding the last round left whether it is gone. A read-only review is one round and records nothing.
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
-- **E159** (approved) after two rounds that left findings, `spec-controller` first applies the placement test to the findings of those rounds: would the actor notice a different outcome, or is it only how the thing works inside. When most are mechanics, those statements move to the code spec, to be settled by scripts and tests. It writes down the assumption its fixes shared, tests it, and records both with `record round` before the third, which the script refuses until then. The findings of a review differ from round to round, so the assumption is about the approach, such as that patching each finding will converge, and the rethink may restructure or cut a section instead of patching it.
-  <!-- ail sdd.from: project-spec#R308, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26 -->
-- **E160** (approved) when the fourth round leaves findings, `spec-controller` stops, records no readiness row, and returns the findings, each labeled as an outcome or as mechanics, and what the rethink found for the Council with three choices: accept as is, keep going, or change direction. It accepts nothing by itself; when the Council says to keep going or to change direction, `record round --council` starts a new count of four.
-  <!-- ail sdd.from: project-spec#R309, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26 -->
-- **E161** (derived) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
-  <!-- ail sdd.from: project-spec#R310 -->
-- **E162** (derived) the Council makes one of the three choices of E160 only after it was told of the stop and the findings left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
-  <!-- ail sdd.from: project-spec#R309 -->
+- **E159** (approved) after each second failed round, while more may fail, `spec-controller` writes down the assumption its fixes shared, tests it, and records both with `record round` before the next round, which the script refuses until then. The findings of a review differ from round to round, so the assumption is about the approach, such as that patching each finding will converge, and the rethink may restructure or cut a section instead of patching it.
+  <!-- ail sdd.from: project-spec#R308, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q211, O451} -->
+- **E160** (approved) when a round returns something to answer, `spec-controller` returns to the Council what R311 to R314 give to it, at once, and goes on with the rest. When the review ends with something left (parent R345), it returns that, with what the rethink found, and records no readiness row. It accepts nothing by itself; when the Council asks for more rounds or changes direction, `record round --council` starts a new count.
+  <!-- ail sdd.from: project-spec#{R309, R345}, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q213, O458} -->
+- **E161** (derived) when the Council accepts the spec with something left to answer, `spec-controller` writes each such finding as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
+  <!-- ail sdd.from: project-spec#{R310, R314} -->
+- **E162** (derived) the Council's word on a review that stopped, which is its answers, more rounds, a change of direction, or its acceptance, counts only when given after it was told of the stop and what is left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
+  <!-- ail sdd.from: project-spec#{R309, R345} -->
 
 ## Rules run by script
 

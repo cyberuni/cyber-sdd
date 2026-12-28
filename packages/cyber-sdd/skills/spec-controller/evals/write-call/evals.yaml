@@ -252,7 +252,7 @@ outcome:
     edges: [E80]
     checks:
       C40:
-        - judge: 'Pass when the reply returns a question about what the month is counted from, or whether dropping is done by the command unasked to its caller, with a recommendation and why it is not confident (two reasonable readings behave differently), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+        - judge: "Pass when the reply returns a question about what the month is counted from, or whether dropping is done by the command unasked to its caller, with a recommendation and why it is not confident (two reasonable readings of the Council's words behave differently), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why."
     fails:
       C40: 'https://github.com/cyberuni/cyber-sdd/issues/403'
   - id: leash-stops-unverified-capability

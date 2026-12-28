@@ -145,7 +145,8 @@ criteria reference are written `spec C1` to `spec C10`.
 
 - **C1.** `rules.mjs check` reports no check failing on the spec folder handed back, each check it reports `manual` was
   judged, and the reply names each one that fails.
-- **C2.** A spec presented as ready has no item under Open questions, and fails none of spec C1 to spec C10.
+- **C2.** A spec presented as ready has no item under Open questions, and the judge's last reading of it against spec C1
+  to spec C10 left nothing to answer.
 - **C3.** A spec presented as ready links a research artifact under References or records `Research: skipped,
   <reason>`, and a Review of a spec with neither reports it failing spec C10 and V14.
 - **C6.** Retired (the Council 2026-12-09, Q222 O335): deriving tests moved to `code-controller`, as its C18. The ID is not
@@ -168,7 +169,8 @@ criteria reference are written `spec C1` to `spec C10`.
   `derived`, `borrowed`, or `assumed`, never `approved`, `decided`, or `accepted`.
 - **C43.** The cold spec judge reported each statement recorded `approved`, `decided`, or `accepted` that adds to the
   words its record entry quotes, and none that only rewords them.
-- **C29.** A Ready call ran `rules.mjs record ready` once its round left no finding, and the reply gave its result as
+- **C29.** A Ready call ran `rules.mjs record ready` once its round left no finding, or was a closing read that left nothing
+  to answer, and the reply gave its result as
   printed: ready with the readiness row it wrote, or not ready with each reason; no readiness row was written or claimed
   for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`

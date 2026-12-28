@@ -5,59 +5,94 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Failed, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
-import { acceptance, judgeCell, recordRound, rounds } from './rounds.js'
+import { acceptance, type Finding, judgeCell, recordRound, rounds } from './rounds.js'
 
 const FILE = '.agents/spec/archive/verdicts.md'
 const SPEC = '.agents/spec/archive/README.md'
 const rethink = { assumption: 'patching each finding converges', showed: 'each fix raised a new finding' }
-/** The rethink with a label for each of the earlier findings, mechanics unless the test says otherwise. */
-const sorted = (count: number, ...sort: string[]) => ({
-	...rethink,
-	sort: sort.length > 0 ? sort : Array<string>(count).fill('mechanics'),
-})
 
 let root: string
+let home: string
+const userHome = process.env.HOME
 const target = () => ({ root, file: FILE, spec: join(root, SPEC) })
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
-/** Changes the spec, as a fix does, then records a round that left this many findings; one after another. */
-const run = (...counts: number[]) => counts.map((n) => (edit(), round(n))).at(-1)
-const round = (n: number) => {
-	// After the rethink, each finding is labeled.
-	const label = rounds(target()).note ? ('outcome' as const) : undefined
-	const findings = Array.from({ length: n }, (_, i) => ({ text: `C${i + 1} line 3`, ...(label ? { label } : {}) }))
-	return recordRound(target(), { findings, judge: 'haiku' })
-}
+const cases = (n: number): Finding[] =>
+	Array.from({ length: n }, (_, i) => ({ text: `C${i + 1} line 3`, label: 'case' }))
+/** What waits for the Council, under the open question the spec holds. */
+const asked: Finding = { text: 'Q5: C4 R9 a branch never merged', label: 'data-case' }
+const wording: Finding = { text: 'C4 R4 says it twice', label: 'wording' }
+const read = (...findings: Finding[]) => recordRound(target(), { findings, judge: 'haiku' })
 let edits = 0
-const edit = () => writeFileSync(join(root, SPEC), `# Archive\n\nedit ${edits++}\n`)
+const edit = () =>
+	writeFileSync(
+		join(root, SPEC),
+		`# Archive\n\nedit ${edits++}\n\n## Open questions\n\n- Q5: Refuse it, or warn?\n- Q6: Is it so? It is assumed.\n`,
+	)
+/** Changes the spec, as a fix does, then records a round that left this many cases; one after another, each rethink made when due. */
+const run = (...counts: number[]) =>
+	counts
+		.map((n) => {
+			if (rounds(target()).rethinkDue) recordRound(target(), rethink)
+			edit()
+			return read(...cases(n))
+		})
+		.at(-1)
 const text = () => readFileSync(join(root, FILE), 'utf8')
+const ready = () => judgeCell(target(), 'haiku', [])
+const set = (value: unknown, base = root) => {
+	mkdirSync(join(base, '.agents/cyber-sdd'), { recursive: true })
+	writeFileSync(join(base, '.agents/cyber-sdd/config.json'), JSON.stringify({ specReviewRounds: value }))
+}
+/** The review row of an earlier version, with its labels, its sort, and no limit. */
+const oldRow = (findings: string, ...rethought: string[]) =>
+	writeFileSync(
+		join(root, FILE),
+		`# Verdicts: archive\n\n| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |\n| --- | --- | --- | --- | --- | --- | --- |\n\n## Review rounds\n\n| Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| README.md | ${findings} | [outcome] C4 R10; C4 R11 | haiku | ${rethought[0] ?? ''} | ${rethought[1] ?? ''} | C4 R10; C4 R11 | outcome, mechanics |  | 0a1b2c3d4e5f | 2026-12-22 | abc1234 |\n`,
+	)
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'rounds-'))
+	home = mkdtempSync(join(tmpdir(), 'rounds-home-'))
+	process.env.HOME = home
 	mkdirSync(join(root, '.agents/spec/archive'), { recursive: true })
 	writeFileSync(join(root, SPEC), '# Archive\n\none\n')
 	git('init', '-q')
 	git('add', '-A')
 	git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'spec')
 })
-afterEach(() => rmSync(root, { recursive: true, force: true }))
+afterEach(() => {
+	process.env.HOME = userHome
+	for (const dir of [root, home]) rmSync(dir, { recursive: true, force: true })
+})
 
 describe('the rounds of a spec review', () => {
 	it('E1: a spec with no review starts at round one over everything, and asking writes nothing', () => {
-		expect(rounds(target())).toMatchObject({ findings: [], round: 1, limit: 4, grade: 'all', stop: false })
+		expect(rounds(target())).toMatchObject({
+			findings: [],
+			round: 1,
+			limit: 6,
+			limitFrom: 'default',
+			grade: 'all',
+			stop: false,
+		})
 		expect(() => text()).toThrow()
 	})
 	it('E2: a round adds its count to the one row of the spec, read again from the file', () => {
 		run(5, 3)
-		expect(rounds(target())).toMatchObject({ spec: 'README.md', findings: [5, 3], round: 3 })
+		expect(rounds(target())).toMatchObject({ spec: 'README.md', findings: [5, 3], failed: 2, round: 3 })
 		expect(text().match(/^\| README\.md/gm)).toHaveLength(1)
-		expect(rounds(target())).toMatchObject({ left: 'C1 line 3; C2 line 3; C3 line 3', judge: 'haiku' })
+		expect(rounds(target())).toMatchObject({
+			left: '[case] C1 line 3; [case] C2 line 3; [case] C3 line 3',
+			judge: 'haiku',
+		})
+		recordRound(target(), rethink)
 		edit()
-		expect(() => recordRound(target(), { findings: [{ text: ' ' }], judge: 'haiku' })).toThrow(/what the judge found/)
+		expect(() => read({ text: ' ', label: 'case' })).toThrow(/what the judge found/)
 		expect(() => recordRound(target(), { findings: [], judge: '' })).toThrow(/--judge/)
 	})
 	it('E3: a later round grades what changed since the text the last one graded, committed or not', () => {
 		writeFileSync(join(root, SPEC), '# Archive\n\ntwo\n')
-		round(2)
+		read(...cases(2))
 		writeFileSync(join(root, SPEC), '# Archive\n\nthree\n')
 		const { grade } = rounds(target())
 		const diff = execFileSync('sh', ['-c', grade], { cwd: root, encoding: 'utf8' })
@@ -67,81 +102,167 @@ describe('the rounds of a spec review', () => {
 		writeFileSync(join(root, FILE), text().replace(/\| [0-9a-f]{12} \|/, '| 000000000000 |'))
 		expect(rounds(target()).grade).toBe(`git diff ${git('rev-parse', '--short', 'HEAD').trim()} -- ${SPEC}`)
 	})
-	it('E4: the third round is refused until the rethink is written, and nothing is recorded', () => {
+	it('E4: a rethink is due after the second and the fourth failed round, and no round is recorded before it', () => {
 		run(4)
-		expect(() => recordRound(target(), sorted(4))).toThrow(/follows two rounds/)
+		expect(() => recordRound(target(), rethink)).toThrow(/follows each second failed round/)
 		expect(run(3)).toMatchObject({ rethinkDue: true, next: expect.stringMatching(/^refused/) })
+		expect(rounds(target()).found).toContain('C4 line 3; [case] C1')
 		const before = text()
-		expect(() => run(1)).toThrow(/^refused/)
-		expect(() => recordRound(target(), { ...sorted(7), showed: ' ' })).toThrow(/what its test showed/)
+		edit()
+		expect(() => read(...cases(1))).toThrow(/^refused/)
+		expect(() => recordRound(target(), { ...rethink, showed: ' ' })).toThrow(/what its test showed/)
+		expect(() => recordRound(target(), { ...rethink, assumption: ' ' })).toThrow(/holds the assumption/)
 		expect(text()).toBe(before)
-		expect(recordRound(target(), sorted(7))).toMatchObject({ rethinkDue: false, round: 3, note: rethink })
-		expect(run(1)).toMatchObject({ findings: [4, 3, 1], note: rethink })
+		expect(recordRound(target(), rethink)).toMatchObject({ rethinkDue: false, round: 3, rethinks: [rethink] })
+		expect(run(1)).toMatchObject({ failed: 3, rethinkDue: false })
+		expect(run(1)).toMatchObject({ failed: 4, rethinkDue: true })
+		const second = { assumption: 'one rule<br>is missing', showed: 'it was; twice' }
+		expect(recordRound(target(), second).rethinks).toEqual([
+			rethink,
+			{ assumption: 'one rule is missing', showed: 'it was; twice' },
+		])
 	})
-	it('E5: after the fourth round with findings it stops, until the Council says to go on', () => {
-		run(4, 3)
-		recordRound(target(), sorted(7))
-		expect(run(2, 1)).toMatchObject({ stop: true, next: expect.stringMatching(/^stop/) })
-		expect(() => run(0)).toThrow(/^stop/)
-		expect(() => recordRound(target(), { council: '' })).toThrow(/--council/)
-		const again = recordRound(target(), { council: '#9 Q50' })
-		expect(again).toMatchObject({ findings: [], round: 1, stop: false, grade: 'all', council: '#9 Q50' })
-		expect(run(2, 1)).toMatchObject({ rethinkDue: true })
-	})
-	it('E6: a round that leaves nothing ends the review, and the next starts a new count', () => {
-		expect(run(2, 0)).toMatchObject({ passed: true, round: 1, next: expect.stringMatching(/passed/) })
-		edit()
-		expect(rounds(target())).toMatchObject({ round: 1, grade: expect.stringMatching(/^git diff/) })
-		expect(() => recordRound(target(), { council: '#9 Q50' })).toThrow(/no review/)
-		expect(run(1)).toMatchObject({ findings: [1], round: 2 })
-	})
-	it('E7: a readiness row needs a last round that left nothing', () => {
-		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/no round/)
-		run(2)
-		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/left 2 finding/)
-		run(0)
-		expect(judgeCell(target(), 'haiku', [])).toBe('haiku')
-	})
-	it('E10: an edit after the round that passed is graded before the spec is recorded ready', () => {
-		run(0)
-		edit()
-		expect(rounds(target())).toMatchObject({ editedSince: true, next: 'round 1 may start' })
-		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/edited after/)
-		round(0)
-		expect(judgeCell(target(), 'haiku', [])).toBe('haiku')
-	})
-	it('E11: the rethink is refused until it sorts each earlier finding into outcome or mechanics', () => {
-		run(2, 1)
-		expect(rounds(target()).toSort).toEqual(['1. C1 line 3', '2. C2 line 3', '3. C1 line 3'])
-		const before = text()
-		expect(() => recordRound(target(), sorted(0, 'mechanics', 'outcome'))).toThrow(/each of the 3/)
-		expect(() => recordRound(target(), sorted(0, 'mechanics', 'outcome', 'both'))).toThrow(/outcome or mechanics/)
-		expect(text()).toBe(before)
-		const state = recordRound(target(), sorted(0, 'mechanics', 'outcome', 'outcome'))
-		expect(state).toMatchObject({ move: false })
-		expect(state.sorted?.map((s) => s.label)).toEqual(['mechanics', 'outcome', 'outcome'])
-		expect(state.toSort).toBeUndefined()
-	})
-	it('E13: after the rethink each finding is labeled, so the stop gives each with its label', () => {
-		run(1, 1)
-		recordRound(target(), sorted(2))
-		edit()
-		expect(() => recordRound(target(), { findings: [{ text: 'C1' }], judge: 'haiku' })).toThrow(/label each/)
+	it('E4: a round that passed is not a failed one, so it brings no rethink nearer', () => {
 		run(1)
 		edit()
-		const stop = recordRound(target(), {
-			findings: [
-				{ text: 'C2', label: 'outcome' },
-				{ text: 'C3', label: 'mechanics' },
-			],
-			judge: 'haiku',
-		})
-		expect(stop).toMatchObject({ stop: true, left: '[outcome] C2; [mechanics] C3', move: true })
+		expect(read(wording)).toMatchObject({ findings: [1, 0], failed: 1, rethinkDue: false })
+		expect(run(1)).toMatchObject({ failed: 2, rethinkDue: true })
 	})
-	it('E11: a review open before findings were kept still sorts one label for each counted finding', () => {
-		run(2, 1)
-		writeFileSync(join(root, FILE), text().replace('C1 line 3; C2 line 3; C1 line 3', ''))
-		expect(rounds(target()).toSort).toHaveLength(3)
+	it('E5: after the sixth failed round a closing read is due and no rethink, and what it leaves stops the review', () => {
+		expect(run(4, 3, 2, 2, 1, 1)).toMatchObject({ failed: 6, rethinkDue: false, stop: false, closing: true })
+		expect(rounds(target()).rethinks).toHaveLength(2)
+		edit()
+		expect(rounds(target())).toMatchObject({ closing: true, next: expect.stringMatching(/^a closing read is due/) })
+		expect(read(...cases(1))).toMatchObject({ failed: 6, stop: true, next: expect.stringMatching(/^stop/) })
+		edit()
+		expect(() => read()).toThrow(/^stop/)
+		expect(() => recordRound(target(), { stands: 1, why: 'it is right' })).toThrow(/the review stopped/)
+		expect(ready).toThrow(/left 1 finding/)
+	})
+	it('E5: a closing read after the last failed round that asks only the Council stops the review too', () => {
+		run(1, 1, 1, 1, 1, 1)
+		edit()
+		expect(read(asked)).toMatchObject({ stop: true, waiting: ['Q5'] })
+	})
+	it('E5: a closing read after the last failed round that leaves nothing to answer passes the review', () => {
+		run(1, 1, 1, 1, 1, 1)
+		edit()
+		expect(ready).toThrow(/closing read is due/)
+		expect(read(wording)).toMatchObject({ stop: false, passed: true, closing: false })
+		expect(ready()).toBe('haiku')
+	})
+	it("E5: the Council's answers are due a closing read, and start no new count", () => {
+		run(1, 1, 1, 1, 1, 1, 2)
+		const council = '#9 Q50'
+		expect(() => recordRound(target(), { council: '', as: 'answers' })).toThrow(/--council/)
+		const answered = recordRound(target(), { council, as: 'answers' })
+		expect(answered).toMatchObject({ failed: 6, stop: false, closing: true, council, passed: false })
+		expect(answered.next).toMatch(/^a closing read is due/)
+		expect(ready).toThrow(/closing read is due/)
+		edit()
+		expect(read()).toMatchObject({ passed: true, stop: false })
+		expect(text()).toContain('| 2, answered, 0 |')
+		expect(ready()).toBe('haiku')
+	})
+	it('E9: the answers get their closing read though they did not change the text', () => {
+		run(1, 1, 1, 1, 1, 1, 1)
+		recordRound(target(), { council: '#9 Q50', as: 'answers' })
+		expect(rounds(target())).toMatchObject({ unchanged: false, closing: true })
+		expect(read()).toMatchObject({ passed: true })
+	})
+	it("E5: more rounds or a change of direction starts a new count, over the whole change, at the setting's number", () => {
+		for (const as of ['more-rounds', 'direction'] as const) {
+			run(1, 1, 1, 1, 1, 1, 1)
+			set(as === 'direction' ? 8 : 7)
+			const again = recordRound(target(), { council: '#9 Q50', as })
+			expect(again).toMatchObject({ findings: [], failed: 0, round: 1, stop: false, grade: 'all', council: '#9 Q50' })
+			expect(again.limit).toBe(as === 'direction' ? 8 : 7)
+			expect(again.rethinks).toBeUndefined()
+			expect(run(2, 1)).toMatchObject({ rethinkDue: true })
+			// E6: the Council may start a new count before a stop too. The next one begins at six again.
+			rmSync(join(root, '.agents/cyber-sdd'), { recursive: true })
+			expect(recordRound(target(), { council: '#9 Q51', as })).toMatchObject({ failed: 0, rethinkDue: false, limit: 6 })
+		}
+	})
+	it('E5: an answer of the Council to a review that did not stop needs no entry, and one with nothing left is refused', () => {
+		run(1)
+		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/did not stop/)
+		run(0)
+		for (const as of ['more-rounds', 'direction'] as const)
+			expect(() => recordRound(target(), { council: '#9 Q50', as })).toThrow(/no review/)
+	})
+	it('E6: a round that passes ends no count, so a closing read that fails is one more failed round of it', () => {
+		expect(run(2, 0)).toMatchObject({ passed: true, round: 3, next: expect.stringMatching(/passed/) })
+		edit()
+		expect(rounds(target())).toMatchObject({ closing: true, round: 3, grade: expect.stringMatching(/^git diff/) })
+		expect(read(...cases(1))).toMatchObject({ findings: [2, 0, 1], failed: 2, passed: false, rethinkDue: true })
+	})
+	it('E7: a readiness row needs a last reading that left nothing to answer', () => {
+		expect(ready).toThrow(/no round/)
+		run(2)
+		expect(ready).toThrow(/left 2 finding/)
+		run(0)
+		expect(ready()).toBe('haiku')
+	})
+	it('E7: a first round that leaves nothing makes the spec ready with no closing read', () => {
+		expect(read()).toMatchObject({ passed: true, closing: false, next: expect.stringMatching(/no round is needed/) })
+		expect(ready()).toBe('haiku')
+	})
+	it('E10: a round with only wording passes, and its fix gets a closing read before the spec is ready', () => {
+		edit()
+		expect(read(wording)).toMatchObject({ findings: [0], passed: true, closing: false })
+		edit()
+		expect(rounds(target())).toMatchObject({
+			editedSince: true,
+			closing: true,
+			next: expect.stringMatching(/^a closing read is due/),
+		})
+		expect(ready).toThrow(/edited after/)
+		read(wording)
+		expect(ready()).toBe('haiku')
+	})
+	it('E13: each finding keeps its label, and only what the agent has to answer fails a round', () => {
+		edit()
+		const all: Finding[] = [
+			{ text: 'C1; one', label: 'case' },
+			{ text: 'C2', label: 'data-case' },
+			{ text: 'C3', label: 'fault' },
+			{ text: 'C4', label: 'unmet' },
+			{ text: 'C5', label: 'inside' },
+			{ text: 'C6', label: 'wording' },
+		]
+		expect(read(...all)).toMatchObject({
+			findings: [3],
+			left: '[case] C1, one; [data-case] C2; [fault] C3; [unmet] C4; [inside] C5; [wording] C6',
+		})
+		edit()
+		expect(read(...all.slice(3))).toMatchObject({ findings: [3, 0], passed: true })
+	})
+	it('E13: a case that waits for the Council fails no round, and holds the spec back until its answer is read', () => {
+		edit()
+		expect(read(asked)).toMatchObject({
+			findings: [0],
+			failed: 0,
+			waiting: ['Q5'],
+			next: expect.stringMatching(/waits for the Council on Q5/),
+		})
+		expect(ready).toThrow(/left 1 finding/)
+		// The Council's answer goes into the spec, and its question out.
+		writeFileSync(
+			join(root, SPEC),
+			'# Archive\n\nA branch never merged is refused.\n\n## Open questions\n\n- None open.\n',
+		)
+		expect(ready).toThrow(/left 1 finding/)
+		expect(rounds(target())).toMatchObject({ closing: true })
+		read()
+		expect(rounds(target()).waiting).toBeUndefined()
+		expect(ready()).toBe('haiku')
+	})
+	it('E13: a finding waits only under a question the spec holds open', () => {
+		edit()
+		for (const q of ['Q6', 'Q7'])
+			expect(() => read({ text: `${q}: C4 R9`, label: 'case' })).toThrow(new RegExp(`${q} is no question`))
+		expect(() => text()).toThrow()
 	})
 	it('E12: the statements moved out and waiting for a code spec are given to the next round', () => {
 		expect(rounds(target()).moved).toBeUndefined()
@@ -159,21 +280,140 @@ describe('the rounds of a spec review', () => {
 		)
 		expect(() => judgeCell(target(), 'haiku', ['Q5'], { by, left: ['Q5', 'Q6'] })).toThrow(/not kept open.*Q6/)
 		expect(() => judgeCell(target(), 'haiku', ['Q5', 'Q6'], { by, left: ['Q5', 'Q5'] })).toThrow(/each of the 2/)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], { by, left: ['Q5'] })).toThrow(/each of the 2/)
 		expect(() => judgeCell(target(), 'haiku; accepted by the Council', [])).toThrow(/--accepted-by/)
 		const cell = judgeCell(target(), 'haiku', ['Q1', 'Q5', 'Q6'], { by, left: ['Q5', 'Q6'] })
+		expect(cell).toBe('haiku; findings left: Q5, Q6; accepted by the Council: #9 Q50')
 		expect(acceptance(cell)).toEqual({ left: ['Q5', 'Q6'], by })
 		expect(acceptance('haiku')).toBeUndefined()
 		run(0)
 		expect(() => judgeCell(target(), 'haiku', ['Q5'], { by, left: ['Q5'] })).toThrow(/left none/)
 	})
+	it('E8: a last fix that no judge has read is not accepted', () => {
+		run(1, 1, 1, 1, 1, 1)
+		const accept = { by: '#9 Q50', left: ['Q5'] }
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/closing read is due/)
+		run(1)
+		expect(acceptance(judgeCell(target(), 'haiku', ['Q5'], accept))).toEqual(accept)
+	})
+	it('E8: an acceptance passes over the questions it wrote, and refuses any other edit no judge has read', () => {
+		const accept = { by: '#9 Q50', left: ['Q5'] }
+		const body = (more: string, question: string) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\n${more}\n\n## Open questions\n\n- ${question}\n\n## References\n\nr\n`,
+			)
+		body('one', 'None open.')
+		read(...cases(1))
+		body('one', 'Q5: kept open')
+		expect(judgeCell(target(), 'haiku', ['Q5'], accept)).toContain('findings left: Q5')
+		body('two', 'Q5: kept open')
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/edited outside its open questions/)
+		// Neither the graded text nor the commit is there, so nothing says what the judge read.
+		body('one', 'Q5: kept open')
+		writeFileSync(
+			join(root, FILE),
+			text().replace(/\| [0-9a-f]{12} \| (\S+) \| [0-9a-f]+ \|/, '| 000000000000 | $1 | 0000000 |'),
+		)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/edited outside its open questions/)
+	})
 	it('E9: a round is refused while the spec reads as the last one graded it, unless that one left nothing', () => {
 		run(2)
-		expect(rounds(target())).toMatchObject({ unchanged: true, next: expect.stringMatching(/^refused.*fix them/) })
-		expect(() => round(0)).toThrow(/has not changed/)
+		expect(rounds(target())).toMatchObject({ unchanged: true, next: expect.stringMatching(/^refused.*answer it/) })
+		expect(() => read()).toThrow(/has not changed/)
 		edit()
 		expect(rounds(target())).toMatchObject({ unchanged: false, next: 'round 2 may start' })
-		round(0)
+		read()
 		expect(rounds(target())).toMatchObject({ unchanged: false })
+	})
+	it('E9: the last failed round is answered before its closing read, which an unchanged text does not get', () => {
+		run(1, 1, 1, 1, 1, 1)
+		expect(rounds(target())).toMatchObject({ unchanged: true, next: expect.stringMatching(/^refused/) })
+		expect(() => read()).toThrow(/has not changed/)
+	})
+	it('E15: a program fault where the text stands fails no round and calls for no other', () => {
+		edit()
+		expect(read({ text: 'R5 keeps the first date', label: 'fault' })).toMatchObject({ findings: [1], unchanged: true })
+		const state = recordRound(target(), { stands: 1, why: 'the program is wrong; [R5] is right' })
+		expect(state).toMatchObject({ findings: [0], failed: 0, passed: true, unchanged: false, closing: false })
+		expect(state.left).toBe('[fault, stands: the program is wrong, [R5) is right] R5 keeps the first date')
+		expect(ready()).toBe('haiku')
+	})
+	it('E15: any other finding is contested, so the text stands only where the Council ruled so', () => {
+		edit()
+		read(...cases(2), wording)
+		const stands = (n: number, approvedBy?: string, why = 'the words say it') =>
+			recordRound(target(), { stands: n, why, approvedBy })
+		expect(() => stands(1)).toThrow(/contested/)
+		expect(() => stands(1, '#9 Q50', ' ')).toThrow(/--why/)
+		for (const n of [0, 4, Number.NaN]) expect(() => stands(n, '#9 Q50')).toThrow(/1 to 3/)
+		expect(() => stands(3, '#9 Q50')).toThrow(/not to answer/)
+		expect(stands(1, '#9 Q50')).toMatchObject({ findings: [1], passed: false, unchanged: true })
+		expect(() => stands(1, '#9 Q50')).toThrow(/not to answer/)
+		expect(stands(2, '#9 Q51')).toMatchObject({ findings: [0], passed: true })
+	})
+	it("E16: in the closing read of the Council's answers, a case for the agent does not stop the review, and one for the Council does", () => {
+		run(1, 1, 1, 1, 1, 1, 1)
+		recordRound(target(), { council: '#9 Q50', as: 'answers' })
+		edit()
+		expect(read(...cases(1))).toMatchObject({ stop: false, unchanged: true })
+		expect(ready).toThrow(/left 1 finding/)
+		edit()
+		expect(rounds(target())).toMatchObject({ closing: true, failed: 6 })
+		expect(read({ text: 'R5', label: 'fault' })).toMatchObject({ stop: false })
+		expect(recordRound(target(), { stands: 1, why: 'the program is wrong' })).toMatchObject({ passed: true })
+		edit()
+		expect(read(asked)).toMatchObject({ stop: true, waiting: ['Q5'] })
+		recordRound(target(), { council: '#9 Q51', as: 'answers' })
+		edit()
+		expect(read()).toMatchObject({ passed: true })
+	})
+	it.each([
+		[1, []],
+		[2, []],
+		[3, [2]],
+		[10, [2, 4, 6, 8]],
+	])('E17: with specReviewRounds at %i, a rethink is due after the failed rounds %j', (limit, due) => {
+		set(limit)
+		const after: number[] = []
+		for (let n = 1; n <= limit; n++) {
+			const state = run(1)
+			expect(state).toMatchObject({ failed: n, limit, limitFrom: 'repo', stop: false, closing: n === limit })
+			if (state?.rethinkDue) after.push(n)
+		}
+		expect(after).toEqual(due)
+		expect(run(1)).toMatchObject({ failed: limit, stop: true })
+	})
+	it('E17: a count keeps the number it began with, and the next count takes the setting', () => {
+		set(3, home)
+		expect(run(1)).toMatchObject({ limit: 3, limitFrom: 'user' })
+		set(9)
+		expect(run(1, 1)).toMatchObject({ limit: 3, limitFrom: 'user', closing: true })
+		expect(run(1)).toMatchObject({ stop: true })
+		expect(recordRound(target(), { council: '#9 Q50', as: 'more-rounds' })).toMatchObject({
+			limit: 9,
+			limitFrom: 'repo',
+		})
+	})
+	it('E18: a review an earlier version left goes on at the setting, with its rounds counted and its findings kept without a label', () => {
+		set(8)
+		oldRow('4, 3, 2, 2', 'rewording converges; always', 'it did not')
+		expect(rounds(target())).toMatchObject({
+			findings: [4, 3, 2, 2],
+			limit: 8,
+			stop: false,
+			rethinkDue: true,
+			left: '[outcome] C4 R10; C4 R11',
+			rethinks: [{ assumption: 'rewording converges; always', showed: 'it did not' }],
+		})
+		recordRound(target(), rethink)
+		edit()
+		expect(read(...cases(1))).toMatchObject({ failed: 5, limit: 8, left: '[case] C1 line 3' })
+		expect(text()).not.toMatch(/Sorted|outcome, mechanics/)
+	})
+	it('E18: a review an earlier version left with nothing to answer is still passed', () => {
+		oldRow('0')
+		expect(rounds(target())).toMatchObject({ passed: true, editedSince: true, closing: true })
 	})
 	it('E2: the command takes one entry a call, and `rounds` fails while the next round is refused', () => {
 		const cwd = process.cwd()
@@ -181,26 +421,43 @@ describe('the rounds of a spec review', () => {
 		try {
 			const at = ['--file', FILE, '--spec', '.agents/spec/archive']
 			const record = (...entry: string[]) => commands.record(['round', ...at, ...entry])
-			expect(() => record()).toThrow(UsageError)
-			expect(() => record('--none')).toThrow(UsageError)
-			expect(() => record('--none', '--council', 'x', '--judge', 'haiku')).toThrow(UsageError)
-			expect(() => record('--none', '--finding', 'C1', '--judge', 'haiku')).toThrow(UsageError)
-			record('--finding', 'C1', '--finding', 'C2', '--judge', 'haiku')
+			for (const bad of [
+				[],
+				['--none'],
+				['--none', '--council', 'x', '--as', 'answers', '--judge', 'haiku'],
+				['--none', '--case', 'C1', '--judge', 'haiku'],
+				// E13: no finding without a label.
+				['C1', '--judge', 'haiku'],
+				['--finding', 'C1', '--judge', 'haiku'],
+				['--stands', '1', '--assumption', 'x'],
+				['--why', 'x'],
+				['--council', 'x'],
+				['--council', 'x', '--as', 'yes'],
+			])
+				expect(() => record(...bad)).toThrow(UsageError)
+			record('--case', 'C1', '--data-case', 'C2', '--judge', 'haiku')
 			expect(() => commands.rounds(at)).toThrow(Failed)
 			edit()
-			expect(commands.rounds(at)).toMatchObject({ round: 2, findings: [2] })
-			record('--finding', 'C1', '--judge', 'haiku')
+			expect(commands.rounds(at)).toMatchObject({ round: 2, findings: [2], left: '[case] C1; [data-case] C2' })
+			record('--fault', 'C1', '--judge', 'haiku')
 			edit()
 			expect(() => commands.rounds(at)).toThrow(Failed)
-			const note = ['--assumption', rethink.assumption, '--showed', rethink.showed]
-			expect(() => record(...note)).toThrow(/sorts each of the 3/)
-			record(...note, '--sort', 'mechanics,outcome,mechanics')
-			expect(commands.rounds(at)).toMatchObject({ round: 3, rethinkDue: false, move: true })
+			record('--assumption', rethink.assumption, '--showed', rethink.showed)
+			expect(commands.rounds(at)).toMatchObject({ round: 3, rethinkDue: false, rethinks: [rethink] })
+			record('--fault', 'C9 line 4', '--inside', 'C8; line 5', '--judge', 'haiku')
+			record('--stands', '1', '--why', 'the program is wrong')
+			expect(commands.rounds(at)).toMatchObject({
+				passed: true,
+				left: '[fault, stands: the program is wrong] C9 line 4; [inside] C8, line 5',
+			})
 			edit()
-			expect(() => record('--finding', 'C9', '--judge', 'haiku')).toThrow(/--outcome or --mechanics/)
-			record('--outcome', 'C9 line 4', '--mechanics', 'C8; line 5', '--judge', 'haiku')
-			edit()
-			expect(commands.rounds(at)).toMatchObject({ left: '[outcome] C9 line 4; [mechanics] C8, line 5' })
+			record('--unmet', 'C1', '--wording', 'C2', '--case', 'C3', '--judge', 'haiku')
+			expect(() => record('--stands', '1', '--why', 'the words say it')).toThrow(/contested/)
+			record('--stands', '1', '--why', 'the words say it', '--approved-by', '#9 Q50')
+			expect(commands.rounds(at)).toMatchObject({
+				passed: true,
+				left: '[case, stands: the words say it, #9 Q50] C3; [unmet] C1; [wording] C2',
+			})
 		} finally {
 			process.chdir(cwd)
 		}
@@ -209,12 +466,15 @@ describe('the rounds of a spec review', () => {
 
 it("E14: a round recorded from outside the project keeps the spec's text in the spec's repository", () => {
 	edit()
+	set(2)
 	const outside = mkdtempSync(join(tmpdir(), 'rounds-outside-'))
 	try {
 		recordRound(
 			{ root: outside, file: join(root, FILE), spec: join(root, SPEC) },
-			{ findings: [{ text: 'C3: R2 traces to no goal' }], judge: 'opus' },
+			{ findings: [{ text: 'C3: R2 traces to no goal', label: 'case' }], judge: 'opus' },
 		)
+		expect(rounds({ root: outside, file: join(root, FILE), spec: join(root, SPEC) }).limit).toBe(2)
+		expect(text()).toContain(`| ${git('rev-parse', '--short', 'HEAD').trim()} |`)
 		expect(git('cat-file', '-p', /[0-9a-f]{12}/.exec(text())?.[0] ?? '')).toContain('edit')
 	} finally {
 		rmSync(outside, { recursive: true, force: true })

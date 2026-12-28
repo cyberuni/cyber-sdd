@@ -584,6 +584,10 @@ Follows spec-controller E163: the entry point goes on with a marked spec, and th
 
 Derived from spec-controller E82 (Council 2026-12-25).
 
+cyber-sdd#445, from the cold judge of the spec: a case that waits for the Council fails no round (parent R309), so the loop had no end when nothing else was left.
+
+cyber-sdd#445, from the second round of the cold judge: ending the loop on a case that waits read as a failed check (E143). What waits is a question for the Council, and no finding to send back.
+
 ## E157
 
 Created through the command (derived), from project-spec#R320.

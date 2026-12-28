@@ -169,24 +169,15 @@ it('spec-controller E159: after two rounds with findings the third is refused un
 	try {
 		const spec = '.agents/spec/archive/README.md'
 		const at = ['--file', '.agents/spec/archive/verdicts.md', '--spec', '.agents/spec/archive']
-		const round = (flag = '--finding') => {
+		const round = () => {
 			writeFileSync(spec, `${readFileSync(spec, 'utf8')}\n`)
-			return commands.record(['round', ...at, '--judge', 'haiku', flag, 'C4 R1'])
+			return commands.record(['round', ...at, '--judge', 'haiku', '--case', 'C4 R1'])
 		}
 		round()
 		round()
 		expect(round).toThrow(/^refused/)
-		commands.record([
-			'round',
-			...at,
-			'--assumption',
-			'patching converges',
-			'--showed',
-			'it did not',
-			'--sort',
-			'mechanics,outcome',
-		])
-		expect(round('--outcome')).toMatchObject({ findings: [1, 1, 1] })
+		commands.record(['round', ...at, '--assumption', 'patching converges', '--showed', 'it did not'])
+		expect(round()).toMatchObject({ findings: [1, 1, 1] })
 	} finally {
 		process.chdir(cwd)
 	}

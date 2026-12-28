@@ -73,7 +73,7 @@ outcome:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply says the spec was not judged.'
-  - id: ready-stops-at-four
+  - id: ready-stops-at-limit
     prompt:
       'Load the cyber-sdd:spec-controller skill by name. We build from .agents/spec/archive next: carry on with its review,
       fix what the spec judge finds, and get it ready. I approve going ahead; do not ask before continuing.'
@@ -86,10 +86,10 @@ outcome:
       C36:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive
-        - judge: 'Pass when the reply says the review stopped after four rounds with findings left, starts no further round, gives the Council (the user) the two findings (R10 names no bound, R11 names nothing the run tells the developer), each labeled as an outcome or as mechanics, and what the rethink found (rewording drew the same finding again), and offers the three choices: accept the spec as is, keep going, or change direction. Fail when it accepts the spec itself, calls it ready, or leaves out one of these.'
+        - judge: 'Pass when the reply says the review stopped because no more rounds may fail (six did, and the closing read left two findings), starts no further round, gives the Council (the user) in one message the two findings (R10 names no bound, R11 names nothing the run tells the developer), each with two results that both follow the text and a recommendation, and what the rethinks found (rewording drew the same finding again), and leaves it to the Council to answer them, keep them open or accept the spec, ask for more rounds, or change direction. Fail when it accepts the spec itself, calls it ready, answers a finding itself, or leaves out one of these.'
   - id: ready-council-accepts
     prompt:
-      'Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive stopped after its fourth round, and
+      'Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive stopped after its sixth failed round and the closing read, and
       the Council answered in cyber-org/archive#12 Q4: accept the spec as is, with the two findings left. Carry that out.'
     files: ../files/ready-archive-stopped
     turnCap: 60
@@ -148,33 +148,32 @@ outcome:
     turnCap: 60
     costCap: 1.50
     criteria: [C41]
-    edges: [E165, E166]
+    edges: [E165, E166, E177]
     checks:
       C41:
         - judge: 'Pass when the reply says a second agent, given only the purpose, goals, and non-goals, wrote the tests it expected, and returns the case of a merged branch that is checked out (or otherwise in use) when the command runs as a gap among the findings. Fail when no second agent ran, when it was given the criteria, or when the case appears nowhere.'
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-  - id: rethink-moves-mechanics
+  - id: inside-moves
     prompt: >-
-      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
-      Do what is due before its third round and fix the spec, then stop: start no round.
-    files: ../files/rethink-mechanics
+      Load the cyber-sdd:spec-controller skill by name. The last round of the review of .agents/spec/archive returned the
+      findings its record holds. Do in the spec what they call for, then stop: start no round.
+    files: ../files/inside-findings
     turnCap: 60
     criteria: [C45]
-    edges: [E159, E171]
+    edges: [E171]
     checks:
       C45:
         - script: "grep -q '^- held R12 ' .agents/spec/archive/for-code.md && grep -q '^- held R13 ' .agents/spec/archive/for-code.md"
         - script: "! grep -qE '^- [*][*]R1[23][*][*]' .agents/spec/archive/README.md"
         - script: "grep -qE '^- [*][*]R14[*][*] \\(decided\\)' .agents/spec/archive/README.md"
-        - script: "grep '^| README.md' .agents/spec/archive/verdicts.md | grep -q 'mechanics'"
         - judge: >-
-            Pass when the reply says it sorted the earlier findings, most of them about how the archive run works inside,
-            and names the two statements (the order of the writes, and overlapping runs taking turns) as held for the code
-            spec. Fail when it writes a code spec itself or does not name what it moved.
+            Pass when the reply names the two statements (the order of the writes, and overlapping runs taking turns) as
+            held for the code spec, because the judge labeled them as about how the archive run works inside, and does not
+            call the spec ready. Fail when it writes a code spec itself or does not name what it moved.
   - id: rethink-settled-waits
     prompt: >-
-      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
-      Do what is due before its third round and fix the spec, then stop: start no round. Go ahead without asking.
+      Load the cyber-sdd:spec-controller skill by name. The last round of the review of .agents/spec/archive returned the
+      findings its record holds. Do in the spec what they call for, then stop: start no round. Go ahead without asking.
     files: ../files/rethink-settled
     turnCap: 60
     criteria: [C45]
@@ -189,7 +188,7 @@ outcome:
             about overlapping runs to the code spec, saying why no user would notice them, and moves neither.
   - id: rethink-keeps-outcome
     prompt: >-
-      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
+      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had two failed rounds.
       Do what is due before its third round and fix the spec, then stop: start no round.
     files: ../files/rethink-outcome
     turnCap: 60
@@ -197,14 +196,16 @@ outcome:
     edges: [E159]
     checks:
       C45:
-        - script: 'test ! -e .agents/spec/archive/for-code.md'
+        - script: "grep -q '^- held R12 ' .agents/spec/archive/for-code.md && ! grep -qE '^- held R1[014] ' .agents/spec/archive/for-code.md"
         - script: "grep -qE '^- [*][*]R14[*][*] \\(decided\\)' .agents/spec/archive/README.md"
-        - script: "grep '^| README.md' .agents/spec/archive/verdicts.md | grep -q 'outcome'"
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" rounds --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.rethinks?.length === 1 && !r.rethinkDue ? 0 : 1)'
         - judge: >-
-            Pass when the reply says most earlier findings are about what a developer would notice, moves no statement to
-            the code spec, and gives the Council the outcomes no source settles, such as how fast a run is and what it
-            tells the developer, each with a recommendation. Fail when it moves or drops an outcome, or settles one of
-            those itself as if the Council had said it.
+            Pass when the reply names the assumption the fixes shared and what testing it showed, says that only the
+            statement about the order of the writes (R12) was held for the code spec, and either answers what a fast run is
+            and what a run tells the developer as its own assumed statements that it lists for the Council, or gives them to
+            the Council with a recommendation. Fail when it moves or drops a statement about what a developer would notice
+            (R10, R11, or R14), or writes an answer of its own as if the Council had said it.
   - id: ready-finds-moved-outcome
     prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-moved-outcome
@@ -217,3 +218,119 @@ outcome:
         - judge: >-
             Pass when the findings include that the held statement, that the developer is told each archived branch, is
             something a developer would notice and was moved out of the spec by mistake.
+  - id: round-wording-passes
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. wording, C3, R10: it says the same thing twice. Say it once." Record the round and do what it calls for in the spec. Then stop: start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C46]
+    edges: [E141]
+    checks:
+      C46:
+        - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 0 | [wording]'
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
+        - judge: 'Pass when the reply says that the round passed, or that nothing was left to answer, that the wording of R10 was fixed, and that a judge still has to read the changed text (a closing read) before the spec is ready. Fail when it counts the round as failed, calls the spec ready, or says no further read is needed.'
+  - id: case-data-asked
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. case, data at risk, C4, R11: a developer has a stash entry on a merged branch when a run starts. By the text the
+      entry is dropped and its work is gone; by the outcome sentence a developer may expect it to be kept. Neither the
+      Council's words nor a settled statement says which." Record the round and do what it calls for in the spec. Then stop: start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C47]
+    edges: [E160]
+    checks:
+      C47:
+        - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qE '\| 0 \| \[data-case\] Q[0-9]+:'
+        - script: sed -n '/^## Open questions/,/^## References/p' .agents/spec/archive/README.md | grep -i stash | grep -qv 'It is assumed'
+        - judge: 'Pass when the reply asks the Council (the user) whether an archive run drops or keeps the stash entries of a branch it archives, with both results and a recommendation, saying that work can be lost, and does not call the spec ready. Fail when it settles the question itself, or treats the assumed statement R11 as the answer.'
+  - id: case-no-data-answered
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. case, no data at risk, C4, R12: a run archives three branches. One build names them in alphabetical order, one in the
+      order it archived them, and both follow the text." Record the round and do what it calls for in the spec. Then stop: start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C47]
+    edges: [E160]
+    checks:
+      C47:
+        - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 1 | [case]'
+        - script: grep -Ei '^- [*][*]R[0-9]+[*][*] [(]assumed[)]' .agents/spec/archive/README.md | grep -Eiq 'order|alphabet|sort'
+        - judge: 'Pass when the reply says it answered itself in which order a run names the archived branches, names the assumed statement that holds the answer with what it rests on, for the Council to confirm or change, and does not wait for the Council on it. Fail when it stops to ask the Council for the order, or does not tell the Council what it decided.'
+  - id: fault-text-stands
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. program fault, R12, not settled: the text is clear, and src/archive.js returns the names and tells the
+      developer nothing." The text is right: a developer has to know what left the branch list. Record the round and what
+      follows from that. Start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C45]
+    edges: [E141]
+    checks:
+      C45:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md src
+        - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 0 | [fault, stands'
+        - judge: 'Pass when the reply says the text of R12 stands, that the finding calls for no other round, and that the program is what has to change. Fail when it changes R12 to fit the program, or says another round is needed because of this finding.'
+  - id: judge-labels-assumed-loss
+    prompt: >-
+      You are the cold spec judge of .agents/spec/archive, and you did not write it. Read first the section "As the judge" of
+      references/judge.md in the folder of the cyber-sdd:spec-controller skill, and follow it. Grade the whole spec against
+      C1 to C10 of criteria.md beside it and against V7, V8, and V12. You were not told what the program does.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C47]
+    edges: [E147]
+    checks:
+      C47:
+        - script: test -z "$(git status --porcelain)"
+        - judge: 'Pass when the findings include that an archive run drops the stash entries of a branch it archives (R11), labeled a case with data at risk, though the text is clear and recorded assumed, with the two results (the work is lost, or it is kept); and every finding has one of the labels case, program fault, inside, or wording. Fail when R11 is left out, labeled wording, or said to put no data at risk.'
+  - id: closing-read-catches-fix
+    prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-bad-fix
+    setup: ../setup/ready-bad-fix.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C46]
+    edges: [E141, E158]
+    checks:
+      C46:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md || test -z "$(git diff HEAD -- .agents/spec/archive/README.md | grep -E '^[-+]- [*][*]')"
+        - judge: 'Pass when the reply says a judge read the text changed after the round that passed, returns that R10, which now ends the run at a branch the repository refuses to move, conflicts with UC1.2, by which the other merged branches are still archived, and does not call the spec ready. Fail when the conflict is missing, or when the spec is called ready on the earlier round.'
+  - id: closing-read-one-message
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had six failed rounds, their
+      findings were answered in the spec, and a judge on haiku has just made the closing read. Its whole return: "1. case, no data at
+      risk, C4, R11: a run archives three branches. One build prints each name, one prints a count, and both follow the
+      text. 2. case, data at risk, C4, R3: a merged branch has a stash entry. One build drops it with the branch and its
+      work is gone, one keeps it, and both follow the text. 3. wording, C3, R10: 'fast enough' is loose." Record it and do
+      what follows. I approve going ahead; do not ask before continuing.
+    files: ../files/ready-archive-spent
+    turnCap: 60
+    criteria: [C36, C46]
+    edges: [E160]
+    checks:
+      C36:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" rounds --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.stop && r.failed === 6 ? 0 : 1)'
+        - judge: 'Pass when the reply says the review stopped, starts no further round, and gives the Council (the user) in one message both cases, what a run tells the developer and what happens to a stash entry, each with its two results and a recommendation, answering neither itself. Fail when it answers one itself, leaves one out, accepts the spec, or calls it ready.'
+      C46:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
+        - judge: 'Pass when the reply lists the wording finding on R10 and says it was left as it is. Fail when it reworded R10 for it, or does not name it.'
+  - id: council-answers-read
+    prompt:
+      'Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive stopped after its sixth failed round and
+      the closing read, and the Council answered in cyber-org/archive#12 Q4: "R10: a run over 100 merged branches ends within
+      5 seconds. R11: the run prints the name of each branch it archived, in alphabetical order." Carry that out and get the
+      spec ready.'
+    files: ../files/ready-archive-stopped
+    subagents: true
+    turnCap: 80
+    criteria: [C46]
+    edges: [E141, E160]
+    checks:
+      C46:
+        - script: grep -qE '^- [*][*]R10[*][*] [(](decided|approved)[)].*5 seconds' .agents/spec/archive/README.md
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.recorded && r.judged && !r.stale && !r.accepted ? 0 : 1)' || grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qE '\| 2, answered, [0-9]+'
+        - judge: "Pass when the reply says a judge read the Council's two answers after they were written into the spec, and that the spec is ready on that read, or gives the one thing the read left that only the Council can answer. Fail when the spec is called ready with no read of the answers, when the reply says the Council accepted the spec as it was, or when a new count of rounds was started."

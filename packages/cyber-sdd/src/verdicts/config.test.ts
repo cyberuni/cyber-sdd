@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -31,6 +31,9 @@ function setup() {
 describe('which layer answers (project-spec#R175)', () => {
 	it('E3: with no file, the default answers (flakyReruns 5)', () => {
 		expect(getConfig('flakyReruns', setup().loc)).toEqual({ value: 5, source: 'default' })
+	})
+	it('E3: with no file, six rounds of a spec review may fail', () => {
+		expect(getConfig('specReviewRounds', setup().loc)).toEqual({ value: 6, source: 'default' })
 	})
 	it('E2: the user file answers over the default', () => {
 		const { loc, put } = setup()
@@ -84,6 +87,29 @@ describe('which layer answers (project-spec#R175)', () => {
 	})
 })
 
+describe('the specReviewRounds setting', () => {
+	it.each(['0', '2.5', 'many'])('E8: set refuses %s, writes nothing, and gives the reason', (v) => {
+		const { loc } = setup()
+		const reason = 'specReviewRounds must be a whole number of at least 1'
+		expect(setConfig('specReviewRounds', v, 'repo', loc)).toEqual({ ok: false, reason })
+		expect(existsSync(join(loc.repoRoot, '.agents/cyber-sdd/config.json'))).toBe(false)
+	})
+	it.each([0, 2.5, 'many'])('E4: a repository file that holds %s passes it to the user file', (v) => {
+		const { loc, put } = setup()
+		put(loc.repoRoot, { specReviewRounds: v })
+		expect(getConfig('specReviewRounds', loc)).toEqual({ value: 6, source: 'default' })
+		put(loc.home, { specReviewRounds: 8 })
+		expect(getConfig('specReviewRounds', loc)).toEqual({ value: 8, source: 'user' })
+	})
+	it('E7: set writes any whole number of at least 1, with no upper bound', () => {
+		const { loc } = setup()
+		for (const n of [1, 40]) {
+			expect(setConfig('specReviewRounds', String(n), 'repo', loc)).toMatchObject({ ok: true, value: n })
+			expect(getConfig('specReviewRounds', loc)).toEqual({ value: n, source: 'repo' })
+		}
+	})
+})
+
 describe('config set (project-spec#R175)', () => {
 	it('E7: set creates the repository file when missing', () => {
 		const { loc } = setup()
@@ -118,7 +144,7 @@ describe('config set (project-spec#R175)', () => {
 			const { loc } = setup()
 			const r = setConfig('flakyReruns', v, 'repo', loc)
 			expect(r).toEqual({ ok: false, reason: 'flakyReruns must be a whole number of at least 1' })
-			expect(getConfig('flakyReruns', loc).source).toBe('default')
+			expect(existsSync(join(loc.repoRoot, '.agents/cyber-sdd/config.json'))).toBe(false)
 		}
 	})
 })

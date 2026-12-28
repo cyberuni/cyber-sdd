@@ -33,7 +33,7 @@ general: read those two first.
 
 ## Use cases
 
-- **E156** (derived) when the draft of a spec the run changed is complete, the entry point sends `spec-controller` a Ready call for it, once, before it gives the Council the draft as finished and before any workflow runs, and not after a Write that leaves the draft incomplete; it sends each finding returned to `spec-controller`'s Write and then Ready again, until the spec is ready or the rounds stop for the Council.
+- **E156** (derived) when the draft of a spec the run changed is complete, the entry point sends `spec-controller` a Ready call for it, once, before it gives the Council the draft as finished and before any workflow runs, and not after a Write that leaves the draft incomplete; it sends each finding returned that does not wait for the Council to `spec-controller`'s Write and then Ready again, until none is left or the rounds stop for the Council.
   <!-- ail sdd.from: spec-controller#E82; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
 
 ### **UC1** — Create a feature (A1)

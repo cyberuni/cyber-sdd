@@ -26,13 +26,17 @@ export const columns = {
 		'Assumption',
 		'Showed',
 		'Found',
-		'Sorted',
+		'Limit',
+		'Closing',
 		'Council',
 		'Graded',
 		'Date',
 		'Commit',
 	],
 } as const
+
+/** The review columns an earlier version wrote, read and dropped, since a review may be open when this one arrives (E36). */
+const RETIRED: readonly string[] = ['Sorted']
 
 const MARKS = '## Coverage marks'
 /** The section of a project record that holds the spec's passing readiness check (E26). */
@@ -87,12 +91,13 @@ export function parseRecord(text: string): Parsed {
 		const header = cells(line)
 		const kind = section ?? (header.includes('Case') ? 'code' : 'project')
 		const known: readonly string[] = columns[kind]
-		const unknown = header.filter((h) => !known.includes(h))
+		const retired = kind === 'review' ? RETIRED : []
+		const unknown = header.filter((h) => !known.includes(h) && !retired.includes(h))
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(', ')}`)
 		const rows: Row[] = []
 		for (i += 2; i < lines.length && (lines[i] as string).startsWith('|'); i++) {
 			const values = cells(lines[i] as string)
-			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ''])))
+			rows.push(Object.fromEntries(header.flatMap((h, c) => (retired.includes(h) ? [] : [[h, values[c] ?? '']]))))
 		}
 		i--
 		if (kind === 'thin') parsed.marks = rows

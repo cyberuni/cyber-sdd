@@ -7,6 +7,7 @@ metadata:
   ail.implements.config-design: ../../.agents/spec/config/README.md
   ail.imports.config: ./config.ts
   ail.imports.rules: ../skill-scripts/rules.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Config: the value settings and where they are read from
@@ -54,9 +55,8 @@ is E3.
 - **Success:** the value is written to that layer's file, which is created when missing, and the file's other keys
   are kept.
 - **Extensions:**
-  - **UC2.1** (derived) The value is not valid for the key, as a `flakyReruns` that is not a whole
-    number of at least 1: nothing is written, and the reason is returned.
-    <!-- ail sdd.from: config -->
+  - **UC2.1** (derived) The value is not valid for the key, as a `flakyReruns` or a `specReviewRounds` that is not a whole number of at least 1: nothing is written, and the reason is returned.
+    <!-- ail sdd.from: config, project-spec#R344 -->
 
 ## Decision graph
 
@@ -87,9 +87,8 @@ flowchart TD
   user's layer is the file `.agents/cyber-sdd/config.json` under the user's home folder,
   `~/.agents/cyber-sdd/config.json`.
   <!-- ail sdd.from: project-spec#R175; sdd.decided-by: Council 2026-12-01 Q106 -->
-- **E3** (decided) the plugin's defaults answer
-  last; `flakyReruns` defaults to 5.
-  <!-- ail sdd.from: project-spec#{R172, R175} -->
+- **E3** (approved) the plugin's defaults answer last; `flakyReruns` defaults to 5, and `specReviewRounds` to 6.
+  <!-- ail sdd.from: project-spec#{R172, R175, R344}; sdd.decided-by: cyber-sdd#445 {Q210, O456, Q211, O451} -->
 - **E4** (derived) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
@@ -103,9 +102,8 @@ flowchart TD
 - **E7** (derived) `config set` writes the value to
   the repository's layer, or the user's with `--user`, making the file when it is missing and keeping its other keys.
   <!-- ail sdd.from: UC2, config; sdd.decided-by: Council 2026-12-14 J134 -->
-- **E8** (derived) a value that is not valid for the
-  key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
-  <!-- ail sdd.from: UC2.1, config; sdd.decided-by: Council 2026-12-14 J134 -->
+- **E8** (derived) a value that is not valid for the key, such as a `flakyReruns` or a `specReviewRounds` that is not a whole number of at least 1, writes nothing, and the reason is returned.
+  <!-- ail sdd.from: UC2.1, config, project-spec#R344; sdd.decided-by: Council 2026-12-14 J134 -->
 - **E9** (derived) `config set` on a layer whose file exists but does not hold a JSON object writes nothing, and the reason names the file, so nothing in it, a comment or a key, is lost.
   <!-- ail sdd.from: UC2, config -->
 - **E10** (derived) mode is default unless set, takes default or tdd, and refuses another value.

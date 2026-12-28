@@ -887,6 +887,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			['two lines', { replace: 'It goes up', with: 'a\nb' }, 'usage'],
 			['a whole text beside it', { replace: 'It goes up', with: 'a', text: 'b' }, 'usage'],
 			['a comment mark', { replace: 'It goes up', with: 'It <!-- goes' }, 'form'],
+			['the end of a comment', { replace: 'It goes up', with: 'It --!> goes' }, 'form'],
 			['a list item', { replace: 'placement: twice,', with: '- placement:' }, 'form'],
 			['a table row', { replace: 'placement: twice,', with: '| placement:' }, 'form'],
 			['a heading', { replace: 'A change waits', with: '# A change waits' }, 'form'],

@@ -34,7 +34,7 @@ function blocksOf(doc: Doc, from: number, to: number): Block[] {
 			doc.skip[k] ||
 			line.trim() === '' ||
 			isAnnotationComment(line) ||
-			/<!--|-->/.test(line) ||
+			/<!--|--!?>/.test(line) ||
 			/^\s*(?:#{1,6}\s|\|)/.test(line)
 		) {
 			open = undefined
@@ -92,7 +92,7 @@ export function replacePassage(
 			reason: 'ambiguous',
 			message: `the passage stands ${found.length} times past the first paragraph; give more of the words around the one to replace`,
 		}
-	if (/<!--|-->/.test(words)) return { ok: false, reason: 'form', message: 'the new words hold a comment mark' }
+	if (/<!--|--!?>/.test(words)) return { ok: false, reason: 'form', message: 'the new words hold a comment mark' }
 	const { block, at, length } = only
 	const before = block.lines.join('\n')
 	const lines = `${before.slice(0, at)}${words.trim()}${before.slice(at + length)}`.split('\n')

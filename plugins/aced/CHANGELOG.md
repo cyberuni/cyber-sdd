@@ -1,5 +1,11 @@
 # cyber-aced
 
+## 0.6.4
+
+### Patch Changes
+
+- 8d748c7: Move the `cyber-agentkit` dependency to 3.5.0, which reads the instruction language at version `0.1` only.
+
 ## 0.6.3
 
 ### Patch Changes

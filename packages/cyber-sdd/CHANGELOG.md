@@ -1,5 +1,22 @@
 # cyber-sdd
 
+## 0.12.0
+
+### Minor Changes
+
+- d3d2f3d: An answer to a question that a hand edit of the code left is now carried as a hand edit, however you word it. Each such question begins with the commit of its edit, as in `- Q1: (edit 1a2b3c4) R4 says …`, and the new `rules.mjs questions <feature>` tells which open questions have one. `rules.mjs edits <feature> --compared` refuses to mark the code as compared while a question of the edit lacks that commit or the ID of a statement. A test that the edit changed is committed with it, also when it fails while its statement waits for you. When your words change a settled statement, the statements taken from it follow and keep their own state.
+- 99ba871: A hand edit of the code no longer brings back older commits it already compared. The agent marks how far it got with the new `rules.mjs edits <feature> --compared`, one line in the feature's `changes.md`, and the next hand edit starts after it. Until a feature has that line, every older commit is compared, however many, except one that only changed the version of a JSON file. What an older commit does that the spec never said is added as a derived line, named apart in the report, and you are asked to settle or correct it. `otherFeatures` of `rules.mjs edits` now lists features only, and only those that the edit in hand touches, each with the files it shares and the specs to compare them with. The agent compares such a feature with that edit alone, and leaves its older commits until it is edited itself. The edit in hand is the last commit listed, unless `--edit <commit>` names another.
+  
+  Asking for a change of a code spec, the `<name>.spec.md` beside a code file, now goes to `code-controller`. It went to `spec-controller`, which writes none.
+- 2f7aa18: A hand edit of the code is carried into the spec by one agent, which follows one page, `references/hand-edit.md` of `implement-workflow`. `/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.` goes there at once. The agent compares the edit with the spec, writes what follows from it with its tests, asks you only about what you decided or what nobody seems to need, and has one other agent look at the result. No controller is called, no gate runs, and no verdict is written. What a question is about stays as it is until you answer. The new `rules.mjs edits <feature>` lists the commits of its code that no spec says yet, and the specs to compare them with, so an older edit is carried too. Asking for the spec to follow code built while it was being written is the same request.
+- d8f9634: `rules.mjs update` and `cyber-sdd spec update` now refuse new words for an unsettled statement that rests on a settled one, until told that the settled one still holds: the code still does what it says, or for words written before their code, the words agree with it. The refusal shows up to three settled statements in full and the `--still-true '<file>#<ID>'` flags to give; `update --batch` takes them as `stillTrue`. A script that rewords statements needs the flags too.
+- b43b02b: `rules.mjs update` and `cyber-sdd spec update` can replace a passage of a statement that stands past its first paragraph, such as one after a table: `--replace '<the passage>' --with '<the new words>'`, or `replace` and `with` in `update --batch`. The passage must stand there exactly once; otherwise nothing is written and the refusal says how often it does.
+
+### Patch Changes
+
+- 0f60bf2: The record of a statement in an `architecture.md` goes to `architecture.changes.md` beside it. It went to `changes.md`, under the entry of the project spec's statement with the same ID, and `rules.mjs compact` then replaced that statement's history. Paragraphs already written to the wrong file stay there: move them by hand.
+- 29861bb: `rules.mjs create` and `move-statement` put a criterion at the end of the list when the criteria of the spec stand under no heading. They used to add a `### UC1` heading for that one criterion, which agents took for a mistake and removed by hand.
+
 ## 0.11.0
 
 ### Minor Changes

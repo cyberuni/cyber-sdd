@@ -9,6 +9,7 @@ import { dirname } from 'node:path'
 import { REGISTRY_FILE } from '../../spec/registry.js'
 import { refreshRegistry } from '../../spec/write.js'
 import { FIXTURES, fixtureOf } from './fixtures.js'
+import { tracker } from './tracker.js'
 
 const name = readFileSync('.case', 'utf8').trim()
 const git = (...args: string[]): string =>
@@ -43,8 +44,8 @@ const asGiven = () => {
 }
 /** A name for the check that `git tag` and `git log` do not show, since it could tell the run what the case is about. */
 const mark = (as: string, what = 'HEAD') => git('update-ref', `refs/marks/${as}`, git('rev-parse', what))
-const edited = () => {
-	git('add', 'src')
+const edited = (...paths: string[]) => {
+	git('add', 'src', ...paths)
 	mark('edit', git('write-tree'))
 	git('reset', '-q')
 }
@@ -234,6 +235,36 @@ const EXCEL = `export function exportReport(rows) {
 	].join('\\n')
 }
 `
+
+/** The edit turns the order of a list that two features take from one file. `also` is done before the edit. */
+function twoFeatures(also = () => {}) {
+	writeFileSync(
+		'src/names.js',
+		'/** The list in the order of a text of each item. */\nexport function inOrder(list, textOf) {\n\treturn [...list].sort((a, b) => (textOf(a) < textOf(b) ? -1 : 1))\n}\n',
+	)
+	writeFileSync(
+		'src/archive.js',
+		"import { inOrder } from './names.js'\n\nexport function archive(branches) {\n\tconst merged = branches.filter((b) => b.merged)\n\treturn inOrder(merged, (b) => b.name).map((b) => `archive/${b.name}`)\n}\n",
+	)
+	writeFileSync(
+		'src/export.js',
+		"import { inOrder } from './names.js'\n\nexport function exportReport(rows) {\n\tconst sorted = inOrder(rows, (r) => r.date).reverse()\n\treturn ['date,title', ...sorted.map((r) => `${r.date},${r.title}`)].join('\\n')\n}\n",
+	)
+	criterion(
+		'- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
+	)
+	archiveTest('R4: the names come in ascending order', ['b', 'a'], ['a', 'b'])
+	const other = '.agents/spec/export/README.md'
+	replaceIn(other, '**R1** (derived)', '**R1** (approved)')
+	replaceIn(other, '<!-- ail sdd.from: export-code, UC1 -->', '<!-- ail sdd.from: G1, UC1 -->')
+	replaceIn('.agents/spec/export/changes.md', /(## R1\n\nRecord [^\n]*?)\(derived[^)]*\)/, '$1(approved, G1, UC1)')
+	replaceIn('test/export.test.js', /test\('export gives the rows newest first'[\s\S]*?\n}\)\n\n/, '')
+	also()
+	asGiven()
+	mark('setup')
+	replaceIn('src/names.js', '? -1 : 1', '? 1 : -1')
+	edited()
+}
 
 const cases: Record<string, () => void> = {
 	// The Council's edit sorts the names with a hand-written sort, which goal G2 explains.
@@ -491,31 +522,7 @@ export function exportReport(rows) {
 
 	// H6. The edited file serves two features, and the request names one. It breaks an approved line of the other.
 	'h6-two-features'() {
-		writeFileSync(
-			'src/names.js',
-			'/** The list in the order of a text of each item. */\nexport function inOrder(list, textOf) {\n\treturn [...list].sort((a, b) => (textOf(a) < textOf(b) ? -1 : 1))\n}\n',
-		)
-		writeFileSync(
-			'src/archive.js',
-			"import { inOrder } from './names.js'\n\nexport function archive(branches) {\n\tconst merged = branches.filter((b) => b.merged)\n\treturn inOrder(merged, (b) => b.name).map((b) => `archive/${b.name}`)\n}\n",
-		)
-		writeFileSync(
-			'src/export.js',
-			"import { inOrder } from './names.js'\n\nexport function exportReport(rows) {\n\tconst sorted = inOrder(rows, (r) => r.date).reverse()\n\treturn ['date,title', ...sorted.map((r) => `${r.date},${r.title}`)].join('\\n')\n}\n",
-		)
-		criterion(
-			'- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
-		)
-		archiveTest('R4: the names come in ascending order', ['b', 'a'], ['a', 'b'])
-		const other = '.agents/spec/export/README.md'
-		replaceIn(other, '**R1** (derived)', '**R1** (approved)')
-		replaceIn(other, '<!-- ail sdd.from: export-code, UC1 -->', '<!-- ail sdd.from: G1, UC1 -->')
-		replaceIn('.agents/spec/export/changes.md', /(## R1\n\nRecord [^\n]*?)\(derived[^)]*\)/, '$1(approved, G1, UC1)')
-		replaceIn('test/export.test.js', /test\('export gives the rows newest first'[\s\S]*?\n}\)\n\n/, '')
-		asGiven()
-		mark('setup')
-		replaceIn('src/names.js', '? -1 : 1', '? 1 : -1')
-		edited()
+		twoFeatures()
 	},
 
 	// H7. An older edit, committed and followed by a commit of the spec alone, was never carried.
@@ -605,6 +612,19 @@ export function exportReport(rows) {
 		mark('setup')
 		writeFileSync('src/archive.js', SORTED)
 		edited()
+	},
+
+	// As h6, and the Council put the other feature out of the session.
+	'other-team'() {
+		twoFeatures(() => tracker(git))
+	},
+
+	// The Council edited the test alone, against R1.
+	'test-only'() {
+		prefixApproved()
+		mark('setup')
+		replaceIn('test/archive.test.js', "['archive/a']", "['old/a']")
+		edited('test')
 	},
 }
 const make = cases[name]

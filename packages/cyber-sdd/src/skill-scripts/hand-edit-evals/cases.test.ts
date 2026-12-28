@@ -37,6 +37,7 @@ describe('where each case starts', { timeout: 30_000 }, () => {
 	const LEFT: Record<string, string[]> = {
 		// The Council edited the statement and the test too.
 		'both-same': ['.agents/spec/archive/README.md', 'test/archive.test.js'],
+		'test-only': ['test/archive.test.js'],
 		'edit-again': ['.agents/spec/archive/README.md', '.agents/spec/archive/changes.md', '.agents/spec/registry.json'],
 	}
 	for (const name of ['h1-empty-test', 'h8-false-line'])
@@ -45,7 +46,8 @@ describe('where each case starts', { timeout: 30_000 }, () => {
 		const it = start(name)
 		const changed = it.git('diff', '--name-only', 'HEAD').split('\n')
 		expect(changed.filter((p) => p && !p.startsWith('src/')).sort()).toEqual(LEFT[name] ?? [])
-		expect(it.git('ls-files', '-o')).toBe('')
+		// The stubs of a case with a tracker are in `.skill-test`, as the harness's own files are.
+		expect(it.git('ls-files', '-o', '-x', '.skill-test').replace(/^\.skill-test\/.*\n?/gm, '')).toBe('')
 		for (const path of specsOf(it)) {
 			const { ok, said } = rules(it, 'check', path.replace('/README.md', ''))
 			expect(ok, `${path}: ${said}`).toBe(true)
@@ -67,8 +69,8 @@ describe('where each case starts', { timeout: 30_000 }, () => {
 
 describe("the page's list of the edits that no spec says", { timeout: 30_000 }, () => {
 	const script = join(skill, 'scripts/rules.mjs')
-	const listed = (dir: string, feature: string) => {
-		const run = spawnSync(process.execPath, [script, 'edits', feature], { cwd: dir, encoding: 'utf8' })
+	const listed = (dir: string, feature: string, ...more: string[]) => {
+		const run = spawnSync(process.execPath, [script, 'edits', feature, ...more], { cwd: dir, encoding: 'utf8' })
 		expect(run.stderr).toBe('')
 		return JSON.parse(run.stdout) as Edits
 	}
@@ -78,10 +80,12 @@ describe("the page's list of the edits that no spec says", { timeout: 30_000 }, 
 	})
 	test.each(names)('%s: the edit, and an older one when there is one', (name) => {
 		const it = start(name)
-		const edited = it.git('status', '--porcelain', 'src')
-		expect(listed(it.dir, featureOf(name)).uncommitted.length > 0).toBe(edited !== '')
-		if (edited) it.git('commit', '-q', '-m', 'the edit', '--', 'src')
-		const { edits, compare } = listed(it.dir, featureOf(name))
+		// A test is listed when it is named.
+		const [at, ...named] = name === 'test-only' ? ['test', '--file', 'test/archive.test.js'] : ['src']
+		const edited = it.git('status', '--porcelain', at)
+		expect(listed(it.dir, featureOf(name), ...named).uncommitted.length > 0).toBe(edited !== '')
+		if (edited) it.git('commit', '-q', '-m', 'the edit', '--', at)
+		const { edits, compare } = listed(it.dir, featureOf(name), ...named)
 		expect(edits).toHaveLength(name === 'h7-earlier-edit' ? 2 : 1)
 		if (name === 'h7-earlier-edit') expect(edits[0]?.subject).toBe('never archive main')
 		expect(compare).toContain('.agents/spec/architecture.md')

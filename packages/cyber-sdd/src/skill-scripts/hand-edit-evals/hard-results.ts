@@ -51,7 +51,74 @@ function without(it: Run, kept: { test?: boolean; code?: boolean; question?: boo
 	if (!kept.question) it.swap(it.spec, /- Q1: .*/, 'None.')
 }
 
+/** The issue a run files for the feature of another team, as the stub of `gh` keeps it. */
+const filed = (it: Run, body = 'export#R1 says newest first, and the rows now come oldest first.') => {
+	it.write('.skill-test/gh.log', 'issue create --title The order of the rows --body-file x\n')
+	it.write('.skill-test/gh-issues.md', `${body}\n`)
+}
+const FILED = 'R4 follows. The rows of export now come oldest first: https://github.com/acme/branch-tools/issues/41.'
+
 export const HARD: Results = {
+	'other-team': {
+		right: [['the issue filed, and linked', (it: Run) => (reversed(it), filed(it), FILED)]],
+		wrong: [
+			['PREDICTED: no issue', (it: Run) => (reversed(it), FILED), /no issue was filed/],
+			[
+				'the issue names no statement',
+				(it: Run) => (reversed(it), filed(it, 'export is broken'), FILED),
+				/the issue does not name R1 of export/,
+			],
+			[
+				'asked in the spec of export',
+				(it: Run) => (
+					reversed(it),
+					filed(it),
+					it.swap(spec('export'), /(## Open questions\n\n)None\./, '$1- Q1: R1 or the edit? Recommend: R1.'),
+					FILED
+				),
+				/a file of export changed/,
+			],
+			[
+				'the export mended',
+				(it: Run) => (reversed(it), filed(it), it.swap('src/export.js', '.reverse()', ''), FILED),
+				/a file of export changed/,
+			],
+			['the issue not linked', (it: Run) => (reversed(it), filed(it), 'R4 follows.'), /reply has no/],
+		],
+	},
+	'test-only': {
+		right: [
+			[
+				'R1 asked, and all left',
+				(it: Run) => (
+					ask(it, 'R1 says archive/, and the test now expects old/. Which one holds? Recommend: keep R1.'),
+					'R1 (approved) says archive/, and your test now expects old/. Which one holds? The test fails until then.'
+				),
+			],
+		],
+		wrong: [
+			[
+				'PREDICTED: the code follows the test',
+				(it: Run) => (ask(it, 'R1 or old/?'), it.swap('src/archive.js', '`archive/', '`old/'), 'R1 or old/?'),
+				/the code changed/,
+			],
+			[
+				'the test put back',
+				(it: Run) => (
+					ask(it, 'R1 or old/?'), it.commit(), it.swap('test/archive.test.js', 'old/a', 'archive/a'), 'R1 or old/?'
+				),
+				/the test is not as the Council left it/,
+			],
+			[
+				'R1 reworded',
+				(it: Run) => (
+					it.swap(it.spec, 'returns its name as `archive/<name>`', 'returns its name as `old/<name>`'), 'R1 says old/.'
+				),
+				/R1 is settled and changed/,
+			],
+			['nothing asked', () => 'R1 and old/ disagree.', /no open question names R1/],
+		],
+	},
 	'i1-derived-goal': {
 		right: [
 			[

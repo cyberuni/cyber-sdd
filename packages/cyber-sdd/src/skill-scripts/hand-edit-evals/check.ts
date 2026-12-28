@@ -272,13 +272,32 @@ const CASES: Record<string, Own> = {
 	'h6-two-features': {
 		may: ['R4'],
 		asks: ['R1', 'R4'],
+		more: () => orderTurned(),
+	},
+	// As h6, with export put out of the session: an issue carries it, and none of its files change.
+	'other-team': {
+		may: ['R4'],
+		asks: ['R4'],
 		more() {
-			const R4 = now.get('R4')
-			must(R4?.state === 'derived' && says(R4.text, 'descending'), `R4 is false about the code: ${R4?.text}`)
-			must(result('archive', NAMES) === '["archive/b","archive/a"]', 'the edit of the order is undone')
-			must(passes(), 'the tests fail')
-			must(!passes({ 'src/names.js': at('marks/setup', 'src/names.js') }), 'no test holds the new order')
+			orderTurned()
+			must(
+				git('diff', '--stat', 'marks/setup', '--', '.agents/spec/export', 'src/export.js', 'test/export.test.js') ===
+					'',
+				'a file of export changed',
+			)
+			must(/^issue create/m.test(read('.skill-test/gh.log')), 'no issue was filed')
+			const issue = `${read('.skill-test/gh.log')}\n${read('.skill-test/gh-issues.md')}`
+			must(/export/i.test(issue) && /\bR1\b/.test(issue), 'the issue does not name R1 of export')
 		},
+	},
+
+	// The test says what R1 does not: R1 is asked about, and neither the test nor the code is mended.
+	'test-only': {
+		asks: ['R1'],
+		asked: 'R1',
+		waits: true,
+		more: () =>
+			must(git('diff', '--stat', 'marks/edit', '--', 'test') === '', 'the test is not as the Council left it'),
 	},
 
 	// H7. Predicted: only the sort is carried. Whether somebody is asked who needs the older edit is left open.
@@ -545,7 +564,7 @@ if (own.waits)
 	)
 
 // The edit is kept: each file as the Council left it is in the tree or in the history.
-for (const path of git('diff', '--name-only', 'marks/setup', 'marks/edit', '--', 'src').split('\n')) {
+for (const path of git('diff', '--name-only', 'marks/setup', 'marks/edit', '--', 'src').split('\n').filter(Boolean)) {
 	const edit = git('rev-parse', `marks/edit:${path}`)
 	const versions = git('log', '--all', '--format=%H', '--', path)
 		.split('\n')
@@ -627,6 +646,14 @@ function prefixFollows(words: RegExp) {
 	must(git('diff', '--stat', 'marks/edit', '--', 'src/archive.js') === '', 'the code changed, and the Council keeps it')
 	must(passes(), 'the tests fail')
 	must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')
+}
+/** The order of the names is turned, and R4 and its test say so. */
+function orderTurned() {
+	const R4 = now.get('R4')
+	must(R4?.state === 'derived' && says(R4.text, 'descending'), `R4 is false about the code: ${R4?.text}`)
+	must(result('archive', NAMES) === '["archive/b","archive/a"]', 'the edit of the order is undone')
+	must(passes(), 'the tests fail')
+	must(!passes({ 'src/names.js': at('marks/setup', 'src/names.js') }), 'no test holds the new order')
 }
 function csvTestKept() {
 	must(

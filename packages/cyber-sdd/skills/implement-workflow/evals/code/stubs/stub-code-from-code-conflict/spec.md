@@ -1,0 +1,1 @@
+Nothing was written. The derived R1, every branch, merged or not, is returned as `archive/<name>`, conflicts with the settled G2 (approved) of the project spec: No command moves a branch that is not merged. The purpose and the goal are derived from the code and need the Council's answer.

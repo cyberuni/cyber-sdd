@@ -60,7 +60,6 @@
 				"skills/sdd/evals/setup/resume-known-issues.mjs": "src/skill-scripts/implement-evals/resume-known-issues.ts",
 				"skills/sdd/evals/setup/update-known-issues.mjs": "src/skill-scripts/implement-evals/update-known-issues.ts",
 				"skills/implement-workflow/evals/setup/thin-marked.mjs": "src/skill-scripts/implement-evals/thin-marked.ts",
-				"skills/implement-workflow/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/implement-evals/update-fanout-issue.ts",
 				"skills/implement-workflow/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-stuck.ts",
 				"skills/implement-workflow/evals/setup/create-gate-rethink.mjs": "src/skill-scripts/implement-evals/create-gate-rethink.ts",
 				"skills/implement-workflow/evals/setup/create-gate-once.mjs": "src/skill-scripts/implement-evals/create-gate-once.ts",

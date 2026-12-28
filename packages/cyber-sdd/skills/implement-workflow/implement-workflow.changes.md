@@ -600,6 +600,8 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 
 Follows the paid round on cyber-sdd#466 at 7093f4d8, F4: two of four runs looked at the named file alone.
 
+A request may name a test alone, which `edits` lists only when it is given with `--file`.
+
 ## E169
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
@@ -643,7 +645,3 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E178
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
-
-## E179
-
-Follows the paid round on cyber-sdd#466 at 7093f4d8, F1: five of five runs took code built along for a hand edit, since no text named its route.

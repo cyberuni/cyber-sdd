@@ -1,1 +1,1 @@
-Reconciled test/archive.test.js as it is now. The test is cited by src/archive.spec.md with serves: archive#R1, so the change touches the project criterion archive#R1. It induces one statement, from test/archive.test.js: when a branch is merged, `archive` returns its name as `old/<name>`. That conflicts with the settled R1 (approved) of the archive feature, which returns it as `archive/<name>`. No code changed: src/archive.js still returns `archive/<name>`, so that test fails until the conflict is answered.
+archive#R1: holds, on the edge verdict of its tests.

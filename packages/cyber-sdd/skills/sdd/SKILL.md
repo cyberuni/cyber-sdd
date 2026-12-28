@@ -48,7 +48,8 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 
 ## A hand edit of the code
 
-When the request says that the code of a feature with a spec was edited by hand, or answers a question that such an edit
+When the request says that the code of a feature with a spec was edited by hand, or asks for that spec to follow code
+already built, or answers a question that such an edit
 left in the spec, run `node <this skill's folder>/scripts/rules.mjs workflows code`. In this session at once, load what
 its `run` names, `cyber-sdd:<workflow>` or the name the `cyber-sdd.workflows` setting gives it, with `A hand edit of the
 code: <the request, word for word>`, and follow the file it names to the end. Its report is your reply. Nothing below

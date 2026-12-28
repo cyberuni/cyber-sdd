@@ -20,7 +20,6 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 **A hand edit of the code:** follow the file that [Commands](#commands) names for it, and nothing else in this file. You
 do that work yourself, in this session, the statements, the code, and the tests included.
-Code built along while its spec was written is no hand edit: the roles and the loop below hold for it.
 
 ## What the caller sends
 
@@ -90,7 +89,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
 | What the caller sent | File |
 | --- | --- |
 | a hand edit of the code | [hand edit](references/hand-edit.md), alone |
-| a change of the spec, or code built along while its spec was written | [update](references/update.md) |
+| a change of the spec | [update](references/update.md) |
 | a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
 | a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
 | criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |

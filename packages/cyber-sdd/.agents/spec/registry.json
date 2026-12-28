@@ -1763,7 +1763,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-27 {Q180, O400}",
+							"item": "Council 2026-12-27 {Q180, O400, Q178, O396}",
 							"resolved": []
 						}
 					]
@@ -38802,18 +38802,6 @@
 						}
 					]
 				},
-				"E179": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#{K38, R232}",
-							"resolved": [
-								".agents/spec/README.md#K38",
-								".agents/spec/README.md#R232"
-							]
-						}
-					]
-				},
 				"UC9": {
 					"references": [
 						{
@@ -39073,6 +39061,7 @@
 				"E123",
 				"E124",
 				"E125",
+				"E179",
 				"R63",
 				"R66",
 				"R83",

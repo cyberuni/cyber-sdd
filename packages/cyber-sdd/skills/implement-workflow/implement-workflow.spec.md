@@ -142,8 +142,6 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
-- **E179** (derived) code built along while its spec was written is no direct edit (parent K38). Once the spec is ready, `code-controller`'s Reconcile reads it before any call to `spec-controller`, unless the entry point passed what one returned, and the change goes on as any other that began in the code.
-  <!-- ail sdd.from: project-spec#{K38, R232} -->
 
 ### Running the workflow
 
@@ -171,7 +169,6 @@ flowchart TD
   De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
   De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
   De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
-  Rn -->|E179: code built along, once the spec is ready| ba[No hand edit: its Reconcile comes before any call to spec-controller]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
@@ -572,7 +569,7 @@ flowchart TD
 
 - **E167** (derived) a direct edit of the code is carried by one agent, in the session that loaded the workflow, by the page for it, `references/hand-edit.md`, with no call to a controller.
   <!-- ail sdd.from: project-spec#K38 -->
-- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits and the specs to compare them with (`src/implement/edits.spec.md`), and the report names each one listed.
+- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and in each file the Council names, a test too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits and the specs to compare them with (`src/implement/edits.spec.md`), and the report names each one listed.
   <!-- ail sdd.from: project-spec#{K39, UC3} -->
 - **E169** (derived) an edit that makes the code crash, or breaks the build or a check that is not a test, stops the work, and the report says so. A test that it breaks and no statement explains follows the edit, and the report says so.
   <!-- ail sdd.from: project-spec#K38, architecture#R7 -->

@@ -741,6 +741,6 @@ export const fixtureOf = (name: string): keyof typeof FIXTURES =>
 		? 'report'
 		: name === 'h5-non-goal'
 			? 'large'
-			: ['h4-architecture', 'h6-two-features'].includes(name)
+			: ['h4-architecture', 'h6-two-features', 'other-team'].includes(name)
 				? 'two'
 				: 'archive'

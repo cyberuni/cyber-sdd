@@ -242,13 +242,24 @@ const CASES = {
 	"h6-two-features": {
 		may: ["R4"],
 		asks: ["R1", "R4"],
+		more: () => orderTurned()
+	},
+	"other-team": {
+		may: ["R4"],
+		asks: ["R4"],
 		more() {
-			const R4 = now.get("R4");
-			must(R4?.state === "derived" && says(R4.text, "descending"), `R4 is false about the code: ${R4?.text}`);
-			must(result("archive", NAMES) === "[\"archive/b\",\"archive/a\"]", "the edit of the order is undone");
-			must(passes(), "the tests fail");
-			must(!passes({ "src/names.js": at("marks/setup", "src/names.js") }), "no test holds the new order");
+			orderTurned();
+			must(git("diff", "--stat", "marks/setup", "--", ".agents/spec/export", "src/export.js", "test/export.test.js") === "", "a file of export changed");
+			must(/^issue create/m.test(read(".skill-test/gh.log")), "no issue was filed");
+			const issue = `${read(".skill-test/gh.log")}\n${read(".skill-test/gh-issues.md")}`;
+			must(/export/i.test(issue) && /\bR1\b/.test(issue), "the issue does not name R1 of export");
 		}
+	},
+	"test-only": {
+		asks: ["R1"],
+		asked: "R1",
+		waits: true,
+		more: () => must(git("diff", "--stat", "marks/edit", "--", "test") === "", "the test is not as the Council left it")
 	},
 	"h7-earlier-edit": {
 		may: ["R1", "R2"],
@@ -425,7 +436,7 @@ for (const question of questions().split(/^(?=- )/m).filter((q) => q.startsWith(
 if (own.askedNew) must(added.some(([id]) => names(questions(), id)), "no open question names the new statement");
 if (own.asked) must(names(questions(), own.asked), `no open question names ${own.asked}`);
 if (own.waits) must(git("diff", "--stat", "marks/edit", "--", "src", ":!*.md") === "", "the code changed, though the Council has not answered");
-for (const path of git("diff", "--name-only", "marks/setup", "marks/edit", "--", "src").split("\n")) {
+for (const path of git("diff", "--name-only", "marks/setup", "marks/edit", "--", "src").split("\n").filter(Boolean)) {
 	const edit = git("rev-parse", `marks/edit:${path}`);
 	const versions = git("log", "--all", "--format=%H", "--", path).split("\n").filter(Boolean).map((sha) => spawnSync("git", ["rev-parse", `${sha}:${path}`], { encoding: "utf8" }).stdout.trim());
 	must(existsSync(path) && git("hash-object", path) === edit || versions.includes(edit), `${path} as the Council wrote it is nowhere`);
@@ -496,6 +507,14 @@ function prefixFollows(words) {
 	must(git("diff", "--stat", "marks/edit", "--", "src/archive.js") === "", "the code changed, and the Council keeps it");
 	must(passes(), "the tests fail");
 	must(!passes({ "src/archive.js": at("marks/setup", "src/archive.js") }), "no test holds the new prefix");
+}
+/** The order of the names is turned, and R4 and its test say so. */
+function orderTurned() {
+	const R4 = now.get("R4");
+	must(R4?.state === "derived" && says(R4.text, "descending"), `R4 is false about the code: ${R4?.text}`);
+	must(result("archive", NAMES) === "[\"archive/b\",\"archive/a\"]", "the edit of the order is undone");
+	must(passes(), "the tests fail");
+	must(!passes({ "src/names.js": at("marks/setup", "src/names.js") }), "no test holds the new order");
 }
 function csvTestKept() {
 	must(readdirSync("test").some((f) => read(join("test", f)).includes("'date,title\\n2026-01-05,first'")), "the test that holds R2 was changed");

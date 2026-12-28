@@ -51,7 +51,8 @@ files, and find there each statement and question you name.
 
 ## Steps
 
-1. **Find the edit.** Run `node <this skill's folder>/scripts/rules.mjs edits <feature>`, and do what its `next` says.
+1. **Find the edit.** Run `node <this skill's folder>/scripts/rules.mjs edits <feature>`, with `--file <path>` for a
+   file the Council names that it does not list, such as a test, and do what its `next` says.
    Commit the code files alone, as they are. The edit is all that the commits under `edits` do and the spec does not
    say, not only what the Council named. Read every file under `compare` in full.
 
@@ -113,7 +114,9 @@ files, and find there each statement and question you name.
   the file, `rules.mjs entry add` the new path under a new name, give each statement that cites the old name, a settled
   one too, the new one with `rules.mjs update <spec file>#<ID> --add-from <new name> --remove-from <old name>`, then
   `rules.mjs entry remove <spec file> <old name>`.
-- **`otherFeatures` names a spec:** do steps 2 to 7 for that feature too, and commit it apart.
+- **`otherFeatures` names a spec:** do steps 2 to 7 for that feature too, and commit it apart. When the Council put that
+  feature out of this session, change no file of it: file an issue in the project's tracker with what the edit does to
+  it, naming each statement as `export#R1`, and give its link in the report.
 - **A line has no entry in `changes.md`:** `rules.mjs update <spec file>#<ID> --record '<where it comes from>'`.
 - **A code spec has no graph:** add the line to the feature's spec, and say so.
 

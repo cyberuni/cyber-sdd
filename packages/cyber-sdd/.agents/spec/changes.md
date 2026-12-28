@@ -2478,7 +2478,7 @@ The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then
 
 ## K38
 
-The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). One agent carries a direct edit of the code by one page of `implement-workflow`, in place of four skills and several agents (Q157 O364, Q164 O365).
+The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400), and on what it does not cover, its second and third sentences, "ok" (Q178 O396). One agent carries a direct edit of the code by one page of `implement-workflow`, in place of four skills and several agents (Q157 O364, Q164 O365).
 
 ## K39
 

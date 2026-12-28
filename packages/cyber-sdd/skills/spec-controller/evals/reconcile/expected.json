@@ -1,25 +1,29 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-27T22:04:29.365Z",
+	"at": "2026-12-28T09:31:30.494Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 20.8294,
-	"totalRuns": 95,
+	"cost": 23.951,
+	"totalRuns": 112,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-25T02:17:14.834Z",
 			"2026-12-25T09:01:32.947Z",
 			"2026-12-25T22:36:31.740Z",
 			"2026-12-25T23:58:19.028Z",
 			"2026-12-26T00:01:35.755Z",
-			"2026-12-27T22:04:29.365Z"
+			"2026-12-27T22:04:29.365Z",
+			"2026-12-28T09:22:28.349Z",
+			"2026-12-28T09:22:28.452Z",
+			"2026-12-28T09:22:28.622Z",
+			"2026-12-28T09:31:30.494Z",
+			"2026-12-28T09:31:30.606Z"
 		],
-		"entries": 81
+		"entries": 90
 	},
 	"criteria": [
 		"C1",
@@ -45,6 +49,8 @@
 		"C36",
 		"C37",
 		"C45",
+		"C46",
+		"C47",
 		"C10",
 		"C13",
 		"C14",
@@ -73,7 +79,7 @@
 		"C35": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:a4d47e554831a72be533938be3628cc454a926af80791cdc859b112fa514ad0f",
+		"scripts": "sha256:7032d7bb10717612d66cc905c79aa6cbdee37c772656a55d441e4d2c0cd2a680",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -129,57 +135,6 @@
 					"case": "e52477ccca23ea3d",
 					"skill": "5c95a221d055644c",
 					"checks": "2597362655dc9cfa",
-					"timeout": "e49ec846db7527df",
-					"harness": "d84da32b9aa10a02",
-					"provider": "e7f6c011776e8db7",
-					"sandbox": "05c211c6480a50fa",
-					"model": "4667d7dec2710bfc",
-					"judge": "64cf7274ef5e9d5b",
-					"plugin": "ad8d6af2970c422e"
-				}
-			}
-		},
-		"reconcile-council-edit-unpaid": {
-			"scope": "reconcile",
-			"status": "pass",
-			"passed": 1,
-			"ran": 1,
-			"criteria": {
-				"C22": {
-					"status": "pass",
-					"passed": 1,
-					"ran": 1
-				}
-			},
-			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
-			"cost": {
-				"skill": {
-					"runs": 1,
-					"total": 0.2716,
-					"max": 0.2716,
-					"input": 473390,
-					"output": 5080,
-					"durationMs": 62681
-				}
-			},
-			"runCount": {
-				"runs": 1,
-				"threshold": 1
-			},
-			"at": "2026-12-27T22:04:29.365Z",
-			"hashes": {
-				"case": "sha256:4821578df82919e8e690a867b0189048d3b0b3cb5545c5f9514c651c67549055",
-				"scope": "sha256:e10461ee8ba71864f119840a1b6c6a2570db7cb0e952415697acfd7c637dba03",
-				"basis": "edges",
-				"outside": "sha256:312f53bb690e2071fd9d0cc3a4a8713b2b377d4e444ed64a56839b625b660550",
-				"states": {
-					"references/write.md#R7": "assumed"
-				},
-				"run": {
-					"case": "a5fc3936eaf7ec1f",
-					"skill": "5c95a221d055644c",
-					"checks": "f40c40888a4a3131",
 					"timeout": "e49ec846db7527df",
 					"harness": "d84da32b9aa10a02",
 					"provider": "e7f6c011776e8db7",

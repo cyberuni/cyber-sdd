@@ -14,7 +14,7 @@ const put = (path: string, text: string) => {
 const stmt = (id: string, ann = '') =>
 	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('')}`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n${items.join('')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
@@ -155,7 +155,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 		})
 	})
 	it('E13: a test name that mentions the ID after other words is a citer too', () => {
-		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${stmt('E1')}`)
 		put('src/a.test.ts', `it('spec-controller E1: a thing', () => {})\n`)
 		const r = showStatement(root, `${FN}#E1`, root)
 		expect(r.found && r.citers).toEqual([
@@ -163,7 +163,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 		])
 	})
 	it('E13: test names, verdict rows, and realization keys that cite the statement are among its citers', () => {
-		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${stmt('E1')}`)
 		put('src/a.test.ts', `it('E1: a thing', () => {})\n`)
 		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| E1 | holds |\n')
 		const r = showStatement(root, `${FN}#E1`, root)
@@ -171,7 +171,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			{ kind: 'test-name', citer: 'E1: a thing', file: 'src/a.test.ts', line: 1, list: 'test name' },
 			{ kind: 'verdict-row', citer: 'E1', file: 'src/a.verdicts.md', line: 5, list: 'verdicts.md row' },
 		])
-		put('.agents/spec/realization.md', '<!-- ail 1.0 -->\n\n## R1\n\n## Untraced\n\n- R3\n')
+		put('.agents/spec/realization.md', '<!-- ail 0.1 -->\n\n## R1\n\n## Untraced\n\n- R3\n')
 		for (const [id, line] of [
 			['R1', 3],
 			['R3', 7],

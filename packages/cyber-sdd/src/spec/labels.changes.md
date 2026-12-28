@@ -12,6 +12,8 @@ Source: spec-integrity R532, R534 (approved by the Council), the criteria this p
 
 Revised: opting in is no longer `metadata.ail` alone. Source: cyber-sdd#304 Q16 (approved by the Council): "A file is an AIL file if it opts in with the comment line or with `metadata.ail`." Unit P2 of the spec-integrity build reads it through `parseInstructionFile` (cyber-sdd#304 Q19), so the model decides.
 
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
+
 ## E2
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E2`.
@@ -71,3 +73,5 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 ## E10
 
 Source: spec-integrity R534 (cyber-sdd#304, the closing check): a file with `metadata.ail: "2.0"` was read as opted in. Test `E10`.
+
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.

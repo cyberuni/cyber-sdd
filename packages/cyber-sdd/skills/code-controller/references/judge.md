@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, builders.md, ref:cyber-sdd.architect -->
+<!-- ail 0.1; depends: #run-the-judge, #as-the-judge, builders.md, ref:cyber-sdd.architect -->
 
 # Judge: grade each changed piece cold
 

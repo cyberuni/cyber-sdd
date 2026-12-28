@@ -17,7 +17,7 @@ const put = (path: string, text: string) => {
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  A([a]) -->|E1: x| o1[y]\n\`\`\`\n\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  A([a]) -->|E1: x| o1[y]\n\`\`\`\n\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
@@ -163,7 +163,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	})
 	it('E21: a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
-			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
+			'---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Use cases\n',
 			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
@@ -194,7 +194,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	})
 	it('E21: with bold IDs and no id in the annotations, a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
-			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
+			'---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Use cases\n',
 			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
@@ -228,7 +228,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		expect(refused({}, 'src/nope.spec.md').message).toContain('no spec file at')
 	})
 	it('E11: a spec file marked to be removed is refused, with its mark named', () => {
-		put(DESIGN, spec('', stmt('R1')).replace('  ail: "1.0"', '  ail: "1.0"\n  sdd:\n    removing: replaced by other'))
+		put(DESIGN, spec('', stmt('R1')).replace('  ail: "0.1"', '  ail: "0.1"\n  sdd:\n    removing: replaced by other'))
 		const r = refused({})
 		expect(r).toMatchObject({ reason: 'marked-file' })
 		expect(r.message).toContain('replaced by other')
@@ -361,7 +361,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 
 /** A spec as a new one is: each section holding its placeholder. */
 const empty = (graphSection = '') =>
-	`---\nmetadata:\n  ail: "1.0"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
+	`---\nmetadata:\n  ail: "0.1"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
 const GRAPH =
 	'## Decision graph\n\n```mermaid\nflowchart TD\n  C([Change a setting]) -->|E1: valid| w[Written]\n```\n\n'
 const PS = '.agents/spec/cfg/spec.md'

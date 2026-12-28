@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../.agents/spec/README.md
   ail.implements.sdd: ../.agents/spec/sdd/README.md
   ail.implements.implement: ../.agents/spec/implement/README.md

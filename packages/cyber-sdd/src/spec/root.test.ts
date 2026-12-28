@@ -12,7 +12,7 @@ const put = (path: string, text = '') => {
 	writeFileSync(join(top, path), text)
 }
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
-const spec = (...items: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
+const spec = (...items: string[]) => `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n${items.join('\n')}`
 /** A package whose spec holds one valid statement and one that cites an ID no statement holds. */
 const project = (at: string, bad = false) => {
 	put(`${at}/package.json`, '{}\n')

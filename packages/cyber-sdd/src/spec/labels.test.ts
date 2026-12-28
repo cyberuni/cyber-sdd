@@ -3,8 +3,8 @@ import { declaredItems, declaredLabels, declaredLabelsAt } from './labels.js'
 
 describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, spec-integrity#R534)', () => {
 	it('E1: a file is an AIL file when the comment line or metadata.ail opts it in, and no other does', () => {
-		expect(declaredItems('---\nmetadata:\n  ail: "1.0"\n---\n\n- E1 a\n', 'a.md')).toBeDefined()
-		expect(declaredItems('<!-- ail 1.0 -->\n\n- E1 a\n', 'a.md')).toBeDefined()
+		expect(declaredItems('---\nmetadata:\n  ail: "0.1"\n---\n\n- E1 a\n', 'a.md')).toBeDefined()
+		expect(declaredItems('<!-- ail 0.1 -->\n\n- E1 a\n', 'a.md')).toBeDefined()
 		expect(declaredItems('---\nmetadata:\n  other: x\n---\n\n- E1 a\n', 'a.md')).toBeUndefined()
 		expect(declaredItems('- E1 a\n', 'a.md')).toBeUndefined()
 	})
@@ -15,7 +15,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 	})
 	it('E2: a bold label declares at a heading of any level, a list item, and a paragraph, not in a table cell, and a statement needs no id annotation', () => {
 		const text =
-			'<!-- ail 1.0 -->\n\n# T\n\n## **UC1** — T (A1)\n\n(approved)\n\n### **UC2** — U (A1)\n\n(derived)\n\n- **E1** (derived) a\n- **E2** (derived) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
+			'<!-- ail 0.1 -->\n\n# T\n\n## **UC1** — T (A1)\n\n(approved)\n\n### **UC2** — U (A1)\n\n(derived)\n\n- **E1** (derived) a\n- **E2** (derived) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
 		expect(declaredLabels(text)).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3'])
 		// a spec with no `id` anywhere declares each item once through declaredItems
 		const items = declaredItems(text, 'a.md')
@@ -49,7 +49,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 	})
 	it('E7: the ID of a section or an entry the model reads is declared with its extent, and an item both readers name counts once', () => {
 		const text =
-			'<!-- ail 1.0 -->\n\n# T\n\n- **R1** (approved) a.\n  <!-- ail sdd.from: G1 -->\n- **R2** b\n- **R3**: c\n- **R3**: d\n\n## Part\n\n## **UC1** Use\n'
+			'<!-- ail 0.1 -->\n\n# T\n\n- **R1** (approved) a.\n  <!-- ail sdd.from: G1 -->\n- **R2** b\n- **R3**: c\n- **R3**: d\n\n## Part\n\n## **UC1** Use\n'
 		const items = declaredItems(text, 'a.md')
 		expect([...(items?.keys() ?? [])]).toEqual(['UC1', 'R1', 'R2', 'R3'])
 		expect(items?.get('R1')?.count).toBe(1)
@@ -68,7 +68,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 		expect(declaredLabelsAt(text).map((l) => l.label)).toEqual(declaredLabels(text))
 	})
 	it('E9: the bold heading of a code use case declares its ID once, and the plain heading and a group heading under Criteria none', () => {
-		const head = '---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n'
+		const head = '---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Use cases\n\n'
 		const bold = `${head}### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n(approved)\n\n- **Trigger:** x.\n`
 		expect(declaredItems(bold, 'src/a.spec.md')?.get('UC1')?.count).toBe(1)
 		expect(declaredLabels(bold)).toEqual(['UC1'])
@@ -79,9 +79,9 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 
 describe('the one value that opts a file in (spec-integrity#R534)', () => {
 	const doc = (ail: string) => `---\nmetadata:\n  ail: ${ail}\n---\n\n# T\n\n- **E1** text\n`
-	it('E10: a file with front matter opts in only with the string "1.0"', () => {
-		expect(declaredItems(doc('"1.0"'), 'a.md')?.has('E1')).toBe(true)
-		for (const ail of ['"2.0"', '1.0', '"1"', 'yes']) expect(declaredItems(doc(ail), 'a.md'), ail).toBeUndefined()
-		expect(declaredItems(doc('"2.0"').replace('# T', '<!-- ail 1.0 -->\n\n# T'), 'a.md')).toBeUndefined()
+	it('E10: a file with front matter opts in only with the string "0.1"', () => {
+		expect(declaredItems(doc('"0.1"'), 'a.md')?.has('E1')).toBe(true)
+		for (const ail of ['"2.0"', '0.1', '"1"', 'yes']) expect(declaredItems(doc(ail), 'a.md'), ail).toBeUndefined()
+		expect(declaredItems(doc('"2.0"').replace('# T', '<!-- ail 0.1 -->\n\n# T'), 'a.md')).toBeUndefined()
 	})
 })

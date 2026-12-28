@@ -20,7 +20,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, state: string, ann = '') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Criteria\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Criteria\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const hold = (statement: string, approvedBy?: string) => holdStatement(root, { statement, approvedBy, cwd: root })
 const release = (held: string, to: string) => releaseHeld(root, { held, to, cwd: root })
 

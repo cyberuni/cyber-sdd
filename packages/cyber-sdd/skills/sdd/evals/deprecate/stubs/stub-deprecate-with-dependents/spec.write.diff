@@ -5,5 +5,5 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
  ---
 +deprecated: true
  metadata:
-   ail: "1.0"
+   ail: "0.1"
    ail.imports.archive-code: ../../../src/archive.js

@@ -63,7 +63,7 @@ function wellFormed() {
 	)
 	writeFileSync(
 		'.agents/spec/architecture.md',
-		`<!-- ail 1.0 -->\n\n# Architecture\n\n${architecture.replace('## Architecture', '## Rules')}`,
+		`<!-- ail 0.1 -->\n\n# Architecture\n\n${architecture.replace('## Architecture', '## Rules')}`,
 	)
 	const entry = '## AR1\n\nRecord before 2026-12-18: (approved)\n'
 	replaceIn('.agents/spec/changes.md', `${entry}\n`, '')
@@ -102,7 +102,7 @@ function codeSpec({
 tests:
   - ../test/${path}.test.js
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.${feature}: ../.agents/spec/${feature}/README.md
   ail.imports.${feature}-code: ./${path}.js
 ---

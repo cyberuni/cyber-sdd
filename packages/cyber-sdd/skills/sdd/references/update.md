@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, create.md -->
+<!-- ail 0.1; depends: ../SKILL.md#steps, ../SKILL.md#done-when, create.md -->
 
 # A change to an existing feature
 

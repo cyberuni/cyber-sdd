@@ -3,7 +3,7 @@ name: spec-controller
 description: By name only
 user-invocable: false
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   references: "cyber-sdd.oracle research.method"
 ---
 

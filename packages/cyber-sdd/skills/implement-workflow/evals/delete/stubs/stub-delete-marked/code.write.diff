@@ -5,7 +5,7 @@ deleted file mode 100644
 @@ -1,25 +0,0 @@
 ----
 -metadata:
--  ail: "1.0"
+-  ail: "0.1"
 -  ail.implements.spec: ./README.md
 -  ail.imports.archive-code: ../../../src/archive.js
 ----
@@ -85,7 +85,7 @@ deleted file mode 100644
 @@ -1,43 +0,0 @@
 ----
 -metadata:
--  ail: "1.0"
+-  ail: "0.1"
 -  ail.implements.archive: ../.agents/spec/archive/README.md
 -  ail.imports.archive-code: ./archive.js
 ----

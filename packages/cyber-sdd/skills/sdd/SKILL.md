@@ -3,7 +3,7 @@ name: sdd
 description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its feature spec (also called its project spec) or the project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[help | check [feature] | status [feature] | save [feature] | resume [feature] | <prompt>]"
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   references: "cyber-sdd.controllers cyber-sdd.workflows cyber-sdd.explore-method cyber-sdd.delegation"
 ---
 

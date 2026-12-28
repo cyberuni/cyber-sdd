@@ -40,6 +40,8 @@ Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option 
 
 Updated through the command: text.
 
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
+
 ## E7
 
 Record before 2026-12-18: (assumed)

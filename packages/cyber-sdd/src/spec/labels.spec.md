@@ -2,7 +2,7 @@
 tests:
   - labels.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.labels: ./labels.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
@@ -44,11 +44,11 @@ flowchart TD
   I -->|E6: a label twice| du[Listed twice, digits as written]
   I -->|E8: where each label opens| ln[Each label with its line]
   I -->|E9: the bold heading of a code use case| o9[Declared once, as a project or feature spec's is]
-  I -->|E10: front matter whose ail is not the string 1.0| o10[Declares nothing]
+  I -->|E10: front matter whose ail is not the string 0.1| o10[Declares nothing]
 ```
 
-- **E1** (derived) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+- **E1** (derived) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 0.1 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19}, Council 2026-12-28 -->
 - **E2** (derived) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, or a paragraph (E3); a bare or a backticked label declares nothing; a label in a table row names an item and declares none (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels; sdd.decided-by: Council 2026-12-24 -->
 - **E3** (derived) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
@@ -65,5 +65,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
 - **E9** (derived) a code spec's use case in the form of project-spec R199, `### **UC<n>** — <title> (<actor IDs>)` with its annotation and its state under it, declares `UC<n>` once, as the heading of a project or feature spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E10** (derived) a file with front matter opts in only when its `metadata.ail` is the string "1.0": any other value, an unquoted `1.0` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
-  <!-- ail sdd.from: spec-integrity#R534 -->
+- **E10** (derived) a file with front matter opts in only when its `metadata.ail` is the string "0.1": any other value, an unquoted `0.1` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
+  <!-- ail sdd.from: spec-integrity#R534; sdd.decided-by: Council 2026-12-28 -->

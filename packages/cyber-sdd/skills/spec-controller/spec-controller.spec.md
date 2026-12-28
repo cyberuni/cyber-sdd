@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec: ../../.agents/spec/spec/README.md
   ail.imports.spec-controller: ./SKILL.md
@@ -494,8 +494,8 @@ flowchart TD
   Dp -->|E37: already marked, and the same replacement or none is named| op[Nothing changes, and the reply says so]
 ```
 
-- **E34** (decided) the spec's front matter gets `deprecated: true` and `replaced-by: <feature>`; a spec opted in by the `<!-- ail 1.0 -->` comment, which has no front matter to hold it, also gets `metadata.ail: "1.0"` in it and loses the comment (parent R284, R301; `src/spec/deprecate.spec.md` E6).
-  <!-- ail sdd.from: project-spec#R301; sdd.decided-by: Council 2026-11-30 Q78, cyber-sdd#289 {Q133, O334} -->
+- **E34** (decided) the spec's front matter gets `deprecated: true` and `replaced-by: <feature>`; a spec opted in by the `<!-- ail 0.1 -->` comment, which has no front matter to hold it, also gets `metadata.ail: "0.1"` in it and loses the comment (parent R284, R301; `src/spec/deprecate.spec.md` E6).
+  <!-- ail sdd.from: project-spec#R301; sdd.decided-by: Council 2026-11-30 Q78, cyber-sdd#289 {Q133, O334}, Council 2026-12-28 -->
 - **E35** (decided) with no replacement named, it gets `deprecated: true` alone, and the same opt-in key as E34 when it was opted in by the comment.
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: Council 2026-11-30 Q78, cyber-sdd#289 {Q133, O334} -->
 - **E36** (decided) a feature already marked whose named replacement differs gets

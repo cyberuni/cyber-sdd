@@ -52,9 +52,9 @@ describe('deprecating a feature in its spec', () => {
 		expect(get()).toBe(`---\ndeprecated: true\nreplaced-by: b\n---\n${BODY}`)
 	})
 	it('E6: a spec opted in by the comment gets the key in its new front matter, and the comment goes', () => {
-		put(`<!-- ail 1.0 -->\n\n${BODY}`)
+		put(`<!-- ail 0.1 -->\n\n${BODY}`)
 		deprecate(file, 'b')
-		expect(get()).toBe(`---\ndeprecated: true\nreplaced-by: b\nmetadata:\n  ail: "1.0"\n---\n\n${BODY}`)
+		expect(get()).toBe(`---\ndeprecated: true\nreplaced-by: b\nmetadata:\n  ail: "0.1"\n---\n\n${BODY}`)
 		const again = get()
 		expect(deprecate(file, 'b').action).toBe('unchanged')
 		expect(get()).toBe(again)

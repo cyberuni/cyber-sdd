@@ -2,7 +2,7 @@
 tests:
   - spec-remove.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.spec-remove: ./spec-remove.ts
 ---
@@ -76,8 +76,8 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC27.2, R383} -->
 - **E9** (derived) an entry of another file's `implements:` or `imports:` that names the file, outside the records removed with it, marks the file to be removed: `metadata.sdd.removing` in its front matter, beside `metadata.ail`, the reason as a quoted one-line string; the command names each entry, each item that cites through its key, and each citer of a statement of it, writes the mark and its record paragraph, and changes no other file, and `next` says in one sentence that a second removal finishes it, once no item cites the file when one does (UC27.9, R494).
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494} -->
-- **E10** (derived) the mark is written into the front matter the file holds, keeping its other keys, and a spec file with no front matter, opted in by the `<!-- ail 1.0 -->` line, is given front matter that carries `metadata.ail: "1.0"` and the mark in place of that line (UC27.9, R494, R532).
-  <!-- ail sdd.from: spec-integrity#{UC27.9, R494, R532} -->
+- **E10** (derived) the mark is written into the front matter the file holds, keeping its other keys, and a spec file with no front matter, opted in by the `<!-- ail 0.1 -->` line, is given front matter that carries `metadata.ail: "0.1"` and the mark in place of that line (UC27.9, R494, R532).
+  <!-- ail sdd.from: spec-integrity#{UC27.9, R494, R532}; sdd.decided-by: Council 2026-12-28 -->
 - **E11** (derived) the reason is free text, never empty, holding no `;` and no `-->` and no line break, and an entry that names the file with no reason is refused, each entry named, and no file changes (UC27.9, R494, R406).
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494, R406} -->
 - **E12** (derived) a file marked to be removed keeps its statements, its entries, and its citers, and the check reports no invalid reference (UC27.9, R494).

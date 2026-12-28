@@ -2510,7 +2510,7 @@ Placed (approved) as an extension of UC24 from Council 2026-12-19, cyber-sdd#289
 
 ## UC27.9
 
-Placed (approved) as a path of UC27 on Council 2026-12-19, cyber-sdd#289 Q386 O708: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Removed-along records don't count (F274); any item through an entry's key holds removal back (F309). The reason is free text (Council 2026-12-20, cyber-sdd#304 Q23 O41: "q23: ok") under `metadata.sdd.removing` (Q24 O44: "q24: o44."); files without front matter get it (F100, F101). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, Q38).
+Placed (approved) as a path of UC27 on Council 2026-12-19, cyber-sdd#289 Q386 O708: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Removed-along records don't count (F274); any item through an entry's key holds removal back (F309). The reason is free text (Council 2026-12-20, cyber-sdd#304 Q23 O41: "q23: ok") under `metadata.sdd.removing` (Q24 O44: "q24: o44."); files without front matter get it (F100, F101). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, Q38). Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## UC27.10
 
@@ -2554,7 +2554,7 @@ Placed (induced) from UC20.14, UC21.16, UC22.10, and UC25.14 on cyber-sdd#289 F2
 
 ## R494
 
-Placed (approved) from UC27.9 to check G18 and G22, on Council 2026-12-19, cyber-sdd#289 Q386 O708: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Removed-along records don't count (F274); any item through an entry's key holds removal back (F309). The reason is free text (Council 2026-12-20, cyber-sdd#304 Q23 O41: "q23: ok") under `metadata.sdd.removing` (Q24 O44: "q24: o44."); files without front matter get it (F100 to F102). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, Q38).
+Placed (approved) from UC27.9 to check G18 and G22, on Council 2026-12-19, cyber-sdd#289 Q386 O708: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Removed-along records don't count (F274); any item through an entry's key holds removal back (F309). The reason is free text (Council 2026-12-20, cyber-sdd#304 Q23 O41: "q23: ok") under `metadata.sdd.removing` (Q24 O44: "q24: o44."); files without front matter get it (F100 to F102). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, Q38). Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R495
 
@@ -2938,7 +2938,7 @@ cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, on
 
 ## R532
 
-Placed from UC24.38 (Council 2026-12-20, cyber-sdd#304 Q5 O18). The rules hold for every agent instruction file (F51): "The ID rule applies to all Agent Instruction files." Every file may opt in by front matter or comment line (Q16 P1: "q16: yes"). Only a bold label declares (Q27, CQ4 O68; a repeated `### UC<n>` had double-declared). A hyphen range applies to `sdd.from` and `sdd.serves` only (F39). Declaring forms moved to R546 (round 35 F9).
+Placed from UC24.38 (Council 2026-12-20, cyber-sdd#304 Q5 O18). The rules hold for every agent instruction file (F51): "The ID rule applies to all Agent Instruction files." Every file may opt in by front matter or comment line (Q16 P1: "q16: yes"). Only a bold label declares (Q27, CQ4 O68; a repeated `### UC<n>` had double-declared). A hyphen range applies to `sdd.from` and `sdd.serves` only (F39). Declaring forms moved to R546 (round 35 F9). Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R533
 
@@ -2946,7 +2946,7 @@ Placed from UC24.38 as items 4 to 9 of the list-identifiers research (Council 20
 
 ## R534
 
-Placed from UC24.38 (Council 2026-12-20, cyber-sdd#304 Q5 O18): "except the file can be (should be?) opted in with the metadata in the frontmatter." Either opt-in way counts (Q16 P1: "q16: yes"), reversing Q13 O34. An agent limited the report-once rule for a spec file to one that holds a statement, the scope of project-spec#R284 (F13, F24). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, exact words approved, Q38).
+Placed from UC24.38 (Council 2026-12-20, cyber-sdd#304 Q5 O18): "except the file can be (should be?) opted in with the metadata in the frontmatter." Either opt-in way counts (Q16 P1: "q16: yes"), reversing Q13 O34. An agent limited the report-once rule for a spec file to one that holds a statement, the scope of project-spec#R284 (F13, F24). `sources:` folded into `imports:` (cyber-sdd#342 Q35 O52, exact words approved, Q38). Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R303.1
 

@@ -22,7 +22,7 @@ const SPEC = 'src/archive.spec.md'
 function spec(statements: Record<string, string>, front = '', state = 'derived'): string {
 	const ids = Object.keys(statements)
 	return [
-		`---\nmetadata:\n  ail: "1.0"\n${front}---\n\n# Archive\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD`,
+		`---\nmetadata:\n  ail: "0.1"\n${front}---\n\n# Archive\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD`,
 		...ids.map((id) => `  B -->|${id}: label| ${id}x`),
 		'```\n',
 		...ids.map((id) => `- **${id}** (${state}) ${statements[id]}\n  <!-- ail -->`),

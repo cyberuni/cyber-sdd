@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   sdd:
     removing: "the Council asked to delete the archive feature"
 ---

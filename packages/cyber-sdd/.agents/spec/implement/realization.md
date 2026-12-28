@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.implement: ./README.md
   ail.imports.project-spec: ../README.md
   ail.imports.sdd: ../../../skills/sdd/SKILL.md

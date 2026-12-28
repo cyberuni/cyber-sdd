@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, builders.md, judge.md, need-check.md -->
+<!-- ail 0.1; depends: ../SKILL.md#done-when, builders.md, judge.md, need-check.md -->
 
 # Gate: decide the criteria's verdicts
 

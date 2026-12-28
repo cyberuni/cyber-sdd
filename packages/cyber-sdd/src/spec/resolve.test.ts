@@ -12,7 +12,7 @@ const put = (path: string, text = '') => {
 }
 /** A spec holding the given IDs as statements. */
 const holding = (...ids: string[]) =>
-	`<!-- ail 1.0 -->\n\n# S\n\n${ids.map((id) => `- **${id}** (approved) text.\n  <!-- ail -->`).join('\n')}\n`
+	`<!-- ail 0.1 -->\n\n# S\n\n${ids.map((id) => `- **${id}** (approved) text.\n  <!-- ail -->`).join('\n')}\n`
 const DESIGN = '.agents/spec/README.md'
 const why = (item: string, file = DESIGN) => makeResolver(root).why(item, join(root, file))
 
@@ -97,7 +97,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (project-spec#R295)
 
 describe('resolving an item through the keys a file declares (spec-integrity#R341, spec-integrity#R435, spec-integrity#R445, spec-integrity#R446, spec-integrity#R481, spec-integrity#R490, spec-integrity#R499, spec-integrity#R500, spec-integrity#R517, spec-integrity#R528)', () => {
 	const CITING = '.agents/spec/feat/README.md'
-	const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# F\n`
+	const front = (records: string) => `---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# F\n`
 	const doc = (records: string) => put(CITING, front(records))
 	const item = (it: string, ctx: 'from' | 'serves' | 'decided-by' = 'from', file = CITING) =>
 		makeResolver(root).resolveItem(it, join(root, file), ctx)
@@ -119,7 +119,7 @@ describe('resolving an item through the keys a file declares (spec-integrity#R34
 		put('src/spec/other.spec.md', holding('E1'))
 		put(
 			'dossier/evidence.md',
-			'---\nmetadata:\n  ail: "1.0"\n---\n\n- **E07**: a\n- **E08** b\n- **E08** c\n- inline mention of E09 only\n',
+			'---\nmetadata:\n  ail: "0.1"\n---\n\n- **E07**: a\n- **E08** b\n- **E08** c\n- inline mention of E09 only\n',
 		)
 		put('dossier/plain.md', '- **E07**: a\n')
 	})
@@ -170,7 +170,7 @@ describe('resolving an item through the keys a file declares (spec-integrity#R34
 	})
 	it('E13: a path with no `./` resolves from the skill root, and outside a skill from the citing folder', () => {
 		put('skills/s/SKILL.md', '# S\n')
-		put('skills/s/references/x.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- **R3**: a\n')
+		put('skills/s/references/x.md', '---\nmetadata:\n  ail: "0.1"\n---\n\n- **R3**: a\n')
 		put('skills/s/references/y.md', '# y\n')
 		ok('references/x.md#R3', 'from', 'skills/s/references/y.md')
 		ok('references/x.md#R3', 'from', 'skills/s/SKILL.md')
@@ -262,7 +262,7 @@ describe('resolving an item through the keys a file declares (spec-integrity#R34
 		expect(no('evidence#{E1..E5}')).toContain('no item')
 		ok('../../../dossier/evidence.md#E07')
 		// a comment line opts a file in as `metadata.ail` does, and a range reads in any AIL file (cyber-sdd#304 Q16)
-		put('dossier/commented.md', '<!-- ail 1.0 -->\n\n# C\n\n- **E1** a\n- **E2** b\n- **E3** c\n')
+		put('dossier/commented.md', '<!-- ail 0.1 -->\n\n# C\n\n- **E1** a\n- **E2** b\n- **E3** c\n')
 		doc(
 			'  ail.imports.c: ../../../dossier/commented.md\n  ail.imports.evidence: ../../../dossier/evidence.md\n  ail.imports.plain: ../../../dossier/plain.md\n',
 		)
@@ -432,7 +432,7 @@ describe('a realization and a declared file (spec-integrity#R484, spec-integrity
 	it("E31: a bare ID that a declared file also holds names the citing file's item and is not ambiguous", () => {
 		put(
 			'src/a.spec.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ../.agents/spec/README.md\n---\n\n# A\n\n- **R1** (approved) mine.\n  <!-- ail -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ../.agents/spec/README.md\n---\n\n# A\n\n- **R1** (approved) mine.\n  <!-- ail -->\n`,
 		)
 		expect(makeResolver(root).resolveItem('R1', join(root, 'src/a.spec.md'))).toEqual({
 			ok: true,
@@ -443,7 +443,7 @@ describe('a realization and a declared file (spec-integrity#R484, spec-integrity
 
 describe('the label after a decision source (spec-integrity#R501, spec-integrity#R508)', () => {
 	it('E32: a label is a list identifier, alone or in a braced group, and anything else is refused', () => {
-		put('src/a.spec.md', `---\nmetadata:\n  ail: "1.0"\n  ail.imports.repo: https://github.com/o/r\n---\n\n# A\n`)
+		put('src/a.spec.md', `---\nmetadata:\n  ail: "0.1"\n  ail.imports.repo: https://github.com/o/r\n---\n\n# A\n`)
 		const r = makeResolver(root)
 		const ok = (item: string) => r.resolveItem(item, join(root, 'src/a.spec.md'), 'decided-by').ok
 		for (const item of [

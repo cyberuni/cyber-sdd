@@ -16,7 +16,7 @@ const put = (path: string, text: string) => {
 }
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 
 beforeEach(() => {

@@ -163,7 +163,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 		expect(declaredSpec(head)).toBe('README.md')
 		expect(declaredSpec(head.replace('./README.md', 'spec.md'))).toBe('spec.md')
 		fails(`${body}## R1\n`, 1, /front matter whose implements:/)
-		fails(`---\nmetadata:\n  ail: "1.0"\n---\n${body}`, 1, /front matter whose implements:/)
+		fails(`---\nmetadata:\n  ail: "0.1"\n---\n${body}`, 1, /front matter whose implements:/)
 		fails(
 			`---\nmetadata:\n  ail.implements.spec: ../README.md\n---\n${body}`,
 			1,

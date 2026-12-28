@@ -3,7 +3,7 @@ tests:
   - arguments.test.ts
   - written-calls.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.imports.arguments: ./arguments.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd

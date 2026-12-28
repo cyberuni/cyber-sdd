@@ -19,7 +19,7 @@ afterAll(() => {
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
 // A spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
-const spec = `<!-- ail 1.0 -->
+const spec = `<!-- ail 0.1 -->
 # Demo
 
 ## Use cases
@@ -89,7 +89,7 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 	it('E1: every statement under Criteria is in force, whatever its state, and one that no longer reads is too', () => {
 		const states = ['approved', 'decided', 'tentative', 'derived', 'assumed', 'retired']
 		const criteria = states.map((state, i) => `- **R${i + 1}** (${state}) text.\n  <!-- ail -->`).join('\n')
-		const text = `<!-- ail 1.0 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
+		const text = `<!-- ail 0.1 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
 		expect(checkTrace(demo(good, text), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
 	})
 	it('E2: a section with an edge is a graph, and a section with no edge is not, and is a problem', () => {

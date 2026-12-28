@@ -16,8 +16,8 @@ const put = (path: string, text: string) => {
 }
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
-const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n${items.join('\n')}`
+const markFile = (text: string) => text.replace('  ail: "0.1"\n', '  ail: "0.1"\n  sdd:\n    removing: "gone soon"\n')
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 
 beforeEach(() => {
@@ -42,7 +42,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			'src/a.spec.md',
 			spec(IMP, stmt('E1', 'sdd.from: spec#R9'), stmt('E2', 'sdd.from: ./nope.md'), stmt('E3', 'sdd.from: E3')),
 		)
-		put('src/b.spec.md', '<!-- ail 1.0 -->\n\n# B\n\n- E1 no state\n')
+		put('src/b.spec.md', '<!-- ail 0.1 -->\n\n# B\n\n- E1 no state\n')
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
 		expect(r.outcome).toContain('not valid')
@@ -57,7 +57,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E2: a line whose label is close to a statement ID fails the check, and a field bullet does not (statement.spec.md E33)', () => {
 		put(
 			'src/b.spec.md',
-			'<!-- ail 1.0 -->\n\n# B\n\n- E19a (derived, R1) text.\n- **K1. Aspect.** text.\n- Trigger (derived) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
+			'<!-- ail 0.1 -->\n\n# B\n\n- E19a (derived, R1) text.\n- **K1. Aspect.** text.\n- Trigger (derived) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
 		)
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
@@ -102,7 +102,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E6: a fixture tree under evals/files, a record file, and a file outside the spec set are not read', () => {
 		put('evals/x/files/p/src/f.spec.md', spec('', stmt('E1', 'sdd.from: ./nope.md')))
 		put('src/a.changes.md', '# Changes\n\n- E1 no state\n')
-		put('docs/notes.md', '<!-- ail 1.0 -->\n\n- E1 no state\n')
+		put('docs/notes.md', '<!-- ail 0.1 -->\n\n- E1 no state\n')
 		expect(checkProject(root).valid).toBe(true)
 	})
 	it('E7: a spec nested at any depth is read like any other', () => {
@@ -352,7 +352,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			expect(r.valid).toBe(false)
 			return r.failures.filter((f) => f.file === path)
 		}
-		const code = (...lines: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${lines.join('\n')}\n`
+		const code = (...lines: string[]) => `---\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${lines.join('\n')}\n`
 		it('E32: the old records at the top of the front matter', () => {
 			for (const record of ['implements', 'imports', 'sources']) {
 				const f = failed('src/old.spec.md', spec(`${record}:\n  x: ./a.ts\n`, stmt('E1')))
@@ -415,11 +415,11 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	})
 	it('E23: a `tests:` entry that names no file or leaves the project is a failure with its file and line', () => {
 		put('src/a.test.ts', '')
-		put('src/a.spec.md', `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put('src/a.spec.md', `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${stmt('E1')}`)
 		expect(checkProject(root).failures).toEqual([])
 		put(
 			'src/a.spec.md',
-			`---\ntests:\n  - nope.test.ts\n  - ../../out.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`,
+			`---\ntests:\n  - nope.test.ts\n  - ../../out.test.ts\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${stmt('E1')}`,
 		)
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
@@ -496,14 +496,14 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		])
 		put('.agents/spec/README.md', spec('', stmt('R1')))
 		// An item no reference cites, declared twice in a referenced file, is reported with each place.
-		put('doc/e.md', '<!-- ail 1.0 -->\n\n# E\n\n- **E07** a\n- **E2** b\n- **E2** c\n')
+		put('doc/e.md', '<!-- ail 0.1 -->\n\n# E\n\n- **E07** a\n- **E2** b\n- **E2** c\n')
 		put('src/a.spec.md', spec('  ail.imports.doc: ../doc/e.md\n', stmt('E1', 'sdd.from: doc#E07')))
 		expect(checkProject(root).failures.map((f) => [f.file, f.kind, f.line])).toEqual([
 			['doc/e.md', 'duplicate-id', 6],
 			['doc/e.md', 'duplicate-id', 7],
 		])
 		// A reference to a label written both ways does not resolve.
-		put('doc/e.md', '<!-- ail 1.0 -->\n\n# E\n\n- **E07** a\n- **E7** b\n')
+		put('doc/e.md', '<!-- ail 0.1 -->\n\n# E\n\n- **E07** a\n- **E7** b\n')
 		const r = checkProject(root)
 		expect(r.failures.map((f) => f.kind).sort()).toEqual(['duplicate-id', 'duplicate-id', 'invalid-reference'])
 		expect(r.failures.find((f) => f.kind === 'invalid-reference')?.message).toContain('2 times')
@@ -515,7 +515,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(checkProject(root).warnings[0]?.citers).toEqual([])
 		put(
 			'src/a.spec.md',
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1', 'sdd.removing: gone')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${stmt('E1', 'sdd.removing: gone')}`,
 		)
 		put('src/a.test.ts', `it('E1: a thing', () => {})\n`)
 		const w = checkProject(root).warnings.find((x) => x.id === 'E1')
@@ -545,7 +545,7 @@ describe('the records of a realization (spec-integrity#R515)', () => {
 })
 
 describe('the test names the check reads (spec-integrity#R333, spec-integrity#R375, spec-integrity#R387)', () => {
-	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# A\n\n${stmt('E1')}`
+	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# A\n\n${stmt('E1')}`
 	const titles = (...names: string[]) => put('src/a.test.ts', names.map((n) => `it('${n}', () => {})\n`).join(''))
 	const found = () => checkProject(root).failures.map((f) => [f.file, f.line, /"([^"]+)"/.exec(f.message)?.[1]])
 
@@ -601,7 +601,7 @@ describe('the repository’s verify script (spec-integrity#UC23)', () => {
 
 describe('the test names and verdict rows the check judges (spec-integrity#R387, spec-integrity#R450)', () => {
 	const code = (items: string, records = IMP) =>
-		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${records}---\n\n# A\n\n${items}`
+		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${records}---\n\n# A\n\n${items}`
 	const titles = (...names: string[]) => put('src/a.test.ts', names.map((n) => `it('${n}', () => {})\n`).join(''))
 	const found = (parts?: string[]) =>
 		checkProject(root, parts ? { parts } : {}).failures.map((f) => [f.line, /"([^"]+)"/.exec(f.message)?.[1]])

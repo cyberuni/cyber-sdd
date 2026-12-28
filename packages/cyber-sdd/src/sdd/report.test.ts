@@ -15,7 +15,7 @@ const put = (path: string, text: string) => {
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 
 /** A spec that passes the folder check with `--ready`, whose only criterion is untraced. */
-const spec = (questions = 'None.', state = 'decided') => `<!-- ail 1.0 -->
+const spec = (questions = 'None.', state = 'decided') => `<!-- ail 0.1 -->
 
 # Archive
 
@@ -75,7 +75,7 @@ Research: skipped, a small change.
 const records = (ids: string[]) => ['# Changes', '', ...ids.flatMap((id) => [`## ${id}`, '', 'Record.', ''])].join('\n')
 const realization = `---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.archive: ./README.md
 ---
 
@@ -198,7 +198,7 @@ describe('statusReport', () => {
 			)
 			put(
 				`${folder}/realization.md`,
-				`---\nmetadata:\n  ail: "1.0"\n  ail.implements.${key}: ./README.md\n---\n\n# Realization: ${key}\n\n## R1\n\n${edges.join('\n')}\n`,
+				`---\nmetadata:\n  ail: "0.1"\n  ail.implements.${key}: ./README.md\n---\n\n# Realization: ${key}\n\n## R1\n\n${edges.join('\n')}\n`,
 			)
 		}
 		// `a` and `b` share one spec; each also cites a spec of its own in the folder the shared one sits in.

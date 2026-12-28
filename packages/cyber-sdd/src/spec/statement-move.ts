@@ -385,7 +385,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (needsReal && dRealIsNew)
 		extra.set(
 			dReal,
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./${basename(dst)}\n---\n\n# Realization: ${basename(dirname(dst))}\n`,
+			`---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ./${basename(dst)}\n---\n\n# Realization: ${basename(dirname(dst))}\n`,
 		)
 	const plan = planner(reading, base, extra)
 	const renames: Renamed[] = parts.map((p) => ({ from: { file: abs, id: p.id }, to: { file: dst, id: p.newId } }))

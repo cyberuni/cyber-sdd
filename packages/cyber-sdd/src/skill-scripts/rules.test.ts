@@ -227,7 +227,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 	timeout: 30_000,
 }, () => {
 	const SPEC = [
-		'<!-- ail 1.0 -->',
+		'<!-- ail 0.1 -->',
 		'# Archive',
 		'',
 		'Merged branches move out of the way.',
@@ -335,9 +335,9 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 })
 
 describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
-	const spec = '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n- **R4** (derived; from R1) two\n'
+	const spec = '<!-- ail 0.1 -->\n- **R1** (approved) one\n  <!-- ail -->\n- **R4** (derived; from R1) two\n'
 	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {
-		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n' })
+		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 0.1 -->\n- **R1** (approved) one\n  <!-- ail -->\n' })
 		const bad = runIn('spec', cwd, 'lint', 'bad.md')
 		expect(bad.code).toBe(1)
 		expect(JSON.parse(bad.out)).toMatchObject({

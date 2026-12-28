@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: controller.md#writing-through-the-commands, #decide-or-ask, judge.md, reader.md, split.md, decision-graph.md, ref:research.method -->
+<!-- ail 0.1; depends: controller.md#writing-through-the-commands, #decide-or-ask, judge.md, reader.md, split.md, decision-graph.md, ref:research.method -->
 
 # Write a spec
 

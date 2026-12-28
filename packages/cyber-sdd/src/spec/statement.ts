@@ -53,10 +53,10 @@ export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Succe
 const KEYS = ['sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
 
 /** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
-export const OPT_IN = '<!-- ail 1.0 -->'
+export const OPT_IN = '<!-- ail 0.1 -->'
 
-/** The value of `metadata.ail` in front matter that opts a file into `ail`: the YAML string "1.0", never the number (parent R284, R301). */
-const OPT_IN_VALUE = '1.0'
+/** The value of `metadata.ail` in front matter that opts a file into `ail`: the YAML string "0.1", never the number (parent R284, R301). */
+const OPT_IN_VALUE = '0.1'
 
 type Reason =
 	| 'no-state'
@@ -628,8 +628,8 @@ export interface LintResult {
 }
 
 /**
- * Whether a file opts into `ail` (parent R284, R301, E20): with front matter, only by `metadata.ail: "1.0"`, the YAML
- * string; without it, by `<!-- ail 1.0 -->` before its first heading.
+ * Whether a file opts into `ail` (parent R284, R301, E20): with front matter, only by `metadata.ail: "0.1"`, the YAML
+ * string; without it, by `<!-- ail 0.1 -->` before its first heading.
  */
 export function optedIn(doc: Doc): boolean {
 	if (doc.front !== undefined) {
@@ -643,15 +643,15 @@ export function optedIn(doc: Doc): boolean {
 	return commentAt(doc) >= 0
 }
 
-/** The index of the `<!-- ail 1.0 -->` line before the first heading of a file, outside front matter and fences; -1 for none. */
+/** The index of the `<!-- ail 0.1 -->` line before the first heading of a file, outside front matter and fences; -1 for none. */
 function commentAt(doc: Doc): number {
 	const first = doc.headings[0]?.line ?? doc.lines.length + 1
 	return doc.lines.slice(0, first - 1).findIndex((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
 }
 
 /**
- * The text of a file with its opt-in written (parent R284, R301, E26): `metadata.ail: "1.0"` into its front matter,
- * added to an existing `metadata` map, and a `<!-- ail 1.0 -->` comment left before its first heading removed, with the
+ * The text of a file with its opt-in written (parent R284, R301, E26): `metadata.ail: "0.1"` into its front matter,
+ * added to an existing `metadata` map, and a `<!-- ail 0.1 -->` comment left before its first heading removed, with the
  * blank line it leaves doubled; a file without front matter gets the comment before its first heading. A file already
  * opted in comes back unchanged. It throws for front matter that is not valid YAML or whose `metadata` is not a map.
  */

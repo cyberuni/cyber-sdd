@@ -15,8 +15,8 @@ const put = (path: string, text: string) => {
 /** A statement with its annotation; `ann` is the rest of the annotation after the ID. */
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const body = (...items: string[]) => `# T\n\n${items.join('\n')}`
-const OPT = '<!-- ail 1.0 -->\n\n'
-const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n`
+const OPT = '<!-- ail 0.1 -->\n\n'
+const front = (records: string) => `---\nmetadata:\n  ail: "0.1"\n${records}---\n\n`
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const SPEC = `${front('')}${body(stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R6'))}`
@@ -181,7 +181,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 	it('E8: a record at the top level of the front matter is a failure that gives the line to write, and holds no key', () => {
 		put(
 			FN,
-			`---\nimplements:\n  spec: ../.agents/spec/README.md\nsources:\n  - https://example.com/x\nmetadata:\n  ail: "1.0"\n---\n\n${body(stmt('E1', 'sdd.from: spec#R1'))}`,
+			`---\nimplements:\n  spec: ../.agents/spec/README.md\nsources:\n  - https://example.com/x\nmetadata:\n  ail: "0.1"\n---\n\n${body(stmt('E1', 'sdd.from: spec#R1'))}`,
 		)
 		expect(run(FN).failures).toEqual([
 			{ line: 12, kind: 'invalid-reference', message: expect.stringContaining('spec is no key') },

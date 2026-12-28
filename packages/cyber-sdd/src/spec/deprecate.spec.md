@@ -2,7 +2,7 @@
 tests:
   - deprecate.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
   ail.imports.deprecate: ./deprecate.ts
@@ -65,7 +65,7 @@ flowchart TD
   <!-- ail sdd.from: spec-controller#E37 -->
 - **E5** (derived) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
   <!-- ail sdd.from: spec-controller; sdd.why: no code spec is marked and no criterion changes, `references/deprecate-delete.md` Write with a deprecation -->
-- **E6** (assumed) a spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
+- **E6** (assumed) a spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 0.1 -->` (parent R284), the new front matter also holds `metadata.ail: "0.1"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: cyber-sdd#289 {Q133, O334} -->
 - **E7** (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
   <!-- ail -->

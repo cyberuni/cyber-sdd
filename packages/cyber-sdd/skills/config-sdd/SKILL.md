@@ -3,7 +3,7 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.depends: "#settings, #value-settings, #steps, #done-when"
   references: "cyber-sdd.oracle cyber-sdd.architect cyber-sdd.explore-method cyber-sdd.delegation cyber-sdd.builder.code cyber-sdd.builder.code.test cyber-sdd.builder.agent.skill cyber-sdd.builder.agent.test cyber-sdd.controllers cyber-sdd.workflows research.method"
 ---

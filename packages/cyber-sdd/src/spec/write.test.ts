@@ -15,14 +15,14 @@ const put = (path: string, text: string) => {
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 /** An edit of a file the project holds now. */
 const edit = (path: string, after: string | null): Edit => ({ path, before: get(path), after })
 const noHistory = () => []
-const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+const markFile = (text: string) => text.replace('  ail: "0.1"\n', '  ail: "0.1"\n  sdd:\n    removing: "gone soon"\n')
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'write-'))

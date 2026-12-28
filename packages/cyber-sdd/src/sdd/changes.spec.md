@@ -2,7 +2,7 @@
 tests:
   - changes.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.sdd: ../../skills/sdd/sdd.spec.md
   ail.imports.changes: ./changes.ts

@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md, write.md, ready.md, ref:cyber-sdd.oracle -->
+<!-- ail 0.1; depends: ../SKILL.md#done-when, judge.md, write.md, ready.md, ref:cyber-sdd.oracle -->
 
 # Review
 

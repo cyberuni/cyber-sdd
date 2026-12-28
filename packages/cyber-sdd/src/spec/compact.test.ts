@@ -24,7 +24,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'compact-'))
 	put(
 		DESIGN,
-		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (derived) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
+		'---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (derived) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
 	)
 	put(RECORD, OLD)
 })

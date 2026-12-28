@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ref:cyber-sdd.builder.code, ref:cyber-sdd.builder.code.test, ref:cyber-sdd.builder.agent.skill, ref:cyber-sdd.builder.agent.test -->
+<!-- ail 0.1; depends: ref:cyber-sdd.builder.code, ref:cyber-sdd.builder.code.test, ref:cyber-sdd.builder.agent.skill, ref:cyber-sdd.builder.agent.test -->
 
 # The builder reference of a piece
 

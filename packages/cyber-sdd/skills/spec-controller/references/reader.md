@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, write.md#decide-or-ask, judge.md#rounds -->
+<!-- ail 0.1; depends: ../SKILL.md#done-when, write.md#decide-or-ask, judge.md#rounds -->
 
 # Independent reader
 

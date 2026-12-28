@@ -53,7 +53,7 @@ const lintCli = (text: string) => {
 	writeFileSync(path, text)
 	return cli('lint', path)
 }
-const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...lines, ''].join('\n')
+const file = (...lines: string[]) => ['<!-- ail 0.1 -->', '', '# T', '', ...lines, ''].join('\n')
 
 describe('statement lines and their annotations (project-spec#R199)', () => {
 	it('E1: a statement reads as its ID, state, text, and the values of its annotation', () => {
@@ -131,7 +131,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 	it('E7: an extension written with a colon in place of its state is refused (project-spec#R199)', () => {
 		expect(reason('  - UC1.1: the note is empty', '<!-- ail -->')).toBe('no-state')
 		const r = lint(
-			'<!-- ail 1.0 -->\n### **UC1** — T (A1)\n<!-- ail -->\n\n(approved)\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
+			'<!-- ail 0.1 -->\n### **UC1** — T (A1)\n<!-- ail -->\n\n(approved)\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
 		)
 		expect(r.malformed.map((m) => [m.id, m.reason])).toEqual([['UC1.1', 'no-state']])
 	})
@@ -175,7 +175,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		const text = [
 			'---',
 			'metadata:',
-			'  ail: "1.0"',
+			'  ail: "0.1"',
 			'  list:',
 			'    - R9 front matter',
 			'---',
@@ -232,7 +232,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			end: 2,
 		})
 		expect(parseAt(doc, 0)).toMatchObject({ ok: true, text: 'the text goes on', from: ['Q1'] })
-		const r = lint(`<!-- ail 1.0 -->\n${text}`)
+		const r = lint(`<!-- ail 0.1 -->\n${text}`)
 		expect(r.statements).toBe(3)
 		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[9, 'R3', 'no-annotation']])
 	})
@@ -312,41 +312,41 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		const text = '# T\n\n- **R1** (approved) a\n  <!-- ail -->\n- **R2** (approved) b\n  <!-- ail -->\n'
 		const r = lint(text)
 		expect(r.malformed.map((m) => m.reason)).toEqual(['no-opt-in'])
-		expect(lint(`<!-- ail 1.0 -->\n\n${text}`).malformed).toEqual([])
+		expect(lint(`<!-- ail 0.1 -->\n\n${text}`).malformed).toEqual([])
 		expect(lint('# T\n\nno statements\n').malformed).toEqual([])
 		expect(lintCli(text).code).toBe(1)
 	})
-	it('E20: a file with front matter is opted in only by metadata.ail "1.0", the YAML string', () => {
+	it('E20: a file with front matter is opted in only by metadata.ail "0.1", the YAML string', () => {
 		const text = '# T\n\n- **R1** (approved) a\n  <!-- ail -->\n'
 		const front = (meta: string) => `---\nimplements: x\n${meta}---\n${text}`
 		const reasons = (t: string) => lint(t).malformed.map((m) => m.reason)
-		expect(reasons(front('metadata:\n  ail: "1.0"\n'))).toEqual([])
-		expect(reasons(front("metadata:\n  ail: '1.0'\n  other: 1\n"))).toEqual([])
+		expect(reasons(front('metadata:\n  ail: "0.1"\n'))).toEqual([])
+		expect(reasons(front("metadata:\n  ail: '0.1'\n  other: 1\n"))).toEqual([])
 		// the comment alone, wherever it stands, does not opt in a file with front matter
-		expect(reasons(`---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n${text}`)).toEqual(['no-opt-in'])
-		expect(reasons(front('<!-- ail 1.0 -->\n'))).toEqual(['no-opt-in'])
-		// an unquoted 1.0 is a number, and any other value or place is no opt-in
-		expect(reasons(front('metadata:\n  ail: 1.0\n'))).toEqual(['no-opt-in'])
+		expect(reasons(`---\nimplements: x\n---\n<!-- ail 0.1 -->\n\n${text}`)).toEqual(['no-opt-in'])
+		expect(reasons(front('<!-- ail 0.1 -->\n'))).toEqual(['no-opt-in'])
+		// an unquoted 0.1 is a number, and any other value or place is no opt-in
+		expect(reasons(front('metadata:\n  ail: 0.1\n'))).toEqual(['no-opt-in'])
 		expect(reasons(front('metadata:\n  ail: "2.0"\n'))).toEqual(['no-opt-in'])
-		expect(reasons(front('ail: "1.0"\n'))).toEqual(['no-opt-in'])
+		expect(reasons(front('ail: "0.1"\n'))).toEqual(['no-opt-in'])
 		expect(reasons(front('metadata: x\n'))).toEqual(['no-opt-in'])
 		expect(reasons(front('metadata: [\n'))).toEqual(['no-opt-in'])
-		const bad = lint(front('metadata:\n  ail: 1.0\n')).malformed[0]
-		expect(bad?.message).toContain('metadata.ail: "1.0"')
-		expect(lintCli(front('metadata:\n  ail: 1.0\n')).code).toBe(1)
-		expect(lintCli(front('metadata:\n  ail: "1.0"\n')).code).toBe(0)
+		const bad = lint(front('metadata:\n  ail: 0.1\n')).malformed[0]
+		expect(bad?.message).toContain('metadata.ail: "0.1"')
+		expect(lintCli(front('metadata:\n  ail: 0.1\n')).code).toBe(1)
+		expect(lintCli(front('metadata:\n  ail: "0.1"\n')).code).toBe(0)
 	})
 	it('E26: withOptIn writes the key into the front matter, in an existing metadata map, and removes the comment', () => {
 		const text = '# T\n\n- **R1** (approved) a\n  <!-- ail -->\n'
-		expect(withOptIn(`---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n${text}`)).toBe(
-			`---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n\n${text}`,
+		expect(withOptIn(`---\nimplements: x\n---\n<!-- ail 0.1 -->\n\n${text}`)).toBe(
+			`---\nimplements: x\nmetadata:\n  ail: "0.1"\n---\n\n${text}`,
 		)
-		expect(withOptIn(`---\n# kept\nmetadata:\n  version: 2\n  ail: 1.0\nz: 1\n---\n\n${text}`)).toBe(
-			`---\n# kept\nmetadata:\n  version: 2\n  ail: "1.0"\nz: 1\n---\n\n${text}`,
+		expect(withOptIn(`---\n# kept\nmetadata:\n  version: 2\n  ail: 0.1\nz: 1\n---\n\n${text}`)).toBe(
+			`---\n# kept\nmetadata:\n  version: 2\n  ail: "0.1"\nz: 1\n---\n\n${text}`,
 		)
-		expect(withOptIn(`---\n---\n${text}`)).toBe(`---\nmetadata:\n  ail: "1.0"\n---\n${text}`)
-		expect(withOptIn(text)).toBe(`<!-- ail 1.0 -->\n\n${text}`)
-		const done = `---\nmetadata:\n  ail: "1.0"\n---\n${text}`
+		expect(withOptIn(`---\n---\n${text}`)).toBe(`---\nmetadata:\n  ail: "0.1"\n---\n${text}`)
+		expect(withOptIn(text)).toBe(`<!-- ail 0.1 -->\n\n${text}`)
+		const done = `---\nmetadata:\n  ail: "0.1"\n---\n${text}`
 		expect(withOptIn(done)).toBe(done)
 		expect(() => withOptIn(`---\nmetadata: x\n---\n${text}`)).toThrow('not a map')
 		expect(() => withOptIn(`---\nmetadata: [\n---\n${text}`)).toThrow('not valid YAML')
@@ -354,8 +354,8 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(() => withOptIn(`---\nmetadata: [a]\n---\n${text}`)).toThrow('not a map')
 		expect(() => withOptIn(`---\nmetadata:\n---\n${text}`)).toThrow('not a map')
 		// a fenced comment before the first heading is no opt-in and is not removed
-		const fenced = `---\nimplements: x\n---\n\`\`\`\n<!-- ail 1.0 -->\n\`\`\`\n\n${text}`
-		expect(withOptIn(fenced)).toBe(fenced.replace('implements: x\n', 'implements: x\nmetadata:\n  ail: "1.0"\n'))
+		const fenced = `---\nimplements: x\n---\n\`\`\`\n<!-- ail 0.1 -->\n\`\`\`\n\n${text}`
+		expect(withOptIn(fenced)).toBe(fenced.replace('implements: x\n', 'implements: x\nmetadata:\n  ail: "0.1"\n'))
 		expect(lint(`---\nmetadata: [\n---\n${text}`).malformed[0]?.message).toContain('not valid YAML')
 	})
 	it('E21: a use-case field bullet reads with no id, needs its annotation, and a bold bullet is not read', () => {
@@ -587,7 +587,7 @@ describe('writing an annotation (project-spec#R199, project-spec#R281)', () => {
 })
 
 describe('a label close to a statement ID (project-spec#R199, spec-integrity#R373)', () => {
-	const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...lines].join('\n')
+	const file = (...lines: string[]) => ['<!-- ail 0.1 -->', '', '# T', '', ...lines].join('\n')
 	const near = (line: string) => lint(file(line)).malformed.map((m) => [m.line, m.reason, m.id])
 	it('E33: a list item whose label is close to a statement ID is reported with its line', () => {
 		expect(near('- E19a (derived, R1) text.')).toEqual([[5, 'near-label', 'E19a']])

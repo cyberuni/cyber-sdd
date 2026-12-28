@@ -165,7 +165,7 @@ n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let t=this.peek(2
 tests:
   - ../test/archive.test.js
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.archive: ../.agents/spec/archive/README.md
   ail.imports.archive-code: ./archive.js
 ---

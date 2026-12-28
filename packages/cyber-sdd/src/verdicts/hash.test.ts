@@ -240,7 +240,7 @@ describe('what a spec file says (hash.spec.md E17)', () => {
 	const spec = [
 		'---',
 		'metadata:',
-		'  ail: "1.0"',
+		'  ail: "0.1"',
 		'---',
 		'# Archive',
 		'',
@@ -265,8 +265,8 @@ describe('what a spec file says (hash.spec.md E17)', () => {
 	it('E17: front matter, blank lines, annotations, line endings, and another source leave the hash as it is', () => {
 		const before = hashed(spec)
 		expect(before).toMatch(/^[0-9a-f]{12}$/)
-		expect(edited('  ail: "1.0"', '  ail: "1.0"\n  ail.imports.x: ./x.md')).toBe(before)
-		expect(edited('---\nmetadata:\n  ail: "1.0"\n---\n', '')).toBe(before)
+		expect(edited('  ail: "0.1"', '  ail: "0.1"\n  ail.imports.x: ./x.md')).toBe(before)
+		expect(edited('---\nmetadata:\n  ail: "0.1"\n---\n', '')).toBe(before)
 		expect(edited('# Archive\n\n', '# Archive\n')).toBe(before)
 		expect(edited('exits 0.\n', 'exits 0.\n\n')).toBe(before)
 		expect(edited('Council 2026-12-01', 'Council 2026-12-02; sdd.why: asked again')).toBe(before)

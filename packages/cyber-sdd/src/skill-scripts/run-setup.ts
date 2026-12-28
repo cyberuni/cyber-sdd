@@ -1,9 +1,9 @@
 // Test support: runs a compiled eval setup script the way `skill test` does, in a copy of the case's files committed in
 // a fresh git repository, with an empty home.
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { chmodSync, copyFileSync, cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 
 export const packageRoot = resolve(import.meta.dirname, '../..')
 
@@ -24,12 +24,14 @@ export function runSetup(files: string, script?: string): string {
 	git('add', '-A')
 	git('commit', '-q', '-m', 'case files')
 	mkdirSync(join(home, 'tmp'), { recursive: true })
-	if (script)
-		execFileSync(process.execPath, [join(packageRoot, script)], {
-			cwd: dir,
-			env: { ...process.env, HOME: home },
-			stdio: 'pipe',
-		})
+	if (script) {
+		// `skill test` runs a copy in the home, by its path in a shell, which takes a script with no `#!` line for a shell script.
+		const copy = join(home, '.skill-test-setup', basename(script))
+		mkdirSync(join(home, '.skill-test-setup'))
+		copyFileSync(join(packageRoot, script), copy)
+		chmodSync(copy, 0o755)
+		execFileSync('/bin/bash', ['-c', `'${copy}'`], { cwd: dir, env: { ...process.env, HOME: home }, stdio: 'pipe' })
+	}
 	return dir
 }
 

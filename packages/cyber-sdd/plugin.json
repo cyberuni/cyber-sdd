@@ -67,6 +67,7 @@
 				"skills/implement-workflow/evals/setup/thin-stale.mjs": "src/skill-scripts/implement-evals/thin-stale.ts",
 				"skills/implement-workflow/evals/setup/code-fix-check.mjs": "src/skill-scripts/implement-evals/code-fix-check.ts",
 				"skills/implement-workflow/evals/setup/deprecate-verdict-changed.mjs": "src/skill-scripts/implement-evals/deprecate-verdict-changed.ts",
+				"skills/sdd/evals/setup/edit-question.mjs": "src/skill-scripts/implement-evals/edit-question.ts",
 				"skills/sdd/evals/setup/update-both-ends.mjs": "src/skill-scripts/implement-evals/update-both-ends.ts",
 				"skills/spec-controller/evals/setup/reconcile-code-unpaid.mjs": "src/skill-scripts/spec-evals/reconcile-code-unpaid.ts",
 				"skills/sdd/evals/setup/start-from-code.mjs": "src/skill-scripts/implement-evals/start-from-code.ts",

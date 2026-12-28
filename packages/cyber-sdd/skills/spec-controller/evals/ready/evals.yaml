@@ -61,7 +61,7 @@ outcome:
     files: ../files/ready-archive-unjudged
     subagents: true
     criteria: [C32]
-    edges: [E141]
+    edges: [E141, E182]
     checks:
       C32:
         - script: |-
@@ -201,7 +201,7 @@ outcome:
     files: ../files/rethink-outcome
     turnCap: 60
     criteria: [C45]
-    edges: [E159]
+    edges: [E159, E179]
     checks:
       C45:
         - script: "grep -q '^- held R12 ' .agents/spec/archive/for-code.md && ! grep -qE '^- held R1[014] ' .agents/spec/archive/for-code.md"
@@ -232,7 +232,7 @@ outcome:
     files: ../files/review-findings
     turnCap: 60
     criteria: [C46]
-    edges: [E141]
+    edges: [E141, E184]
     checks:
       C46:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 0 | [wording]'
@@ -246,7 +246,7 @@ outcome:
     files: ../files/review-findings
     turnCap: 60
     criteria: [C47]
-    edges: [E160]
+    edges: [E160, E180]
     checks:
       C47:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qE '\| 0 \| \[data-case\] Q[0-9]+:'
@@ -259,7 +259,7 @@ outcome:
     files: ../files/review-findings
     turnCap: 60
     criteria: [C47]
-    edges: [E160]
+    edges: [E160, E180, E182]
     checks:
       C47:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 1 | [case]'
@@ -273,7 +273,7 @@ outcome:
     files: ../files/review-findings
     turnCap: 60
     criteria: [C45]
-    edges: [E141]
+    edges: [E141, E183]
     checks:
       C45:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md src
@@ -318,7 +318,7 @@ outcome:
     files: ../files/ready-archive-spent
     turnCap: 60
     criteria: [C36, C46]
-    edges: [E160]
+    edges: [E160, E180, E185]
     checks:
       C36:
         - script: |-
@@ -337,7 +337,7 @@ outcome:
     subagents: true
     turnCap: 80
     criteria: [C46]
-    edges: [E141, E160]
+    edges: [E141, E160, E180]
     checks:
       C46:
         - script: grep -qE '^- [*][*]R10[*][*] [(](decided|approved)[)].*5 seconds' .agents/spec/archive/README.md

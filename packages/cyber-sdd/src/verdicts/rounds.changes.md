@@ -122,11 +122,15 @@ From cyber-sdd#445: when the right answer is that the text stands, nothing chang
 
 cyber-sdd#445, from the cold judge of the tests: a test covered the refusal after a stop, and no statement said it.
 
+cyber-sdd#445: that read leaves the agent its own findings, so it may answer one of them this way.
+
 ## E16
 
 From cyber-sdd#445.
 
 cyber-sdd#445, from the cold judge of the spec: parent R345 narrows the reads after the first one of the answers, and this statement did not.
+
+cyber-sdd#445: drawing the path of a finding showed that a read of the Council's answers which left both a case of the agent's and one of the Council's gave all of it to the Council, though parent R345 has it answered as R343 says.
 
 ## E17
 

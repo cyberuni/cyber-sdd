@@ -164,6 +164,21 @@ describe('the rounds of a spec review', () => {
 		expect(text()).toContain('| 2, answered, 0 |')
 		expect(ready()).toBe('haiku')
 	})
+	it("E16: a closing read of the Council's answers that stops again leaves the agent its own findings", () => {
+		run(1, 1, 1, 1, 1, 1, 1)
+		expect(rounds(target()).next).not.toMatch(/answer the others yourself/)
+		recordRound(target(), { council: '#9 Q50', as: 'answers' })
+		edit()
+		const mixed = read({ label: 'fault', text: 'V7 R3 it returns names' }, asked)
+		expect(mixed).toMatchObject({
+			stop: true,
+			waiting: ['Q5'],
+			next: expect.stringMatching(/answer the others yourself/),
+		})
+		const stands = recordRound(target(), { stands: 1, why: 'R3 says what the developer needs' })
+		expect(stands).toMatchObject({ stop: true, waiting: ['Q5'] })
+		expect(stands.left).toMatch(/stands: R3 says/)
+	})
 	it('E9: the answers get their closing read though they did not change the text', () => {
 		run(1, 1, 1, 1, 1, 1, 1)
 		recordRound(target(), { council: '#9 Q50', as: 'answers' })

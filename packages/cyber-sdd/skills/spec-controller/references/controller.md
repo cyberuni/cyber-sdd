@@ -114,7 +114,7 @@ Every change to a statement, to a reference, or to a spec file or a spec's folde
 | replace a passage of a statement past its first paragraph, such as one after a table | `update --replace '<the passage>' --with '<the new words>'` |
 | replace a settled statement's record entry with one paragraph | `compact` |
 | remove one, naming its successor or `none` | `remove` |
-| take out one that is only about how the thing works inside, such as one an `[inside]` finding of a review names | `hold`, never `remove`: it keeps the statement for the code spec (Moved statements in `judge.md`) |
+| take one out because of a finding of a review | step 2 of Rounds in `judge.md` says whether it goes, and by which command: `hold`, never `remove`, for one that an `[inside]` finding names |
 | change its ID | `renumber` |
 | move it to another spec, a use case with its fields and extensions | `move-statement` |
 | write the text of a section that holds no statement, such as What or References | `write-section <spec file> --section <heading> --text <t>`, which replaces the whole section |

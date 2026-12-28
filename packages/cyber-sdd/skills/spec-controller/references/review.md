@@ -11,10 +11,8 @@ judge's last reading left nothing to answer, no text changed since, and it is re
 
 Iterate before you present, in the [rounds](judge.md#rounds) the judge reference sets. Churn signals misplacement: a
 criterion revised in two or more rounds goes through the placement test ([`write.md`](write.md),
-Spec versus code spec) before it is revised again. Answer, fix, or move each finding
-by the label the judge gave it, as the rounds say. One the user must answer is not yours to fix: put it under Open
-questions with its two results and your recommendation. Keep each round a
-change of the spec's text only; never move the spec's scope without asking.
+Spec versus code spec) before it is revised again. Step 2 of the
+rounds says what happens to each finding. Keep each round a change of the spec's text only; never move the spec's scope without asking.
 
 Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
 criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A

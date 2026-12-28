@@ -2,7 +2,7 @@
 
 # Readiness
 
-<!-- ail depends: #readiness, judge.md, reader.md, write.md#decide-or-ask -->
+<!-- ail depends: #readiness, judge.md, reader.md -->
 
 Spec readiness is the check a spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
@@ -19,11 +19,9 @@ return, and leave it out of the findings the round records.
 
 1. When `## Reader runs` in the spec's `verdicts.md` holds no run, or the purpose, goals, or non-goals changed since it,
    or you are unsure, run the independent reader first ([`reader.md`](reader.md)). Then run one round of the spec judge,
-   as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Before you
-   record the round, write under Open questions each finding the Council must answer, with its two results and a
-   recommendation ([rounds](judge.md#rounds) step 2), even when nobody can answer now. A case that is yours to answer, by
-   [decide or ask](write.md#decide-or-ask), gets no question, though this call may not answer it: record it with no ID, and
-   return it for Write to answer. An open question is not a
+   as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Step 2
+   there says what happens to each finding, and in which order you write the Council's questions, also when nobody can
+   answer now, and record the round. An open question is not a
    statement: this call edits no statement and nothing else in the spec, and a question written after the round is
    recorded would let another round run on a spec nobody fixed. Then record the round with every finding of both, and the
    reader's run. Return the findings and write no row when the round left something to answer, or when it was no closing
@@ -67,7 +65,7 @@ Council's word, not by the judge's pass (parent R310): say so in the return, wit
   and its readiness row names them and the Council's words; no spec was accepted without those words.
 - **C45.** Each finding was recorded with the label the judge gave it; the statement of each inside finding left the spec
   through `rules.mjs hold`, none by hand, a settled one only on the Council's approval given when asked, and no other
-  statement was moved; a Ready call returned them instead of moving them; and the judge was given what was held, and each
+  statement was moved; no outcome left the spec on a finding but one that says no goal needs it, or when another statement keeps it, and the return named it; a Ready call returned them instead of moving them; and the judge was given what was held, and each
   held statement an actor would notice was returned as moved by mistake.
 - **C46.** Text changed after the last round, whether that one passed or was the last that may fail, was read by a judge
   before the spec was called ready, and what that read left that is not to answer was listed and not fixed.

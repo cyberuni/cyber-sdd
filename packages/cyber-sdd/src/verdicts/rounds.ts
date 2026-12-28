@@ -74,6 +74,9 @@ const NEXT_UNCHANGED =
 	'refused: the spec has not changed since the last reading left something to answer; answer it in the spec first, or write it there under Open questions when the Council has to answer it; when the text stands, record that with record round --stands <its number in left> --why "<reason>"'
 const NEXT_STOP =
 	'stop: no more rounds may fail. Give the Council in one message each finding in left that is to answer, with its two results and a recommendation, and what the rethinks found. Record what it says with record round --council "<where it said so>" --as answers, more-rounds, or direction; when it accepts the spec with them left, use record ready --accepted-by'
+/** E16: the closing read of the Council's answers stops the review for the Council's findings only. */
+const NEXT_STOP_AGAIN =
+	'stop: the closing read of the Council\'s answers left it something. Give it in one message each finding in left that is its to answer, with its two results and a recommendation, and answer the others yourself. Record what it says with record round --council "<where it said so>" --as answers, more-rounds, or direction; when it accepts the spec with them left, use record ready --accepted-by'
 const NEXT_CLOSING =
 	'a closing read is due: a judge that did not write the text reads only what grade prints, and any conflict it causes'
 
@@ -214,7 +217,9 @@ function standing(target: Target, row: Row | undefined): Standing {
 	const round = findings.length + reads.filter((r) => r !== ANSWERED).length + 1
 	const moved = heldIn(dirname(target.spec))
 	const step = stop
-		? NEXT_STOP
+		? reads.includes(ANSWERED)
+			? NEXT_STOP_AGAIN
+			: NEXT_STOP
 		: rethinkDue
 			? NEXT_RETHINK
 			: unchanged
@@ -348,7 +353,7 @@ function rethinkRow({ row, state }: Open, entry: Rethink): Row {
 
 /** E15: the finding is not to answer any more, so the reading that left it counts one less. */
 function standsRow({ row, state }: Open, entry: { stands: number; why: string; approvedBy?: string }): Row {
-	if (state.stop)
+	if (state.stop && !listed(row?.Closing, ',').includes(ANSWERED))
 		throw new Error(
 			'the review stopped, so what is left is the Council\'s to answer: record its word with --council "<where it said so>" --as answers',
 		)

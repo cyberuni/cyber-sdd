@@ -43187,6 +43187,103 @@
 						}
 					]
 				},
+				"E179": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R311, R343, R314}",
+							"resolved": [
+								".agents/spec/README.md#R311",
+								".agents/spec/README.md#R343",
+								".agents/spec/README.md#R314"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E159",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E159"
+							]
+						}
+					]
+				},
+				"E180": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R343, R345, R311}",
+							"resolved": [
+								".agents/spec/README.md#R343",
+								".agents/spec/README.md#R345",
+								".agents/spec/README.md#R311"
+							]
+						}
+					]
+				},
+				"E181": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R343",
+							"resolved": [
+								".agents/spec/README.md#R343"
+							]
+						}
+					]
+				},
+				"E182": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R311, R343}",
+							"resolved": [
+								".agents/spec/README.md#R311",
+								".agents/spec/README.md#R343"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E175",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E175"
+							]
+						}
+					]
+				},
+				"E183": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R309",
+							"resolved": [
+								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
+				"E184": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R343",
+							"resolved": [
+								".agents/spec/README.md#R343"
+							]
+						}
+					]
+				},
+				"E185": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R343, R345}",
+							"resolved": [
+								".agents/spec/README.md#R343",
+								".agents/spec/README.md#R345"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

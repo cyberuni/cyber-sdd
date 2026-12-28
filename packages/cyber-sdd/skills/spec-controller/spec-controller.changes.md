@@ -733,3 +733,41 @@ From cyber-sdd#445, whose texts speak of the judge's findings alone. Options: th
 From the Council, 2026-12-28 (Q204): "I will be informed about the findings in step 1 already, and the controller will continue to work, and maybe if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included."
 
 cyber-sdd#445, from the cold judge of the spec: a question kept open waits for nothing (parent K14).
+
+## E179
+
+From cyber-sdd#445: in an eval run of the case rethink-keeps-outcome on 2026-12-28, the agent removed a requirement on how fast a run is, with no successor and no question, since the judge had twice called it vague. A finding asks for an answer (parent R343), and a removal gives none and tells nobody.
+
+cyber-sdd#445, from the cold judge: the rule covered only a finding that says vague, and read as a free choice between answering and asking. It covers every finding now. One that no goal needs may still be cut, since parent R343 makes that a case to answer, and the return names it.
+
+cyber-sdd#445: who answers is decided before this, by the path of a finding (E180, E182), so it says only what happens to the statement.
+
+## E180
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. Two texts competed over a case the agent may answer when no more rounds may fail; the order settles it.
+
+cyber-sdd#445, from the cold judge: it said that the review had not ended where `rounds.spec.md` E5 says that it stops again. It asks which reading it is now.
+
+## E181
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for it.
+
+## E182
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for a finding the agent answers.
+
+cyber-sdd#445, from the cold judge: it did not say that E180 comes first, nor when a finding the agent cannot answer becomes the Council's.
+
+## E183
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for it.
+
+## E184
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for it.
+
+## E185
+
+cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for a finding that is listed and left.
+
+cyber-sdd#445, from the cold judge: it follows which reading it was, as E180 does.

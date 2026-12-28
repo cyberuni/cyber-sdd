@@ -41,29 +41,41 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    the lines of `moved`, when it prints them, to look for an outcome moved out by mistake. When `closing` is true, the
    round is a closing read (step 5).
 2. The judge labels each finding ([As the judge](#as-the-judge)). Never change a label, nor what it says of data at
-   risk; dispute one only as contested. By its label:
+   risk; dispute one only as contested (step 3). This step alone says what happens to a finding, in a Review, a Ready
+   call, and a rethink. First write each finding the Council answers, by question 3, under Open questions, with its two
+   results and a recommendation, and begin its text with that question's ID, as `--data-case "Q5: <the finding>"`. Then
+   record the round with `record round --judge <its model>` and one flag for each finding, holding its check, its line,
+   and what is wrong, a case with its two results; or `--none`. Then ask of each finding, in this order:
 
-   | Label | What you do with it | Record it with |
-   | --- | --- | --- |
-   | case, no data at risk | it is to answer: [decide or ask](write.md#decide-or-ask) says who answers it, you or the Council | `--case` |
-   | case, data at risk | the same, and it is the Council's unless its words or a settled statement give the answer; an `assumed` or `derived` statement, or the code, does not | `--data-case` |
-   | program fault | it is to answer the same way, and the program is no source for the answer | `--fault` |
-   | program fault against a settled statement | leave the statement, and return the finding for the build as a criterion that is not met | `--unmet` |
-   | inside | take its statement out with `rules.mjs hold <statement>`, never `remove`, which loses it: `hold` keeps it for the code spec, whatever the other findings are ([Moved statements](#moved-statements)) | `--inside` |
-   | wording | fix it | `--wording` |
+   1. **Is it to answer?** Its label says:
 
-   Write each one the Council must answer under Open questions first, with its two results and a recommendation, and
-   begin its text with that question's ID, as `--data-case "Q5: <the finding>"`. Return it to the Council at once, and
-   go on with the rest. Record the round with `record round --judge <its model>` and one flag for each finding, holding
-   its check, its line, and what is wrong, a case with its two results; or `--none`. Report the judge's findings, or
-   that it returned none; a pass is yours to state, never a grade you give as the judge's.
+      | Label | To answer | Record it with |
+      | --- | --- | --- |
+      | case, no data at risk | yes | `--case` |
+      | case, data at risk | yes | `--data-case` |
+      | program fault | yes | `--fault` |
+      | program fault against a settled statement | no: return it for the build as a criterion that is not met, and leave the statement | `--unmet` |
+      | inside | no: `rules.mjs hold <statement>` takes the statement out and keeps it for the code spec; a settled one only when the Council approves ([Moved statements](#moved-statements)) | `--inside` |
+      | wording | no: reword the statement | `--wording` |
+
+      List an inside or a wording one in your return and leave it when it comes from the closing read (step 5) after the
+      last round that may fail, or from another closing read that left you nothing to answer.
+   2. **Is it from the closing read after the last round that may fail?** Then the Council answers all that is left
+      (step 6). The closing read of the Council's answers is not that one: go on to question 3.
+   3. **Who answers it?** The Council, when data is at risk and neither its words nor a settled statement give the answer,
+      which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
+      says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
+   4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
+      source for the answer. When the finding says that no goal needs the outcome, or another statement keeps it,
+      `remove` the statement and name it in your return. In any other case, such as a statement that is vague, make the
+      statement exact, and never remove it.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
-   it waits. Do not stop for the answer: go on, and name each question in `waiting` again in every return, also when the
-   review passed, with its two results and your recommendation, until the spec holds the answer.
-3. In a Review of a spec you may edit, answer, move, and fix what step 2 says, then go on with the next round. A Ready
-   call runs one round and fixes no statement: return the findings, which the caller sends to Write before it sends
-   `Ready:` again. When the answer to a program fault is that the text stands, record it with `record round --stands
+   it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and
+   your recommendation, until the spec holds the answer. Report the judge's findings, or that it returned none; a pass is
+   yours to state, never a grade you give as the judge's.
+3. In a Review of a spec you make the changes step 2 says, then go on with the next round. A Ready call runs one round
+   and changes no statement: return the findings, which the caller sends to Write before it sends `Ready:` again. When the answer to a program fault is that the text stands, record it with `record round --stands
    <its number in left> --why "<the reason>"`: the finding needs no edit and no other round. Any other finding you hold
    to be wrong is contested: ask the Council, with your evidence, and when it rules that the text stands, add
    `--approved-by "<where it said so>"`.
@@ -71,7 +83,7 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    further fix. Write down in one sentence the assumption your fixes shared, test it with an observation that would come
    out differently if it were false, and change approach when it was wrong. `found` lists the findings so far. They
    differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
-   the new approach may restructure or cut a section. Record it with `record round --assumption "<the sentence>" --showed
+   the new approach may restructure or cut a section, and step 2 says what may leave the spec. Record it with `record round --assumption "<the sentence>" --showed
    "<what the test showed>"`. The script refuses the next round until then (parent R308).
 5. No text becomes ready that no judge has read (parent R345). After you fix or answer what a round returned, though it
    passed, and after the last round that may fail, a **closing read** is due: a round by a judge that did not write the
@@ -79,13 +91,13 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
 6. When `rounds` prints `"stop":true`, no more rounds may fail (`limit`, which the `specReviewRounds` setting sets): stop.
-   Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself and what already waits,
-   each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no
+   Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself
+   and what already waits, each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no
    approval given before the Council was told of this stop as its word (E162). By what it says:
    - **It answers them.** Write the answers, a finding it keeps open as a question `kept open by the Council's choice`,
      and run `record round --council "<where it said so>" --as answers`. The next round is a closing read of the
-     answers. Record a case it returns under a kept question with that question's ID: the Council has answered it. A case it returns is yours to answer or the Council's, as step 2 says, and only the Council's stops the
-     review again. After you answer yours, a judge checks only that the text says the answer and conflicts with nothing
+     answers. Record a case it returns under a kept question with that question's ID: the Council has answered it. Any
+     other case is yours to answer or the Council's, as step 2 says, and only the Council's stops the review again. After you answer yours, a judge checks only that the text says the answer and conflicts with nothing
      else, until it does.
    - **It asks for more rounds, or changes direction.** Run the same command with `--as more-rounds` or `--as direction`,
      which starts a new count over the whole change.
@@ -100,11 +112,11 @@ or by hand: it takes the statement out of the spec and keeps it in `for-code.md`
 feature has a code spec yet. You write no code spec. Name what is held in your return; `code-controller`'s Write puts it
 in a code spec and then drops it (parent R336).
 
-- A **settled** statement moves only with the Council's approval (parent R334). Ask, as an open question naming the
-  statement and why no actor would notice it, and only on the Council's answer run `hold` with `--approved-by "<where it
-  said so>"`.
-- A Ready call edits no statement: it records the rethink, and returns each inside finding as `move <ID> to the code
-  spec`, so the caller sends it to Write with the rest.
+- A **settled** statement moves only with the Council's approval (parent R334). Ask, as an open question that names
+  the statement and gives, in its `Recommend:`, why no actor would notice it, and only on the Council's answer run
+  `hold` with `--approved-by "<where it said so>"`.
+- A Ready call edits no statement: it records the rethink, and returns each inside finding that step 2 of
+  [Rounds](#rounds) does not leave as `move <ID> to the code spec`, so the caller sends it to Write with the rest.
 - When `hold` refuses a statement that is still cited, repair each citing statement through `update`, then hold it
   again. A test that names it is `code-controller`'s: return it, and leave the statement in the spec.
 - When a judge reports a moved statement as an outcome, create it again in the spec, then drop the held line with

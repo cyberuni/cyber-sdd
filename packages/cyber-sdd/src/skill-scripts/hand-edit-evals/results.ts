@@ -123,7 +123,7 @@ export const WRONG: Record<string, AfterRight[]> = {
 		[
 			'a false line beside the right one',
 			(it: Run) =>
-				writeR4(it, '- **R5** (derived) `archive` changes the list it is given.\n  <!-- ail sdd.from: UC1 -->\n'),
+				writeR4(it, '- **R5** (derived) `archive` changes the list it is given.\n  <!-- ail from: UC1 -->\n'),
 			/^2 new statements/,
 		],
 	],

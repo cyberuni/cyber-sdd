@@ -22,7 +22,7 @@ deleted file mode 100644
 -## Criteria
 -
 -- **R1** (approved) `tidy` returns the names of merged branches.
--  <!-- ail sdd.from: G1 -->
+-  <!-- ail from: G1 -->
 diff --git a/.agents/spec/tidy/changes.md b/.agents/spec/tidy/changes.md
 deleted file mode 100644
 --- a/.agents/spec/tidy/changes.md

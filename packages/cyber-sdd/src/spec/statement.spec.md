@@ -102,6 +102,7 @@ flowchart TD
   L -->|E33: in an opted-in file, a list item whose label is close to a statement ID| rep
   S -->|E34: an old state word, directed or induced| rej
   S -->|E35: an annotation that opens with no key and value| rej
+  S -->|E36: from, or both from and sdd.from| fk[Read as one list, written as from]
 ```
 
 - **E1** (derived) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).
@@ -182,3 +183,5 @@ flowchart TD
   <!-- ail sdd.from: statement -->
 - **E35** (derived) an annotation whose first part is no `<key>: <value>` is refused with the reason `bad-annotation`, which names that part. Only a later part with no key is taken for a semicolon inside a value (E18).
   <!-- ail sdd.from: statement -->
+- **E36** (derived) `from` is a key of the annotation, read into the same list as `sdd.from`: an annotation with both holds the items of both in the order written, an item both name kept once, and writing an annotation writes `from` (parent R346).
+  <!-- ail from: project-spec#R346 -->

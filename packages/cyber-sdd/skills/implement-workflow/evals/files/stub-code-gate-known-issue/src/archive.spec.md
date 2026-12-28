@@ -13,7 +13,7 @@ metadata:
 ## Use cases
 
 ### **UC1** — Archive a branch list (the archive command)
-<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R3} -->
+<!-- ail from: archive-code; sdd.serves: archive#{R1, R2, R3} -->
 
 (derived)
 
@@ -35,8 +35,8 @@ flowchart TD
 ```
 
 - **E1** (approved) a merged branch's name is returned as `archive/<name>`.
-  <!-- ail sdd.from: archive#R1 -->
+  <!-- ail from: archive#R1 -->
 - **E2** (approved) a branch that is not merged is left out.
-  <!-- ail sdd.from: archive#R2 -->
+  <!-- ail from: archive#R2 -->
 - **E3** (approved) `archive` returns within 1 microsecond for 10 million branches.
-  <!-- ail sdd.from: archive#R3 -->
+  <!-- ail from: archive#R3 -->

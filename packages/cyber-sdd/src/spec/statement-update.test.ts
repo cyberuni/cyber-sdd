@@ -31,7 +31,7 @@ const snapshot = () => ({
 	registry: maybe(REGISTRY_FILE),
 	record: maybe(RECORD),
 })
-/** The spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
+/** The spec of most tests: R4 carries `from: R1, R2`, `sdd.serves: R3`. */
 const base = () =>
 	put(
 		DESIGN,
@@ -40,8 +40,8 @@ const base = () =>
 			stmt('R1'),
 			stmt('R2'),
 			stmt('R3'),
-			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'derived'),
-			stmt('R5', 'sdd.from: R4', 'derived'),
+			stmt('R4', 'from: R1, R2; sdd.serves: R3', 'derived'),
+			stmt('R5', 'from: R4', 'derived'),
 			stmt('R6'),
 		),
 	)
@@ -76,7 +76,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-update-'))
 	put('package.json', '{}\n')
 	base()
-	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+	put(FN, spec(IMP, stmt('E1', 'from: spec#R1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -85,7 +85,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		const r = run({ text: 'new words.', state: 'approved', record: 'Council said so.', addDecidedBy: DECIDED(1) })
 		expect(r).toMatchObject({ updated: true, id: 'R4', file: DESIGN, record: RECORD, registry: 'created' })
 		expect(get(DESIGN)).toContain(
-			'- **R4** (approved) new words.\n  <!-- ail sdd.from: R1, R2; sdd.decided-by: Council 2026-01-01; sdd.serves: R3 -->\n- **R5**',
+			'- **R4** (approved) new words.\n  <!-- ail from: R1, R2; sdd.decided-by: Council 2026-01-01; sdd.serves: R3 -->\n- **R5**',
 		)
 		expect(get(RECORD)).toMatch(/## R4\n\nCouncil said so\.\n$/)
 		expect(checkProject(root).failures).toEqual([])
@@ -193,13 +193,13 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 				spec(
 					'',
 					stmt('R1'),
-					stmt('R2', 'sdd.from: R1'),
-					stmt('R3', 'sdd.from: R2, R5', 'derived'),
-					stmt('R4', 'sdd.from: R3, R2', 'derived'),
-					stmt('R5', 'sdd.from: R4', 'assumed'),
+					stmt('R2', 'from: R1'),
+					stmt('R3', 'from: R2, R5', 'derived'),
+					stmt('R4', 'from: R3, R2', 'derived'),
+					stmt('R5', 'from: R4', 'assumed'),
 				),
 			)
-			put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R3', 'derived')))
+			put(FN, spec(IMP, stmt('E1', 'from: spec#R3', 'derived')))
 			expect(shown(settled())).toEqual(['R2'])
 			const message = settled({}, `${FN}#E1`)
 			expect(message).toContain(`${DESIGN}#R2 (decided, through ${DESIGN}#R3): text of R2.`)
@@ -207,7 +207,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		})
 		it('E51: three are shown at a time, and the next call shows the next (spec-integrity#R563)', () => {
 			const ids = ['R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16']
-			put(DESIGN, spec('', ...ids.map((id) => stmt(id)), stmt('R4', 'sdd.from: R10..R16', 'derived')))
+			put(DESIGN, spec('', ...ids.map((id) => stmt(id)), stmt('R4', 'from: R10..R16', 'derived')))
 			const calls = []
 			let answered: string[] = []
 			for (const left of [4, 1, undefined]) {
@@ -222,7 +222,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		it('E52: one with no source rests on what its text names, and one with a source does not (spec-integrity#R563)', () => {
 			const named = (id: string, ann: string) =>
 				stmt(id, ann, 'assumed').replace(`text of ${id}.`, 'as R2 (R99, other#R1) says.')
-			put(DESIGN, spec('', stmt('R1'), stmt('R2'), named('R3', ''), named('R4', 'sdd.from: R1')))
+			put(DESIGN, spec('', stmt('R1'), stmt('R2'), named('R3', ''), named('R4', 'from: R1')))
 			expect(shown(settled({}, 'R3'))).toEqual(['R2'])
 			expect(shown(settled({}, 'R4'))).toEqual(['R1'])
 			// a range names each of its IDs, and a statement on the way is read the same
@@ -232,7 +232,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 					'',
 					...['R1', 'R2', 'R3'].map((id) => stmt(id)),
 					stmt('R4', '', 'assumed').replace('text of R4.', 'as R1..R3 say.'),
-					stmt('R5', 'sdd.from: R4', 'derived'),
+					stmt('R5', 'from: R4', 'derived'),
 				),
 			)
 			expect(shown(settled({}, 'R4'))).toEqual(['R1', 'R2', 'R3'])
@@ -242,26 +242,26 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E3: the ID is kept, so a statement that cites it is untouched and still resolves', () => {
 		const before = get(DESIGN)
 		expect(run({ text: 'changed.' })).toMatchObject({ updated: true })
-		expect(ann('R5')).toBe('<!-- ail sdd.from: R4 -->')
+		expect(ann('R5')).toBe('<!-- ail from: R4 -->')
 		expect(
 			get(DESIGN)
 				.split('\n')
 				.filter((l, i) => l !== before.split('\n')[i]),
 		).toEqual(['- **R4** (derived) changed.'])
 		expect(checkProject(root).failures).toEqual([])
-		expect(get(FN)).toContain('sdd.from: spec#R1')
+		expect(get(FN)).toContain('from: spec#R1')
 	})
 	it('E4: a reference is added in the form spec-integrity#R472 gives and goes where spec-integrity#R482 says, the annotation and record agreeing', () => {
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1; sdd.serves: spec#R3'), stmt('E2', 'sdd.from: spec#R1, E1')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R1; sdd.serves: spec#R3'), stmt('E2', 'from: spec#R1, E1')))
 		// a bare ID goes to the end of the list
 		expect(run({ addFrom: ['R6'] })).toMatchObject({ updated: true, changes: ['added sdd.from R6'] })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2, R6; sdd.serves: R3 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R1, R2, R6; sdd.serves: R3 -->')
 		expect(maybe(RECORD)).toBeNull()
 		// an item of another file goes through its key, joining the group of that key (R482)
 		expect(run({ addFrom: ['spec#R6'] }, 'E1').updated).toBe(true)
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R6}; sdd.serves: spec#R3 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#{R1, R6}; sdd.serves: spec#R3 -->')
 		expect(run({ addFrom: ['spec#{R2, R3}'] }, 'E2').updated).toBe(true)
-		expect(ann('E2', FN)).toBe('<!-- ail sdd.from: spec#{R1, R2, R3}, E1 -->')
+		expect(ann('E2', FN)).toBe('<!-- ail from: spec#{R1, R2, R3}, E1 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E5: a path to another file is written through its key, an entry added when none is declared', () => {
@@ -272,7 +272,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			entries: [{ record: 'imports', key: 'a', reference: '../../src/a.spec.md' }],
 		})
 		expect(get(DESIGN)).toContain('  ail.imports.a: ../../src/a.spec.md\n---')
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2, a#E1; sdd.serves: R3 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R1, R2, a#E1; sdd.serves: R3 -->')
 		expect(maybe(RECORD)).toBeNull()
 		expect(run({ addServes: ['../../src/a.spec.md#E1'] }, 'R5')).toMatchObject({ updated: true, entries: [] })
 		expect(checkProject(root).failures).toEqual([])
@@ -300,34 +300,34 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(refused({ addFrom: ['nokey#R1'] }).reason).toBe('reference')
 	})
 	it('E7: a reference the statement carries is removed, from its group when a group holds it, and every other item stays', () => {
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2, R3}, R9'), stmt('E9')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#{R1, R2, R3}, R9'), stmt('E9')))
 		expect(run({ removeFrom: ['spec#R2'] }, 'E1')).toMatchObject({
 			updated: true,
 			changes: ['removed sdd.from spec#R2'],
 		})
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R3}, R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#{R1, R3}, R9 -->')
 		// a group left with one member loses its braces
 		run({ removeFrom: ['spec#R3'] }, 'E1')
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R1, R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#R1, R9 -->')
 		// the form the agent names it in does not matter: a path names the same file (R374)
 		run({ removeFrom: ['../.agents/spec/README.md#R1'] }, 'E1')
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: R9 -->')
 		expect(maybe('src/a.changes.md')).toBeNull()
 		expect(run({ removeFrom: ['R1', 'R2'], addFrom: ['R6'] })).toMatchObject({ updated: true })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R6; sdd.serves: R3 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R6; sdd.serves: R3 -->')
 	})
 	it('E8: a range is removed as the same range, a hyphen range read as its .. form first', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R3, R6'), stmt('R6')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'from: R1..R3, R6'), stmt('R6')))
 		expect(run({ removeFrom: ['R1-R3'] })).toMatchObject({ updated: true })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R6 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R6 -->')
 	})
 	it('E27: an item the list carries as written that no other form reads is removed when the given text equals it exactly', () => {
 		// read from the citing file the path names no file, so reading it on its own would refuse it; written exactly, it is removed
-		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'from: ../../docs/gone.md, R1', 'derived')))
 		expect(run({ removeFrom: ['../../docs/gone.md'] })).toMatchObject({ updated: true })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R1 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R1 -->')
 		// a text that is not the item as written, or another list's, is not carried
-		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'from: ../../docs/gone.md, R1', 'derived')))
 		expect(refused({ removeFrom: ['../docs/gone.md'] }).reason).toBe('not-carried')
 		expect(refused({ removeServes: ['../../docs/gone.md'] }).reason).toBe('not-carried')
 	})
@@ -339,14 +339,11 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(refused({ removeServes: ['R1'] }).reason).toBe('not-carried')
 		// a range the list does not carry as written, and no range covers
 		expect(refused({ removeFrom: ['R1..R2'] }).reason).toBe('not-carried')
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2}')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#{R1, R2}')))
 		expect(refused({ removeFrom: ['spec#R3'] }, 'E1').reason).toBe('not-carried')
 	})
 	it('E10: removing part of a range, even when the list also holds the ID, is refused and the range named', () => {
-		put(
-			DESIGN,
-			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R5, R3'), stmt('R5'), stmt('R6')),
-		)
+		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'from: R1..R5, R3'), stmt('R5'), stmt('R6')))
 		for (const part of ['R3', 'R2..R3', 'R2-R3', 'R1..R9']) {
 			const r = refused({ removeFrom: [part] })
 			expect(r).toMatchObject({ reason: 'partial-range', item: 'R1..R5' })
@@ -354,18 +351,15 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		}
 		// the range as written is removed, and the ID the list holds on its own stays
 		expect(run({ removeFrom: ['R1-R5'] })).toMatchObject({ updated: true })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R3 -->')
+		expect(ann('R4')).toBe('<!-- ail from: R3 -->')
 	})
 	it('E11: adding a reference the statement carries says so and changes nothing, in any form and a hyphen range read as ..', () => {
 		const same = refused({ addFrom: ['R1'] })
 		expect(same).toMatchObject({ reason: 'already-carried', item: 'R1' })
 		expect(same.message).toContain('already carries R1')
-		put(
-			DESIGN,
-			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R3, R6'), stmt('R5'), stmt('R6')),
-		)
+		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'from: R1..R3, R6'), stmt('R5'), stmt('R6')))
 		expect(refused({ addFrom: ['R1-R3'] })).toMatchObject({ reason: 'already-carried', item: 'R1..R3' })
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2}')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#{R1, R2}')))
 		expect(refused({ addFrom: ['spec#R2'] }, 'E1').reason).toBe('already-carried')
 		// a path that names the same file as the key the list uses
 		expect(refused({ addFrom: ['../.agents/spec/README.md#R1'] }, 'E1').reason).toBe('already-carried')
@@ -382,7 +376,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 				stmt('R5'),
 				stmt('R6'),
 				stmt('R7'),
-				stmt('R8', 'sdd.from: R1..R5, R7'),
+				stmt('R8', 'from: R1..R5, R7'),
 			),
 		)
 		for (const add of ['R3', 'R4..R6', 'R2..R3', 'R1..R6']) {
@@ -401,7 +395,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 				stmt('R5'),
 				stmt('R6'),
 				stmt('R7'),
-				stmt('R8', 'sdd.from: R3'),
+				stmt('R8', 'from: R3'),
 			),
 		)
 		expect(refused({ addFrom: ['R1..R5'] }, 'R8')).toMatchObject({ reason: 'overlap', item: 'R3' })
@@ -417,11 +411,11 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 				stmt('R5'),
 				stmt('R6'),
 				stmt('R7'),
-				stmt('R8', 'sdd.from: R1..R5'),
+				stmt('R8', 'from: R1..R5'),
 			),
 		)
 		expect(run({ addFrom: ['R6'] }, 'R8')).toMatchObject({ updated: true })
-		expect(ann('R8')).toBe('<!-- ail sdd.from: R1..R5, R6 -->')
+		expect(ann('R8')).toBe('<!-- ail from: R1..R5, R6 -->')
 	})
 	it('E13: a change that breaks the statement form is refused and what is wrong is said', () => {
 		expect(refused({ state: 'directed' }).message).toContain('"directed" is not a state; it is now "decided"')
@@ -439,7 +433,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	})
 	it('E34: a record paragraph alone goes to the entry as given, the spec unchanged and a hand edit taken into the registry', () => {
 		run({ text: 'first.' })
-		const edited = get(DESIGN).replace('first.', 'edited by hand.').replace('sdd.from: R1, R2', 'sdd.from: R1')
+		const edited = get(DESIGN).replace('first.', 'edited by hand.').replace('from: R1, R2', 'from: R1')
 		put(DESIGN, edited)
 		expect(checkProject(root).differences).not.toEqual([])
 		const r = run({ record: 'The Council edited the text by hand.' })
@@ -490,16 +484,16 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E16: a use case field bullet is addressed by its use case and label, an outcome sentence by its spec file', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** — One\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail from: R1 -->\n\n### **UC1** — One\n<!-- ail from: R1 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
 		)
 		const f = run({ text: 'the new inputs.', addFrom: ['R2'] }, `${at(DESIGN)}#UC1 Inputs`)
 		expect(f).toMatchObject({ updated: true, address: `${DESIGN}#UC1 Inputs` })
-		expect(get(DESIGN)).toContain('- Inputs (derived) the new inputs.\n  <!-- ail sdd.from: R1, R2 -->')
+		expect(get(DESIGN)).toContain('- Inputs (derived) the new inputs.\n  <!-- ail from: R1, R2 -->')
 		expect(get(DESIGN)).toContain('- Trigger (derived) the trigger.')
 		expect(get(RECORD)).toMatch(/## UC1\n\nUpdated through the command: text\.\n$/)
 		const o = run({ state: 'tentative', addFrom: ['R2'], removeFrom: ['R1'] }, at(DESIGN))
 		expect(o).toMatchObject({ updated: true, address: DESIGN })
-		expect(get(DESIGN)).toContain('(tentative) The outcome sentence.\n  <!-- ail sdd.from: R2 -->')
+		expect(get(DESIGN)).toContain('(tentative) The outcome sentence.\n  <!-- ail from: R2 -->')
 		expect(get(RECORD)).toContain('## Section: T\n\nUpdated through the command: state derived to tentative')
 		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
@@ -549,22 +543,19 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		})
 	})
 	it('E31: a change of a use case state rewrites the line under its heading, and leaves the heading and so its link', () => {
-		const before = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
+		const before = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
 		put(DESIGN, before)
 		expect(run({ state: 'approved', addDecidedBy: DECIDED() }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
 		expect(get(DESIGN)).toBe(
 			before
 				.replace('\n(derived)\n', '\n(approved)\n')
-				.replace(
-					'sdd.from: R1 -->\n\n(approved)',
-					'sdd.from: R1; sdd.decided-by: Council 2026-01-01 -->\n\n(approved)',
-				),
+				.replace('from: R1 -->\n\n(approved)', 'from: R1; sdd.decided-by: Council 2026-01-01 -->\n\n(approved)'),
 		)
 	})
 	it('E31: a use case that holds its state in its heading is refused, saying where the state goes', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** (derived) — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** (derived) — One (A1)\n\n<!-- ail from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
 		)
 		const r = refused({ state: 'approved' }, `${at(DESIGN)}#UC1`)
 		expect(r.message).toContain('on the line `### **UC1** (derived) — One (A1)`')
@@ -573,17 +564,17 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E31: a use case of a spec takes a new title after its state and dash, and a new state', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
 		)
 		for (const text of ['Two (A1)', '— Three (A1)']) {
 			expect(run({ text }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
 			expect(get(DESIGN)).toContain(
-				`### **UC1** — ${text.replace('— ', '')}\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements`,
+				`### **UC1** — ${text.replace('— ', '')}\n\n<!-- ail from: R1 -->\n\n(derived)\n\n## Requirements`,
 			)
 		}
 		expect(run({ state: 'approved', addDecidedBy: DECIDED() }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
 		expect(get(DESIGN)).toContain(
-			'### **UC1** — Three (A1)\n\n<!-- ail sdd.from: R1; sdd.decided-by: Council 2026-01-01 -->\n\n(approved)\n',
+			'### **UC1** — Three (A1)\n\n<!-- ail from: R1; sdd.decided-by: Council 2026-01-01 -->\n\n(approved)\n',
 		)
 	})
 	it('E17: a sdd.decided-by item is added and removed, a label joining its source group, and the others stay', () => {
@@ -642,13 +633,13 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E20: a reference to a statement marked to be removed is refused, the statement and its mark named', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'sdd.from: R1', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'from: R1', 'derived')))
 		const r = refused({ addFrom: ['R2'] })
 		expect(r).toMatchObject({ reason: 'marked-reference' })
 		expect(r.message).toContain('marked to be removed')
 		expect(r.message).toContain('gone soon')
 		// a reference it already carried does not block a change of its text
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'sdd.from: R2', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'from: R2', 'derived')))
 		expect(run({ text: 'x.' })).toMatchObject({ updated: true })
 	})
 	it('E21: a file another writer changed after it was read stops the write, which names it and writes none', () => {
@@ -709,7 +700,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		)
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ updated: true, id: 'R4', files: expect.arrayContaining([DESIGN]) })
-		expect(get(DESIGN)).toContain('- **R4** (derived) via the script.\n  <!-- ail sdd.from: R1, R2, R6 -->')
+		expect(get(DESIGN)).toContain('- **R4** (derived) via the script.\n  <!-- ail from: R1, R2, R6 -->')
 		const before = get(DESIGN)
 		const bad = exec('R4', '--remove-from', 'R9')
 		expect(bad.status).toBe(1)
@@ -729,13 +720,13 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First.\n  <!-- ail sdd.from: R1 -->\n\n(derived) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First.\n  <!-- ail from: R1 -->\n\n(derived) Second.\n  <!-- ail from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived)\n  wrapped text.\n  <!-- ail from: R1 -->\n- (derived) **Trigger:** a bullet with a state and no ID.\n  <!-- ail from: R1 -->\n`,
 		)
 		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
 		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
 		expect(r, JSON.stringify(r)).toMatchObject({ updated: true, address: `${DESIGN}:11` })
-		expect(get(DESIGN)).toContain('(derived) Second.\n  <!-- ail sdd.from: R2 -->')
-		expect(get(DESIGN)).toContain('(derived) First.\n  <!-- ail sdd.from: R1 -->')
+		expect(get(DESIGN)).toContain('(derived) Second.\n  <!-- ail from: R2 -->')
+		expect(get(DESIGN)).toContain('(derived) First.\n  <!-- ail from: R1 -->')
 		const no = refused({ text: 'x.' }, `${at(DESIGN)}:6`)
 		expect(no.message).toContain('is no statement line, it is `# T`')
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}:99`).reason).toBe('missing')
@@ -758,24 +749,24 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(RECORD)).not.toContain('## **')
 	})
 	it("E30: a new why replaces the statement's sdd.why, alone or beside other changes, and the same why changes nothing", () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: R1; sdd.why: the old reason', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'from: R1; sdd.why: the old reason', 'derived')))
 		expect(run({ why: 'the new reason' })).toMatchObject({ updated: true, changes: ['why'] })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.why: the new reason -->')
+		expect(ann('R4')).toBe('<!-- ail from: R1; sdd.why: the new reason -->')
 		expect(maybe(RECORD)).toBeNull()
 		expect(refused({ why: 'the new reason' }).reason).toBe('unchanged')
 		expect(refused({ why: 'a\nb' }).reason).toBe('usage')
 		expect(refused({ why: ' ' }).reason).toBe('usage')
 		expect(run({ why: 'a third', addServes: ['R1'] })).toMatchObject({ updated: true })
-		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.serves: R1; sdd.why: a third -->')
+		expect(ann('R4')).toBe('<!-- ail from: R1; sdd.serves: R1; sdd.why: a third -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
-		put(DESIGN, spec('', stmt('R1'), '- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n'))
+		put(DESIGN, spec('', stmt('R1'), '- **R2** (derived)\n  wrapped text.\n  <!-- ail from: R1 -->\n'))
 		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
-		expect(get(DESIGN)).toContain('- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
+		expect(get(DESIGN)).toContain('- **R2** (derived)\n  wrapped text.\n  <!-- ail from: R1; sdd.serves: R1 -->')
 	})
 	it('E29: a state changed with the text unchanged, or a reference alone, keeps every wrapped line of a paragraph, a list item, and a field bullet, and changes only the state on the first line', () => {
-		const wrapped = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- **R3** (derived)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->\n`
+		const wrapped = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail from: R1 -->\n- **R3** (derived)\n  state alone,\n  then two lines.\n  <!-- ail from: R1 -->\n`
 		put(DESIGN, wrapped)
 		const line = (needle: string) =>
 			get(DESIGN)
@@ -794,14 +785,10 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		// The text as it is and the state as it is change nothing.
 		expect(run({ state: 'assumed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: false })
 		const out = get(DESIGN)
-		expect(out).toContain(
-			'\n(assumed) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->\n',
-		)
-		expect(out).toContain('- **R2** (assumed) wraps\n  over lines.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
-		expect(out).toContain(
-			'- (assumed) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->',
-		)
-		expect(out).toContain('- **R3** (assumed)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->')
+		expect(out).toContain('\n(assumed) First line\nsecond line\nthird line.\n  <!-- ail from: R1; sdd.serves: R1 -->\n')
+		expect(out).toContain('- **R2** (assumed) wraps\n  over lines.\n  <!-- ail from: R1; sdd.serves: R1 -->')
+		expect(out).toContain('- (assumed) **Trigger:** a field\n  wrapped below.\n  <!-- ail from: R1; sdd.serves: R1 -->')
+		expect(out).toContain('- **R3** (assumed)\n  state alone,\n  then two lines.\n  <!-- ail from: R1 -->')
 	})
 	describe('a passage past the first paragraph (spec-integrity#UC20.21, R564)', () => {
 		const LONG = [
@@ -817,12 +804,12 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			'',
 			'  - an item that names the way',
 			'  - **R4.1** (derived) another statement waits here.',
-			'    <!-- ail sdd.from: R1 -->',
+			'    <!-- ail from: R1 -->',
 			'',
 			'  ```text',
 			'  a fence waits here',
 			'  ```',
-			'  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->',
+			'  <!-- ail from: R1, R2; sdd.serves: R3 -->',
 		]
 		const long = (state = 'derived') =>
 			put(
@@ -897,7 +884,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		it('E55: a use case and its fields are refused', () => {
 			put(
 				FN,
-				`${spec(IMP, stmt('E1', 'sdd.from: spec#R1'))}\n### **UC1** — Go (A1)\n\n<!-- ail sdd.from: spec#R1 -->\n\n(derived)\n\n- Trigger (derived) it goes.\n  <!-- ail sdd.from: spec#R1 -->\n`,
+				`${spec(IMP, stmt('E1', 'from: spec#R1'))}\n### **UC1** — Go (A1)\n\n<!-- ail from: spec#R1 -->\n\n(derived)\n\n- Trigger (derived) it goes.\n  <!-- ail from: spec#R1 -->\n`,
 			)
 			for (const name of [`${FN}#UC1`, `${FN}#UC1 Trigger`])
 				expect(refused({ replace: 'it goes', with: 'it stays' }, name).reason).toBe('form')
@@ -906,7 +893,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail from: R1 -->\n`,
 		)
 		const line = (needle: string) =>
 			get(DESIGN)
@@ -917,10 +904,10 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(run({ text: 'Two.' }, 'R2')).toMatchObject({ updated: true })
 		expect(run({ text: '**Trigger:** x.' }, `${at(DESIGN)}:${line('**Trigger:**')}`)).toMatchObject({ updated: true })
 		const out = get(DESIGN)
-		expect(out).toContain('\n(derived) One line.\n  <!-- ail sdd.from: R1 -->\n')
+		expect(out).toContain('\n(derived) One line.\n  <!-- ail from: R1 -->\n')
 		expect(out).not.toMatch(/second line|third line/)
-		expect(out).toContain('- **R2** (derived) Two.\n  <!-- ail sdd.from: R1 -->')
-		expect(out).toContain('- (derived) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
+		expect(out).toContain('- **R2** (derived) Two.\n  <!-- ail from: R1 -->')
+		expect(out).toContain('- (derived) **Trigger:** x.\n  <!-- ail from: R1 -->')
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
 	describe('a use case of a code spec (spec-integrity#R548)', () => {
@@ -936,14 +923,14 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			const r = run({ text: 'Keep another note (A1)', addServes: ['spec#R2'], addFrom: ['spec#R3'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true, id: 'UC1', address: `${FN}#UC1`, file: FN })
 			expect(get(FN)).toContain(
-				'### **UC1** — Keep another note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n(assumed)\n\n- **Trigger:** x.',
+				'### **UC1** — Keep another note (A1)\n<!-- ail from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n(assumed)\n\n- **Trigger:** x.',
 			)
 			// the dash may begin the text, and a removal reads the item as any statement's
 			expect(run({ text: '— Keep a note (A1)', removeServes: ['spec#R1'] }, ucAddress())).toMatchObject({
 				updated: true,
 			})
 			expect(get(FN)).toContain(
-				'### **UC1** — Keep a note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#R2 -->\n\n(assumed)',
+				'### **UC1** — Keep a note (A1)\n<!-- ail from: spec#R3; sdd.serves: spec#R2 -->\n\n(assumed)',
 			)
 			expect(get('src/a.changes.md')).toMatch(/## UC1\n\n(?:.*\n)*Updated through the command: text\.\n$/)
 			// an item that names nothing is refused as for any statement
@@ -975,7 +962,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 
 describe('update: a change with no effect (spec-integrity#UC20)', () => {
 	it('E35: a call in which one requested change has no effect is refused whole and names it (spec-integrity#R535, spec-integrity#UC20.17)', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: R1; sdd.why: old', 'derived')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'from: R1; sdd.why: old', 'derived')))
 		const cases: [Parameters<typeof refused>[0], string][] = [
 			[{ text: 'text of R4.', addServes: ['R1'] }, 'text'],
 			[{ state: 'derived', addServes: ['R1'] }, 'state derived'],
@@ -1032,7 +1019,7 @@ describe('update: several statements in one call (spec-integrity#UC20)', () => {
 		expect(r).toMatchObject({ updated: true, registry: 'created' })
 		expect(get(DESIGN)).toContain('- **R4** (derived) second.')
 		expect(get(RECORD)).toMatch(/## R4\n\nUpdated through the command: text\.\n\nA second time\.\n$/)
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R2} -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#{R1, R2} -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E40: a reference through a key a later change declares is written, though the first change alone is refused (spec-integrity#UC20.19)', () => {

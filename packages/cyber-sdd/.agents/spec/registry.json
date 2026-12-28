@@ -8616,6 +8616,22 @@
 						}
 					]
 				},
+				"R346": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#405",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "R199",
+							"resolved": [
+								".agents/spec/README.md#R199"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -11918,6 +11934,17 @@
 							"list": "sdd.from",
 							"item": "rounds",
 							"resolved": []
+						}
+					]
+				},
+				"R346.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R346",
+							"resolved": [
+								".agents/spec/README.md#R346"
+							]
 						}
 					]
 				}
@@ -56521,6 +56548,17 @@
 							"list": "sdd.from",
 							"item": "statement",
 							"resolved": []
+						}
+					]
+				},
+				"E36": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R346",
+							"resolved": [
+								".agents/spec/README.md#R346"
+							]
 						}
 					]
 				},

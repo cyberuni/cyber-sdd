@@ -7,4 +7,4 @@
 
 | Spec | Sections | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- |
-| README.md | all | 2026-12-09 | abc1234 | README.md@656589b31dba |
+| README.md | all | 2026-12-09 | abc1234 | README.md@acaf0899afe8 |

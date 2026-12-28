@@ -33,9 +33,9 @@ deleted file mode 100644
 -## Criteria
 -
 -- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
--  <!-- ail sdd.from: G1 -->
+-  <!-- ail from: G1 -->
 -- **R2** (derived) `archive` leaves unmerged branches out.
--  <!-- ail sdd.from: archive-code -->
+-  <!-- ail from: archive-code -->
 diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
 deleted file mode 100644
 --- a/.agents/spec/archive/changes.md

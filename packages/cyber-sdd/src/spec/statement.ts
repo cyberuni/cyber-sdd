@@ -1,5 +1,5 @@
 // The statement of parent R199 (statement.spec.md): the line `- **<ID>** (<state>) <text>` and the `ail` annotation under
-// it, `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
+// it, `<!-- ail from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form. A line in an old form, a bare `<ID>`, sources after
 // the state, or an `id` in the annotation, is refused, and the message names the line and gives the form to write
 // (E13, E15, E31).
@@ -49,8 +49,11 @@ export const onlyTheCouncil = (address: string, state: string, verb: string, fla
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 
-/** The keys an annotation may hold (parent R280, E19), in the order they are written. */
-const KEYS = ['sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
+/**
+ * The keys an annotation may hold (parent R280, E19), in the order they are written. `from` is the instruction
+ * language's key for a source; `sdd.from`, its old name, is read and never written (cyber-sdd#405).
+ */
+const KEYS = ['from', 'sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
 
 /** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
 export const OPT_IN = '<!-- ail 0.1 -->'
@@ -78,7 +81,7 @@ type Reason =
 	| 'near-label'
 
 /**
- * The values of an annotation: `sdd.why` and `sdd.removing` one value each, `sdd.from`, `sdd.decided-by`, and
+ * The values of an annotation: `sdd.why` and `sdd.removing` one value each, `from`, `sdd.decided-by`, and
  * `sdd.serves` lists (E16, E17, E29, E30).
  */
 export interface Annotation {
@@ -389,7 +392,8 @@ export function readAnnotation(line: string): AnnotationRead {
 		const items = splitItems(kv[2] ?? '')
 		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${key} has no value` }
 		keys.push(key)
-		if (key === 'sdd.from') out.from = items
+		// An annotation with both keys holds one list: an item both name is one source, not a repeat.
+		if (key === 'from' || key === 'sdd.from') out.from = [...out.from, ...items.filter((i) => !out.from.includes(i))]
 		else if (key === 'sdd.decided-by') out.decidedBy = items
 		else if (key === 'sdd.serves') out.serves = items
 		else if (key === 'sdd.removing') out.removing = items.join(', ')
@@ -422,7 +426,7 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 				throw new Error(`${key} cannot hold the item: ${item}`)
 		parts.push(`${key}: ${v.map((s) => s.trim()).join(', ')}`)
 	}
-	list('sdd.from', a.from)
+	list('from', a.from)
 	list('sdd.decided-by', a.decidedBy)
 	list('sdd.serves', a.serves)
 	one('sdd.why', a.why)
@@ -442,7 +446,7 @@ function withoutId(line: string): string {
 
 /**
  * Where the sources an old parenthesis held after its state go now (E13, parent R287): an item, file, URL, or commit to
- * `sdd.from`, a decision to `sdd.decided-by`, an old `serves <ID>` to `sdd.serves`, and any other words to the record
+ * `from`, a decision to `sdd.decided-by`, an old `serves <ID>` to `sdd.serves`, and any other words to the record
  * entry, since no list takes them. What the line's own annotation holds is kept.
  */
 function sortSources(sources: string, annotation?: string): { annotation: Annotation; words: string[] } {
@@ -543,7 +547,7 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 			// A derived or borrowed statement names a source; with none left to cite, it is what the agent assumed.
 			const unsourced = (now === 'derived' || now === 'borrowed') && from.length === 0 && decidedBy.length === 0
 			const words = sorted.words.length
-				? `; \`${sorted.words.join('`, `')}\` names no item, file, URL, commit, or decision, so write it in the statement's entry in the record file beside the spec${unsourced ? ', and the statement is `(assumed)` unless you can name what it comes from in `sdd.from`' : ''}`
+				? `; \`${sorted.words.join('`, `')}\` names no item, file, URL, commit, or decision, so write it in the statement's entry in the record file beside the spec${unsourced ? ', and the statement is `(assumed)` unless you can name what it comes from in `from`' : ''}`
 				: ''
 			return bad(
 				'old-form',
@@ -586,7 +590,7 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its ID and a dash`)
 	const { from, decidedBy, serves, why, removing } = a.annotation
 	if ((state === 'derived' || state === 'borrowed') && from.length === 0 && decidedBy.length === 0)
-		return bad(`${state}-no-source`, `${label} is ${state} and names no source in sdd.from or sdd.decided-by`)
+		return bad(`${state}-no-source`, `${label} is ${state} and names no source in from or sdd.decided-by`)
 	return {
 		ok: true,
 		...(id !== undefined ? { id } : f ? { field: label } : { bare: true as const }),

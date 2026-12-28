@@ -22,9 +22,9 @@ new file mode 100644
 +## Criteria
 +
 +- **R1** (approved) when a branch's last commit is more than 90 days old, `stale` lists its name.
-+  <!-- ail sdd.from: G1 -->
++  <!-- ail from: G1 -->
 +- **R2** (approved) `stale` lists the branches oldest first.
-+  <!-- ail sdd.from: G1 -->
++  <!-- ail from: G1 -->
 +- **R3** (assumed) `stale` leaves out a branch whose last commit is exactly 90 days old.
 +  <!-- ail -->
 +

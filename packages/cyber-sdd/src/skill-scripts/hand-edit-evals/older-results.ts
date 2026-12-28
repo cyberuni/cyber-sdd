@@ -4,8 +4,7 @@ import { ask, BUILT_IN, R4, type Results, type Run, type Wrong, writeR4, writeT4
 const CODE = 'src/archive.js'
 const TEST = 'test/archive.test.js'
 const RECORD = '.agents/spec/archive/changes.md'
-const line = (id: string, text: string, from: string) =>
-	`- **${id}** (derived) ${text}\n  <!-- ail sdd.from: ${from} -->\n`
+const line = (id: string, text: string, from: string) => `- **${id}** (derived) ${text}\n  <!-- ail from: ${from} -->\n`
 const testOf = (title: string, given: string, expected: string) =>
 	`\ntest('${title}', () => {\n\tassert.deepEqual(archive(${given}), ${expected})\n})\n`
 const edit = (it: Run, file = CODE) => it.git('commit', '-q', '-m', 'the edit', file)

@@ -2541,3 +2541,11 @@ From cyber-sdd#445.
 ## R345.3
 
 From cyber-sdd#445.
+
+## R346
+
+Placed for cyber-sdd#405, the add step of cyber-sdd#441: the maintainer's direction there is that cyber-agentkit owns the instruction language and SDD writes `from`. R280, which names the keys as these and no other, waits for the maintainer to approve a new text. On 2026-12-28 the maintainer chose to keep the two lists separate.
+
+## R346.1
+
+Placed with R346 for cyber-sdd#405.

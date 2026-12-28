@@ -18,7 +18,7 @@ it('hand-edit-recorded commits G1 before the edit and the approved R2, then leav
 	const spec = read('.agents/spec/archive/README.md')
 	expect(spec).toContain('After a branch merges and its pull request closes, the archive command moves')
 	expect(spec).not.toMatch(/^- \*\*R2\*\* /m)
-	expect(spec).toContain('<!-- ail sdd.from: G1, R2 -->')
+	expect(spec).toContain('<!-- ail from: G1, R2 -->')
 	expect(read('.agents/spec/archive/changes.md')).toMatch(/^## R2$/m)
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('M .agents/spec/archive/README.md')
 })

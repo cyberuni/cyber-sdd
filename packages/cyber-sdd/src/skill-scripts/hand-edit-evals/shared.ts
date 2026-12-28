@@ -94,7 +94,7 @@ export function start(name: string) {
 }
 
 export const R4 =
-	'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->\n'
+	'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail from: G2, UC1 -->\n'
 export const T4 =
 	"\ntest('R4: the names are in ascending order', () => {\n\tassert.deepEqual(archive([{ name: 'b', merged: true }, { name: 'a', merged: true }]), ['archive/a', 'archive/b'])\n})\n"
 export const writeR4 = (it: Run, line = R4) => it.swap(it.spec, '\n## Open questions', `${line}\n## Open questions`)

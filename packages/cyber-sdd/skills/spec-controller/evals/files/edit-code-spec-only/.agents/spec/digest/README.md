@@ -13,4 +13,4 @@
 ## Criteria
 
 - **R1** (approved) the digest lists each branch with its last push date and whether it merged.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

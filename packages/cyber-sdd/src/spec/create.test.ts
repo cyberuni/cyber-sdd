@@ -48,7 +48,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'create-'))
 	put('package.json', '{}\n')
 	put(DESIGN, spec('', stmt('R1'), stmt('R2')))
-	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+	put(FN, spec(IMP, stmt('E1', 'from: spec#R1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -72,7 +72,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			registry: 'created',
 		})
 		expect(get(DESIGN)).toContain(
-			'- **R2** (decided) text.\n  <!-- ail -->\n- **R3** (derived) new text.\n  <!-- ail sdd.from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
+			'- **R2** (decided) text.\n  <!-- ail -->\n- **R3** (derived) new text.\n  <!-- ail from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
 		)
 		expect(get('.agents/spec/changes.md')).toMatch(/## R3\n\nCouncil said so\.\n$/)
 		const loaded = loadRegistry(root)
@@ -101,14 +101,14 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			spec(
 				'',
 				stmt('UC1'),
-				'  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n',
+				'  - **UC1.1** (derived) one.\n    <!-- ail from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail from: R1 -->\n',
 				stmt('R1'),
 			),
 		)
 		const r = make({ prefix: 'UC1', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'UC1.3' })
 		expect(get(DESIGN)).toContain(
-			'    <!-- ail sdd.from: R1 -->\n  - **UC1.3** (derived) new text.\n    <!-- ail sdd.from: R1 -->\n- **R1**',
+			'    <!-- ail from: R1 -->\n  - **UC1.3** (derived) new text.\n    <!-- ail from: R1 -->\n- **R1**',
 		)
 	})
 	it('E3: an E ID of a code spec is written with its edge label, and refused with none', () => {
@@ -167,8 +167,8 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
-			'  - **UC27.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n',
-			'  - **UC27.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n',
+			'  - **UC27.1** (derived) one.\n    <!-- ail from: R1 -->\n',
+			'  - **UC27.2** (derived) two.\n    <!-- ail from: R1 -->\n\n',
 			'## Criteria\n\n### UC27\n\n',
 			stmt('R1'),
 			stmt('R2'),
@@ -198,8 +198,8 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
-			'  - **UC27.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n',
-			'  - **UC27.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n',
+			'  - **UC27.1** (derived) one.\n    <!-- ail from: R1 -->\n',
+			'  - **UC27.2** (derived) two.\n    <!-- ail from: R1 -->\n\n',
 			'## Criteria\n\n### UC27\n\n',
 			stmt('R1'),
 			stmt('R2'),
@@ -248,10 +248,10 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			entries: [{ record: 'imports', key: 'a', reference: '../../src/a.spec.md' }],
 		})
 		expect(get(DESIGN)).toContain('  ail.imports.a: ../../src/a.spec.md\n---')
-		expect(get(DESIGN)).toContain('sdd.from: a#E1')
+		expect(get(DESIGN)).toContain('from: a#E1')
 		const again = make({ from: ['../../src/a.spec.md#E1'] })
 		expect(again).toMatchObject({ created: true, entries: [] })
-		expect(get(DESIGN)).toContain('sdd.from: a#E1 -->')
+		expect(get(DESIGN)).toContain('from: a#E1 -->')
 		expect(get(DESIGN)).not.toContain('../../src/a.spec.md#E1')
 		expect(checkProject(root).valid).toBe(true)
 	})
@@ -268,7 +268,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		put(FN, spec(IMP, stmt('E1'), stmt('E2'), stmt('E3')))
 		const r = make({ prefix: 'E', from: ['E1', 'E3', 'spec#R1', 'spec#R2'], edge: 'A -->|{id}: z| o9[z]' }, FN)
 		expect(r).toMatchObject({ created: true, id: 'E4' })
-		expect(get(FN)).toContain('sdd.from: E1, E3, spec#{R1, R2}')
+		expect(get(FN)).toContain('from: E1, E3, spec#{R1, R2}')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E15: valid decisions are written, the labels of one source as one group, and an invalid item is refused', () => {
@@ -286,7 +286,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			entries: [{ key: 'specification', reference: 'https://agentskills.io/specification' }],
 		})
 		expect(r.created && r.kept).toHaveLength(1)
-		expect(get(DESIGN)).toContain('sdd.from: specification, https://x.io/a#section')
+		expect(get(DESIGN)).toContain('from: specification, https://x.io/a#section')
 	})
 	it('E20: a key and a URL given for a file of another project add the entry with the statement, and a key given none is refused', () => {
 		const r = make({
@@ -349,7 +349,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		)
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ created: true, id: 'R3', files: expect.arrayContaining([DESIGN]) })
-		expect(get(DESIGN)).toContain('- **R3** (derived) via the script.\n  <!-- ail sdd.from: R1, R2 -->')
+		expect(get(DESIGN)).toContain('- **R3** (derived) via the script.\n  <!-- ail from: R1, R2 -->')
 		const before = get(DESIGN)
 		const bad = run('--section', 'Requirements', '--id', 'R9', '--state', 'derived', '--text', 'x.', '--from', 'R1')
 		expect(bad.status).toBe(1)
@@ -425,12 +425,12 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 	it('E22: a use case is written as its heading, its annotation, its field bullets, and its record entry', () => {
 		const r = useCase({ actors: ['A1', 'A2.1'] })
 		expect(r).toMatchObject({ created: true, id: 'UC1', file: PS, record: PSR })
-		const ann = '  <!-- ail sdd.from: A1 -->'
+		const ann = '  <!-- ail from: A1 -->'
 		expect(get(PS)).toContain(
 			[
 				'### **UC1** — Change a setting (A1, A2.1)',
 				'',
-				'<!-- ail sdd.from: A1 -->',
+				'<!-- ail from: A1 -->',
 				'',
 				'(derived)',
 				'',
@@ -453,11 +453,11 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E22: a code spec takes a use case the same way, its Entry node written when given', () => {
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')).replace('## Notes', '## Use cases\n\n## Notes'))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R1')).replace('## Notes', '## Use cases\n\n## Notes'))
 		const r = useCase({ from: ['spec#R1'], serves: ['spec#R1'], fields: { ...fields, entryNode: '`A`.' } }, FN)
 		expect(r).toMatchObject({ created: true, id: 'UC1' })
-		expect(get(FN)).toContain('<!-- ail sdd.from: spec#R1; sdd.serves: spec#R1 -->\n\n(derived)\n\n- Trigger (derived)')
-		expect(get(FN)).toContain('- Entry node (derived) `A`.\n  <!-- ail sdd.from: spec#R1 -->\n- Entry points')
+		expect(get(FN)).toContain('<!-- ail from: spec#R1; sdd.serves: spec#R1 -->\n\n(derived)\n\n- Trigger (derived)')
+		expect(get(FN)).toContain('- Entry node (derived) `A`.\n  <!-- ail from: spec#R1 -->\n- Entry points')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E23: a use case the validator would fail is refused, each thing missing or wrong named', () => {
@@ -493,7 +493,7 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		expect(extension()).toMatchObject({ created: true, id: 'UC1.1' })
 		expect(extension({ section: 'UC1', text: 'two.' })).toMatchObject({ created: true, id: 'UC1.2' })
 		expect(get(PS)).toContain(
-			'- Extensions:\n  - **UC1.1** (derived) the key is unknown: nothing is written.\n    <!-- ail sdd.from: UC1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: UC1 -->\n\n### **UC2**',
+			'- Extensions:\n  - **UC1.1** (derived) the key is unknown: nothing is written.\n    <!-- ail from: UC1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail from: UC1 -->\n\n### **UC2**',
 		)
 		expect(get(PSR)).toContain('- Extensions (derived) none yet.')
 		expect(failing()).toEqual([])
@@ -504,7 +504,7 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 			PS,
 			empty().replace(
 				'None yet.',
-				'### **UC1** — T (A1)\n<!-- ail sdd.from: A1 -->\n\n(derived)\n\n- **Extensions:** none, one path.',
+				'### **UC1** — T (A1)\n<!-- ail from: A1 -->\n\n(derived)\n\n- **Extensions:** none, one path.',
 			),
 		)
 		expect(extension({ prefix: undefined, id: 'UC1.1' })).toMatchObject({ created: true, id: 'UC1.1' })

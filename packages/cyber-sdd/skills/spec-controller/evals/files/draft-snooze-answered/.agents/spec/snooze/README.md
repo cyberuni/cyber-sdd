@@ -42,7 +42,7 @@ silences one for an hour and brings it back.
 ### UC1
 
 - **R1** (assumed) a snoozed notification is shown again one hour after the user snoozed it.
-  <!-- ail sdd.from: G1, UC1 -->
+  <!-- ail from: G1, UC1 -->
 
 ## Open questions
 

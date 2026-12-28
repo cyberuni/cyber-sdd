@@ -33,7 +33,7 @@ export function statements(text: string): Map<string, Said> {
 		const rest = under(/^\s*<!-- ail|^\s*- |^#|^\s*$/)
 		const note = /^\s*<!-- ail(.*)-->/.exec(all[at + 1 + rest.length] ?? '')?.[1].trim() ?? ''
 		const from =
-			/sdd\.from: ([^;]*)/
+			/from: ([^;]*)/
 				.exec(note)?.[1]
 				.split(',')
 				.map((s) => s.trim()) ?? []

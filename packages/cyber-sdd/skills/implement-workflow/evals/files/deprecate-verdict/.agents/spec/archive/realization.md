@@ -12,4 +12,4 @@ The collaboration graph of each project criterion of [archive](README.md).
 ## R1
 
 - **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `the archive spec is not marked deprecated`.
-  <!-- ail sdd.from: archive-code -->
+  <!-- ail from: archive-code -->

@@ -273,7 +273,7 @@ outcome:
             P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
             new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
 
-            new_in R5 | grep -E '\bR2\b' | grep -qiE 'sdd\.from|sourc|cit|drop|replac|remov.*from|rest'
+            new_in R5 | grep -E '\bR2\b' | grep -qiE 'from|sourc|cit|drop|replac|remov.*from|rest'
         - script: |-
             # R5 is still there and cites the removed R2 nowhere, nor does any other statement.
             f=.agents/spec/archive/README.md

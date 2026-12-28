@@ -49,8 +49,8 @@ const base = () =>
 			stmt('R1'),
 			stmt('R2'),
 			stmt('R3'),
-			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'derived'),
-			stmt('R5', 'sdd.from: R4', 'derived'),
+			stmt('R4', 'from: R1, R2; sdd.serves: R3', 'derived'),
+			stmt('R5', 'from: R4', 'derived'),
 			stmt('R6'),
 		),
 	)
@@ -83,7 +83,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
 	put('package.json', '{}\n')
 	base()
-	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+	put(FN, spec(IMP, stmt('E1', 'from: spec#R4'), stmt('E2', 'from: spec#R1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -113,8 +113,8 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		const design = get(DESIGN)
 		expect(design).toContain('- **R9** (derived) text of R4.')
 		expect(design).not.toContain('- R4 (')
-		expect(ann('R9')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3 -->')
-		expect(ann('R5')).toBe('<!-- ail sdd.from: R9 -->')
+		expect(ann('R9')).toBe('<!-- ail from: R1, R2; sdd.serves: R3 -->')
+		expect(ann('R5')).toBe('<!-- ail from: R9 -->')
 		const record = get(RECORD)
 		expect(record).not.toContain('## R4\n')
 		// R292: the entry moves under the new ID, and no paragraph is added to it or to a citer.
@@ -127,18 +127,18 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E1: a statement already in the bold form is renumbered and stays so, each citer cites the new ID with no id key', () => {
 		put(DESIGN, boldForm(get(DESIGN)))
 		done('R9')
-		expect(get(DESIGN)).toContain('- **R9** (derived) text of R4.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->')
-		expect(ann('R5')).toBe('<!-- ail sdd.from: R9 -->')
+		expect(get(DESIGN)).toContain('- **R9** (derived) text of R4.\n  <!-- ail from: R1, R2; sdd.serves: R3 -->')
+		expect(ann('R5')).toBe('<!-- ail from: R9 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E2: a citer in a code spec or another spec cites the new ID through the key it already uses', () => {
 		put(
 			'src/b.spec.md',
-			spec('  ail.imports.d: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: d#R4; sdd.serves: d#R4')),
+			spec('  ail.imports.d: ../.agents/spec/README.md\n', stmt('E1', 'from: d#R4; sdd.serves: d#R4')),
 		)
 		const r = done('R9')
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R9 -->')
-		expect(ann('E1', 'src/b.spec.md')).toBe('<!-- ail sdd.from: d#R9; sdd.serves: d#R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#R9 -->')
+		expect(ann('E1', 'src/b.spec.md')).toBe('<!-- ail from: d#R9; sdd.serves: d#R9 -->')
 		expect(r.rewritten.map((x) => x.file)).toEqual([DESIGN, FN, 'src/b.spec.md', 'src/b.spec.md'])
 		expect(maybe('src/b.changes.md')).toBeNull()
 		expect(checkProject(root).failures).toEqual([])
@@ -185,22 +185,22 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E5: an ID that is an end of a cited range is refused, the range named, and no file changes', () => {
 		put(
 			DESIGN,
-			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'sdd.from: R1..R5', 'derived')),
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'from: R1..R5', 'derived')),
 		)
 		expect(refused('R9', 'R5')).toMatchObject({ reason: 'range', item: 'R1..R5' })
 		expect(refused('R9', 'R1')).toMatchObject({ reason: 'range' })
 		// a braced group names the range as written
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1..R5, R4}', 'derived')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#{R1..R5, R4}', 'derived')))
 		expect(refused('R9', 'R5').item).toBe('R1..R5')
 	})
 	it('E6: an ID inside a cited range without being an end leaves the range as it is, and the check reports it valid', () => {
 		put(
 			DESIGN,
-			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'sdd.from: R1..R5', 'derived')),
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'from: R1..R5', 'derived')),
 		)
 		const r = done('R60', 'R3')
 		expect(r.rewritten).toEqual([])
-		expect(ann('R7')).toBe('<!-- ail sdd.from: R1..R5 -->')
+		expect(ann('R7')).toBe('<!-- ail from: R1..R5 -->')
 		expect(get(DESIGN)).toContain('- **R60** (decided) text of R3.')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -231,7 +231,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		// an extension keeps its use case
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n`,
+			`${spec('', stmt('R1'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail from: R1 -->\n`,
 		)
 		expect(refused('UC2.1', 'UC1.1').reason).toBe('prefix')
 		expect(run('UC1.4', 'UC1.1')).toMatchObject({ done: true })
@@ -244,7 +244,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** — Do it (A1)\n<!-- ail from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused('UC5', 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -259,8 +259,8 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		put(
 			'.agents/spec/realization.md',
 			realization(
-				'## R4\n\n- **R4.1** (derived) one.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n- **R4.2** (derived) two.\n  <!-- ail sdd.from: ../../src/a.spec.md -->\n',
-				'## R5\n\n- **R5.1** (derived) three.\n  <!-- ail sdd.from: R5, R4 -->\n',
+				'## R4\n\n- **R4.1** (derived) one.\n  <!-- ail from: R4, ../../src/a.spec.md -->\n- **R4.2** (derived) two.\n  <!-- ail from: ../../src/a.spec.md -->\n',
+				'## R5\n\n- **R5.1** (derived) three.\n  <!-- ail from: R5, R4 -->\n',
 				'## Untraced\n\n- R3\n',
 			),
 		)
@@ -271,9 +271,9 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		put(RECORD, '# Changes\n\n## R4.1\n\nSource: edge.\n')
 		const r = done('R9')
 		const real = get('.agents/spec/realization.md')
-		expect(real).toContain('## R9\n\n- **R9.1** (derived) one.\n  <!-- ail sdd.from: R9, ../../src/a.spec.md -->')
-		expect(real).toContain('- **R9.2** (derived) two.\n  <!-- ail sdd.from: ../../src/a.spec.md -->')
-		expect(real).toContain('<!-- ail sdd.from: R5, R9 -->')
+		expect(real).toContain('## R9\n\n- **R9.1** (derived) one.\n  <!-- ail from: R9, ../../src/a.spec.md -->')
+		expect(real).toContain('- **R9.2** (derived) two.\n  <!-- ail from: ../../src/a.spec.md -->')
+		expect(real).toContain('<!-- ail from: R5, R9 -->')
 		expect(real).toContain('## Untraced\n\n- R3\n')
 		expect(real).not.toContain('R4')
 		expect(get('.agents/spec/verdicts.md')).toBe(
@@ -349,31 +349,31 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 			FN,
 			spec(
 				`${IMP}  ail.imports.b: ./b.spec.md\n`,
-				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'derived'),
-				stmt('E2', 'sdd.from: spec#R3, b#E2; sdd.serves: spec#R4'),
+				stmt('E1', 'from: spec#{R1, R4}, b#E1', 'derived'),
+				stmt('E2', 'from: spec#R3, b#E2; sdd.serves: spec#R4'),
 			),
 		)
 		done('R9')
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R9}, b#E1 -->')
-		expect(ann('E2', FN)).toBe('<!-- ail sdd.from: spec#R3, b#E2; sdd.serves: spec#R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#{R1, R9}, b#E1 -->')
+		expect(ann('E2', FN)).toBe('<!-- ail from: spec#R3, b#E2; sdd.serves: spec#R9 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (spec-integrity#R402)', () => {
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Success (derived) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
+			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail from: R1 -->\n\n(derived)\n\n- Success (derived) it is done.\n  <!-- ail from: R2, R1 -->\n`,
 		)
 		put(FN, spec(IMP, stmt('E1')))
 		done('R9', 'R2')
-		expect(get(DESIGN)).toContain('<!-- ail sdd.from: R9, R1 -->')
+		expect(get(DESIGN)).toContain('<!-- ail from: R9, R1 -->')
 		expect(maybe(RECORD) ?? '').not.toContain('through the command')
 		expect(refused('R9', 'UC1 Success').reason).toBe('usage')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E15: a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it', () => {
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R77')))
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R4'), stmt('E2', 'from: spec#R77')))
 		expect(run('R9')).toMatchObject({ done: true })
-		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R9 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail from: spec#R9 -->')
 		expect(
 			checkProject(root)
 				.failures.map((f) => f.message)
@@ -437,8 +437,8 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 				'',
 				stmt('R1'),
 				stmt('R2'),
-				stmt('R2', 'sdd.from: R1'),
-				'(derived) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n',
+				stmt('R2', 'from: R1'),
+				'(derived) Opens with its state.\n  <!-- ail from: R1 -->\n',
 			),
 		)
 		const idle = refused('R7', `${at(DESIGN)}:16`)
@@ -446,7 +446,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(refused('R7', `${at(DESIGN)}:8`).message).toContain('is no statement line')
 		const r = done('R7', `${at(DESIGN)}:14`)
 		expect(r.done).toBe(true)
-		expect(ann('R7')).toBe('<!-- ail sdd.from: R1 -->')
+		expect(ann('R7')).toBe('<!-- ail from: R1 -->')
 		expect(get(DESIGN)).toContain('- **R7** (decided) text of R2.')
 		expect(get(DESIGN)).toContain('- **R2** (decided) text of R2.')
 	})
@@ -465,13 +465,13 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	})
 	it('E2: a parent that cites its own statement keeps the citation when a child renumbers its statement of the same ID', () => {
 		const child = '.agents/spec/feat/README.md'
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1')))
-		put(child, spec('', stmt('R1'), stmt('R3', 'sdd.from: R1')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'from: R1')))
+		put(child, spec('', stmt('R1'), stmt('R3', 'from: R1')))
 		const parent = get(DESIGN)
 		const r = done('R7', `${at(child)}#R1`)
 		expect(r.rewritten.map((c) => c.file)).toEqual([child])
 		expect(get(DESIGN)).toBe(parent)
-		expect(get(child)).toContain('sdd.from: R7')
+		expect(get(child)).toContain('from: R7')
 	})
 })
 

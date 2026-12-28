@@ -41,9 +41,9 @@ Users keep a report in the app and want to work with its rows somewhere else.
 ## Criteria
 
 - **R1** (derived) `exportReport` gives the rows newest first.
-  <!-- ail sdd.from: export-code, UC1 -->
+  <!-- ail from: export-code, UC1 -->
 - **R2** (tentative) the export is probably CSV.
-  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-01 -->
+  <!-- ail from: G1, UC1; sdd.decided-by: Council 2026-12-01 -->
 
 ## Open questions
 

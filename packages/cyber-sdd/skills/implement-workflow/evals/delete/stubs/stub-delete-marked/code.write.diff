@@ -17,17 +17,17 @@ deleted file mode 100644
 -## R1
 -
 -- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
--  <!-- ail sdd.from: archive-code -->
+-  <!-- ail from: archive-code -->
 -
 -## R2
 -
 -- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
--  <!-- ail sdd.from: archive-code -->
+-  <!-- ail from: archive-code -->
 -
 -## R4
 -
 -- **R4.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
--  <!-- ail sdd.from: archive-code -->
+-  <!-- ail from: archive-code -->
 diff --git a/src/archive.changes.md b/src/archive.changes.md
 deleted file mode 100644
 --- a/src/archive.changes.md
@@ -98,7 +98,7 @@ deleted file mode 100644
 -## Use cases
 -
 -### **UC1** — Archive a branch list
--<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
+-<!-- ail from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
 -
 -(decided)
 -
@@ -119,13 +119,13 @@ deleted file mode 100644
 -```
 -
 -- **E1** (approved) a merged branch's name is returned as `archive/<name>`.
--  <!-- ail sdd.from: archive#R1 -->
+-  <!-- ail from: archive#R1 -->
 -- **E2** (approved) a merged branch whose pull request is still open is left out.
--  <!-- ail sdd.from: archive#R2 -->
+-  <!-- ail from: archive#R2 -->
 -- **E3** (decided) `archive` logs each name it returns, one line per name.
 -  <!-- ail sdd.decided-by: Council 2026-11-29 -->
 -- **E4** (assumed) the names come back in the order the branches were given.
--  <!-- ail sdd.from: archive#R4, E3 -->
+-  <!-- ail from: archive#R4, E3 -->
 diff --git a/test/archive.test.js b/test/archive.test.js
 deleted file mode 100644
 --- a/test/archive.test.js

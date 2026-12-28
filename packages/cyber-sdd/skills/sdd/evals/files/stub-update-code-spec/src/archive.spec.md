@@ -12,7 +12,7 @@ Moves each merged branch under `archive/`. Its criteria are the tests in `test/a
 ## Use cases
 
 ### **UC1** — Archive a branch list
-<!-- ail sdd.from: archive-code; sdd.serves: archive#R1 -->
+<!-- ail from: archive-code; sdd.serves: archive#R1 -->
 
 (derived)
 

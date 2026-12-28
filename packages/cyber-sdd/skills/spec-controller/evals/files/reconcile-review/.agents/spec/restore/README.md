@@ -13,6 +13,6 @@
 ## Criteria
 
 - **R1** (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (assumed) `restore` reads the cache in src/restore.js before it reads the branch list.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

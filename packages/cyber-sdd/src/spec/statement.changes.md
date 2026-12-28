@@ -181,3 +181,7 @@ The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, 
 ## E35
 
 src/spec/statement.ts, `readAnnotation`, commit 302495a4. No statement gave it; found when the commits of `sdd` were compared with the specs on 2026-12-27.
+
+## E36
+
+Placed with R346 for cyber-sdd#405.

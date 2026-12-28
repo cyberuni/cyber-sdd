@@ -13,6 +13,6 @@
 ## Criteria
 
 - **R1** (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (assumed) `restore` lists the branches `archive` moved, newest first.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->

@@ -590,6 +590,9 @@ Every child that takes the Council's words meets these.
 Moved from [implement](implement/README.md) unchanged, with their states and IDs, because they hold for every child. A
 statement that names a use case (`UC*`) means a use case of the child it is applied to.
 
+- **R346** (derived) The annotation also takes the key `from`, which the instruction language of cyber-agentkit owns. It holds what `sdd.from` holds (R287): every rule about what `sdd.from` holds applies to it, an annotation with both keys reads as one list, and a command that writes a source writes `from`. `sdd.from` is still read, and `sdd.decided-by` stays a list of its own.
+  <!-- ail from: cyber-sdd#405; sdd.serves: R199 -->
+
 #### Placing the Council's words
 
 - **R1** (accepted) each part of the Council's words is placed by what it is:

@@ -78,20 +78,20 @@ command moves every merged branch out of the local branches, and keeps each one 
 
 - **R1** (approved) after an archive run, each merged branch is an archived branch, unless the repository
   refused to move it.
-  <!-- ail sdd.from: G1, UC1 -->
+  <!-- ail from: G1, UC1 -->
 - **R2** (decided) each archived branch points at the commit the merged branch pointed at when the archive
   run started.
-  <!-- ail sdd.from: G1, UC1 -->
+  <!-- ail from: G1, UC1 -->
 - **R3** (decided) an archive run changes no branch other than the merged branches it archives.
-  <!-- ail sdd.from: UC1 -->
+  <!-- ail from: UC1 -->
 - **R6** (decided) an archive run outside a git repository tells the developer it found no repository.
-  <!-- ail sdd.from: UC1.3 -->
+  <!-- ail from: UC1.3 -->
 - **R9** (decided) an archive run tells the developer each merged branch the repository refused to move.
-  <!-- ail sdd.from: UC1.2 -->
+  <!-- ail from: UC1.2 -->
 - **R10** (decided) an archive run finishes fast enough for the developer.
-  <!-- ail sdd.from: UC1 -->
+  <!-- ail from: UC1 -->
 - **R11** (decided) the developer can tell what an archive run did.
-  <!-- ail sdd.from: UC1 -->
+  <!-- ail from: UC1 -->
 
 ## Open questions
 

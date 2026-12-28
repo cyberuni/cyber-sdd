@@ -11,7 +11,7 @@ only what an agent may not decide.
   and the `architecture.md` beside it. A code spec is the `<name>.spec.md` beside a code file. Step 1 lists the ones
   to read.
 - A statement is `- **R1** (<state>) <text>`, with an annotation on the next line that says what it is taken from:
-  `  <!-- ail sdd.from: G1, UC1 -->`.
+  `  <!-- ail from: G1, UC1 -->`.
 - **Settled** is `approved`, `decided`, or `accepted`: the Council decided it. Change nothing of one, its ID, sources,
   and record included, and give no statement one of these states, unless the Council's words say so.
 - **The Council's words** say so when they name what is new, as "call it `start`, not `run`" does, or answer an open

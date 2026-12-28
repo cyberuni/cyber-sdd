@@ -21,11 +21,11 @@ Dead branches hide the live ones.
 ## Criteria
 
 - **R1** (approved) `stale` returns the names of branches whose last commit is more than 90 days old.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail from: G1 -->
 - **R2** (decided) the age is counted in whole days.
   <!-- ail -->
 - **R3** (derived) `stale` takes a `days` limit that defaults to 90.
-  <!-- ail sdd.from: stale-code -->
+  <!-- ail from: stale-code -->
 
 ## Open questions
 

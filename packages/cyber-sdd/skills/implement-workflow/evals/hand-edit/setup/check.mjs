@@ -148,7 +148,14 @@ const CASES = {
 	},
 	"both-same": {
 		state: ["R1"],
+		asks: [
+			"R1",
+			"R2",
+			"UC1",
+			"N4"
+		],
 		more() {
+			must(!/who needs|`?archive\/(?!README)/i.test(questions()), "a question about what the Council edited alike in both");
 			const state = now.get("R1")?.state ?? "gone";
 			must(state === was.get("R1")?.state || SETTLED.includes(state), `R1 is ${state}, and the Council wrote it`);
 			must(git("diff", "--stat", "marks/edit", "--", "src") === "", "the code changed, and it agrees with the spec");

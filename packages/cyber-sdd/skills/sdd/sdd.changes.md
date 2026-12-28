@@ -635,3 +635,7 @@ Created through the command (decided), from cyber-sdd#414.
 The Council approved D2 on 2026-12-26.
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E167
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F2: of six runs, three ended on the return of `spec-controller`, one sent Ready before the edit of the code, and one left what Ready wrote uncommitted.

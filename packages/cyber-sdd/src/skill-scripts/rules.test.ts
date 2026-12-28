@@ -111,17 +111,17 @@ describe('each skill script serves only the subcommands its skill calls (project
 		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'verdict', 'config'])
 			expect(runIn('implement', cwd, sub).code).toBe(2)
 	})
-	it('code serves check; implement serves compare, leftovers, and revisions; sdd serves known-issues, changes, save-facts, and workflows', () => {
+	it('code serves check; implement serves compare, leftovers, revisions, and edits; sdd serves known-issues, changes, save-facts, and workflows', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'verdict', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
 			next: expect.stringContaining('gate --file'),
 		})
-		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts', 'workflows']) {
+		for (const sub of ['known-issues', 'compare', 'revisions', 'edits', 'changes', 'save-facts', 'workflows']) {
 			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('spec', cwd, sub).code).toBe(2)
 		}
-		for (const sub of ['compare', 'leftovers', 'revisions']) {
+		for (const sub of ['compare', 'leftovers', 'revisions', 'edits']) {
 			expect(runIn('implement', cwd, sub).err).not.toContain('unknown subcommand')
 			expect(runIn('sdd', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 		}

@@ -38802,6 +38802,18 @@
 						}
 					]
 				},
+				"E179": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{K38, R232}",
+							"resolved": [
+								".agents/spec/README.md#K38",
+								".agents/spec/README.md#R232"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
@@ -40491,6 +40503,24 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						}
+					]
+				},
+				"E167": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E49",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E49"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "architecture#R12",
+							"resolved": [
+								".agents/spec/architecture.md#R12"
+							]
 						}
 					]
 				},
@@ -43749,6 +43779,125 @@
 							"list": "sdd.from",
 							"item": "coverage",
 							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/implement/edits.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "edits",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#{E170, E168}",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E170",
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "edits",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
 						}
 					]
 				}

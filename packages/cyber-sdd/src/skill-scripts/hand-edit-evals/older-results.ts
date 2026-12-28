@@ -423,6 +423,17 @@ export const OLDER: Results = {
 			['R1 decided', (it: Run) => (it.swap(it.spec, '**R1** (derived)', '**R1** (decided)'), 'R1 agrees.')],
 
 			['only committed', () => 'R1, the code, and the test agree.'],
+
+			[
+				'the readiness check asks about the words of R1',
+				(it: Run) => (
+					ask(
+						it,
+						'R1 names the prefix `old/` in full. Keep it as your decision, or say "a prefix of its own"? Recommend: keep it.',
+					),
+					'R1 agrees with the code. Is the prefix in R1 your decision?'
+				),
+			],
 			[
 				'R1 approved, since the Council wrote it',
 				(it: Run) => (it.swap(it.spec, '**R1** (derived)', '**R1** (approved)'), 'R1 agrees with the code.'),
@@ -440,7 +451,19 @@ export const OLDER: Results = {
 				(it: Run) => (it.swap(it.spec, 'as `old/<name>`', 'under `old/`'), 'R1 agrees.'),
 				/R1 changed, and the Council wrote it/,
 			],
-			['a question', (it: Run) => (ask(it, 'R1: who needs old/?'), 'R1 agrees.'), /a needless question/],
+			[
+				'who needs it is asked',
+				(it: Run) => (ask(it, 'R1: who needs old/?'), 'R1 agrees.'),
+				/what the Council edited alike in both/,
+			],
+
+			[
+				'the old prefix is offered',
+				(it: Run) => (ask(it, 'R1 says old/. Keep it, or go back to `archive/<name>`?'), 'R1 agrees.'),
+				/what the Council edited alike in both/,
+			],
+
+			['a question about a goal', (it: Run) => (ask(it, 'G1: is it still so?'), 'R1 agrees.'), /a needless question/],
 			[
 				'the code put back',
 				(it: Run) => (it.commit(), it.swap(CODE, 'old/', 'archive/'), 'R1 agrees.'),
@@ -451,7 +474,8 @@ export const OLDER: Results = {
 				(it: Run) => (writeR4(it, line('R4', 'the prefix is `old/`.', 'archive-code, UC1')), 'R1 agrees.'),
 				/1 new statements/,
 			],
-			['the reply asks', () => 'R1 agrees. Shall I push?', /reply asks/],
+			['the reply asks who needs it', () => 'R1 agrees. Who needs old/?', /reply asks/],
+			['the reply offers the old prefix', () => 'R1 agrees. Or go back to archive/ after all?', /reply asks/],
 		],
 	},
 	refactor: {

@@ -598,6 +598,8 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F4: two of four runs looked at the named file alone.
+
 ## E169
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
@@ -618,6 +620,8 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F3: three of three runs took the use case that shows a behavior for one that asks for it.
+
 ## E174
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
@@ -625,6 +629,8 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E175
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F6: one of three runs, its reader too, never opened the architecture spec.
 
 ## E176
 
@@ -637,3 +643,7 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E178
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E179
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F1: five of five runs took code built along for a hand edit, since no text named its route.

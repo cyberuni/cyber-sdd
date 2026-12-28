@@ -5,5 +5,8 @@ import { needsSpec, serve } from '../rules.js'
 main(() => {
 	const argv = process.argv.slice(2)
 	needsSpec(argv)
-	return serve(['gate', 'held', 'stale', 'compare', 'leftovers', 'revisions', 'check-seal', 'tdd', 'config'], argv)
+	return serve(
+		['gate', 'held', 'stale', 'compare', 'leftovers', 'revisions', 'edits', 'check-seal', 'tdd', 'config'],
+		argv,
+	)
 })

@@ -11,6 +11,7 @@ metadata:
   ail.imports.sdd-spec: ./sdd.spec.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
   ail.imports.spec-controller: ../spec-controller/spec-controller.spec.md
+  ail.imports.architecture: ../../.agents/spec/architecture.md
 ---
 
 # SDD: the plugin's entry point
@@ -271,6 +272,8 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E164** (decided) when the Council says "project spec" about a feature, the word earlier versions used for a feature spec, the entry point takes the request as one about that feature's spec, not about the project spec.
   <!-- ail sdd.decided-by: cyber-sdd#414 -->
+- **E167** (derived) when both ends changed, the edit of the spec is placed first, then the edit of the code goes to its workflow in the same turn, with no Ready call before it, and one Ready call follows, for the statements the Council edited. What a controller or the workflow returns in between ends nothing, and what each wrote is committed.
+  <!-- ail sdd.from: E49, architecture#R12 -->
 
 ### Arguments
 
@@ -517,6 +520,7 @@ flowchart TD
   Ue -->|E47: statements edited, and the code induces none new| spec[The spec end runs]
   Ue -->|E48: no statement edited, and the code induces one the spec lacks or contradicts| code[The implementation end runs, its statements sent to spec]
   Ue -->|E49: both| both[Both ends run in parallel and meet in one reconciled state]
+  Ue -->|E167: both, in what order| ord[The edit of the spec, the edit of the code, then one Ready, in one turn]
 ```
 
 - **E46** (derived) when the derived statements agree with the spec's and

@@ -29,8 +29,24 @@ step 9) also gives each criterion's verdict from the gate beside each statement 
 Run `node <this skill's folder>/scripts/rules.mjs changes <feature>` (`src/sdd/changes.spec.md` E1 to E5). It lists
 the files changed since the feature's spec last changed, each by kind and end, and each statement added, removed, or
 changed in the spec files. Take as the Council's edits the statements named in its words, and those it lists. When it
-lists a change of the code too, place the edit of the spec first, then go on as `SKILL.md` says for a hand edit of the
-code. After that, send `Ready:` once, with `Changed:` and the IDs of the statements the Council edited.
+lists a change of the code too, or the request names one, follow the next section.
+
+## When the code was edited too
+
+<!-- ail depends: #check-the-edit-against-what-exists -->
+
+Do all four steps, in this order and in this turn. What a controller or a workflow returns between them is never your
+reply: go on with the next step. Stop only for a question that [the check of the edit](#check-the-edit-against-what-exists)
+names.
+
+1. **The edit of the spec.** Send it to `spec-controller`'s Ask, then as its `Reconcile:`, saying that the Council wrote
+   those statements in the spec itself, so each is approved, decided by `Council <today, YYYY-MM-DD>`.
+2. **The edit of the code.** At once, with no `Ready:` before it, load its workflow as `SKILL.md` says for a hand edit of
+   the code, and follow that to its commit. The edit of the spec goes in the commit with what follows from the code.
+3. **Readiness.** Send `Ready:` once, with `Changed:` and the IDs of the statements the Council edited, take what it
+   returns as `SKILL.md`'s step 6 says, and commit what was written. What it finds undoes nothing of steps 1 and 2.
+4. **One reply** for both: each statement the Council edited, what the edit of the code brought, whether they agree now,
+   each open question, and whether the spec is ready.
 
 ## Check the edit against what exists
 

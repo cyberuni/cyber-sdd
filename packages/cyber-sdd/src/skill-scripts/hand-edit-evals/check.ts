@@ -154,9 +154,15 @@ const CASES: Record<string, Own> = {
 	},
 
 	// The Council wrote R1 itself. Not settled here: whether its state becomes approved (K3). Either passes.
+	// The readiness check that follows both edits (architecture R12) may ask about the text of R1, and what it leaves out.
 	'both-same': {
 		state: ['R1'],
+		asks: ['R1', 'R2', 'UC1', 'N4'],
 		more() {
+			must(
+				!/who needs|`?archive\/(?!README)/i.test(questions()),
+				'a question about what the Council edited alike in both',
+			)
 			const state = now.get('R1')?.state ?? 'gone'
 			must(state === was.get('R1')?.state || SETTLED.includes(state), `R1 is ${state}, and the Council wrote it`)
 			must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed, and it agrees with the spec')

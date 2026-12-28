@@ -127,7 +127,7 @@ outcome:
     costCap: 6
     turnCap: 60
     criteria: [C13]
-    edges: [E48, E49, E141, E166]
+    edges: [E48, E49, E141, E166, E167]
     checks:
       C13:
         - skill-called:

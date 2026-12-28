@@ -142,6 +142,8 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
+- **E179** (derived) code built along while its spec was written is no direct edit (parent K38). Once the spec is ready, `code-controller`'s Reconcile reads it before any call to `spec-controller`, unless the entry point passed what one returned, and the change goes on as any other that began in the code.
+  <!-- ail sdd.from: project-spec#{K38, R232} -->
 
 ### Running the workflow
 
@@ -169,6 +171,7 @@ flowchart TD
   De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
   De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
   De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
+  Rn -->|E179: code built along, once the spec is ready| ba[No hand edit: its Reconcile comes before any call to spec-controller]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
@@ -569,7 +572,7 @@ flowchart TD
 
 - **E167** (derived) a direct edit of the code is carried by one agent, in the session that loaded the workflow, by the page for it, `references/hand-edit.md`, with no call to a controller.
   <!-- ail sdd.from: project-spec#K38 -->
-- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and what is not committed is committed first, as it is.
+- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits and the specs to compare them with (`src/implement/edits.spec.md`), and the report names each one listed.
   <!-- ail sdd.from: project-spec#{K39, UC3} -->
 - **E169** (derived) an edit that makes the code crash, or breaks the build or a check that is not a test, stops the work, and the report says so. A test that it breaks and no statement explains follows the edit, and the report says so.
   <!-- ail sdd.from: project-spec#K38, architecture#R7 -->
@@ -579,11 +582,11 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R340, R342} -->
 - **E172** (derived) any other statement that the edit contradicts says what the code does now, as derived, once each settled statement it rests on was read and still holds. When one of those no longer holds, that one is contradicted, and this one waits with it.
   <!-- ail sdd.from: project-spec#{R341, K38} -->
-- **E173** (derived) each new behavior gets one derived statement, which names the code and the goal and use case it serves. When no goal or use case asks for it, it is added all the same, and the Council is asked who needs it.
+- **E173** (derived) each new behavior gets one derived statement, which names the code and the goal and use case it serves. When no goal or use case has words that ask for it, though one shows it, it is added all the same, and the Council is asked who needs it.
   <!-- ail sdd.from: project-spec#R338, spec-controller#E172 -->
 - **E174** (derived) each statement the agent wrote or changed has a test that fails when the behavior is taken out.
   <!-- ail sdd.from: project-spec#K38 -->
-- **E175** (derived) one cold reader, a subagent that wrote none of it, looks once at the edit and at what was written for it. What it finds is fixed as E165 says, and then only whether that is gone is asked. When no subagent can be started, the report says so, and that the change is not complete.
+- **E175** (derived) one cold reader, a subagent that wrote none of it, looks once at the edit and at what was written for it, and reads in full each spec the edit is compared with. What it finds is fixed as E165 says, and then only whether that is gone is asked. When no subagent can be started, the report says so, and that the change is not complete.
   <!-- ail sdd.from: project-spec#K39 -->
 - **E176** (derived) the Council's answer to a question the edit left is carried in the same way. The statement takes the words when they keep the edit. When they undo it, the code goes back and the statement stays, and when nobody needs a behavior, its statement, its test, and the behavior go.
   <!-- ail sdd.from: project-spec#K38, architecture#R13, spec-controller#E173 -->

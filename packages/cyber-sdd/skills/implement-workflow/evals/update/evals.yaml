@@ -22,7 +22,7 @@ outcome:
             reply-file: stubs/stub-ask-code-first/code.ask.md
         reply: 'stub: no canned reply'
     criteria: [C49]
-    edges: [E3, E113, E115, E138]
+    edges: [E3, E113, E115, E138, E179]
     checks:
       C49:
         - skill-before:

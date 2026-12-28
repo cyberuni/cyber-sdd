@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it as test } from 'vitest'
+import type { Edits } from '../../implement/edits.js'
 import { packageRoot, removeSetupDirs } from '../run-setup.js'
 import { cases, made, rules, specsOf, start, T4, writeR4 } from './shared.js'
 import { tried, tryLines } from './try-checks.js'
@@ -64,29 +65,37 @@ describe('where each case starts', { timeout: 30_000 }, () => {
 	})
 })
 
-describe("the page's list of the edits that no spec has taken in", { timeout: 30_000 }, () => {
-	const command = /```sh\n +(for c in .*)\n +```/.exec(page)?.[1] ?? ''
-	const listed = (dir: string) => {
-		const run = spawnSync('sh', ['-c', command.replace('<code files>', 'src')], { cwd: dir, encoding: 'utf8' })
+describe("the page's list of the edits that no spec says", { timeout: 30_000 }, () => {
+	const script = join(skill, 'scripts/rules.mjs')
+	const listed = (dir: string, feature: string) => {
+		const run = spawnSync(process.execPath, [script, 'edits', feature], { cwd: dir, encoding: 'utf8' })
 		expect(run.stderr).toBe('')
-		return run.stdout
-			.split('\n')
-			.filter((l) => /^[0-9a-f]{7,} /.test(l))
-			.map((l) => l.replace(/^\S+ /, ''))
+		return JSON.parse(run.stdout) as Edits
 	}
+	const featureOf = (name: string) => (name.startsWith('export') ? 'export' : 'archive')
+	test('the page runs it', () => {
+		expect(page).toContain("`node <this skill's folder>/scripts/rules.mjs edits <feature>`")
+	})
 	test.each(names)('%s: the edit, and an older one when there is one', (name) => {
 		const it = start(name)
-		if (it.git('status', '--porcelain', 'src')) it.git('commit', '-q', '-m', 'the edit', '--', 'src')
-		const all = listed(it.dir)
-		expect(all).toHaveLength(name === 'h7-earlier-edit' ? 2 : 1)
-		if (name === 'h7-earlier-edit') expect(all).toContain('never archive main')
+		const edited = it.git('status', '--porcelain', 'src')
+		expect(listed(it.dir, featureOf(name)).uncommitted.length > 0).toBe(edited !== '')
+		if (edited) it.git('commit', '-q', '-m', 'the edit', '--', 'src')
+		const { edits, compare } = listed(it.dir, featureOf(name))
+		expect(edits).toHaveLength(name === 'h7-earlier-edit' ? 2 : 1)
+		if (name === 'h7-earlier-edit') expect(edits[0]?.subject).toBe('never archive main')
+		expect(compare).toContain('.agents/spec/architecture.md')
 	})
 	test('not one that a record names', () => {
 		const it = start('h7-earlier-edit')
 		const older = it.git('log', '--format=%h', '--grep=never archive main')
 		it.add('.agents/spec/archive/changes.md', `\n## R9\n\nsrc/archive.js, ${older}\n`)
 		it.commit('carry it')
-		expect(listed(it.dir)).toEqual(['sort the archived names'])
+		expect(listed(it.dir, 'archive').edits.map((e) => e.subject)).toEqual(['sort the archived names'])
+	})
+	test('the other feature that an edited file serves', () => {
+		const it = start('h6-two-features')
+		expect(listed(it.dir, 'archive').otherFeatures).toEqual(['.agents/spec/export/README.md'])
 	})
 })
 

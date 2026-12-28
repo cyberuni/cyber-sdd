@@ -106,7 +106,8 @@ it('E16: ignores a title that starts with a name no checked spec has', () => {
 		}),
 	)
 	expect(r.code).toBe(0)
-	expect(r.out).not.toContain('E9')
+	// Not 'E9' alone: the output names the random temp folder, which can hold those letters.
+	expect(r.out).not.toContain('unknown')
 })
 
 it('E17: reads *.test.ts files under src/ at any depth, and no other file', () => {

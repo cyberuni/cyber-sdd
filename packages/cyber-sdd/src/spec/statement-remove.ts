@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { type Splice, spliced } from '../realization/test-titles.js'
-import { type Kept, says, toAnswerOn } from '../verdicts/findings.js'
+import { type Kept, says, toAnswerOn, withDecision } from '../verdicts/findings.js'
 import {
 	citersOf,
 	coversOf,
@@ -164,7 +164,7 @@ function refuseFinding(address: string, findings: Kept[], unneeded: string | und
 			unneeded === undefined
 				? 'a removal does not answer it'
 				: `not each one that has to say so says "${unneeded}", in three words of its own or more`,
-			'so nothing was written. Make the statement exact with update instead. Remove it only when another statement keeps its outcome, named with --successor, or when the finding itself says that no goal needs the outcome, in its own words, copied into --unneeded "<those words>"',
+			'so nothing was written. Make the statement exact with update instead. Remove it only when another statement keeps its outcome, named with --successor, or when the finding itself says that no goal needs the outcome, in its own words, copied into --unneeded "<those words>". When the Council itself said that this statement goes, name where with --decided-by; no other words of the Council are that, and you never decide it for it',
 			...(questions.length > 0
 				? [
 						`it waits for the Council under ${questions.join(', ')}, so with its answer take that question out of the spec first`,
@@ -271,7 +271,8 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	if (parsed && isSettled(parsed.state) && !input.keep && !input.moved && (input.decidedBy ?? []).length === 0)
 		return refuse('settled', onlyTheCouncil(at.address, parsed.state, 'removes', '--decided-by'))
 	// E26: a finding to answer is answered in the statement, so it takes none out by itself.
-	if (parsed && none && !input.keep && !input.moved) {
+	const decided = (input.decidedBy ?? []).filter((d) => d.trim() !== '')
+	if (parsed && none && !input.keep && !input.moved && decided.length === 0) {
 		const findings = toAnswerOn(abs, id)
 		const saying = findings.filter((f) => says(f, input.unneeded ?? ''))
 		// One that waits for the Council is not answered by what another finding says.
@@ -461,7 +462,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 			const w = markEdit(
 				parsed,
 				input.reason.trim(),
-				`${lead}Marked to be removed through the command (sdd.removing: ${input.reason.trim()}); cited by ${named(all)}.`,
+				`${lead}Marked to be removed through the command (sdd.removing: ${input.reason.trim()}); cited by ${named(all)}.${decided.length > 0 ? ` Decided by ${decided.join(', ')}.` : ''}`,
 			)
 			if ('done' in w) return w
 			return {
@@ -547,6 +548,9 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 				dropped.push(`the verdicts row of ${id} in ${sh(verdicts)}`)
 			}
 		})
+		// E26: the Council's decision outlives the statement on the findings it answers.
+		if (!gone && none && !input.moved && decided.length > 0)
+			for (const [k, l] of withDecision(lines, abs, id, decided)) replaceLine(verdicts, k, l)
 	}
 	if (real) {
 		if (real.own) {

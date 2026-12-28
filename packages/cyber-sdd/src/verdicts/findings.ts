@@ -3,7 +3,7 @@
 // command that removes a statement, which no finding to answer lets go by itself (statement-remove.spec.md E26).
 import { existsSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'
-import { bareToken, verdictsOf } from '../spec/citers.js'
+import { bareToken, firstCell, verdictsOf } from '../spec/citers.js'
 import { openQuestions } from '../spec/folder-check.js'
 import { ID, read } from '../spec/markdown.js'
 import { parseRecord } from './record.js'
@@ -88,6 +88,41 @@ export function toAnswerOn(spec: string, id: string): Kept[] {
 		.map(keptOf)
 		.filter((f) => isToAnswer(f) && (f.question === undefined ? !answered : open.has(f.question)))
 		.filter((f) => isOn(f, id))
+}
+
+/** The rows of the review of `spec` with their findings cells edited, by line; the rest of each row stays as it is. */
+export function editedFindings(lines: string[], spec: string, edit: (cell: string) => string): Map<number, string> {
+	const edited = new Map<number, string>()
+	const section = lines.indexOf('## Review rounds')
+	const head = lines.findIndex((l, k) => section >= 0 && k > section && l.startsWith('| Spec |'))
+	if (head < 0) return edited
+	const cellsOf = (l: string): string[] => l.split(/(?<!\\)\|/)
+	const columns = cellsOf(lines[head] as string).map((c) => c.trim())
+	for (let k = head + 1; lines[k]?.startsWith('|'); k++) {
+		const l = lines[k] as string
+		if (firstCell(l) !== basename(spec)) continue
+		const next = cellsOf(l)
+			.map((cell, n) => (['Left', 'Found'].includes(columns[n] ?? '') ? edit(cell) : cell))
+			.join('|')
+		if (next !== l) edited.set(k, next)
+	}
+	return edited
+}
+
+/** Writes the Council's decision to remove a statement on the findings it was to answer, since the statement's own entry goes. */
+export function withDecision(lines: string[], spec: string, id: string, decidedBy: string[]): Map<number, string> {
+	const texts = new Set(toAnswerOn(spec, id).map((f) => f.text))
+	const by = decidedBy.join(', ').replace(/;/g, ',').replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
+	return editedFindings(lines, spec, (cell) =>
+		cell
+			.split(';')
+			.map((item) =>
+				texts.has(keptOf(item.trim().replace(/\\\|/g, '|')).text)
+					? item.replace(/\s*$/, (end) => ` (${id} removed by ${by})${end}`)
+					: item,
+			)
+			.join(';'),
+	)
 }
 
 /** Fewer words than this quote nothing: they are in most findings. */

@@ -169,7 +169,7 @@ const movedOut = (target: Target): string[] =>
 
 const LEAVE = 'list it in your return, and leave the statement as it is'
 const ANSWER =
-	'answer it yourself, or ask when decide-or-ask says so: make the statement exact; remove it only when the finding says that no goal needs its outcome, or when another statement keeps it'
+	'answer it yourself, or ask when decide-or-ask says so: make the statement exact; remove it only when the finding says that no goal needs its outcome, when another statement keeps it, or when the Council said that this statement goes'
 
 /**
  * E20: the path of each finding of the last reading (spec-controller.spec.md, A finding of a review), as far as the row

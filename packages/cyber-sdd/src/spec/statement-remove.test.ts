@@ -728,6 +728,30 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 			}
 			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
 		})
+		it("E26: it is removed on the Council's decision, which the finding keeps, and refused without it", () => {
+			put(DESIGN, `${spec('', stmt('R1'), stmt('R5', '', 'assumed'))}\n## Open questions\n\n- Q5: Keep it?\n`)
+			const decidedBy = ['Council 2026-12-28 {O1}']
+			for (const left of [
+				'[case] R1: C4 a; [case] R5: C4 vague a\\|b',
+				'[case] R1: C4 a; [data-case] Q5: R5: C4 may lose data',
+			]) {
+				const before = get(DESIGN)
+				review(left)
+				for (const none of [[], [' ']])
+					expect(refused({ ...drop, decidedBy: none }, 'R5').message).toContain('--decided-by')
+				expect(done({ ...drop, decidedBy }, 'R5'), left).toMatchObject({ action: 'removed' })
+				expect(get(DESIGN)).not.toContain('**R5**')
+				expect(get(VERDICTS)).toContain(`| ${left} (R5 removed by Council 2026-12-28 {O1}) |`)
+				put(DESIGN, before)
+			}
+		})
+		it("E26: the Council's decision is in the record entry of a statement that is only marked", () => {
+			put(DESIGN, spec('', stmt('R1', 'sdd.from: R5'), stmt('R5', '', 'assumed')))
+			review('[case] R5: C4 vague')
+			const given = { ...drop, reason: 'dropped', decidedBy: ['Council 2026-12-28'] }
+			expect(done(given, 'R5')).toMatchObject({ action: 'marked' })
+			expect(get('.agents/spec/changes.md')).toContain('Decided by Council 2026-12-28.')
+		})
 		it('E26: it is removed as before with no review open', () => {
 			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
 			put(VERDICTS, '# Verdicts: spec\n')

@@ -151,3 +151,5 @@ cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 20
 cyber-sdd#474: in three versions of the skill text a run removed a requirement that its judge had called vague, the last one after it had read the rule against it, deciding itself that no goal needs the outcome. So the script refuses. Options for the second way through: a flag that only claims it, or the words of the finding themselves. The words, since the run would have made the claim, and had nothing to quote.
 
 cyber-sdd#474, from a cold review of the change: the words of one finding let a statement go while another finding on it waited for the Council, and one letter of a finding was enough.
+
+cyber-sdd#477 O1: asked whether their own word is enough to remove a statement while a finding on it is open, with the decision recorded, the Council answered 2026-12-28: "yes". Options for where the decision is kept: an entry for a removed statement, which no record keeps (E1), or the finding it answers. The finding, since it outlives the statement.

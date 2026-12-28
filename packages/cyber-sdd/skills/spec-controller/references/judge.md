@@ -71,9 +71,11 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
       source for the answer. When another statement keeps the outcome, `remove` the statement with that one as its
       `--successor`; when the finding itself says that no goal needs the outcome, with `--successor none --unneeded
-      "<its words that say so>"`; and name it in your return. In any other case, such as a statement that is vague, make
-      the statement exact: that no goal needs it is not yours to add, and the script refuses a removal that gives
-      neither ground.
+      "<its words that say so>"`; and when the Council said that this statement goes, with `--successor none
+      --decided-by "Council <date>"`, or the label of its answer. Give `--decided-by` only for words the Council said
+      about that statement: a general approval, or a request to fix the spec, is none. Name each one removed in your
+      return. In any other case, such as a statement that is vague, make the statement exact: that no goal needs it is
+      not yours to add, and the script refuses a removal that gives none of these grounds.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
    it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and

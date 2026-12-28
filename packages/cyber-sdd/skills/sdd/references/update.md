@@ -33,11 +33,8 @@ lists a change of the code too, or the request names one, follow the next sectio
 
 ## When the code was edited too
 
-<!-- ail depends: #check-the-edit-against-what-exists -->
-
 Do all four steps, in this order and in this turn. What a controller or a workflow returns between them is never your
-reply: go on with the next step. Stop only for a question that [the check of the edit](#check-the-edit-against-what-exists)
-names.
+reply: go on with the next step. Stop only for a question that the next section names.
 
 1. **The edit of the spec.** Send it to `spec-controller`'s Ask, then as its `Reconcile:`, saying that the Council wrote
    those statements in the spec itself, so each is approved, decided by `Council <today, YYYY-MM-DD>`.

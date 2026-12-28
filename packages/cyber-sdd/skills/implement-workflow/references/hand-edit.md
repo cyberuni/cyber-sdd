@@ -99,8 +99,9 @@ files, and find there each statement and question you name.
    against it>.` Ask only about a statement that waits, or who needs a behavior. Recommend from the goals, and quote a
    reason somebody wrote down. A question asked before keeps its number. A question stops nothing else.
 8. **Check and commit.** After the last change, run `rules.mjs check` on each spec you changed, by its folder, or by its
-   file for a code spec, and `rules.mjs check-spec`. Mend what they say you broke, until `differences` is empty too. Then commit, by name, the
-   files you changed, `registry.json` too.
+   file for a code spec, and `rules.mjs check-spec`. Mend what they say you broke, until `differences` is empty too. Then run
+   `node <this skill's folder>/scripts/rules.mjs edits <feature> --compared`, which marks how far the code was compared, and
+   commit, by name, the files you changed, `registry.json` and `changes.md` too.
 
 ## Now and then
 
@@ -114,9 +115,10 @@ files, and find there each statement and question you name.
   the file, `rules.mjs entry add` the new path under a new name, give each statement that cites the old name, a settled
   one too, the new one with `rules.mjs update <spec file>#<ID> --add-from <new name> --remove-from <old name>`, then
   `rules.mjs entry remove <spec file> <old name>`.
-- **`otherFeatures` names a spec:** do steps 2 to 7 for that feature too, and commit it apart. When the Council put that
-  feature out of this session, change no file of it: file an issue in the project's tracker with what the edit does to
-  it, naming each statement as `export#R1`, and give its link in the report.
+- **`otherFeatures` names a feature:** its code holds the files given with it. Do steps 1 to 8 for that feature too,
+  and commit it apart. When the Council put that feature out of this session, change no file of it: file an issue in
+  the project's tracker with what the edit does to it, naming each statement as `export#R1`, and give its link in the
+  report.
 - **A line has no entry in `changes.md`:** `rules.mjs update <spec file>#<ID> --record '<where it comes from>'`.
 - **A code spec has no graph:** add the line to the feature's spec, and say so.
 
@@ -124,7 +126,9 @@ files, and find there each statement and question you name.
 
 A few lines: what the edit does, with every commit that `edits` listed, each statement you wrote or changed with its ID
 and text, what the look found, what you fixed in the code, and the remarks. Name each `tentative` and `assumed` statement about
-the edited code, and what it rests on. Say that no verdict was written. With a question open that the Council did not
+the edited code, and what it rests on. Name apart each behavior that an older commit brought and no statement gave, with
+that commit, and strongly suggest that the Council settle it or correct it: until then the decision is recorded nowhere.
+Say that no verdict was written. With a question open that the Council did not
 choose to keep open, or no agent to look, say that the edit is not complete, and why. For each question: the ID, what
 the statement says, what the code does, the commit of the edit, and your recommendation. With no question, ask nothing,
 and offer nothing more.
@@ -134,4 +138,4 @@ and offer nothing more.
 - **C1.** Every settled statement, purpose, and goal is as it was, or as the Council's words say. Each new behavior has
   one true statement and a test that fails without it, unless it waits.
 - **C2.** Another agent has looked, or the report quotes the refusal. The two checks of step 8 pass, and the work is
-  committed.
+  committed, with the mark of how far the code was compared.

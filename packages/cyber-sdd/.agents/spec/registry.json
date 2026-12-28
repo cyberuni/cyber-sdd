@@ -38656,6 +38656,11 @@
 								".agents/spec/README.md#K39",
 								".agents/spec/README.md#UC3"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -38788,6 +38793,11 @@
 								".agents/spec/README.md#K38",
 								".agents/spec/README.md#K39"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -38798,6 +38808,22 @@
 							"item": "project-spec#K39",
 							"resolved": [
 								".agents/spec/README.md#K39"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E180": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E13",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E13"
 							]
 						}
 					]
@@ -40509,6 +40535,17 @@
 							"item": "architecture#R12",
 							"resolved": [
 								".agents/spec/architecture.md#R12"
+							]
+						}
+					]
+				},
+				"E168": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E180",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E180"
 							]
 						}
 					]
@@ -43815,6 +43852,11 @@
 							"resolved": [
 								"skills/implement-workflow/implement-workflow.spec.md#E168"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},
@@ -43871,6 +43913,54 @@
 							"resolved": [
 								"src/implement/edits.spec.md#UC1"
 							]
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 Q194",
+							"resolved": []
 						}
 					]
 				},

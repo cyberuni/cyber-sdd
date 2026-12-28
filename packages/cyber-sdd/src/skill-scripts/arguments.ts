@@ -38,7 +38,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	held: ['held <spec folder>...'],
 	release: ['release <spec file or folder>#<ID> --to <path>#<ID>|<ID> [--root <dir>]'],
 	changes: ['changes <feature> [--since <rev>]'],
-	edits: ['edits <feature> [--file <code file its specs do not name>]...'],
+	edits: ['edits <feature> [--file <code file its specs do not name>]...', 'edits <feature> --compared'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
 	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],

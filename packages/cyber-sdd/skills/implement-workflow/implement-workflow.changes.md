@@ -602,6 +602,8 @@ Follows the paid round on cyber-sdd#466 at 7093f4d8, F4: two of four runs looked
 
 A request may name a test alone, which `edits` lists only when it is given with `--file`.
 
+skills/implement-workflow/references/hand-edit.md step 1. The Council on Q194, 2026-12-27: "I would say look at all of them as needed, and strongly suggest user to update the spec so that the decisions are properly captured."
+
 ## E169
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
@@ -642,6 +644,14 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
+skills/implement-workflow/references/hand-edit.md step 8, on the Council's answer to Q194, 2026-12-27.
+
 ## E178
 
 The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+skills/implement-workflow/references/hand-edit.md, The report. The Council on Q194, 2026-12-27: "I would say look at all of them as needed, and strongly suggest user to update the spec so that the decisions are properly captured."
+
+## E180
+
+skills/implement-workflow/SKILL.md, Roles. In the paid check of 2026-12-27 the case update-mapped-functional sent it to spec-controller and stopped, since the skill did not say it.

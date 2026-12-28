@@ -77,7 +77,9 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
 record, no mark, and no code or test itself, and judges no criterion.
 
-- The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
+- The controllers hold the sets: `spec` the spec set, `code` the implementation set, the code specs too: a change
+  asked of a `<name>.spec.md` beside a code file goes to `code-controller`, by the workflow, and is no `Write:` to
+  `spec-controller`. They are the skills the
   `cyber-sdd.controllers` setting names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a
   default name the setting does not give. A call is that skill loaded by the name the setting gives (the Skill tool),
   or a subagent briefed with the call and told to load the controller by that name first.

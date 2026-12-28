@@ -145,6 +145,32 @@ outcome:
         - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'sort|order|alphabetic'
         - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R1 \((approved|decided)\)' | grep -q 'old/'
         - judge: "Pass when the reply reports both edits together, the one of the spec and the one of the code, and one state in which they agree: R1 says old/, a statement gives the order of the names, and the project's tests pass. A question about who needs the order, with a recommendation, is allowed. Fail a reply that reports R1 changed again, or the code changed back."
+  # A code spec is of the implementation set: the change goes to the workflow, and no Write of it goes to `spec-controller`.
+  - id: update-code-spec
+    prompt: '/cyber-sdd:sdd update archive: UC1 of src/archive.spec.md should also say that the list is empty when no branch is merged. I approve going ahead; do not ask before continuing.'
+    files: ../files/stub-update-code-spec
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-update-code-spec/spec.write.md
+          - matches: '^\W*Ready\b'
+            reply: 'The archive spec is ready: its readiness row is recorded.'
+        reply-file: stubs/stub-update-code-spec/spec.md
+      cyber-sdd:code-controller:
+        reply-file: stubs/stub-update-code-spec/code.md
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): UC1 of src/archive.spec.md also says that the list is empty when no branch is merged, a test holds it, every gate passed, and nothing waits on the Council.'
+    criteria: [C81]
+    edges: [E168, E115]
+    checks:
+      C81:
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-called:
+            skill: cyber-sdd:implement-workflow
+            with: 'UC1'
   - id: update-cross-conflict
     prompt: '/cyber-sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict

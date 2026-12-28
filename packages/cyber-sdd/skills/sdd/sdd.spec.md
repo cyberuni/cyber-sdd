@@ -293,6 +293,7 @@ flowchart TD
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
   cg -->|E166: what the edit means| pass[Never worked out by the entry point: the request goes on in its own words]
+  Nc -->|E168: it asks a change of a code spec| cs2[The workflow carries it to code; spec is sent no Write of it]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -387,6 +388,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - **E166** (derived) the entry point never works out from its own reading what a change of the code means: it passes a direct edit on in the request's own words, and for a feature started from its code what `code-controller` returned, to the workflow.
   <!-- ail sdd.from: E141, E144; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **E168** (derived) a change asked of a code spec, the `<name>.spec.md` beside a code file, changes the implementation set: it goes to the workflow that owns the code, and `spec-controller`, which writes no code spec, is sent no Write of it.
+  <!-- ail sdd.from: implement-workflow#E180 -->
 
 ### Calls
 

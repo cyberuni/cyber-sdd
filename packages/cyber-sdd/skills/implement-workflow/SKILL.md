@@ -52,7 +52,8 @@ controller by that name with the Skill tool, passing the block's contents, witho
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec-controller` controls the spec set: it places statements, reconciles them, records each project criterion's verdict in
   the spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
-  verdict.
+  verdict, and writes no code spec, the `<name>.spec.md` beside a code file: a change asked of one is a `Write:` to
+  `code-controller`.
 - `code-controller` controls the implementation set: its Architect decides how the code is split and writes the feature's
   realization, and its Builder updates the code specs, writes code and tests, and cites the realization's edges.
   It induces statements from changed code, runs the tests and evals that decide each code criterion, has a cold

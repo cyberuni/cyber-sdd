@@ -99,7 +99,7 @@ describe("the page's list of the edits that no spec says", { timeout: 30_000 }, 
 	})
 	test('the other feature that an edited file serves', () => {
 		const it = start('h6-two-features')
-		expect(listed(it.dir, 'archive').otherFeatures).toEqual(['.agents/spec/export/README.md'])
+		expect(listed(it.dir, 'archive').otherFeatures.map((o) => o.spec)).toEqual(['.agents/spec/export/README.md'])
 	})
 })
 

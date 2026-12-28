@@ -334,6 +334,7 @@ const spec = `.agents/spec/${own.feature ?? "archive"}/README.md`;
 const plain = (text) => text.replace(/[`"“”.]/g, "").replace(/\s+/g, " ").trim();
 const names = (text, id) => new RegExp(`\\b${id}\\b`).test(text);
 if (!own.open && git("status", "--porcelain", "--", "src", "test", ".agents/spec")) undone.push("the work is not committed");
+if (!own.open && !/^Code compared with the spec up to [0-9a-f]{40}\.$/m.test(read(spec.replace("README.md", "changes.md")))) undone.push("nothing says how far the code was compared");
 const SETTLED = [
 	"approved",
 	"decided",

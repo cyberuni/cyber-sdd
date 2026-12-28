@@ -481,8 +481,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   readiness (R247), and the work passes when a round of the judge returns none.
   <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290, J291}; sdd.serves: G13 -->
 - Extensions (derived):
-  - **UC14.2** (derived) a round of the judge returns findings that count: the producer remediates by R251's rules, and a finding it cannot clear within R258's cap, or a spec's review within R309's, goes to the Council.
-    <!-- ail sdd.from: G13, R309; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
+  - **UC14.2** (derived) a round of the judge returns findings that count: the producer remediates by R251's rules. At a gate, a finding it cannot clear within R258's cap goes to the Council, and so does what a spec's review leaves to answer when no more of its rounds may fail, as R309 and R345 say.
+    <!-- ail sdd.from: G13, R309, R345; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
   - **UC14.3** (derived) the Council accepts a departure from a check: it is written as a decided statement and the judge does not
     fail it (R250, R252).
     <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
@@ -519,10 +519,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.from: R259 -->
   - **UC15.6** (assumed) `cyber-sdd.controllers` names a skill that is not installed: the workflow calls none of its controllers and records no verdict, and the Council is told which name did not resolve (R260).
     <!-- ail -->
-  - **UC15.7** (derived) a
-    `flakyReruns` value is outside R172's bound: setting it writes nothing and returns the reason, and a layer whose
-    file holds it is passed over, so the next layer that sets a valid value answers (R261).
-    <!-- ail sdd.from: config#{UC1, UC2.1} -->
+  - **UC15.7** (derived) a `flakyReruns` value is outside R172's bound, or a `specReviewRounds` value is outside R344's: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers (R261).
+    <!-- ail sdd.from: config#{UC1, UC2.1}, R344 -->
   <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G14 -->
 
 ### **UC16** — Follow the work from the tracker (A6)
@@ -728,12 +726,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O133, O135}; sdd.serves: G7 -->
 - **R312** (accepted) The leash has no switch and no levels: it is a standing rule, applied at each question and each result as it comes.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q30, O62}; sdd.serves: G7 -->
-- **R313** (accepted) The named signs of low confidence in an answer are: no source (not the Council's words, a goal, the code, or research) and a wrong guess is costly to undo; two sources disagree; two reasonable readings give different behavior; the judge or the independent reader disagrees with it; or it rests on a capability of an external system nobody has verified. Those in a result are: a judge finding the agent cannot fix; a test from the independent reader that no criterion answers and the agent cannot fill; the same failure twice, or two review rounds with findings, and the rethink (R308) finds no new approach; or a check could not run, such as no subagent for the judge. Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
-  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O135}; sdd.serves: G7 -->
-- **R314** (accepted) The agent asks when the matter is protected: a settled statement, purpose or goal induced from code, `approved`, `known-issue` or `declined`, accepting review findings, publishing or pushing, or a choice of scope. The purpose and the non-goals stay the Council's.
-  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O133}; sdd.serves: G7 -->
-- **R315** (accepted) The leash covers no gate: readiness and the gate stay as they are, and every four-try stop goes to the Council.
-  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q32, O67}; sdd.serves: G7 -->
+- **R313** (approved) The named signs of low confidence in an answer are: a wrong guess can lose or expose data, and neither the Council's words nor a settled statement gives the answer; no source (not the Council's words, a settled statement, a goal, the code, or research; one that is only `assumed` or `derived` is none) and a wrong guess is costly to undo in another way; two of those sources disagree; two reasonable readings of the Council's words give different behavior; the judge or the independent reader holds that it is wrong, and the agent would keep it; or it rests on a capability of an external system nobody has verified. Those in a result are: a judge finding the agent cannot fix; a test from the independent reader that no criterion answers and the agent cannot fill; the same failure twice, or two failed rounds of a review, and the rethink (R308) finds no new approach; or a check could not run, such as no subagent for the judge. Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
+  <!-- ail sdd.from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q31, O135}, cyber-sdd#445 {Q210, O456, Q212, O452}; sdd.serves: G7 -->
+- **R314** (approved) The agent asks when the matter is protected: a settled statement, purpose or goal induced from code, `approved`, `known-issue` or `declined`, accepting a review's findings that are still to answer (R343), publishing or pushing, or a choice of scope. The purpose and the non-goals stay the Council's.
+  <!-- ail sdd.from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q31, O133}, cyber-sdd#445 {Q210, O456}; sdd.serves: G7 -->
+- **R315** (approved) The leash covers no gate, but for who answers a case of a spec's review (R343): readiness is still decided from what is recorded, the gate stays as it is, and every other four-try stop goes to the Council.
+  <!-- ail sdd.from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q32, O67}, cyber-sdd#445 {Q210, O456}; sdd.serves: G7 -->
 - **R316** (accepted) The agent writes goals from the Council's words and asks only as the leash says (R311); goals induced from code still need approval (R25), and no one-time display before building is a stop.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q36, O130}; sdd.serves: G7 -->
 - **R317** (accepted) A stop gives the question, the recommendation, and the sign that fired, and the hand-off lists each `assumed` statement with what it rests on.
@@ -958,8 +956,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
 - **R246** (approved) At the implementation gate, a judge (K16) grades each changed piece against its builder and architect bar (K17). Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two. The bar on how far a change may reach applies to SDD's own changes, not to a hand edit.
   <!-- ail sdd.from: R112, UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P2, Council 2026-12-26 Q16; sdd.serves: K9, R112, R245 -->
-- **R247** (approved) A spec's review, and the structural checks that the script leaves to a reader, are graded by a judge (K16), loading the oracle lens (K17) and the spec-quality criteria, C1 to C10 of `spec-controller`'s [criteria reference](../../skills/spec-controller/references/criteria.md) and the structural checks V7, V8, and V12. The judge returns findings, not a verdict (Q212 O6), as the Oracle, whose lens it loads, does (R116). Its pass counts toward the spec's readiness as K14 says. How readiness ends when judge rounds stop converging is settled in [cyber-sdd#280](https://github.com/cyberuni/cyber-sdd/issues/280).
-  <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}, Council 2026-12-25; sdd.serves: K16, R245, K14 -->
+- **R247** (approved) A spec's review, and the structural checks that the script leaves to a reader, are graded by a judge (K16), loading the oracle lens (K17) and the spec-quality criteria, C1 to C10 of `spec-controller`'s [criteria reference](../../skills/spec-controller/references/criteria.md) and the structural checks V7, V8, and V12. The judge returns findings, not a verdict (Q212 O6), as the Oracle, whose lens it loads, does (R116). Its pass counts toward the spec's readiness as K14 says. How readiness ends when judge rounds stop converging is as R309 and R345 say.
+  <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}, Council 2026-12-25, Council 2026-12-28 Q205; sdd.serves: K16, R245, K14 -->
 - **R248** (approved) The Oracle reviews as a judge (K16) does: it is never the session that wrote the work it reviews. It differs from a judge in what it reads: the whole change at the workflow, against what the product is for (R105), where a judge grades one spec or one piece against that work's bar (R246, R247), so a piece still has one cold reader of its bar. The workflow reconciles the Oracle's findings, and the Oracle writes no verdict (R116), so its findings never block the gate themselves. A thin finding blocks only because `code-controller` then returns its criterion `unevaluated` (R208).
   <!-- ail sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P4; sdd.serves: R105, R230 -->
 - **R278** (decided) A judge (K16) always runs on a subagent, never in the session that wrote the work. Where no subagent can be started, no judged pass is recorded and the Council is told.
@@ -982,8 +980,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77, Q32, O80}; sdd.serves: R105 -->
 - **R304** (decided) `code-controller` reads `cyber-sdd.oracle` beside `cyber-sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
-- **R309** (approved) A spec's review runs at most four rounds of the judge. The first grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. When the fourth leaves findings, the agent stops and gives the Council the findings, each labeled as an outcome or as mechanics, and what the rethink found, and the Council chooses: accept the spec as is, keep going with a new count of four, or change direction. The agent never accepts by itself.
-  <!-- ail sdd.from: UC14.2, R247, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26; sdd.serves: R247 -->
+- **R309** (approved) A spec's review goes on until a round returns nothing for the agent to answer (R343), and at most six rounds may fail, or as many as the setting of R344 says. A round fails when it returns something for the agent to answer. What waits for the Council is written under Open questions and fails no round; the spec is not ready while it waits. A program fault whose recorded answer is that the text stands fails no round either, and calls for no other. The first round grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. R345 says how a review ends. The agent never leaves anything to answer open by itself.
+  <!-- ail sdd.from: UC14.2, R247, cyber-sdd#413, R343, R344, R345; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q211, O451}; sdd.serves: R247 -->
 - **R310** (derived) When the Council accepts a spec with findings left, the spec is ready on the Council's word: each finding left stays in the spec as an open question the Council keeps open, and the readiness record names those questions and where the Council accepted them, so it is not read as the judge's pass.
   <!-- ail sdd.from: R309, K14, R247; sdd.serves: K14 -->
 - **R334** (approved) A settled statement moves to the code spec only with the Council's approval.
@@ -992,8 +990,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
 - **R336** (decided) A statement that moves to the code spec leaves the spec and is held in a file beside it, whether or not the feature has a code spec yet; the writer of code specs writes it into one, writing that spec when there is none, and the held statement is dropped only when the code spec statement that says it is named. A script does both moves.
   <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
-- **R337** (assumed) A script refuses the third round of a spec's review until the rethink records how each earlier finding was sorted, and a later round until each of its findings says which of the two it is.
-  <!-- ail sdd.from: cyber-sdd#413 -->
+- **R337** (assumed) A script refuses a finding of a spec's review that has none of R343's labels, or a case that does not say whether data is at risk, from the first round on.
+  <!-- ail sdd.from: cyber-sdd#413, R343 -->
+- **R343** (approved) The judge gives each finding of a spec's review one label. The writer cannot change it, nor what the judge says of data at risk. It is a *case* when somebody can get two different results: from two builders who both follow the text, or from the text and the Council's words or a goal. The judge writes the situation, both results, and whether one of them can lose or expose data; unsure counts as yes. A case is also: a statement recorded as settled that says more than the Council's words; an actor or a use case that the text leaves out; and clear text that can lose or expose data, or that adds behavior no goal needs, when neither the Council's words nor a settled statement says it. It is a *program fault* when the text is clear and the program is known to do something else, which the change did not set out to change. It is *inside* when it is only about how the thing works inside. Anything else is *wording*. When the judge is unsure, it is a case. A case is *to answer*, by the agent or by the Council, as R311 to R314 say. A program fault against a settled statement goes to the build as a criterion that is not met; any other is to answer too, and the program is no source for the answer. The statement of an inside finding moves to the code spec, whatever the other findings are, and a settled one only as R334 says. Wording is fixed. A finding the writer disputes is contested (R251).
+  <!-- ail sdd.from: UC14, cyber-sdd#436; sdd.decided-by: cyber-sdd#445 {Q210, O456}; sdd.serves: R247 -->
+- **R345** (approved) No text becomes ready that no judge has read. When the text changed after a round that passed, or after the last round that may fail, a judge that did not write it makes a *closing read*: a round over only that text and any conflict it causes. When it returns nothing to answer, the review passes, and its other findings are listed and left. When it returns something for the agent to answer and more rounds may fail, it is a failed round, and the review goes on. A case for the Council alone waits, as R309 says. When no more rounds may fail, what it returns goes to the Council in one message, each with its two results and a recommendation. The Council answers each, keeps it open, or asks for a new count of rounds, which starts with the whole change. Whatever the Council answers once no more rounds may fail gets one closing read of its own. What that returns is answered as R343 says, and a judge then checks only that the text says the answer and conflicts with nothing else, until it does.
+  <!-- ail sdd.from: UC14.2, R343, R344; sdd.decided-by: cyber-sdd#445 {Q210, O456, Q213, O458}; sdd.serves: R247 -->
 
 #### Entry point and workflows
 
@@ -1116,15 +1118,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-skill, sdd-skill, code-controller -->
 - **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve.
   <!-- ail sdd.from: UC15.6, G14 -->
-- **R261** (derived) a
-  `flakyReruns` value outside R172's bound is never used: setting it writes nothing and returns the reason, and a
-  layer whose file holds it is passed over, so the next layer that sets a valid value answers.
-  <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1} -->
+- **R261** (derived) a `flakyReruns` value outside R172's bound, or a `specReviewRounds` value outside R344's, is never used: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers.
+  <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1}, R344 -->
 - **R263** (derived) `cyber-sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council and assigning approved, decided, and accepted states in the session; calls a controller as R243 says; writes a spec's middle and criteria, builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the session, on the session's model.
   <!-- ail sdd.from: UC15, G14, sdd-skill, sdd-delegation-default; sdd.decided-by: cyber-sdd#388 {Q57, O120}; sdd.serves: R243 -->
 - **R264** (approved) No method reference names how `AGENTS.md`, subagents,
   or commands are built, and none stands in for one: the Builder builds them with no method reference.
   <!-- ail sdd.from: R240, UC15, G14, code-controller; sdd.decided-by: Council 2026-12-14 {Q24, O61} -->
+- **R344** (approved) The number of rounds of a spec's review that may fail is the value setting `specReviewRounds` (R175), a whole number of at least 1, and six by default. A count keeps the number it began with. An agent changes the setting only when the Council asks. The setting decides only when the rest goes to the Council: not what is a case, who answers it, that a judge reads every change, or the limit of any other check.
+  <!-- ail sdd.from: R175; sdd.decided-by: cyber-sdd#445 {Q210, O456, Q211, O451}; sdd.serves: G14 -->
 
 #### Sets no workflow owns, and persisted sets
 
@@ -1341,8 +1343,8 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
 - **R59** (approved) In a run of UC1, UC2, or UC3, each part of the Council's words becomes a
   statement placed, cited, and reconciled as the parent's R1 to R4 say, and the result lists it as R5 says.
   <!-- ail sdd.from: UC1, UC2, UC3, G11 -->
-- **R308** (approved) After two failed tries at the same failure, or two rounds of a spec's review that left findings, the agent rethinks before a third: it writes down in one sentence the assumption its fixes shared, tests that assumption with an observation that would come out differently if it were false, and changes approach when it was wrong. For a spec's review, the rethink first applies the placement test to the findings of the earlier rounds, would the actor notice a different outcome, or is it only how the thing works inside, and when most are mechanics, those statements move to the code spec, where scripts and tests settle them. A script refuses the third try until the assumption and what the test showed are written down.
-  <!-- ail sdd.from: UC1.7, UC14.2, G7, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41, Q32, O44}, Council 2026-12-26 -->
+- **R308** (approved) After two failed tries at the same failure, or after each second failed round of a spec's review (R309) while more may fail, the agent rethinks before the next: it writes down in one sentence the assumption its fixes shared, tests that assumption with an observation that would come out differently if it were false, and changes approach when it was wrong. A script refuses the next try until the assumption and what the test showed are written down.
+  <!-- ail sdd.from: UC1.7, UC14.2, G7, cyber-sdd#413, R309; sdd.decided-by: cyber-sdd#314 {Q29, O41, Q32, O44}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q211, O451} -->
 
 How changes are managed, the procedure behind these outcomes, is in the code specs beside the skills, in
 cyber-truss's terms: `skills/sdd/sdd.spec.md` for the entry point, `skills/implement-workflow/implement-workflow.spec.md` for the
@@ -1352,7 +1354,7 @@ implementation set.
 ## Open questions
 
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
-- Q216: Does a script require each finding to be sorted before a review's third round (R337)? Recommended: yes. It is assumed.
+- Q216: Does a script refuse a finding of a spec's review that has no label, or a case that does not say whether data is at risk (R337)? Recommended: yes. It is assumed.
 - None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):

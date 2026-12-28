@@ -222,6 +222,8 @@ cyber-sdd#413: the review row keeps every finding of the count and how they were
 
 Updated through the command: text.
 
+cyber-sdd#445: the count keeps its limit and its closing reads, and nothing is sorted any more.
+
 ## E37
 
 From R309: a new review counts from its first round.

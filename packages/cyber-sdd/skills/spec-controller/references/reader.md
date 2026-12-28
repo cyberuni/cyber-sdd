@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, write.md#decide-or-ask -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, write.md#decide-or-ask, judge.md#rounds -->
 
 # Independent reader
 
@@ -8,7 +8,7 @@ criterion answers.
 
 ## Run the reader
 
-<!-- ail depends: #as-the-reader, write.md#decide-or-ask -->
+<!-- ail depends: #as-the-reader, write.md#decide-or-ask, judge.md#rounds -->
 
 1. Start a subagent that did not write the spec. Give it the purpose (the outcome and the What), the Goals, and the
    Non-goals, as text in its brief, and nothing else: no spec folder, no actors, use cases, graph, or criteria, and
@@ -16,7 +16,8 @@ criterion answers.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
    that no criterion answers is a gap. A test about a non-goal is not a gap. Check every test before you return, even
    when an open question is pending: a test you did not check is a check that did not run.
-3. A gap is a finding: edit nothing, and return each one with the test that found it, among the round's findings. Say
+3. A gap is a finding: edit nothing, and give each one, with the test that found it, to the round's judge, which labels
+   it ([rounds](judge.md#rounds)); one that no judge labeled is recorded as a case with data at risk. Return each among the round's findings. Say
    how many tests the reader wrote. Then record the run: `node <this skill's folder>/scripts/rules.mjs record reader
    --file <spec folder>/verdicts.md --spec <spec folder> --reader <its model>`.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in

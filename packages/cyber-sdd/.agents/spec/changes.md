@@ -384,6 +384,10 @@ Record before 2026-12-18: (no parenthesis of its own, its state and its sources 
 
 The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. A spec's review has its own cap now, R309. Updated through the command: text; added sdd.from R309.
 
+cyber-sdd#445: a spec's review has its own limit and its own end (R309, R345), and the labels come from the judge (R343).
+
+cyber-sdd#445, from the cold judge of the spec: R258 is about a gate, and a spec's review has its own limit (R344).
+
 ## UC14.3
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
@@ -411,6 +415,8 @@ Record before 2026-12-18: (assumed)
 ## UC15.7
 
 Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
+
+cyber-sdd#445: a bad value of the new setting is treated as one of `flakyReruns`.
 
 ## UC16.1
 
@@ -820,9 +826,7 @@ Council 2026-12-26 {Q16}, "ok" to: the bar on how far a change may reach applies
 
 ## R247
 
-Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77).
-
-Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77). The Council, 2026-12-25, on the name of the structural check: "yes, rename it to check in all seven rules" (cyber-sdd#390). Its last sentence is the wording of Q205, which the Council approved 2026-12-28: "q205 yes"; it pointed to cyber-sdd#280, whose rule cyber-sdd#445 replaced.
 
 ## R248
 
@@ -979,6 +983,8 @@ Record before 2026-12-18: (assumed, from UC15.6, G14)
 ## R261
 
 Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
+
+cyber-sdd#445: a bad value of the new setting is treated as one of `flakyReruns`.
 
 ## R263
 
@@ -2196,11 +2202,11 @@ Created for cyber-sdd#271: the script finds what nothing covers.
 
 ## R308
 
-Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council, placed as one criterion for both, since the Council decided one rule; the script refuses because agents skip rules nothing checks; adapted from pstack's Attack the Premise (https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md). Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them: for a spec's review the rethink first sorts the findings, so rounds that keep finding mechanics move them down instead of patching the project spec; failures of code are unchanged.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." That the script refuses the next try comes from the Council on 2026-12-22 (cyber-sdd#314 Q29 O41, Q32 O44, from cyber-sdd#280), since agents skip rules nothing checks; it was adapted from pstack's Attack the Premise (https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md). The sort of the findings at the rethink, which it said yes to on 2026-12-26 (cyber-sdd#413, comment 8085570001), is gone, since the judge labels each finding (R343). The failures of code are unchanged.
 
 ## R309
 
-Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council; it answers what R247 leaves to cyber-sdd#280. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. Each finding at the stop is labeled, so the Council sees which are about outcomes.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." It replaces the limit of four rounds the Council set on 2026-12-22 (cyber-sdd#314 Q29 O41, from cyber-sdd#280) and the labels it said yes to on 2026-12-26 (cyber-sdd#413, comment 8085570001).
 
 ## R310
 
@@ -2222,13 +2228,21 @@ From cyber-sdd#280.
 
 From cyber-sdd#280.
 
+cyber-sdd#445: the tests follow the new rules of the review.
+
+Updated through the command: text.
+
 ## R309.2
 
 From cyber-sdd#280.
 
+cyber-sdd#445: the tests follow the new rules of the review.
+
 ## R309.3
 
 From cyber-sdd#280.
+
+cyber-sdd#445: the tests follow the new rules of the review.
 
 ## R310.1
 
@@ -2296,15 +2310,15 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 
 ## R313
 
-The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On who answers a case with no data at risk the Council said on 2026-12-27 "q212 o452.", the option that the agent answers it, marks it `assumed`, and tells the Council afterwards. It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24.
 
 ## R314
 
-The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24.
 
 ## R315
 
-The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24.
 
 ## R316
 
@@ -2408,6 +2422,8 @@ Updated through the command: text.
 
 Options: tell the agent to sort them, or have the script require it. Agents skip rules nothing checks (cyber-sdd#413).
 
+cyber-sdd#445: a spec's review has its own limit and its own end (R309, R345), and the labels come from the judge (R343). The sort at the rethink is gone, so the script asks for the label with each finding instead. Options: tell the agent to pass the label on, or have the script require it. Agents skip rules nothing checks (cyber-sdd#413).
+
 ## R334.1
 
 From cyber-sdd#413.
@@ -2439,6 +2455,8 @@ From cyber-sdd#413.
 ## R337.1
 
 From cyber-sdd#413.
+
+cyber-sdd#445: the tests follow the new rules of the review.
 
 ## K34
 
@@ -2483,3 +2501,39 @@ The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400)
 ## K39
 
 The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit may be complete with no gate and no verdicts: the tests and the second agent stand in, and the report says that no verdict was written (Q167 O370).
+
+## R343
+
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It also settles cyber-sdd#436: each finding is labeled by itself, so one about the inside moves whatever the others are.
+
+## R344
+
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization."
+
+## R345
+
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". The option it took is one closing read after the last failed round.
+
+## R343.1
+
+From cyber-sdd#445.
+
+## R343.2
+
+From cyber-sdd#445.
+
+## R344.1
+
+From cyber-sdd#445.
+
+## R345.1
+
+From cyber-sdd#445.
+
+## R345.2
+
+From cyber-sdd#445.
+
+## R345.3
+
+From cyber-sdd#445.

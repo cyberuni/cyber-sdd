@@ -159,7 +159,8 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
 7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
    `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete, with `Changed: <IDs>`
    naming every statement those calls returned as added or reworded. Send its findings to
-   `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
+   `spec-controller`'s Write and then `Ready:` again, until it returns none that is not the Council's,
+   or says the review stopped; return to the caller each finding it gives for the Council, and at a stop all that is left. A Write
    that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held goes through
    steps 1 to 4 before the hand-off.
 8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:

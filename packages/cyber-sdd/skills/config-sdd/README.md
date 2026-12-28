@@ -1,7 +1,7 @@
 # config-sdd
 
 Shows or changes the settings of the SDD workflow for a repository or a user, such as the Oracle's and the
-Architect's own instructions, and hands back the setting as it now composes. It does not set up SDD in a repository
+Architect's own instructions or how many rounds of a spec's review may fail, and hands back the setting as it now composes. It does not set up SDD in a repository
 for the first time; that is `init-sdd`.
 
 ## Research

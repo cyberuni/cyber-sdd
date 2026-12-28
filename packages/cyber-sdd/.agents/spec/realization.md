@@ -720,11 +720,11 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R309
 
-- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
+- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-limit`, `round-wording-passes`, `fault-text-stands`, `waiting-named-again`.
   <!-- ail sdd.from: spec-judge -->
-- **R309.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`.
+- **R309.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`, `src/verdicts/rounds.test.ts#E18`.
   <!-- ail sdd.from: rounds -->
-- **R309.3** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E2`.
+- **R309.3** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E2`, `src/verdicts/rounds.test.ts#E6`, `src/verdicts/rounds.test.ts#E13`, `src/verdicts/rounds.test.ts#E15`.
   <!-- ail sdd.from: rounds -->
 
 ## R310
@@ -761,7 +761,28 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R337
 
-- **R337.1** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E11`, `src/verdicts/rounds.test.ts#E13`.
+- **R337.1** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E13`.
+  <!-- ail sdd.from: rounds -->
+
+## R343
+
+- **R343.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `judge-labels-assumed-loss`, `inside-moves`, `rethink-keeps-outcome`, `case-data-asked`, `case-no-data-answered`.
+  <!-- ail sdd.from: spec-judge -->
+- **R343.2** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E13`, `src/verdicts/rounds.test.ts#E15`.
+  <!-- ail sdd.from: rounds -->
+
+## R344
+
+- **R344.1** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E17`.
+  <!-- ail sdd.from: rounds -->
+
+## R345
+
+- **R345.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `closing-read-catches-fix`, `closing-read-one-message`, `council-answers-read`.
+  <!-- ail sdd.from: spec-judge -->
+- **R345.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E6`, `src/verdicts/rounds.test.ts#E16`.
+  <!-- ail sdd.from: rounds -->
+- **R345.3** (derived) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`, `src/verdicts/rounds.test.ts#E10`.
   <!-- ail sdd.from: rounds -->
 
 ## Untraced

@@ -8,7 +8,7 @@
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--statements <ID>,...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
-//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
+//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--case|--data-case|--fault|--unmet|--inside|--wording <text>... | --none) | --assumption <a> --showed <s> | --stands <n> --why <w> [--approved-by <where>] | --council <where> --as answers|more-rounds|direction (src/verdicts/rounds.spec.md)
 //   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
@@ -73,7 +73,15 @@ import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
-import { type Finding, judgeCell, LABELS, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
+import {
+	COUNCIL_WORDS,
+	type Finding,
+	judgeCell,
+	LABELS,
+	type RoundEntry,
+	recordRound,
+	rounds,
+} from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
@@ -226,23 +234,31 @@ const RETHINK_COMMIT =
 
 /** The one thing a `record round` call writes (rounds.spec.md E2). */
 function roundEntry(flags: Map<string, string[]>): RoundEntry {
-	const findings: Finding[] = [
-		...(flags.get('finding') ?? []).map((text) => ({ text })),
-		...LABELS.flatMap((label) => (flags.get(label) ?? []).map((text) => ({ text, label }))),
-	]
-	const [none, assumption, showed, sort, council] = ['none', 'assumption', 'showed', 'sort', 'council'].map((name) =>
-		flags.has(name) ? one(flags, name) : undefined,
-	)
-	const given = [findings.length || undefined, none, assumption ?? showed ?? sort, council].filter(
-		(v) => v !== undefined,
-	)
-	if (given.length !== 1)
+	const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+	const findings: Finding[] = LABELS.flatMap((label) => (flags.get(label) ?? []).map((text) => ({ text, label })))
+	const [assumption, showed, stands, why, approvedBy, council, as] = [
+		'assumption',
+		'showed',
+		'stands',
+		'why',
+		'approved-by',
+		'council',
+		'as',
+	].map(optional)
+	const given = [findings.length > 0, flags.has('none'), assumption ?? showed, stands ?? why, council ?? as]
+	if (given.filter((v) => v !== undefined && v !== false).length !== 1)
 		throw new Error(
-			'record round takes each --finding, --outcome, or --mechanics, or --none, --assumption with --showed and --sort, or --council',
+			'record round takes one of these: each finding by its label (--case, --data-case, --fault, --unmet, --inside, --wording) or --none; --assumption with --showed; --stands with --why; or --council with --as',
 		)
-	if (findings.length > 0 || none !== undefined) return { findings, judge: one(flags, 'judge') }
-	if (council !== undefined) return { council }
-	return { assumption: assumption ?? '', showed: showed ?? '', sort: sort?.split(',') ?? [] }
+	if (findings.length > 0 || flags.has('none')) return { findings, judge: one(flags, 'judge') }
+	if (stands !== undefined || why !== undefined)
+		return { stands: Number(one(flags, 'stands')), why: why ?? '', approvedBy }
+	if (council !== undefined || as !== undefined) {
+		const word = COUNCIL_WORDS.find((w) => w === as)
+		if (word === undefined) throw new Error(`--as says what the Council gave: ${COUNCIL_WORDS.join(', ')}`)
+		return { council: council ?? '', as: word }
+	}
+	return { assumption: assumption ?? '', showed: showed ?? '' }
 }
 
 export type Args = string[]

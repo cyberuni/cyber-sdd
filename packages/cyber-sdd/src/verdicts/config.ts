@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-const DEFAULTS = { flakyReruns: 5, mode: 'default' } as const
+const DEFAULTS = { flakyReruns: 5, specReviewRounds: 6, mode: 'default' } as const
 
 /** E10: how a change is built, `tdd` being one test case at a time, red before green. */
 const MODES: readonly unknown[] = ['default', 'tdd']
@@ -34,10 +34,10 @@ function readFile(path: string): Record<string, unknown> | undefined {
 
 // Returns a reason when the value is invalid, else the parsed value.
 function validate(key: ConfigKey, raw: unknown): { ok: true; value: number | string } | { ok: false; reason: string } {
-	if (key === 'flakyReruns') {
+	if (key !== 'mode') {
 		const n = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : raw
 		if (typeof n === 'number' && Number.isInteger(n) && n >= 1) return { ok: true, value: n }
-		return { ok: false, reason: 'flakyReruns must be a whole number of at least 1' }
+		return { ok: false, reason: `${key} must be a whole number of at least 1` }
 	}
 	if (MODES.includes(raw)) return { ok: true, value: raw as string }
 	return { ok: false, reason: 'mode must be default or tdd' }
@@ -46,6 +46,12 @@ function validate(key: ConfigKey, raw: unknown): { ok: true; value: number | str
 /** `flakyReruns` in its typed form, which is a number. */
 export function flakyReruns(loc: ConfigLocation): number {
 	return Number(getConfig('flakyReruns', loc).value)
+}
+
+/** `specReviewRounds`, how many rounds of a spec's review may fail, with the layer that set it. */
+export function specReviewRounds(loc: ConfigLocation): { value: number; source: Source } {
+	const { value, source } = getConfig('specReviewRounds', loc)
+	return { value: Number(value), source }
 }
 
 // E4, E6: a layer answers only with a valid value, and answers it in its typed form, so `"3"` reads as 3.

@@ -390,7 +390,7 @@ describe('verdict record rows', () => {
 		const other = { ...target, spec: join(root, '.agents/spec/archive/child/README.md') }
 		put('.agents/spec/archive/child/README.md', READY_SPEC)
 		recordRound(target, { findings: [], judge: 'haiku' })
-		recordRound(other, { findings: [{ text: 'C1' }, { text: 'C2' }], judge: 'haiku' })
+		recordRound(other, { findings: [{ text: 'C1', label: 'case' }], judge: 'haiku' })
 		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
 		expect(rows(DS).review.map((r) => r.Spec)).toEqual(['child/README.md'])
 	})
@@ -398,10 +398,18 @@ describe('verdict record rows', () => {
 		put('.agents/spec/archive/README.md', READY_SPEC)
 		const target = { root, file: DS, spec: join(root, '.agents/spec/archive/README.md') }
 		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
-		recordRound(target, { findings: [{ text: 'C1' }], judge: 'haiku' })
+		recordRound(target, { findings: [{ text: 'C1', label: 'case' }], judge: 'haiku' })
 		const text = read(DS)
-		expect(text).toContain(`## Review rounds\n\n| ${columns.review.join(' | ')} |`)
+		expect(text).toContain(
+			'## Review rounds\n\n| Spec | Findings | Left | Judge | Assumption | Showed | Found | Limit | Closing | Council | Graded | Date | Commit |\n',
+		)
 		expect(text.indexOf('## Review rounds')).toBeGreaterThan(text.indexOf('## Readiness'))
+	})
+	it('E36: the column an earlier version wrote is read and dropped, and any other unknown one is an error', () => {
+		const old = (column: string) =>
+			`# Verdicts: archive\n\n## Review rounds\n\n| Spec | Findings | ${column} | Date |\n| --- | --- | --- | --- |\n| README.md | 2 | outcome | 2026-12-22 |\n`
+		expect(parseRecord(old('Sorted')).review).toEqual([{ Spec: 'README.md', Findings: '2', Date: '2026-12-22' }])
+		expect(() => parseRecord(old('Other'))).toThrow(/does not name: Other/)
 	})
 	it('E30: a readiness row names the spec judge by its model; none, or self-judged, writes nothing', () => {
 		const spec = '.agents/spec/archive/README.md'

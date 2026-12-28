@@ -826,9 +826,7 @@ Council 2026-12-26 {Q16}, "ok" to: the bar on how far a change may reach applies
 
 ## R247
 
-Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77).
-
-Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77). The Council, 2026-12-25, on the name of the structural check: "yes, rename it to check in all seven rules" (cyber-sdd#390). Its last sentence is the wording of Q205, which the Council approved 2026-12-28: "q205 yes"; it pointed to cyber-sdd#280, whose rule cyber-sdd#445 replaced.
 
 ## R248
 

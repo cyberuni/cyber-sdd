@@ -45228,6 +45228,15 @@
 						}
 					]
 				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "report",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -55767,6 +55776,15 @@
 					]
 				},
 				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement",
+							"resolved": []
+						}
+					]
+				},
+				"E35": {
 					"references": [
 						{
 							"list": "sdd.from",

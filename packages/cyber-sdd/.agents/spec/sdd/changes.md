@@ -2,6 +2,8 @@
 
 The record of the statements of `README.md` and `realization.md` (parent R292).
 
+Code compared with the spec up to 99ba8713d6f1bf80e29fa12a2f57d86290c862bf.
+
 ## G12
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346)

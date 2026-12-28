@@ -101,6 +101,7 @@ flowchart TD
   S -->|E32: an annotation a command writes| ok
   L -->|E33: in an opted-in file, a list item whose label is close to a statement ID| rep
   S -->|E34: an old state word, directed or induced| rej
+  S -->|E35: an annotation that opens with no key and value| rej
 ```
 
 - **E1** (derived) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).
@@ -179,4 +180,6 @@ flowchart TD
 - **E33** (derived) in a file opted into `ail` (E20), a list item that is no statement line (E10) and whose label is close to a statement ID is reported by `lint`, with its line and a reason that gives the statement form, and so fails the command (E11) and the check of the project: a label that starts as an ID does, bold, backticked, or bare, before a parenthesis that opens with a state, as `- E19a (derived, R1) text`; and bold text that opens with an ID and a period or a colon and goes on with other words, as `- **K1. Aspect.** text`, unless the ID is a question, a decision, or a finding (`Q`, `O`, `P`, `D`, `F`, `J`). A label with a state that does not start as an ID does, such as a field bullet, is not one, and neither is a bold label that holds the ID alone (E31).
   <!-- ail sdd.from: project-spec#R199, spec-integrity#R373; sdd.why: a mistyped ID would otherwise pass unseen, and nothing would check its sources, cyber-sdd#375 -->
 - **E34** (derived) a state word of an earlier version, directed or induced, is refused, and the message names the word that replaced it, decided or derived.
+  <!-- ail sdd.from: statement -->
+- **E35** (derived) an annotation whose first part is no `<key>: <value>` is refused with the reason `bad-annotation`, which names that part. Only a later part with no key is taken for a semicolon inside a value (E18).
   <!-- ail sdd.from: statement -->

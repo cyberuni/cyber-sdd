@@ -72,11 +72,11 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F127 from sdd.fro
 
 ## E13
 
-Directed by the Council, cyber-sdd#289 Q67 O185, under parent R283. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
+Directed by the Council, cyber-sdd#289 Q67 O185, under parent R283. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E14
 
-Directed by the Council, cyber-sdd#289 Q64 O178 (parent R280). The annotation id is optional (2026-12-20). The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it.
+Directed by the Council, cyber-sdd#289 Q64 O178 (parent R280). The annotation id is optional (2026-12-20). The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E15
 
@@ -84,7 +84,7 @@ Directed by the Council, cyber-sdd#289 Q64 O178 and Q74 O203 (parent R280). Per 
 
 ## E16
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R281)
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R281) On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E17
 
@@ -104,13 +104,15 @@ Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annot
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Brought up to date for cyber-sdd#405 with R280, whose new wording the maintainer approved on 2026-12-28: the source key is written `from`.
+
 ## E20
 
 Directed by the Council, cyber-sdd#289 Q68 O188 (parent R284). From the Council's words 2026-12-18 on Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: a file with front matter opts in only by `metadata.ail: "1.0"`, since cyber-agentkit's `instruction check` does not read a comment there; the comment serves a file without front matter. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## E21
 
-Directed by the Council 2026-12-17, cyber-sdd#289 Q74 O203 and Q86 O216 (parent R199, R280): "They don't need id as long as no one references them." The annotation id is optional (2026-12-20). A bullet with no parenthesized state is not read (cyber-sdd#304 Q37 O91). The state is protected by `conservative.spec.md` E10 (cyber-sdd#314 Q28 O32 fixed cyber-sdd#298). Migration left the package (Council 2026-12-24, cyber-sdd#340).
+Directed by the Council 2026-12-17, cyber-sdd#289 Q74 O203 and Q86 O216 (parent R199, R280): "They don't need id as long as no one references them." The annotation id is optional (2026-12-20). A bullet with no parenthesized state is not read (cyber-sdd#304 Q37 O91). The state is protected by `conservative.spec.md` E10 (cyber-sdd#314 Q28 O32 fixed cyber-sdd#298). Migration left the package (Council 2026-12-24, cyber-sdd#340). On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E22
 
@@ -145,6 +147,8 @@ Source: spec-integrity R481 (approved by the Council), unit 1 of its build: the 
 ## E29
 
 Source: spec-integrity R501, R502, R512, R518 (approved by the Council), unit 3 of its build: the statement form takes `sdd.decided-by`. Induced from `src/spec/statement.ts`, with its tests `E29`. The key is written after `sdd.from`, as the realization's note says (`realization.md`, the `sdd.decided-by` note). The check of an item is `validate.spec.md` E35.
+
+Brought up to date for cyber-sdd#405 with R280, whose new wording the maintainer approved on 2026-12-28: the source key is written `from`.
 
 ## E30
 

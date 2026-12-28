@@ -28,7 +28,7 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E59, parent K
 
 ## E5
 
-Record before 2026-12-18: (directed, from `spec-controller.spec.md` E61, parent R61; revised by the Council, cyber-sdd#289 Q64 O178, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
+Record before 2026-12-18: (directed, from `spec-controller.spec.md` E61, parent R61; revised by the Council, cyber-sdd#289 Q64 O178, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253) On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E6
 

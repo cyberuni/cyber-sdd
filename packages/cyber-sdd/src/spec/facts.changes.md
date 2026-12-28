@@ -42,7 +42,7 @@ Record before 2026-12-18: (assumed)
 
 ## E10
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, cyber-sdd#289 P25, parent R286)
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, cyber-sdd#289 P25, parent R286) On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## UC1
 

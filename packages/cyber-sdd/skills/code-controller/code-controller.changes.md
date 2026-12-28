@@ -156,7 +156,7 @@ Updated through the command: text.
 
 ## E137
 
-Directed by the Council 2026-12-17, cyber-sdd#289 Q89 O222 (parent R293, R292), split from E136 (J243, J247). The Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in that issue's decisions comment, said "yes": a rewrite that leaves each item naming the same statement gets no record paragraph, so it asks one only where R292 does.
+Directed by the Council 2026-12-17, cyber-sdd#289 Q89 O222 (parent R293, R292), split from E136 (J243, J247). The Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in that issue's decisions comment, said "yes": a rewrite that leaves each item naming the same statement gets no record paragraph, so it asks one only where R292 does. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E138
 
@@ -182,7 +182,7 @@ Council 2026-12-20, the Council's words: "I feel like the controllers are missin
 
 ## E142
 
-Written by an agent under the Council's 2026-12-20 standing instruction to fix a stale statement found along the way, to follow parent R282, as the counterpart of `spec-controller.spec.md` E156. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
+Written by an agent under the Council's 2026-12-20 standing instruction to fix a stale statement found along the way, to follow parent R282, as the counterpart of `spec-controller.spec.md` E156. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E16
 

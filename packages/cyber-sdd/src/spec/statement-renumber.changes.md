@@ -8,7 +8,7 @@ Source: the renumber command of the spec reference graph (spec-integrity UC22), 
 
 ## E1
 
-Source: spec-integrity R323, R326, R391, induced from `src/spec/statement-renumber.ts` with its test `E1`. No citing statement gets a record paragraph (the Council, 2026-12-25, cyber-sdd#345 Q71: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
+Source: spec-integrity R323, R326, R391, induced from `src/spec/statement-renumber.ts` with its test `E1`. No citing statement gets a record paragraph (the Council, 2026-12-25, cyber-sdd#345 Q71: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E2
 
@@ -72,7 +72,7 @@ The closing check of cyber-sdd#304: a mention counts wherever it stands in a nam
 
 ## E13
 
-Source: spec-integrity R482, induced from `src/spec/statement-renumber.ts` with its test `E13`. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
+Source: spec-integrity R482, induced from `src/spec/statement-renumber.ts` with its test `E13`. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
 
 ## E14
 

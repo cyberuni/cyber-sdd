@@ -74,11 +74,8 @@ flowchart TD
   nothing, whether it is added, removed, reworded, or settled by the change: only the settled statements before it are
   compared.
   <!-- ail sdd.from: spec-controller#E59, project-spec#K11 -->
-- **E5** (decided) when a statement settled before the change keeps its ID with other
-  words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
-  it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
-  change in the annotation under the statement (its `sdd.from`, `sdd.serves`, or `sdd.why`, parent R280), which is not part of its words.
-  <!-- ail sdd.from: spec-controller#E61, project-spec#R61; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q100, O253} -->
+- **E5** (decided) when a statement settled before the change keeps its ID with other words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a change in the annotation under the statement (its `from`, `sdd.serves`, or `sdd.why`, parent R280), which is not part of its words.
+  <!-- ail from: spec-controller#E61, project-spec#R61; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q100, O253}, Council 2026-12-28 -->
 - **E6** (assumed) a settled statement that is gone or no longer settled decides the answer as not conservative whatever
   the answer to a question under E5 or E8, since no answer to it can make the change conservative.
   <!-- ail -->

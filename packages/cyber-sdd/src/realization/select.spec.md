@@ -135,8 +135,8 @@ flowchart TD
 - **E11** (derived) a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
   cover.
   <!-- ail sdd.from: select -->
-- **E12** (decided) an edge line is `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).`, its ID in bold, ending in `Tests: <owner> cases|tests `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:` and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14 follows the line: its `sdd.from` holds the edge's sources.
-  <!-- ail sdd.from: project-spec#{R199, R285}; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q69, O192}, cyber-sdd#304 {Q11, O30}, Council 2026-12-24, cyber-sdd#340 -->
+- **E12** (decided) an edge line is `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).`, its ID in bold, ending in `Tests: <owner> cases|tests `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:` and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14 follows the line: its `from` holds the edge's sources.
+  <!-- ail from: project-spec#{R199, R285}; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q69, O192}, cyber-sdd#304 {Q11, O30}, Council 2026-12-24, cyber-sdd#340, Council 2026-12-28 -->
 - **E13** (decided) a line in a section that is not an edge line or the annotation under one is an error naming the file and
   line, and so is an edge line with no annotation or with one that `statement.spec.md` refuses; the script never skips it.
   <!-- ail sdd.from: project-spec#{R199, R184, R285} -->

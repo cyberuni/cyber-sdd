@@ -72,7 +72,5 @@ flowchart TD
   <!-- ail -->
 - **E9** (assumed) the command reads and prints, and changes no file.
   <!-- ail -->
-- **E10** (decided) the annotation under a statement is listed with it: its `sdd.from` items, its `sdd.serves` items, and its `sdd.why`,
-  each as the lists and value `statement.spec.md` E16 and E17 read, so the skill reads a statement's upward links and
-  origins from this summary and does not parse the annotation.
-  <!-- ail sdd.from: project-spec#R286; sdd.decided-by: cyber-sdd#289 {Q70, O195, P25} -->
+- **E10** (decided) the annotation under a statement is listed with it: its `from` items, its `sdd.serves` items, and its `sdd.why`, each as the lists and value `statement.spec.md` E16 and E17 read, so the skill reads a statement's upward links and origins from this summary and does not parse the annotation.
+  <!-- ail from: project-spec#R286; sdd.decided-by: cyber-sdd#289 {Q70, O195, P25}, Council 2026-12-28 -->

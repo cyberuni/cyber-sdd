@@ -2,7 +2,7 @@
 tests:
   - record.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
   ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md

@@ -19,8 +19,8 @@ const noHistory = () => []
 const stmt = (id: string, ann = '') =>
 	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
-const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+const markFile = (text: string) => text.replace('  ail: "0.1"\n', '  ail: "0.1"\n  sdd:\n    removing: "gone soon"\n')
 const ROOT = '.agents/spec/spec.md'
 const A = 'src/a.spec.md'
 const B = 'src/b.spec.md'
@@ -324,7 +324,7 @@ describe('move an entry between implements: and imports: (spec-integrity#UC32.8,
 
 describe('a spec’s realization (spec-integrity#UC32.11, spec-integrity#R515)', () => {
 	const REAL = '.agents/spec/feat/realization.md'
-	const realization = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.design: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n`
+	const realization = `---\nmetadata:\n  ail: "0.1"\n  ail.implements.design: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n`
 	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the spec beside it is not removed or moved to imports:, the entry named', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		put(REAL, realization)
@@ -359,7 +359,7 @@ describe('refuse or fail a write (spec-integrity#UC32.6, spec-integrity#UC32.7, 
 		expect(r.reason).toBe('registry')
 		expect(r.message).toContain(REGISTRY_FILE)
 		rmSync(at(REGISTRY_FILE))
-		put('src/c.spec.md', '---\nmetadata: none\n---\n\n<!-- ail 1.0 -->\n\n# T\n')
+		put('src/c.spec.md', '---\nmetadata: none\n---\n\n<!-- ail 0.1 -->\n\n# T\n')
 		const list = refused({ action: 'add', into: 'imports', reference: './other.spec.md' }, 'src/c.spec.md')
 		expect(list.reason).toBe('form')
 		expect(list.message).toContain('`metadata:` is not a map')

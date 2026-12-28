@@ -240,9 +240,7 @@ Record before 2026-12-18: (induced, from R124)
 
 ## E34
 
-Directed (Q78, 2026-11-30), from R141. From the Council's words 2026-12-18 on cyber-sdd#289 Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: deprecating a comment-only spec moves its opt-in into `metadata.ail: "1.0"` and drops the comment.
-
-Updated through the command: text.
+Directed (Q78, 2026-11-30), from R141. From the Council's words 2026-12-18 on cyber-sdd#289 Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: deprecating a comment-only spec moves its opt-in into `metadata.ail: "1.0"` and drops the comment. Updated through the command: text. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## E35
 

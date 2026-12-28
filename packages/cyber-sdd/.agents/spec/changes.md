@@ -556,7 +556,7 @@ Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no r
 
 ## R284
 
-Directed by the Council (cyber-sdd#289 Q68 O188, Q63 O176), with an agent revision (J351); serves R199; from UC*, G8, A4. Revised from the Council's words of 2026-12-18 on Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so specs with front matter reported not opted in. The statement names both forms. That a file with front matter is opted in only by the key is R301.
+Directed by the Council (cyber-sdd#289 Q68 O188, Q63 O176), with an agent revision (J351); serves R199; from UC*, G8, A4. Revised from the Council's words of 2026-12-18 on Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so specs with front matter reported not opted in. The statement names both forms. That a file with front matter is opted in only by the key is R301. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R301
 
@@ -564,9 +564,13 @@ Placed by the agent, induced from R284 and from cyber-agentkit 2.29.0's `instruc
 
 Split by the agent, from the Oracle's finding O1 on cyber-sdd#289: R301 held two things of different weight. The value rule, that only the YAML string "1.0" opts a file in, is not entailed by F84; it moved to R302, assumed, and `cyber-sdd#289 F86` left R301's `sdd.from`. State unchanged: induced.
 
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
+
 ## R302
 
 Placed by the agent, split from R301 (the Oracle's finding O1 on cyber-sdd#289). The rule that only the YAML string "1.0" opts a file in, and that an unquoted `ail: 1.0` (a number) or any other value does not, is the agent's own strictness, told to the Council as cyber-sdd#289 F86; no Council words settle it, and F84 does not entail it. It is assumed, with nothing behind it but R284 and the wish that sdd never pass a file the AIL tools might skip; the Council may overrule it. The realization's R301 edges (R301.1 to R301.3, statement E20, migrate E14, deprecate E6) also carry R302; the code-controller splits the edges.
+
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R285
 
@@ -594,7 +598,7 @@ Directed by the Council (cyber-sdd#289 Q73 O202), revised 2026-12-17 (Q89 O222) 
 
 ## R291
 
-Directed by the Council (cyber-sdd#289 Q84 O210), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315), with agent revisions, confirmed 2026-12-18 (Q124 O313); serves R199, R252. After the Council's decision on Q133 O334 (R284), the exemption also names the `metadata.ail` front matter key (R301, R302), so a statement naming that key is not failed under C4 or V7. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+Directed by the Council (cyber-sdd#289 Q84 O210), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315), with agent revisions, confirmed 2026-12-18 (Q124 O313); serves R199, R252. After the Council's decision on Q133 O334 (R284), the exemption also names the `metadata.ail` front matter key (R301, R302), so a statement naming that key is not failed under C4 or V7. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## R292
 

@@ -26,15 +26,15 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
 const cite = (id: string, from: string, more = '') =>
 	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'derived')
-const NOTHING_HELD = '<!-- ail 1.0 -->\n\n# Nothing\n'
+const NOTHING_HELD = '<!-- ail 0.1 -->\n\n# Nothing\n'
 /** A remote spec holding R1 and R2, an evidence file that opts in holding E1, and a file that does not opt in. */
 const REMOTE_SPEC =
-	'---\nmetadata:\n  ail: "1.0"\n---\n\n# Remote\n\n- **R1** (approved) one.\n- **R2** (approved) two.\n'
-const REMOTE_EVIDENCE = '<!-- ail 1.0 -->\n\n# Evidence\n\n- **E1**: finding\n'
+	'---\nmetadata:\n  ail: "0.1"\n---\n\n# Remote\n\n- **R1** (approved) one.\n- **R2** (approved) two.\n'
+const REMOTE_EVIDENCE = '<!-- ail 0.1 -->\n\n# Evidence\n\n- **E1**: finding\n'
 const PLAIN = '# Plain\n\n- R1 looks like an item.\n'
 const SPEC_URL = 'https://example.com/p/.agents/spec/x/README.md'
 const EVIDENCE_URL = 'https://example.com/p/.research/e/evidence.md'

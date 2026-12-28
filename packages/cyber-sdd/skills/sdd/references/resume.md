@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, update.md -->
+<!-- ail 0.1; depends: ../SKILL.md#steps, ../SKILL.md#done-when, update.md -->
 
 # `/cyber-sdd:sdd resume`: continue saved work on a feature
 

@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.schedule-code: ../../../src/schedule.js
 ---
 

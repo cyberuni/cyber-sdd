@@ -76,6 +76,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` on the root project spec, opted in by the comment line, wrote front matter above the comment, the file lost its opt-in, and the write was refused with 27 invalid references. Induced from `src/spec/refwrite.ts`, with its test `E11`.
 
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Prepare the references of a statement (A1)`, now `### **UC1** (induced) — Prepare the references of a statement (A1)`.

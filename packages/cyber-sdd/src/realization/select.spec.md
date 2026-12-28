@@ -4,7 +4,7 @@ tests:
   - select.test.ts
   - ../skill-scripts/code/select.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
   ail.imports.select: ./select.ts

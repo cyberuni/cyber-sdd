@@ -119,7 +119,7 @@ const placeheld = (titles: string[]): string => titles.map((t) => `## ${t}\n\nNo
 /** A code spec's sections: its use cases, then its decision graph, empty, for `create` to write edges in. */
 const CODE_SECTIONS = `${placeheld(['Use cases'])}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n\`\`\`\n`
 
-const FRONT_OPT_IN = '---\nmetadata:\n  ail: "1.0"\n---\n'
+const FRONT_OPT_IN = '---\nmetadata:\n  ail: "0.1"\n---\n'
 
 /** Creates a spec, the root or a child of one, or refuses and writes nothing (UC26). */
 export function createProjectSpec(root: string, input: ProjectSpecInput, options: WriteOptions = {}): SpecCreated {
@@ -295,7 +295,7 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 				`  ${entryName('implements', e.key)}: ${/[:#'"\s]/.test(e.reference) ? JSON.stringify(e.reference) : e.reference}\n`,
 		)
 		.join('')
-	const text = `---\nmetadata:\n  ail: "1.0"\n${record}---\n\n# ${input.title.trim()}\n\n${CODE_SECTIONS}`
+	const text = `---\nmetadata:\n  ail: "0.1"\n${record}---\n\n# ${input.title.trim()}\n\n${CODE_SECTIONS}`
 	const w = commitEdits(base, [{ path: file, before: undefined, after: text }], options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {
@@ -344,7 +344,7 @@ export function createRealization(root: string, input: RealizationInput, options
 	const text = readFileSync(spec, 'utf8')
 	const title = read(text).headings.find((h) => h.level === 1)?.text ?? basename(dirname(spec))
 	const untraced = [...criteria(text).keys()].map((id) => `- ${id}\n`).join('')
-	const body = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.${key}: ${reference}\n---\n\n# Realization: ${title}\n${untraced && `\n## Untraced\n\n${untraced}`}`
+	const body = `---\nmetadata:\n  ail: "0.1"\n  ail.implements.${key}: ${reference}\n---\n\n# Realization: ${title}\n${untraced && `\n## Untraced\n\n${untraced}`}`
 	const w = commitEdits(base, [{ path: file, before: undefined, after: body }], options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {

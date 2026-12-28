@@ -12,7 +12,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(join(root, path), text)
 }
 const stmt = (id: string) => `- **${id}** (decided) text.\n  <!-- ail -->\n`
-const spec = (...items: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
+const spec = (...items: string[]) => `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n${items.join('\n')}`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'update-'))

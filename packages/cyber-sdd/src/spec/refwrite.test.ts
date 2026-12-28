@@ -3,7 +3,7 @@ import { addEntry, deriveKey, KeyCollision, prepareReferences } from './refwrite
 
 const ROOT = '/p'
 const none = new Set<string>()
-const doc = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n`
+const doc = (records: string) => `---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n`
 const prep = (
 	text: string,
 	lists: { from?: string[]; serves?: string[]; decidedBy?: string[] },
@@ -63,11 +63,11 @@ describe('the form a command writes a reference in (spec-integrity#R472, spec-in
 	it('E5: an entry is added to a record, its line under metadata, or the front matter made', () => {
 		expect(addEntry(doc(''), 'imports', 'ctl', '../c.spec.md')).toEqual({
 			ok: true,
-			text: '---\nmetadata:\n  ail: "1.0"\n  ail.imports.ctl: ../c.spec.md\n---\n\n# T\n',
+			text: '---\nmetadata:\n  ail: "0.1"\n  ail.imports.ctl: ../c.spec.md\n---\n\n# T\n',
 		})
 		expect(addEntry(doc('  ail.imports.ctl: ../c.spec.md\n'), 'imports', 'hash', './hash.ts')).toEqual({
 			ok: true,
-			text: '---\nmetadata:\n  ail: "1.0"\n  ail.imports.ctl: ../c.spec.md\n  ail.imports.hash: ./hash.ts\n---\n\n# T\n',
+			text: '---\nmetadata:\n  ail: "0.1"\n  ail.imports.ctl: ../c.spec.md\n  ail.imports.hash: ./hash.ts\n---\n\n# T\n',
 		})
 		expect(addEntry('# T\n\ntext\n', 'imports', 'repo', 'https://github.com/o/r')).toEqual({
 			ok: true,
@@ -146,9 +146,9 @@ describe('the form a command writes a reference in (spec-integrity#R472, spec-in
 		expect(r.ok ? r.kept : []).toHaveLength(1)
 	})
 	it('E11: an entry added to a file opted in by the comment line gives it front matter that carries the opt-in, in place of the comment', () => {
-		expect(addEntry('<!-- ail 1.0 -->\n\n# T\n\ntext\n', 'imports', 'ctl', '../c.spec.md')).toEqual({
+		expect(addEntry('<!-- ail 0.1 -->\n\n# T\n\ntext\n', 'imports', 'ctl', '../c.spec.md')).toEqual({
 			ok: true,
-			text: '---\nmetadata:\n  ail: "1.0"\n  ail.imports.ctl: ../c.spec.md\n---\n\n# T\n\ntext\n',
+			text: '---\nmetadata:\n  ail: "0.1"\n  ail.imports.ctl: ../c.spec.md\n---\n\n# T\n\ntext\n',
 		})
 	})
 })

@@ -3,7 +3,7 @@
 type Files = Record<string, string>
 
 const archive: Files = {
-	'.agents/spec/README.md': `<!-- ail 1.0 -->
+	'.agents/spec/README.md': `<!-- ail 0.1 -->
 
 # Branch tools
 
@@ -22,7 +22,7 @@ const archive: Files = {
 `,
 	'.agents/spec/archive/README.md': `---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.archive-code: ../../../src/archive.js
 ---
 
@@ -166,7 +166,7 @@ test('archive returns merged branches under archive/', () => {
 }
 
 const report: Files = {
-	'.agents/spec/README.md': `<!-- ail 1.0 -->
+	'.agents/spec/README.md': `<!-- ail 0.1 -->
 
 # Report tools
 
@@ -201,7 +201,7 @@ Record before 2026-12-18: (approved) on the line "Report tools give users their 
 `,
 	'.agents/spec/export/README.md': `---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.export-code: ../../../src/export.js
 ---
 
@@ -318,7 +318,7 @@ const large: Files = {
 	...archive,
 	'.agents/spec/archive/README.md': `---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.archive-code: ../../../src/archive.js
 ---
 

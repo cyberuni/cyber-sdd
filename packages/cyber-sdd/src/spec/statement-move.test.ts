@@ -18,7 +18,7 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
 const OTHER = '.agents/spec/other/README.md'
 const FN = 'src/a.spec.md'
@@ -44,7 +44,7 @@ const ann = (id: string, file = DESIGN) => {
 	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
 const realization = (...sections: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
+	`---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
 /** The source feature spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
 const base = () =>
@@ -90,7 +90,7 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 
 /** A code spec whose use case, in the form of project-spec R199, cites R4 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R4') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-move-'))
@@ -227,7 +227,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 	it("E6: each test name that cites the statement cites the new ID, written as the name's code spec writes it, and a verdicts row follows it", () => {
 		// The longer ID a name holds is a statement too, so the check reads the name as valid.
 		put('.agents/spec/README.md', `${get('.agents/spec/README.md')}${stmt('R44')}`)
-		put(FN2, `---\ntests:\n  - b.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
+		put(FN2, `---\ntests:\n  - b.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		put(
 			'src/b.test.ts',
 			[
@@ -319,7 +319,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		const graph = (...edges: string[]) =>
 			`\`\`\`mermaid\nflowchart TD\n  U([Do])\n${edges.map((e) => `  ${e}\n`).join('')}\`\`\`\n\n`
 		const fspec = (records: string, tests: string, edges: string[], ...items: string[]) =>
-			`---\nmetadata:\n  ail: "1.0"\n${records}tests:\n  - ${tests}\n---\n\n# T\n\n${graph(...edges)}${items.join('')}`
+			`---\nmetadata:\n  ail: "0.1"\n${records}tests:\n  - ${tests}\n---\n\n# T\n\n${graph(...edges)}${items.join('')}`
 		put(
 			FN,
 			fspec(
@@ -386,7 +386,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(refused('R4', '')).toMatchObject({ reason: 'usage' })
 	})
 	it('E8: the row of a decision graph written as a table moves to the table of the destination, and with none there the move is refused', () => {
-		const table = `---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`
+		const table = `---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`
 		put(FN, table)
 		put(FN2, table)
 		done(`${FN}#E2`, FN2)
@@ -421,7 +421,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(refused(`${DESIGN}#R1`)).toMatchObject({ reason: 'holds', item: 'R1.1' })
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n### **UC1** — over criteria\n<!-- ail -->\n\n(decided)\n\n- **UC1.1** (decided) under.\n  <!-- ail -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Requirements\n\n### **UC1** — over criteria\n<!-- ail -->\n\n(decided)\n\n- **UC1.1** (decided) under.\n  <!-- ail -->\n`,
 		)
 		expect(refused(`${DESIGN}#UC1`)).toMatchObject({ reason: 'holds', item: 'UC1.1' })
 		// an extension alone moves
@@ -455,13 +455,13 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(run(`${DESIGN}#R4`)).toMatchObject({ moved: true })
 	})
 	it('E14: a destination marked to be removed is refused, with the mark named', () => {
-		put(OTHER, '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: gone for good\n---\n\n# T\n\n## Requirements\n\n')
+		put(OTHER, '---\nmetadata:\n  ail: "0.1"\n  sdd:\n    removing: gone for good\n---\n\n# T\n\n## Requirements\n\n')
 		const r = refused()
 		expect(r).toMatchObject({ reason: 'marked-file' })
 		expect(r.message).toContain('metadata.sdd.removing: gone for good')
 	})
 	it('E15: the section it goes under is the one that holds its prefix, the one of its own heading, or the one named, and a destination with none is refused', () => {
-		put(OTHER, '---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Other\n\nplain.\n')
+		put(OTHER, '---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Other\n\nplain.\n')
 		const r = refused()
 		expect(r).toMatchObject({ reason: 'section' })
 		expect(r.message).toContain('name the section')
@@ -469,19 +469,19 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(run('R4', OTHER, { section: 'Other' })).toMatchObject({ moved: true, newId: 'R1' })
 		expect(get(OTHER)).toContain('## Other\n\nplain.\n\n- **R1** (derived) text of R4.')
 		// the heading of its own section is enough
-		put(OTHER, '---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Notes\n\nplain.\n\n## Requirements\n\nnone yet.\n')
+		put(OTHER, '---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Notes\n\nplain.\n\n## Requirements\n\nnone yet.\n')
 		// the IDs a file used before are never offered again
 		const r6 = done('R6')
 		expect(r6.newId).toBe('R2')
 		expect(get(OTHER)).toContain('## Requirements\n\n- **R2** (decided) text of R6.')
 	})
 	describe('a use case, and the criteria of one', () => {
-		const PARENT = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Actors\n\n- **A1** (approved) the maintainer.\n  <!-- ail -->\n\n## Use cases\n\n### **UC1** — Keep (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) kept.\n  <!-- ail -->\n\n### **UC2** — Restore (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: A1 -->\n- Extensions:\n  - **UC2.1** (approved) not found.\n    <!-- ail sdd.from: UC2 -->\n\n## Criteria\n\n### UC1\n\n- **R1** (approved) kept.\n  <!-- ail sdd.from: UC1 -->\n\n### UC2\n\n- **R2** (approved) back.\n  <!-- ail sdd.from: UC2, UC2.1 -->\n- **R3** (approved) told.\n  <!-- ail sdd.from: UC2.1 -->\n`
-		const KID = `---\nmetadata:\n  ail: "1.0"\n---\n\n# Kid\n\n## Use cases\n\nNone yet.\n\n## Criteria\n\nNone yet.\n`
+		const PARENT = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Actors\n\n- **A1** (approved) the maintainer.\n  <!-- ail -->\n\n## Use cases\n\n### **UC1** — Keep (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) kept.\n  <!-- ail -->\n\n### **UC2** — Restore (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: A1 -->\n- Extensions:\n  - **UC2.1** (approved) not found.\n    <!-- ail sdd.from: UC2 -->\n\n## Criteria\n\n### UC1\n\n- **R1** (approved) kept.\n  <!-- ail sdd.from: UC1 -->\n\n### UC2\n\n- **R2** (approved) back.\n  <!-- ail sdd.from: UC2, UC2.1 -->\n- **R3** (approved) told.\n  <!-- ail sdd.from: UC2.1 -->\n`
+		const KID = `---\nmetadata:\n  ail: "0.1"\n---\n\n# Kid\n\n## Use cases\n\nNone yet.\n\n## Criteria\n\nNone yet.\n`
 		beforeEach(() => {
 			put(DESIGN, PARENT)
 			put(OTHER, KID)
-			put(FN, '---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n')
+			put(FN, '---\nmetadata:\n  ail: "0.1"\n---\n\n# A\n')
 			put(RECORD, '# Changes\n\n## UC2\n\nThe use case.\n\n## UC2.1\n\nThe extension.\n')
 		})
 		it('E21: a use case moves whole, its fields and extensions with it, and each citation of either names its new ID', () => {
@@ -565,8 +565,8 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		put(
 			FN2,
 			spec('', stmt('E1', 'sdd.from: ../.agents/spec/README.md#R4'))
-				.replace('metadata:\n  ail: "1.0"', 'metadata: none')
-				.replace('---\n\n# T', '---\n\n<!-- ail 1.0 -->\n\n# T'),
+				.replace('metadata:\n  ail: "0.1"', 'metadata: none')
+				.replace('---\n\n# T', '---\n\n<!-- ail 0.1 -->\n\n# T'),
 		)
 		const r = refused()
 		expect(r).toMatchObject({ reason: 'form' })
@@ -638,7 +638,7 @@ describe('move: every range and every verdict row (spec-integrity#UC25)', () => 
 
 describe('the test names and verdict rows a move rewrites (spec-integrity#R376, spec-integrity#R387)', () => {
 	const code = (test: string, ...items: string[]) =>
-		`---\ntests:\n  - ${test}\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n${items
+		`---\ntests:\n  - ${test}\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n${items
 			.map((_, i) => `  U -->|E${i + 1}: n| o${i + 1}[N]`)
 			.join('\n')}\n\`\`\`\n\n${items.join('')}`
 	beforeEach(() => base())

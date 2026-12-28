@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
+<!-- ail 0.1; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
 
 # Judge: grade the spec cold
 

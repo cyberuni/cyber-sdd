@@ -106,7 +106,7 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 ## E20
 
-Directed by the Council, cyber-sdd#289 Q68 O188 (parent R284). From the Council's words 2026-12-18 on Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: a file with front matter opts in only by `metadata.ail: "1.0"`, since cyber-agentkit's `instruction check` does not read a comment there; the comment serves a file without front matter.
+Directed by the Council, cyber-sdd#289 Q68 O188 (parent R284). From the Council's words 2026-12-18 on Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: a file with front matter opts in only by `metadata.ail: "1.0"`, since cyber-agentkit's `instruction check` does not read a comment there; the comment serves a file without front matter. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## E21
 
@@ -131,6 +131,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, paren
 ## E26
 
 Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it built cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter) and parent R301: `migrate.spec.md` E14 and `deprecate.spec.md` E6 both write the opt-in, and the cold judge found its writer held by no criterion of the piece that holds the reader. A cold judge also found the fenced comment and the invalid front matter cases, now part of the criterion.
+
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
 
 ## E27
 

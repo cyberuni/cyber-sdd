@@ -58,6 +58,8 @@ Eval round 1 of 2026-12-23, case write-delete: agents took `action: marked` for 
 
 Source: spec-integrity UC27.9, R494, R532 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E10`.
 
+Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.
+
 ## E11
 
 Source: spec-integrity UC27.9, R494, R406 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E11`.

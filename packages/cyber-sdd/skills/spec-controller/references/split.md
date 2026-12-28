@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#writing-through-the-commands, write.md -->
+<!-- ail 0.1; depends: ../SKILL.md#done-when, controller.md#writing-through-the-commands, write.md -->
 
 # Split a spec
 

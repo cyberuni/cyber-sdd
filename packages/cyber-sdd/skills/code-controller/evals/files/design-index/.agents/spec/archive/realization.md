@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec: ./README.md
   ail.imports.archive-code: ../../../src/archive/archive.js
   ail.imports.log-code: ../../../src/log/log.js

@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ./README.md
   ail.imports.labels: ../../../src/spec/labels.ts
   ail.imports.statement-update: ../../../src/spec/statement-update.ts

@@ -1,4 +1,4 @@
-<!-- ail 1.0 -->
+<!-- ail 0.1 -->
 
 # Carry a hand edit of the code into the spec
 

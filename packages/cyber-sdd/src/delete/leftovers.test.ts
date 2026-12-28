@@ -111,7 +111,7 @@ describe('what still refers to a deleted feature', () => {
 		expect(r.stillExists.map((s) => s.file)).toEqual(['.agents/spec/archive/README.md', 'src/old.ts'])
 		expect(r.clean).toBe(false)
 		const marked = project({
-			'.agents/spec/archive/README.md': '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone"\n---\n\n# X\n',
+			'.agents/spec/archive/README.md': '---\nmetadata:\n  ail: "0.1"\n  sdd:\n    removing: "gone"\n---\n\n# X\n',
 		})
 		const asked = findLeftovers(marked, 'archive', [], ['spec', 'code', 'test', 'document'])
 		expect(asked.stillExists).toEqual([{ kind: 'spec', file: '.agents/spec/archive/README.md' }])

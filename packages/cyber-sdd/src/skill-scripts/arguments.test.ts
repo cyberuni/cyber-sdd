@@ -49,11 +49,11 @@ beforeEach(() => {
 	put('package.json', '{}\n')
 	put(
 		SPEC,
-		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (decided) two.\n  <!-- ail -->\n',
+		'---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (decided) two.\n  <!-- ail -->\n',
 	)
 	put(
 		CODE,
-		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail -->\n\n(decided)\n\n- Success (decided) kept.\n  <!-- ail -->\n',
+		'---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail -->\n\n(decided)\n\n- Success (decided) kept.\n  <!-- ail -->\n',
 	)
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))

@@ -2,7 +2,7 @@
 tests:
   - statement-renumber.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.statement-renumber: ./statement-renumber.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd

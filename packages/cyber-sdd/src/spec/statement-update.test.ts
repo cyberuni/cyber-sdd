@@ -17,13 +17,13 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
-const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+const markFile = (text: string) => text.replace('  ail: "0.1"\n', '  ail: "0.1"\n  sdd:\n    removing: "gone soon"\n')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const snapshot = () => ({
 	design: get(DESIGN),
@@ -278,7 +278,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (spec-integrity#R498)', () => {
-		put(DESIGN, get(DESIGN).replace('  ail: "1.0"\n', '  ail: "1.0"\n  ail.imports.a: ./other.spec.md\n'))
+		put(DESIGN, get(DESIGN).replace('  ail: "0.1"\n', '  ail: "0.1"\n  ail.imports.a: ./other.spec.md\n'))
 		const before = get(DESIGN)
 		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
 		expect(r.reason).toBe('key-collision')
@@ -465,7 +465,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	})
 	it("E37: a field bullet's change names its use case's entry, when the use case is settled", () => {
 		const uc = (state: string) =>
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One\n<!-- ail -->\n\n(${state})\n\n- Trigger (decided) the trigger.\n  <!-- ail -->\n\n## Requirements\n\n${stmt('R1')}`
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One\n<!-- ail -->\n\n(${state})\n\n- Trigger (decided) the trigger.\n  <!-- ail -->\n\n## Requirements\n\n${stmt('R1')}`
 		put(DESIGN, uc('decided'))
 		run({ record: 'One.' }, `${at(DESIGN)}#UC1`)
 		expect(run({ text: 'a new trigger.', addDecidedBy: DECIDED(1) }, `${at(DESIGN)}#UC1 Trigger`)).toMatchObject({
@@ -490,7 +490,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E16: a use case field bullet is addressed by its use case and label, an outcome sentence by its spec file', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** — One\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** — One\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
 		)
 		const f = run({ text: 'the new inputs.', addFrom: ['R2'] }, `${at(DESIGN)}#UC1 Inputs`)
 		expect(f).toMatchObject({ updated: true, address: `${DESIGN}#UC1 Inputs` })
@@ -506,7 +506,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	})
 	describe('E48: a use case field with no state', () => {
 		const body = (success: string) =>
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One\n\n- **Trigger:** a branch has merged.\n${success}\n- **Extensions:** none.\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One\n\n- **Trigger:** a branch has merged.\n${success}\n- **Extensions:** none.\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`
 		const name = () => `${at(DESIGN)}#UC1 Success`
 		it('E48: takes a new text over all its wrapped lines, in the form its label has, and no state', () => {
 			for (const [was, label] of [
@@ -549,7 +549,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		})
 	})
 	it('E31: a change of a use case state rewrites the line under its heading, and leaves the heading and so its link', () => {
-		const before = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
+		const before = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
 		put(DESIGN, before)
 		expect(run({ state: 'approved', addDecidedBy: DECIDED() }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
 		expect(get(DESIGN)).toBe(
@@ -564,7 +564,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E31: a use case that holds its state in its heading is refused, saying where the state goes', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** (derived) — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** (derived) — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
 		)
 		const r = refused({ state: 'approved' }, `${at(DESIGN)}#UC1`)
 		expect(r.message).toContain('on the line `### **UC1** (derived) — One (A1)`')
@@ -573,7 +573,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E31: a use case of a spec takes a new title after its state and dash, and a new state', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
 		)
 		for (const text of ['Two (A1)', '— Three (A1)']) {
 			expect(run({ text }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
@@ -729,7 +729,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) First.\n  <!-- ail sdd.from: R1 -->\n\n(derived) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First.\n  <!-- ail sdd.from: R1 -->\n\n(derived) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
 		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
@@ -775,7 +775,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(DESIGN)).toContain('- **R2** (derived)\n  wrapped text.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
 	})
 	it('E29: a state changed with the text unchanged, or a reference alone, keeps every wrapped line of a paragraph, a list item, and a field bullet, and changes only the state on the first line', () => {
-		const wrapped = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- **R3** (derived)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->\n`
+		const wrapped = `---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- **R3** (derived)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->\n`
 		put(DESIGN, wrapped)
 		const line = (needle: string) =>
 			get(DESIGN)
@@ -906,7 +906,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n(derived) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (derived) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (derived) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		const line = (needle: string) =>
 			get(DESIGN)

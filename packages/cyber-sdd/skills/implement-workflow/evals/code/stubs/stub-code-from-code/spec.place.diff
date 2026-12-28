@@ -5,7 +5,7 @@ new file mode 100644
 @@ -0,0 +1,58 @@
 +---
 +metadata:
-+  ail: "1.0"
++  ail: "0.1"
 +  ail.imports.archive-code: ../../../src/archive.js
 +---
 +

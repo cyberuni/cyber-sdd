@@ -19,7 +19,7 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
@@ -79,7 +79,7 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-remove-'))
@@ -437,7 +437,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 	it('E14: a realization key goes with the statement, its edge lines are not citers, edge lines elsewhere cite the successor once, and the verdicts row goes', () => {
 		const realization = (...sections: string[]) =>
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
+			`---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 		put(
 			'.agents/spec/realization.md',
 			realization(
@@ -482,7 +482,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(FN, spec(IMP, stmt('E1')))
 		put(
 			'.agents/spec/realization.md',
-			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- **R1.1** (derived) edge.\n  <!-- ail sdd.from: R1 -->\n\n## R2\n\n- **R2.1** (derived) edge.\n  <!-- ail sdd.from: R2, R1 -->\n',
+			'---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- **R1.1** (derived) edge.\n  <!-- ail sdd.from: R1 -->\n\n## R2\n\n- **R2.1** (derived) edge.\n  <!-- ail sdd.from: R2, R1 -->\n',
 		)
 		put('.agents/spec/verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n')
 		// an edge line of another section that cites it counts: the statement is marked
@@ -499,7 +499,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor; a range in a name is not read', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -546,7 +546,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E17: the decision-graph edge label that defines an E ID of a code spec goes with it', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		done({ successor: 'none' }, `${FN}#E2`)
 		expect(get(FN)).toContain('U -->|E1: one| o1[One]')
@@ -556,7 +556,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E17: the row of a decision graph written as a table goes with the statement it names', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		done({ successor: 'none' }, `${FN}#E2`)
 		expect(get(FN)).toContain('| E1 | one |')
@@ -566,7 +566,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E10: the field bullets of a use case that carry no state go with it, and other text stays', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** — One (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** go.\n\n### **UC2** — Two (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
+			`---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Use cases\n\n### **UC1** — One (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** go.\n\n### **UC2** — Two (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
 		)
 		done({ successor: 'none' }, `${DESIGN}#UC2`)
 		expect(get(DESIGN)).toContain('- **Trigger:** go.')
@@ -812,7 +812,7 @@ describe('remove: the Inputs cell (spec-integrity#UC21)', () => {
 })
 
 describe('the test names and verdict rows a removal rewrites (spec-integrity#R369, spec-integrity#R387)', () => {
-	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}`
+	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}`
 	beforeEach(() => {
 		base()
 		put(FN, code)

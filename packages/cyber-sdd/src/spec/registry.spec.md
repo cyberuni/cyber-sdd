@@ -2,7 +2,7 @@
 tests:
   - registry.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.registry: ./registry.ts
 ---

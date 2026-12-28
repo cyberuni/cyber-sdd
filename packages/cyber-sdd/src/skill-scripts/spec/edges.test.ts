@@ -73,7 +73,7 @@ it('spec-controller E34: a feature not yet marked gets deprecated: true and repl
 	expect(deprecate(file, 'tidy')).toMatchObject({ action: 'marked', replacedBy: 'tidy' })
 	const after = split(readFileSync(file, 'utf8'))
 	// The fixture is opted in by the comment, which the new front matter replaces with the key (parent R284, R301).
-	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy', 'metadata:', '  ail: "1.0"'])
+	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy', 'metadata:', '  ail: "0.1"'])
 	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 
@@ -82,7 +82,7 @@ it('spec-controller E35: with no replacement named, a feature not yet marked get
 	const before = readFileSync(file, 'utf8')
 	expect(deprecate(file)).toMatchObject({ action: 'marked', replacedBy: null })
 	const after = split(readFileSync(file, 'utf8'))
-	expect(after.front).toEqual(['deprecated: true', 'metadata:', '  ail: "1.0"'])
+	expect(after.front).toEqual(['deprecated: true', 'metadata:', '  ail: "0.1"'])
 	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 

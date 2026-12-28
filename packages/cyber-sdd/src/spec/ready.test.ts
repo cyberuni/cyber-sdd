@@ -14,7 +14,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-const SPEC = `<!-- ail 1.0 -->
+const SPEC = `<!-- ail 0.1 -->
 # Archive
 
 A writer can restore a note they deleted.
@@ -179,7 +179,7 @@ describe('spec readiness (ready.spec.md)', () => {
 	})
 	it('E11: a spec file marked to be removed is not ready, and the reason names its mark, whatever the sections (spec-integrity#R496)', () => {
 		const marked = spec((s) =>
-			s.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n---\n'),
+			s.replace('<!-- ail 0.1 -->\n', '---\nmetadata:\n  ail: "0.1"\n  sdd:\n    removing: "gone soon"\n---\n'),
 		)
 		for (const opts of [{}, { sections: ['Goals'] }]) {
 			const r = readiness(marked, opts)

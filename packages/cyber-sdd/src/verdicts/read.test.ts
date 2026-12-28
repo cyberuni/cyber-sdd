@@ -246,7 +246,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		formatInputs(hashInputs(join(root, '.agents/spec/archive'), [input]))
 	/** A spec the readiness script passes. */
 	const ready = [
-		'<!-- ail 1.0 -->',
+		'<!-- ail 0.1 -->',
 		'# Archive',
 		'',
 		'A writer can restore a note they deleted.',
@@ -337,7 +337,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 	it('E13: a change of form alone leaves the row standing', () => {
 		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
-		putReady(`---\nmetadata:\n  ail: "1.0"\n---\n${ready.replaceAll('\n  <!-- ail -->\n', '\n\n  <!-- ail -->\n')}`)
+		putReady(`---\nmetadata:\n  ail: "0.1"\n---\n${ready.replaceAll('\n  <!-- ail -->\n', '\n\n  <!-- ail -->\n')}`)
 		expect(stale()).toMatchObject({ stale: false, next: 'the spec is ready' })
 	})
 	it('E1: a row an older version wrote over the whole file stands until the file changes, its form too', () => {

@@ -18,7 +18,7 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
@@ -73,11 +73,11 @@ const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {
 	return r as Done
 }
 const realization = (...sections: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
+	`---\nmetadata:\n  ail: "0.1"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
@@ -146,7 +146,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E3: for an E ID of a code spec, the decision-graph edge label that defines it carries the new ID', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		const r = done('E7', `${FN}#E2`)
 		const text = get(FN)
@@ -160,7 +160,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E3: the row of a decision graph written as a table carries the new ID', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		done('E7', `${FN}#E2`)
 		expect(get(FN)).toContain('| **E7** | two |')
@@ -295,7 +295,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E12: each test name of a test file a code spec lists that cites the ID cites the new ID, and a verdicts row of a code spec follows', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -328,7 +328,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E12: a test name after each or skipIf is rewritten on its own line', () => {
-		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		const test = (id: string) =>
 			[
 				`it.each([1])('${id}: row %i', () => {})`,
@@ -494,7 +494,7 @@ describe('renumber: verdict rows (spec-integrity#UC22)', () => {
 
 describe('the test names and verdict rows a renumbering rewrites (spec-integrity#R370, spec-integrity#R387)', () => {
 	const code = (items = `${stmt('E1')}${stmt('E2')}`) =>
-		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${items}`
+		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n${items}`
 	const lines = (...l: string[]) => `${l.join('\n')}\n`
 	const renumber = () => done('E7', `${FN}#E1`)
 	beforeEach(() => base())

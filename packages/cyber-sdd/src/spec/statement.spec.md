@@ -2,7 +2,7 @@
 tests:
   - statement.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
   ail.imports.statement: ./statement.ts
@@ -88,8 +88,8 @@ flowchart TD
   L -->|E11: one or more malformed| code[The command fails]
   L -->|E12: a statement wrapped onto indented lines| S
   W([A file to opt in])
-  W -->|E26: a file with front matter| key[metadata.ail 1.0 in its front matter, the comment removed]
-  W -->|E26: a file with none| cm[ail 1.0 before its first heading]
+  W -->|E26: a file with front matter| key[metadata.ail 0.1 in its front matter, the comment removed]
+  W -->|E26: a file with none| cm[ail 0.1 before its first heading]
   W -->|E26: front matter that is not valid YAML or holds a metadata that is not a map| wr[Refused]
   L -->|E20: a file with a statement and no ail opt-in| rep
   L -->|E20: a file with a statement and no ail opt-in| code
@@ -150,9 +150,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R289; sdd.decided-by: cyber-sdd#289 P25, cyber-agentkit#737 -->
 - **E19** (assumed) a key of the annotation other than `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped key never reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292). The key `id` of an old form is refused as E15 says.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R501, R502}, project-spec#R280 -->
-- **E20** (decided) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
-  reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
-  <!-- ail sdd.from: project-spec#{R284, R301}; sdd.decided-by: cyber-sdd#289 {Q68, O188, J264, Q133, O334} -->
+- **E20** (decided) a file that holds a statement is opted in by `metadata.ail: "0.1"` in its front matter when it has front matter, and by `<!-- ail 0.1 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 0.1 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 0.1`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
+  <!-- ail sdd.from: project-spec#{R284, R301}; sdd.decided-by: cyber-sdd#289 {Q68, O188, J264, Q133, O334}, Council 2026-12-28 -->
 - **E21** (decided) a use-case field bullet (`- Trigger (approved) ...`, `- Entry node`, `- Entry points`, `- Inputs`, `- Success`, `- Extensions`) is not a statement (parent K1) and has no ID, yet it takes the same form, with a state in its parenthesis and an annotation holding the keys of parent R280, so `sdd.from`, `sdd.serves`, and `sdd.why` are allowed and an `id` key is not (E15); its history is in the record under the heading of its use case (parent R292). A field bullet with no annotation line under it is refused, as E14 refuses a statement, and a bullet with nothing to hold carries the empty `<!-- ail -->` (parent R280). `conservative.spec.md` E10 protects its state. A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet: it carries no state and is not read, and `integrity.spec.md` E13 refuses a `- **serves:**` bullet of a code spec.
   <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q74, O203, Q86, O216, J244, J254, J263}, cyber-sdd#304 {Q37, O91}, Council 2026-12-24, cyber-sdd#340 -->
 - **E22** (decided) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
@@ -163,8 +162,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304}, Council 2026-12-24, cyber-sdd#340, cyber-sdd#412 Q95 -->
 - **E25** (accepted) the weight order of the states is approved, decided, accepted, tentative, derived, borrowed, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use case takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
   <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317}, cyber-sdd#388 {Q57, O120}, cyber-sdd#412 Q95 -->
-- **E26** (derived) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
-  <!-- ail sdd.from: statement, project-spec#{R284, R301} -->
+- **E26** (derived) the opt-in of a file is written in the form E20 reads: `metadata.ail: "0.1"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 0.1 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 0.1 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
+  <!-- ail sdd.from: statement, project-spec#{R284, R301}; sdd.decided-by: Council 2026-12-28 -->
 - **E27** (derived) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
   <!-- ail sdd.from: statement, project-spec#R199 -->
 - **E28** (derived) a comma inside braces does not separate items of `sdd.from` or `sdd.serves`, so `spec#{R195, R286}` is one item; writing accepts a braced item, and still refuses a comma outside braces and an unbalanced brace.

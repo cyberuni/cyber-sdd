@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: write.md, ../SKILL.md#done-when, ref:cyber-sdd.architect -->
+<!-- ail 0.1; depends: write.md, ../SKILL.md#done-when, ref:cyber-sdd.architect -->
 
 # Write with TDD
 

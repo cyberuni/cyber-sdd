@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, ../SKILL.md#check, review.md, write.md -->
+<!-- ail 0.1; depends: ../SKILL.md#done-when, ../SKILL.md#check, review.md, write.md -->
 
 # Preview a spec
 

@@ -171,7 +171,7 @@ export function stale(branches, now) {
 	const old = branches.filter((b) => now - b.lastCommit >= 90 * day)
 ${e}
 }
-`;$(`.agents/spec/stale/README.md`,`<!-- ail 1.0 -->
+`;$(`.agents/spec/stale/README.md`,`<!-- ail 0.1 -->
 
 # Stale
 
@@ -193,7 +193,7 @@ ${e}
   <!-- ail sdd.serves: G1 -->
 `),$(`.agents/spec/stale/realization.md`,`---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec: ./README.md
   ail.imports.stale-code: ../../../src/stale.js
 ---

@@ -20,10 +20,10 @@ const noHistory = () => []
 const stmt = (id: string, ann = '') =>
 	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 /** A spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
 const design = (title: string, records: string, up: string | undefined, children: string[], ...items: string[]) =>
-	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
+	`---\nmetadata:\n  ail: "0.1"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
 		up === undefined ? '' : `The terms of the parent spec, [SDD](${up}), hold here.\n\n`
 	}${children.length === 0 ? '' : `| Child | Skill | Loop |\n| --- | --- | --- |\n${children.join('\n')}\n\n`}## Criteria\n\n${items.join('')}`
 const ROOT = '.agents/spec/spec.md'
@@ -60,7 +60,7 @@ const INNER_TEXT = design(
 )
 const BETA_TEXT = design('Beta', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'), stmt('R2'))
 const GAMMA_TEXT = design('Gamma', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
-const BETA_REAL = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.beta: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
+const BETA_REAL = `---\nmetadata:\n  ail: "0.1"\n  ail.implements.beta: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
 const VERDICTS = (id: string) => `# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| ${id} | pass |\n`
 const CHANGES = (id: string) => `# Changes\n\n## ${id}\n\nSource: the Council.\n`
 const FREE = 'src/free.spec.md'
@@ -220,7 +220,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 		// A realization of another spec with an edge that cites it.
 		put(
 			'.agents/spec/gamma/realization.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1, ../beta/spec.md#R1 -->\n`,
+			`---\nmetadata:\n  ail: "0.1"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1, ../beta/spec.md#R1 -->\n`,
 		)
 		expect(
 			refused(BETA)
@@ -249,7 +249,7 @@ describe('mark a spec file that an entry names, and complete the removal (spec-i
 		expect(r.citers?.[1]).toMatchObject({ file: USER, item: 'named#E1' })
 		expect(r.next).toContain('once no item cites it, run remove-spec on it again')
 		expect(markOf(NAMED)).toBe('the feature is gone')
-		expect(get(NAMED)).toContain('metadata:\n  ail: "1.0"\n  sdd:\n    removing: "the feature is gone"\n')
+		expect(get(NAMED)).toContain('metadata:\n  ail: "0.1"\n  sdd:\n    removing: "the feature is gone"\n')
 		const after = tree()
 		const changed = Object.keys(after).filter((f) => after[f] !== before[f])
 		expect(changed.sort()).toEqual([NAMED, 'src/named.changes.md', REGISTRY].sort())
@@ -257,16 +257,16 @@ describe('mark a spec file that an entry names, and complete the removal (spec-i
 		expect(get('src/named.changes.md')).toContain('src/user.spec.md')
 	})
 
-	it('E10: the mark is written whatever the front matter holds, a spec file with no front matter opted in by the `<!-- ail 1.0 -->` line given front matter that carries metadata.ail and the mark in place of that line (spec-integrity#R532)', () => {
-		put(NAMED, '<!-- ail 1.0 -->\n\n# Named\n\n## Requirements\n\n' + stmt('E1'))
+	it('E10: the mark is written whatever the front matter holds, a spec file with no front matter opted in by the `<!-- ail 0.1 -->` line given front matter that carries metadata.ail and the mark in place of that line (spec-integrity#R532)', () => {
+		put(NAMED, '<!-- ail 0.1 -->\n\n# Named\n\n## Requirements\n\n' + stmt('E1'))
 		done(NAMED, { reason: 'gone' })
-		expect(get(NAMED).startsWith('---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone"\n---\n')).toBe(true)
-		expect(get(NAMED)).not.toContain('<!-- ail 1.0 -->')
+		expect(get(NAMED).startsWith('---\nmetadata:\n  ail: "0.1"\n  sdd:\n    removing: "gone"\n---\n')).toBe(true)
+		expect(get(NAMED)).not.toContain('<!-- ail 0.1 -->')
 		expect(markOf(NAMED)).toBe('gone')
 		// A file with other front matter keeps it, its records and its tests.
 		put(
 			LIB,
-			'---\ntests:\n  - lib.test.ts\nmetadata:\n  ail: "1.0"\n  other: kept\n---\n\n# Lib\n\n## Requirements\n\n' +
+			'---\ntests:\n  - lib.test.ts\nmetadata:\n  ail: "0.1"\n  other: kept\n---\n\n# Lib\n\n## Requirements\n\n' +
 				stmt('E1'),
 		)
 		put('src/lib.test.ts', "import { it } from 'vitest'\n")
@@ -371,7 +371,7 @@ describe('keep a spec file marked to be removed (spec-integrity#UC27.11, spec-in
 		const r = done(NAMED, { keep: true, record: 'Council 2026-12-20.' })
 		expect(r).toMatchObject({ action: 'kept', file: NAMED, removed: [] })
 		expect(markOf(NAMED)).toBeUndefined()
-		expect(get(NAMED)).toContain('metadata:\n  ail: "1.0"\n')
+		expect(get(NAMED)).toContain('metadata:\n  ail: "0.1"\n')
 		expect(get(NAMED)).not.toContain('sdd:')
 		expect(get(NAMED)).not.toContain('removing')
 		expect(get(USER)).toContain('named#E1')

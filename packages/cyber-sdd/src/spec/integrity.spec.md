@@ -2,7 +2,7 @@
 tests:
   - integrity.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.integrity: ./integrity.ts
   ail.imports.project-spec: ../../.agents/spec/README.md

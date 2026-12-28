@@ -16,10 +16,10 @@ const isLabel = (id: string): boolean => new RegExp(`^${LABEL}$`).test(id)
 /** A label with the padding of its numbers gone: `E01` and `E1` are one label to the duplicate rule (R533). */
 export const unpadded = (label: string): string => label.replace(/\d+/g, (n) => String(Number(n)))
 
-/** Whether a file with front matter is opted in: `metadata.ail` is the string "1.0", the one value that does (R534). */
+/** Whether a file with front matter is opted in: `metadata.ail` is the string "0.1", the one value that does (R534). */
 function optsInByFront(front: string): boolean {
 	try {
-		return (parse(front, FRONT_YAML) as { metadata?: { ail?: unknown } } | null)?.metadata?.ail === '1.0'
+		return (parse(front, FRONT_YAML) as { metadata?: { ail?: unknown } } | null)?.metadata?.ail === '0.1'
 	} catch {
 		return false
 	}

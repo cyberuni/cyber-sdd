@@ -18,7 +18,7 @@ const history = () => []
 const stmt = (id: string) => `- **${id}** (assumed) text of ${id}.\n  <!-- ail -->\n`
 const graph = (id: string) =>
 	`## ${id}\n\n- **${id}.1** (assumed) Council -> \`a\`: integration test \`a.test.ts\` \`t\`.\n  <!-- ail sdd.from: ${id} -->\n`
-const head = '---\nmetadata:\n  ail: "1.0"\n  ail.implements.project-spec: ./spec.md\n---\n\n# Realization\n\n'
+const head = '---\nmetadata:\n  ail: "0.1"\n  ail.implements.project-spec: ./spec.md\n---\n\n# Realization\n\n'
 const UNTRACED = '## Untraced\n\n- R4\n'
 const real = (...ids: string[]) => `${head}${[...ids.map(graph), UNTRACED].join('\n')}`
 const move = (input: Omit<SectionMoveInput, 'spec'>, spec = SPEC) =>
@@ -27,7 +27,7 @@ const move = (input: Omit<SectionMoveInput, 'spec'>, spec = SPEC) =>
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'section-move-'))
 	put('package.json', '{}\n')
-	put(SPEC, `---\nmetadata:\n  ail: "1.0"\n---\n\n# S\n\n## Criteria\n\n${['R1', 'R2', 'R3', 'R4'].map(stmt).join('')}`)
+	put(SPEC, `---\nmetadata:\n  ail: "0.1"\n---\n\n# S\n\n## Criteria\n\n${['R1', 'R2', 'R3', 'R4'].map(stmt).join('')}`)
 	put(REAL, real('R1', 'R2', 'R3'))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))

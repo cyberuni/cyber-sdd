@@ -188,7 +188,7 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 	}
 	const holds = (file: string, id: string): string | undefined => {
 		const items = declared(file)
-		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "1.0"), so it declares no item`
+		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "0.1"), so it declares no item`
 		if (!items.get(id)?.count) return `${id} is no item ${shown(file)} declares`
 		// A label that differs only in padding is the same label to the duplicate rule (R533).
 		const n = unpaddedCounts(items).get(unpadded(id)) ?? 0

@@ -2,7 +2,7 @@
 deprecated: true
 replaced-by: digest
 metadata:
-  ail: "1.0"
+  ail: "0.1"
 ---
 
 # Stale report

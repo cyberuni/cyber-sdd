@@ -17,7 +17,7 @@ ${body}
 }
 `
 
-const spec = `<!-- ail 1.0 -->
+const spec = `<!-- ail 0.1 -->
 
 # Stale
 
@@ -41,7 +41,7 @@ const spec = `<!-- ail 1.0 -->
 
 const realization = `---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec: ./README.md
   ail.imports.stale-code: ../../../src/stale.js
 ---

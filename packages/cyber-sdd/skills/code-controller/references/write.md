@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: judge-tests.md, tdd.md, ../SKILL.md#done-when, judge.md -->
+<!-- ail 0.1; depends: judge-tests.md, tdd.md, ../SKILL.md#done-when, judge.md -->
 
 # Write
 

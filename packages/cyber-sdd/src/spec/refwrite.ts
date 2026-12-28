@@ -265,13 +265,13 @@ export function removeEntry(
 	})
 }
 
-/** The `<!-- ail 1.0 -->` opt-in line of a spec file with no front matter (R284, R532). */
-const OPT_IN = /^<!--\s*ail\s+1\.0\s*-->$/
+/** The `<!-- ail 0.1 -->` opt-in line of a spec file with no front matter (R284, R532). */
+const OPT_IN = /^<!--\s*ail\s+0\.1\s*-->$/
 
 /**
  * The text with its front matter's `metadata.sdd.removing` set to a reason, written as a quoted one-line string beside
- * `metadata.ail`, or taken off when `reason` is none (R494, R496). A file opted in by the `<!-- ail 1.0 -->` line is given
- * front matter that carries `metadata.ail: "1.0"` and the mark in place of that line, so it has one opt-in (R532).
+ * `metadata.ail`, or taken off when `reason` is none (R494, R496). A file opted in by the `<!-- ail 0.1 -->` line is given
+ * front matter that carries `metadata.ail: "0.1"` and the mark in place of that line, so it has one opt-in (R532).
  */
 export function withRemovalMark(
 	text: string,
@@ -297,7 +297,7 @@ export function withRemovalMark(
 	if (!frontOf(body))
 		return {
 			ok: true,
-			text: `---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: ${JSON.stringify(reason)}\n---\n${body}`,
+			text: `---\nmetadata:\n  ail: "0.1"\n  sdd:\n    removing: ${JSON.stringify(reason)}\n---\n${body}`,
 		}
 	return editFront(body, (d) => {
 		const quoted = (v: string): Scalar => Object.assign(new Scalar(v), { type: 'QUOTE_DOUBLE' as const })
@@ -305,7 +305,7 @@ export function withRemovalMark(
 		if (meta !== undefined && meta !== null && !isMap(meta)) return 'its `metadata:` is not a map of keys'
 		const sdd = isMap(meta) ? meta.get('sdd', true) : undefined
 		if (sdd !== undefined && sdd !== null && !isMap(sdd)) return 'its `metadata.sdd:` is not a map of keys'
-		if (!d.hasIn(['metadata', 'ail'])) d.setIn(['metadata', 'ail'], quoted('1.0'))
+		if (!d.hasIn(['metadata', 'ail'])) d.setIn(['metadata', 'ail'], quoted('0.1'))
 		d.setIn(['metadata', 'sdd', 'removing'], quoted(reason))
 		return undefined
 	})

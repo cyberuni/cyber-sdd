@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.code: ../../.agents/spec/code/README.md
   ail.imports.code-controller: ./SKILL.md

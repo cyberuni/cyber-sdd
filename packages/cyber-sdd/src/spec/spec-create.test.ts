@@ -29,7 +29,7 @@ const ROOT = '.agents/spec/spec.md'
 const CODE = '## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n'
 const stmt = (id: string, state = 'decided') => `- **${id}** (${state}) text of ${id}.\n  <!-- ail -->\n`
 const rootSpec = (extra = '') =>
-	`---\nmetadata:\n  ail: "1.0"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
+	`---\nmetadata:\n  ail: "0.1"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
 const design = (input: Partial<ProjectSpecInput> = {}, options = {}) =>
 	createProjectSpec(
 		root,
@@ -65,8 +65,8 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'spec-create-'))
 	put('package.json', '{}\n')
 	put(ROOT, rootSpec())
-	put('src/code.spec.md', `---\nmetadata:\n  ail: "1.0"\n---\n\n# Code\n\n${stmt('E1')}`)
-	put('src/other/code.spec.md', `---\nmetadata:\n  ail: "1.0"\n---\n\n# Code\n\n${stmt('E1')}`)
+	put('src/code.spec.md', `---\nmetadata:\n  ail: "0.1"\n---\n\n# Code\n\n${stmt('E1')}`)
+	put('src/other/code.spec.md', `---\nmetadata:\n  ail: "0.1"\n---\n\n# Code\n\n${stmt('E1')}`)
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -80,7 +80,7 @@ describe('create a spec (spec-integrity#UC26, spec-integrity#R377, spec-integrit
 		expect(child).toMatch(
 			/## Use cases\n\nNone yet\.\n\n## Criteria\n\nNone yet\.\n\n## Open questions\n\nNone yet\.\n$/,
 		)
-		expect(child).toContain('metadata:\n  ail: "1.0"')
+		expect(child).toContain('metadata:\n  ail: "0.1"')
 		expect(child).not.toMatch(/^(imports|implements|sources):/m)
 		expect(table(get(ROOT))).toEqual([
 			'| Child | Skill | Loop |',
@@ -115,7 +115,7 @@ describe('create a spec (spec-integrity#UC26, spec-integrity#R377, spec-integrit
 	it('E3: a child of a child, named by its folder or its file, links the parent’s own file, and a parent written as README.md is found', () => {
 		put(
 			'.agents/spec/legacy/README.md',
-			'<!-- ail 1.0 -->\n\n# Legacy\n\n(assumed) Old.\n  <!-- ail -->\n\n## Use cases\n',
+			'<!-- ail 0.1 -->\n\n# Legacy\n\n(assumed) Old.\n  <!-- ail -->\n\n## Use cases\n',
 		)
 		created(design({ name: 'part', title: 'Part', parent: '.agents/spec/legacy' }))
 		expect(get('.agents/spec/legacy/part/spec.md')).toContain('[Legacy](../README.md)')
@@ -134,7 +134,7 @@ describe('create a spec (spec-integrity#UC26, spec-integrity#R377, spec-integrit
 		expect(r.parent).toBeUndefined()
 		const text = get(ROOT)
 		expect(text).toContain('# SDD\n\n(assumed) The root outcome.')
-		expect(text).toContain('metadata:\n  ail: "1.0"')
+		expect(text).toContain('metadata:\n  ail: "0.1"')
 		expect(text).not.toContain('terms of the parent')
 		expect(text).not.toContain('|')
 	})
@@ -245,13 +245,13 @@ describe('create a code spec (spec-integrity#UC26, spec-integrity#R377, spec-int
 			{ record: 'implements', key: 'root', reference: '../.agents/spec/spec.md', derived: false },
 		])
 		expect(get('src/a.spec.md')).toBe(
-			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.billing: ../.agents/spec/billing/spec.md\n  ail.implements.root: ../.agents/spec/spec.md\n---\n\n# A\n\n' +
+			'---\nmetadata:\n  ail: "0.1"\n  ail.implements.billing: ../.agents/spec/billing/spec.md\n  ail.implements.root: ../.agents/spec/spec.md\n---\n\n# A\n\n' +
 				CODE,
 		)
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E13: a path in the spec’s own folder is written `./`, a path read from another folder is read from the spec’s, and the file is made with its folders', () => {
-		put('.agents/spec/billing/spec.md', '<!-- ail 1.0 -->\n\n# Billing\n\n(assumed) x.\n  <!-- ail -->\n')
+		put('.agents/spec/billing/spec.md', '<!-- ail 0.1 -->\n\n# Billing\n\n(assumed) x.\n  <!-- ail -->\n')
 		const r = created(
 			functional({ path: 'pkg/deep/b.spec.md', implements: [{ path: '.agents/spec/billing/spec.md' }] }),
 		)
@@ -266,7 +266,7 @@ describe('create a code spec (spec-integrity#UC26, spec-integrity#R377, spec-int
 	it('E14: a code spec with no files to implement has its title, the opt-in, and its sections alone', () => {
 		const r = created(functional())
 		expect(r.entries).toEqual([])
-		expect(get('src/a.spec.md')).toBe(`---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${CODE}`)
+		expect(get('src/a.spec.md')).toBe(`---\nmetadata:\n  ail: "0.1"\n---\n\n# A\n\n${CODE}`)
 	})
 	it('E15: two files that derive one key are refused, both named, no key is derived for either, and the same input gives the same refusal (spec-integrity#R498, spec-integrity#R503)', () => {
 		put('a/x.spec.md', '# A\n')
@@ -471,7 +471,7 @@ describe('create a realization (spec-integrity#UC36)', () => {
 	it('E34: it declares the spec beside it and lists each criterion untraced, and the graph and the trace pass', () => {
 		expect(created(make('.agents/spec/billing'))).toMatchObject({ kind: 'realization', file: REAL })
 		expect(get(REAL)).toBe(
-			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.billing: ./spec.md\n---\n\n# Realization: Billing\n\n## Untraced\n\n- R1\n- R2\n',
+			'---\nmetadata:\n  ail: "0.1"\n  ail.implements.billing: ./spec.md\n---\n\n# Realization: Billing\n\n## Untraced\n\n- R1\n- R2\n',
 		)
 		expect(checkProject(root).valid).toBe(true)
 		expect(checkTrace(root, 'billing')).toMatchObject({ ok: true, untraced: ['R1', 'R2'] })

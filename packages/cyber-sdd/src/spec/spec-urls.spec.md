@@ -3,7 +3,7 @@ tests:
   - spec-urls.test.ts
   - threads.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.spec-urls: ./spec-urls.ts
   ail.imports.threads: ./threads.ts

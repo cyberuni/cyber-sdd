@@ -3,7 +3,7 @@ name: implement-workflow
 description: "By name only"
 user-invocable: false
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   reads: "spec"
   owns: "code agent"
   references: "cyber-sdd.oracle cyber-sdd.architect cyber-sdd.delegation cyber-sdd.controllers"

@@ -2,7 +2,7 @@
 tests:
   - refwrite.test.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.refwrite: ./refwrite.ts
 ---
@@ -68,7 +68,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R473} -->
 - **E10** (derived) a URL item is written through an entry holding its URL under a key derived from its name, the key alone for the whole file, and `key#ID` for an item of it; one no key form carries without deriving a URL, as a URL with a fragment that is no ID, is written as given in the list, and the command says so (R514, R529).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R514, R529} -->
-- **E11** (derived) an entry added to a file opted in by the `<!-- ail 1.0 -->` line gives the file front matter that carries `metadata.ail: "1.0"` in place of that line, so the file keeps its one opt-in and the items it declares still resolve (R532).
-  <!-- ail sdd.from: refwrite, spec-integrity#R532 -->
+- **E11** (derived) an entry added to a file opted in by the `<!-- ail 0.1 -->` line gives the file front matter that carries `metadata.ail: "0.1"` in place of that line, so the file keeps its one opt-in and the items it declares still resolve (R532).
+  <!-- ail sdd.from: refwrite, spec-integrity#R532; sdd.decided-by: Council 2026-12-28 -->
 - **E12** (derived) a key derived for an entry that would not begin with a letter, as one from `0037-keys.md`, is refused under the reason `key-collision` with the entry named, and an entry that has a key keeps it.
   <!-- ail sdd.from: spec-integrity#{R446, R498}, refwrite -->

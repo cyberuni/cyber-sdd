@@ -41117,6 +41117,15 @@
 						}
 					]
 				},
+				"R12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "plugin-manifest",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

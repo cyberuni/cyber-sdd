@@ -78,3 +78,5 @@ R4 is retired: the shared `reconcile` skill it named was dissolved into the cont
   per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
   records verdicts is the controller's own, `spec-controller`'s included.
   <!-- ail sdd.from: project-spec#{R201, R202}; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19}, cyber-sdd#289 {Q135, D16, D17} -->
+- **R12** (derived) the plugin is built for Claude Code, Codex, Cursor, and Copilot CLI, so its skills are installed in each of them from one manifest.
+  <!-- ail sdd.from: plugin-manifest -->

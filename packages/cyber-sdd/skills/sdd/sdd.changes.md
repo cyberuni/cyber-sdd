@@ -643,3 +643,7 @@ Follows the paid round on cyber-sdd#466 at 7093f4d8, F2: of six runs, three ende
 ## E168
 
 skills/sdd/SKILL.md, Roles. In the paid check of 2026-12-27 a change asked of a code spec went to spec-controller, since no skill said where it goes.
+
+## E169
+
+Round 3 on cyber-sdd#468, 2026-12-27: none of three runs of `i3-nobody-needs` took the answer to a question that a hand edit left to the page for hand edits.

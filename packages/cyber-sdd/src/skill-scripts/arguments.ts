@@ -42,6 +42,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'edits <feature> [--file <code file its specs do not name>]... [--edit <commit of the edit in hand>]...',
 		'edits <feature> --compared',
 	],
+	questions: ['questions <feature>'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
 	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],

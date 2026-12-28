@@ -67,3 +67,7 @@ src/implement/edits.ts, `onlyVersion`. Of the 47 commits listed for `sdd`, 8 wer
 ## E12
 
 src/implement/edits.ts. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).
+
+## E13
+
+Round 3 on cyber-sdd#468, 2026-12-27: `test-only` and `i3-nobody-needs`.

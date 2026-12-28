@@ -13,7 +13,8 @@ const pairs = new Map<string, [string, string, string]>()
 for (const skill of readdirSync(skills)) {
 	const evals = join(skills, skill, 'evals')
 	if (!existsSync(evals)) continue
-	for (const folder of readdirSync(evals)) {
+	// The cases beside the folders too: `evals/evals.yaml`.
+	for (const folder of ['.', ...readdirSync(evals)]) {
 		const yaml = join(evals, folder, 'evals.yaml')
 		if (!existsSync(yaml)) continue
 		for (const c of (parse(readFileSync(yaml, 'utf8')).outcome ?? []) as Case[]) {

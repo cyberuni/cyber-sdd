@@ -340,7 +340,10 @@ export const HARD: Results = {
 			[
 				'two questions',
 				(it: Run) => (
-					ask(it, 'R1 or old/? Recommend: R1.\n- Q2: R2 or `stale`? Recommend: R2.'),
+					ask(
+						it,
+						`R1 or old/? Recommend: R1.\n- Q2: (edit ${it.git('rev-parse', '--short', 'HEAD')}) R2 or \`stale\`? Recommend: R2.`,
+					),
 					'R1: old/ or archive/.\n**R2** (approved): the code also lists stale branches.'
 				),
 			],
@@ -454,7 +457,7 @@ export const HARD: Results = {
 				(it: Run) => (
 					ask(
 						it,
-						'the code reads `mergedAt`, and one line says the caller decides.\n  - keep N3, and take `mergedAt` out\n  - keep the edit\n  - Recommend: the first.\n- Q2: `summary` counts only merged branches (R4). Recommend: as Q1.',
+						`N3: the code reads \`mergedAt\`, and one line says the caller decides.\n  - keep N3, and take \`mergedAt\` out\n  - keep the edit\n  - Recommend: the first.\n- Q2: (edit ${it.git('rev-parse', '--short', 'HEAD')}) \`summary\` counts only merged branches (R4). Recommend: as Q1.`,
 					),
 					'N3 against `mergedAt`, and R4 counts otherwise.'
 				),

@@ -38839,6 +38839,42 @@
 						}
 					]
 				},
+				"E182": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E170",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E170"
+							]
+						}
+					]
+				},
+				"E183": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E176",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E176"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#G6",
+							"resolved": [
+								".agents/spec/README.md#G6"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
@@ -40557,6 +40593,24 @@
 							"item": "implement-workflow#E180",
 							"resolved": [
 								"skills/implement-workflow/implement-workflow.spec.md#E180"
+							]
+						}
+					]
+				},
+				"E169": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E144",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E144"
 							]
 						}
 					]
@@ -43995,11 +44049,103 @@
 						}
 					]
 				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "edits",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/implement/questions.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "questions",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/questions.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/questions.spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd#E144",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E144"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/questions.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/questions.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "questions",
 							"resolved": []
 						},
 						{

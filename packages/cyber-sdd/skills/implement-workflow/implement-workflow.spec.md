@@ -142,6 +142,10 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
+- **E182** (derived) a test that the edit changed is committed with it as it is, also when it fails now. When its statement waits, the test waits with it, and the question names the statement and the commit of the edit. An open question stops neither the cold reader nor the checks, the mark, and the commit.
+  <!-- ail sdd.from: E168, E170 -->
+- **E183** (derived) a statement taken from one that the Council's words change follows it and keeps its own state: the words settle only the statement they are about.
+  <!-- ail sdd.from: E176, project-spec#G6 -->
 
 ### Running the workflow
 
@@ -171,6 +175,8 @@ flowchart TD
   De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
   Mp -->|E180: asked of a code spec itself| cw[Sent to code Write; spec writes no code spec]
   De -->|E181: it also changes the code of another feature| ofe[That feature is compared with this edit alone; its older commits wait until it is edited itself]
+  De -->|E182: the edit changed a test too| et[Committed as it is, also when it fails, and it waits with its statement]
+  an -->|E183: another statement is taken from the one the Council's words change| ks[It follows, and keeps its own state]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).

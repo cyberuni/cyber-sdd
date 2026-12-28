@@ -1,0 +1,1 @@
+UC1 of src/archive.spec.md now also says that the list is empty when no branch is merged, and test/archive.test.js holds it. src/archive.js already did that, so no code changed. UC1 serves archive#R1, so the change touches the project criterion archive#R1.

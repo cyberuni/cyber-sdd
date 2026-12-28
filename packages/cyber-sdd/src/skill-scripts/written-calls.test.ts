@@ -40,16 +40,26 @@ const takesFlag = (call: string[], flag: string): boolean =>
 
 /**
  * What is wrong with the calls a text writes in its code spans: a call that is refused or not served, and a flag named
- * alone that no call of the text takes, `other` naming the flags of another script the text calls.
+ * alone that no call of the text takes, `other` naming the flags of another script the text calls. `serves` says what the
+ * script serves that a span runs.
  */
-function faults(text: string, served: readonly string[], other = ''): string[] {
+function faults(text: string, serves: (span: string) => readonly string[], other = ''): string[] {
+	// Each line of a fenced block is a call of its own; a comment in it is not.
+	const fenced = [...text.matchAll(/^ *```sh\n([\s\S]*?)^ *```$/gm)].flatMap((m) =>
+		(m[1] as string).split('\n').filter((line) => line.trim() && !line.trim().startsWith('#')),
+	)
 	const spans = text
+		.replace(/^ *```[a-z]*\n[\s\S]*?^ *```$/gm, '')
 		.split(/\n\s*\n/)
 		.flatMap((p) => [...p.replace(/\s+/g, ' ').matchAll(/`([^`]+)`/g)].map((m) => m[1] as string))
-	const calls = spans.map(callIn).filter((c) => c !== undefined)
+	const written = [...fenced, ...spans].flatMap((span) => {
+		const call = callIn(span)
+		return call ? [{ call, served: serves(span) }] : []
+	})
+	const calls = written.map((w) => w.call)
 	const named = [...calls, ...spans.map(words).filter((w) => w.length === 1 && isCommand(w[0]))]
 	return [
-		...calls.flatMap((call) => {
+		...written.flatMap(({ call, served }) => {
 			const why =
 				refusal(call) ??
 				(served.includes(call[0] as string) ? undefined : `the script of this skill does not serve ${call[0]}`)
@@ -90,7 +100,12 @@ describe('the calls an agent is told to make', () => {
 		expect(
 			texts.flatMap((f) => {
 				const text = readFileSync(f, 'utf8')
-				return faults(text, served, text.includes('select.mjs') ? select : '').map(
+				// A text that runs another skill's script by its path is held to what that one serves, but for a call that names
+				// the path of its own.
+				const [, other = ''] = /\.\.\/([a-z-]+)\/scripts\/rules\.mjs/.exec(text) ?? []
+				const own = ENTRY[other] ? quoted(join(scripts, 'rules', `${ENTRY[other]}.ts`)) : served
+				const serves = (span: string) => (span.includes("<this skill's folder>/scripts/rules.mjs") ? served : own)
+				return faults(text, serves, text.includes('select.mjs') ? select : '').map(
 					(x) => `${relative(skills, f)}: ${x}`,
 				)
 			}),

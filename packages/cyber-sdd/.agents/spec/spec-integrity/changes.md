@@ -336,6 +336,8 @@ Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built nam
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F159.
 
+A passage is an input too (R564).
+
 ## UC20.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
@@ -4732,6 +4734,8 @@ cyber-sdd#335: a spec could not be split by command, since no command moved a us
 
 Updated through the command: text.
 
+Follows a run of the eval h7-earlier-edit, where the command put one criterion of three plain ones under a new `### UC1` heading: agents took the heading for a mistake, took it out by hand, and broke the line under it.
+
 ## R541
 
 Agent-settled (induced), cyber-sdd#304 F72 (unit 7h F2): a move to the statement’s own spec is a request with no effect (R535).
@@ -5206,3 +5210,15 @@ A review found that a draft written before its code has no true answer to a ques
 ## R563.1
 
 Added with R563 for `rules.mjs update`.
+
+## UC20.21
+
+The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).
+
+## R564
+
+The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).
+
+## R564.1
+
+Created through the command (derived), from R564, statement-update.

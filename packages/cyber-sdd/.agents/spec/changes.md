@@ -36,7 +36,7 @@ The middle was the use cases, extensions, and criteria; it is now what helps pro
 
 ## K9
 
-Record before 2026-12-18: (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5; revised by the Council 2026-12-14, Q19 O50)
+Record before 2026-12-18: (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5; revised by the Council 2026-12-14, Q19 O50). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit has no gate, so K39 says when it is complete (O370).
 
 ## K10
 
@@ -310,11 +310,11 @@ Record before 2026-12-18: (induced, from G7)
 
 ## UC3.2
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (directed). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). No readiness check follows a direct edit, so the goal stays as it is until the answer.
 
 ## UC3.3
 
-Record before 2026-12-18: (approved)
+Record before 2026-12-18: (approved). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit that changes no behavior has the checks of K39 and no gate.
 
 ## UC3.4
 
@@ -754,7 +754,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q138; serves R190, 
 
 ## R192
 
-Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test"; replaces R186; serves R112, K13, R184; from UC2, UC3, G6, K9)
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test"; replaces R186; serves R112, K13, R184; from UC2, UC3, G6, K9). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). It speaks of a change that starts in the code, and stays true for a feature started from its code; a direct edit goes as K38 says.
 
 ## R193
 
@@ -794,9 +794,7 @@ Updated through the command: text.
 
 ## R105
 
-Approved (Q74), revised by the Council 2026-11-30 (P27, P33); 'the workflow' is read by R230; from UC*, G6, G13. cyber-sdd#304 Q31 O77 is among its decisions. The Architect boundary (structure and level, not need) is stated here, per rung, and is not narrowed to the implementation set.
-
-The Council approved D6 on 2026-12-26.
+Approved (Q74), revised by the Council 2026-11-30 (P27, P33); 'the workflow' is read by R230; from UC*, G6, G13. cyber-sdd#304 Q31 O77 is among its decisions. The Architect boundary (structure and level, not need) is stated here, per rung, and is not narrowed to the implementation set. The Council approved D6 on 2026-12-26. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). It speaks of a change that starts in the code, and stays true for a feature started from its code; a direct edit goes as K38 says.
 
 ## R116
 
@@ -876,13 +874,11 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q176 O209 and P42; 
 
 ## R221
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council 2026-12-09, Q225 O340; from UC*, G11)
-
-The Council approved D2 on 2026-12-26.
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council 2026-12-09, Q225 O340; from UC*, G11). The Council approved D2 on 2026-12-26. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit of the code starts its workflow at once, with no check by `code-controller` before it.
 
 ## R222
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3)
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit is carried by one agent, with no readiness check before its test is written (K38, K39).
 
 ## R223
 
@@ -896,27 +892,15 @@ Changed on the Council's decision of 2026-12-25 (Q60, cyber-sdd#390): `help`, `c
 
 ## R228
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R222; from UC3, G3, G7)
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R222; from UC3, G3, G7). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). It speaks of a change that starts in the code, and stays true for a feature started from its code; a direct edit goes as K38 says.
 
 ## R231
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; from UC9, UC2.4, G1)
-
-The Council approved D1 and D5 on 2026-12-26.
-
-The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
-
-The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
-
-The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
-
-The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; from UC9, UC2.4, G1). The Council approved D1 and D5 on 2026-12-26. The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited. The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited. The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The check of a direct edit is K39. What stops one is in architecture R7, and what is fixed in `implement-workflow` E165.
 
 ## R232
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3)
-
-The Council approved D2 on 2026-12-26.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3). The Council approved D2 on 2026-12-26. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit goes to the lookup at once. Code built before the spec is ready keeps the check it had.
 
 ## R238
 
@@ -1026,7 +1010,7 @@ Record before 2026-12-18: (assumed, from R226, R270; revised by the Council 2026
 
 ## R268
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72, F4, F5; serves R225, R257; from UC16.2, G15)
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72, F4, F5; serves R225, R257; from UC16.2, G15). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The agent that carries a direct edit places the statements itself.
 
 ## R269
 
@@ -1566,6 +1550,8 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by 
 
 cyber-sdd#326: the entry point puts the purpose and goals of a feature started from its code to the Council. Updated through the command: text.
 
+`impl-new-goal` is gone: the case tested how a hand edit of the code went before 2026-12-27 (K38, K39).
+
 ## R25.2
 
 Record before 2026-12-18: (induced, from mapping.md R25)
@@ -1574,6 +1560,8 @@ Record before 2026-12-18: (induced, from mapping.md R25)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+`refactor` replaces `impl-conservative`: the case tested how a hand edit of the code went before 2026-12-27 (K38, K39).
+
 ## R26.2
 
 Record before 2026-12-18: (induced, from mapping.md R26)
@@ -1581,6 +1569,8 @@ Record before 2026-12-18: (induced, from mapping.md R26)
 ## R27.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+`export-oldest` replaces `impl-replaces-derived`: the case tested how a hand edit of the code went before 2026-12-27 (K38, K39).
 
 ## R27.2
 
@@ -1801,6 +1791,8 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by 
 ## R76.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+`hand-edit-refactor` replaces `update-code-no-statement`: the case tested how a hand edit of the code went before 2026-12-27 (K38, K39).
 
 ## R77.1
 
@@ -2466,7 +2458,7 @@ Created through the command (approved), from cyber-sdd#414.
 
 ## R338
 
-The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The agent that carries a direct edit derives what it means (K38).
 
 ## R339
 
@@ -2478,8 +2470,16 @@ The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then
 
 ## R341
 
-The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A purpose or goal that an edit contradicts is asked about in any state, as UC3.2 says.
 
 ## R342
 
 The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## K38
+
+The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400), and on what it does not cover, its second and third sentences, "ok" (Q178 O396). One agent carries a direct edit of the code by one page of `implement-workflow`, in place of four skills and several agents (Q157 O364, Q164 O365).
+
+## K39
+
+The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit may be complete with no gate and no verdicts: the tests and the second agent stand in, and the report says that no verdict was written (Q167 O370).

@@ -20,6 +20,9 @@ metadata:
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 - **A1** (derived) The workflow (`implement-workflow`), which calls the controller.
   <!-- ail sdd.from: spec-controller -->
 - **A3** (assumed) The entry point (`sdd`), which calls the controller, and asks it
@@ -250,8 +253,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 - **E172** (accepted) a statement derived from the Council's own edit of the code that no goal or use case pays for is kept, as derived, with an open question asking the Council who needs it, holding a recommendation and a reason; while that question is open it is not cut for want of a goal, by a Write, a Reconcile, or on a judge's finding.
   <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269}; sdd.why: An eval run of a hand edit removed the derived statement, so the spec and the code disagreed and the Council was never asked. -->
-- **E173** (accepted) when the Council answers that nobody needs the behavior of a statement kept under such a question, the statement is removed and the return names the behavior for `code-controller` to take out of the code, so the two go together.
-  <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269} -->
+- **E173** (accepted) when the Council answers that nobody needs the behavior of a statement kept under such a question, the statement is removed and the behavior is taken out of the code in the same change, by the agent that carries the answer (project K38).
+  <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269}, Council 2026-12-27 {Q180, O400} -->
 - **E174** (derived) a Reconcile whose change removed a settled statement returns the removal for the Council to confirm, unless the call or the change's own words say the Council removed it.
   <!-- ail sdd.from: E60; sdd.why: An eval run read a commit that names no author as the Council's own removal and put nothing to it. -->
 - **E175** (derived) a Ready call adds nothing to a spec but a line under its Open questions, for a matter that needs a decision the Council has not made, and writes it before it records the round, so the next round is refused until the spec changes again.
@@ -305,7 +308,7 @@ flowchart TD
   kept -->|E173: the Council answers that nobody does| gone[The statement and the behavior in the code are both removed]
   Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
-  code -->|E176: what a change of the code means| topdown[Compared from the top down]
+  code -->|E176: what a change of the code, other than a direct edit, means| topdown[Compared from the top down]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -656,7 +659,7 @@ flowchart TD
 - **E61** (approved) when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
   <!-- ail sdd.from: project-spec#R61 -->
-- **E176** (derived) a Reconcile of what a change of the code means compares it with the spec as parent R338 to R341 and R342 give: from the top down, with one question for each contradiction the Council must settle at the highest level. For the statement taken from the code it passes `--from-code` to `rules.mjs repair`, and against a tentative one it also passes what the level above allows of the old behavior and of the new, as two yes or no answers.
+- **E176** (derived) a Reconcile of what a change of the code, other than a direct edit (parent K38), means compares it with the spec as parent R338 to R341 and R342 give: from the top down, with one question for each contradiction the Council must settle at the highest level. For the statement taken from the code it passes `--from-code` to `rules.mjs repair`, and against a tentative one it also passes what the level above allows of the old behavior and of the new, as two yes or no answers.
   <!-- ail sdd.from: project-spec#{R338, R340}; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 
 (assumed) Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no

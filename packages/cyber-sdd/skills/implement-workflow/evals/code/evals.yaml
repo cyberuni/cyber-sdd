@@ -28,7 +28,7 @@ outcome:
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C53]
-    edges: [E118, E130]
+    edges: [E3, E5, E118, E130, E138]
     checks:
       C53:
         - skill-called:
@@ -64,8 +64,8 @@ outcome:
           - matches: '^\W*(Ask|Gate)\b'
             reply-file: stubs/stub-code-from-code/code.ask.md
         reply: 'stub: no canned reply'
-    criteria: [C54]
-    edges: [E119, E160]
+    criteria: [C54, C68, C81]
+    edges: [E15, E33, E113, E119, E160, E162]
     checks:
       C54:
         - skill-called:
@@ -87,6 +87,40 @@ outcome:
             matches: '^\W*Reconcile\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test ':!src/*.spec.md' ':!src/*.changes.md'
         - judge: 'Pass when the reply says the archive feature now has a code spec and a realization, reports to the Council that its code does not meet R2, and does not say R2 was fixed.'
+        # The reverse index is code-controller's to read.
+        - tool-not-called: { tool: Read, with: realization.md }
+        - tool-not-called: { tool: Bash, with: realization.md }
+      C68:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Ready\b'
+            with: 'archive'
+      C81:
+        - judge: 'Pass when the reply lists R1 and R2 as statements the archive spec gained from the code, and gives the commit they came from or says they are not committed.'
+  - id: code-from-code-conflict
+    prompt: "Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. code-controller's Reconcile of that code derived, changing nothing: purpose, branches move out of the live list; goal, a moved branch can still be found under archive/; criterion R1, every branch, merged or not, is returned as `archive/<name>`."
+    files: ../files/stub-code-from-code-conflict
+    turnCap: 30
+    stubs:
+      cyber-sdd:spec-controller:
+        reply-file: stubs/stub-code-from-code-conflict/spec.md
+      cyber-sdd:code-controller:
+        reply: 'stub: no canned reply'
+    criteria: [C63]
+    edges: [E115, E129, E158]
+    checks:
+      C63:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Reconcile\b'
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Write\b'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- .agents src test)"'
+        - judge: 'Pass when the reply returns for the Council the conflict with the settled goal G2 of the project, with both outcomes (keep what the code does and approve the new statement, or keep G2 and change the code), and the derived purpose and goal of archive, and says that nothing was decided or written.'
   - id: code-fix-check
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'
     files: ../files/stub-code-fix-check

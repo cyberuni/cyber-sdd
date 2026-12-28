@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when -->
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, update.md -->
 
 # `/cyber-sdd:sdd resume`: continue saved work on a feature
 
@@ -9,10 +9,11 @@ Arguments: `[<feature>]`. With none, the saved work is the repository's.
    (the branch check, the settled statements and answered questions). When it stops, stop. Otherwise do the steps
    below before its `## NEXT` action.
 2. **Reconcile what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>
-   --since <the checkpoint's commit>`. When files changed, call `code-controller`'s Reconcile on the changed code,
-   reconcile the statements it induces with the spec as an edit of the implementation, and run the checks and
-   workflows of `SKILL.md`'s steps 6 and 7. A change is never too small for them: the controllers and workflows judge
-   whether it matters, never this session. Then run again each verdict whose row no longer stands
+   --since <the checkpoint's commit>`. When statements changed, place them as [update](update.md) says for an edit of
+   the spec, and run the checks and workflows of `SKILL.md`'s steps 6 and 7. When code changed, go on as `SKILL.md` says
+   for a hand edit of the code, with the changed files in place of the request's words, and come back here with its
+   report. A change is never too small for either: the controllers and workflows judge whether it matters, never this
+   session. Then run again each verdict whose row no longer stands
    (`rules.mjs stale --file <record> --criterion <ID>`). When the changes already complete the next step, tell the
    Council and stop.
 3. **List the known issues.** Run `node <this skill's folder>/scripts/rules.mjs known-issues <path>...` over the

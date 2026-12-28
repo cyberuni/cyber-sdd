@@ -10,7 +10,7 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 ## E1
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q89 O222, cyber-sdd#289 P26, parent R292)
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q89 O222, cyber-sdd#289 P26, parent R292). The Council, 2026-12-27, asked about this wording: "yes, approve the new E1 text" (Q191 O423). An `architecture.md` and the `README.md` beside it both number their statements from R1, so one shared record mixed the history of two statements (cyber-sdd#446).
 
 ## E2
 
@@ -25,6 +25,8 @@ Revised at the re-judge of cyber-sdd#289 F87: a `realization.md` beside `changes
 Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the project spec folder is `.agents/spec/` or `.agents/specs/`, the same two names `leftovers.ts` reads as the spec folder, and a path of an older revision is judged against that revision's files (`isRecordPath` takes the test of existence), so `changes` classifies the record of a deleted spec as a record. Every tool that skips record files uses `isRecordPath` and no longer decides by name alone (`resolve.ts`, `migrate.ts`, `migrationCommit`).
 
 Updated through the command: text.
+
+The record of an `architecture.md` follows E1 as the Council approved it on 2026-12-27 (Q191 O423).
 
 ## UC1
 

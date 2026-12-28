@@ -13,6 +13,9 @@ Council.
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 ## What
 
 (assumed) `implement-workflow` is the narrow workflow from `{spec}` to `{code, agent}` (parent R222, R223). The entry point, `sdd`, runs it

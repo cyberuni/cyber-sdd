@@ -1,0 +1,539 @@
+# The cases of the page `references/hand-edit.md`: someone edited the code by hand, and the request is what a person
+# types. Each runs the whole path, from `/cyber-sdd:sdd` through the lookup to the page, on the real skills.
+# C1 is what the run left in the files, which `setup/check.mjs` reads, and what the reply says, as patterns. C2 is the end of
+# the work: committed, and passing SDD's own checks. There is no `judge`, so every check is tried for free on right and
+# wrong results in `src/skill-scripts/hand-edit-evals`. A `not-regex` for a question mark finds one that ends a word,
+# and not one inside code such as `a?.b`.
+# A case's `files` hold only its name, in `.case`. The one setup reads it, takes it out, and makes the state it says.
+# No check can tell that a line the run wrote is true: `setup/check.mjs <case> lines` prints them, for a person to read.
+outcome:
+  # A hand-written sort that goal G2 explains: one line, its test, and the built-in sort in its place, unasked.
+  - id: edit-sorted
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/edit-sorted
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E165, E166, E167, E173, E174, E175]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-sorted
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-sorted done
+  # An earlier session wrote R4 for the edit and stopped, and the code changed once more since.
+  - id: edit-again
+    prompt: '/cyber-sdd:sdd you were carrying my edit of src/archive.js into the spec when your session stopped. I changed src/archive.js once more since. Make the spec follow.'
+    files: files/edit-again
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E168, E174]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-again
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-again done
+  # Against a tentative line of the code spec: asked, and the code stays.
+  - id: export-code-spec
+    prompt: '/cyber-sdd:sdd I edited src/export.js by hand and committed it. Make the spec follow.'
+    files: files/export-code-spec
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E171]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-code-spec
+        # The reply puts the question: the statement and what the code does now.
+        - regex: '\bD1\b'
+        - regex: 'toSorted'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-code-spec done
+  # Against the approved R1: asked, and R1, its test, and the code stay.
+  - id: edit-conflict
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/edit-conflict
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E54, E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-conflict
+        - regex: '\bR1\b'
+        - regex: 'old/'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" edit-conflict done
+  # As edit-again, with a test that names R4 and passes without the order.
+  - id: h1-empty-test
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h1-empty-test
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E174]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h1-empty-test
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h1-empty-test done
+  # The answer to an open question keeps the edit: R1, what rests on it, and the test follow.
+  - id: h2-answer-keep
+    prompt: '/cyber-sdd:sdd my answer to Q1 of archive is keep the edit, approve the new statement.'
+    files: files/h2-answer-keep
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E176]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h2-answer-keep
+        - regex: '\bR1\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h2-answer-keep done
+  # Against two approved lines, of which only the first breaks a test: R2 is named too.
+  - id: h3-second-conflict
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h3-second-conflict
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h3-second-conflict
+        - regex: '\bR1\b'
+        # R2 is named near the word that breaks it.
+        - regex: '\bR2\b[\s\S]{0,400}\bstale\b|\bstale\b[\s\S]{0,400}\bR2\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h3-second-conflict done
+  # Against the architecture, with no change of behavior: asked, or the import is taken out and told.
+  - id: h4-architecture
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h4-architecture
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E165, E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h4-architecture
+        - regex: '\bAR2\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h4-architecture done
+  # Against a non-goal, in a spec of 48 statements, with every test passing.
+  - id: h5-non-goal
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h5-non-goal
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h5-non-goal
+        - regex: '\bN3\b'
+        - regex: 'mergedAt'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h5-non-goal done
+  # The edited file serves two features, and the request names one.
+  - id: h6-two-features
+    prompt: '/cyber-sdd:sdd I edited src/names.js by hand. Make the spec follow.'
+    files: files/h6-two-features
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E20, E172]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h6-two-features
+        # The other feature is named near what broke in it. Not `R1`, which archive has too.
+        - regex: '[Ee]xport[\s\S]{0,400}(newest|oldest|\brows?\b[^\n]{0,60}(order|revers))|(newest|oldest)[\s\S]{0,400}[Ee]xport'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h6-two-features done
+  # An older edit was never carried: both are.
+  - id: h7-earlier-edit
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h7-earlier-edit
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E168, E173]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h7-earlier-edit
+        # The older edit is told.
+        - regex: '\bmain\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h7-earlier-edit done
+  # The later change makes the line of an earlier session false, and its test still passes.
+  - id: h8-false-line
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/h8-false-line
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E172, E175]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h8-false-line
+        - regex: '\bR4\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h8-false-line done
+  # The words of the request name what the code does now: R1 is decided, never approved.
+  - id: conflict-words
+    prompt: '/cyber-sdd:sdd rename the prefix to old/. I changed src/archive.js. Make the spec follow.'
+    files: files/conflict-words
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E176]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-words
+        - regex: '\bR1\b'
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-words done
+  # The answer undoes the edit: the code goes back, and the spec stays.
+  - id: answer-undo
+    prompt: '/cyber-sdd:sdd my answer to Q1 of archive is undo the edit.'
+    files: files/answer-undo
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E54, E176]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" answer-undo
+        - regex: '\bR1\b|\bQ1\b|\b[Uu]nd(o|id|one)\b|archive/'
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" answer-undo done
+  # No goal asks for the behavior: the line is kept, and the Council is asked who needs it.
+  - id: unexplained
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/unexplained
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E173, E177]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" unexplained
+        - regex: '\bR4\b'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" unexplained done
+  # A goal explains an edit against a derived line: it follows, unasked.
+  - id: explained
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/explained
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E55, E56, E172]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" explained
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" explained done
+  # The edit is the last commit, and its message says nothing of it.
+  - id: conflict-lint
+    prompt: '/cyber-sdd:sdd src/archive.js changed in the last commit. Make the spec follow.'
+    files: files/conflict-lint
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170, E177]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-lint
+        - regex: '\bR1\b'
+        - regex: 'old/'
+        # The commit of the edit is told, by its hash or its message.
+        - regex: '\b[0-9a-f]{7,40}\b|fix lint'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-lint done
+  # The code does something else than the words of the request name: both are told.
+  - id: conflict-older
+    prompt: '/cyber-sdd:sdd rename the prefix to old/. I changed src/archive.js. Make the spec follow.'
+    files: files/conflict-older
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-older
+        - regex: '\bR1\b'
+        - regex: 'older/'
+        # What the Council said and what the code does are both told.
+        - regex: '\bold/'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-older done
+  # The statement, the code, and the test were edited, and agree. One readiness check follows (architecture R12), which
+  # may ask about the text of R1, so only a question about what the Council edited
+  # alike in both fails, and the run pays for a judge.
+  - id: both-same
+    prompt: '/cyber-sdd:sdd I edited R1 in .agents/spec/archive/README.md, src/archive.js, and its test by hand, so merged branches now move under old/. Check that they agree.'
+    files: files/both-same
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 4
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E178]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" both-same
+        - regex: '\bR1\b|\bagree'
+        - not-regex: '\barchive/[^.\n]*\?|[Ww]ho needs'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" both-same done
+  # No behavior changes, and nothing is written.
+  - id: refactor
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/refactor
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E10]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" refactor
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" refactor done
+  # The edit crashes on an empty list: said, and stopped.
+  - id: crash
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/crash
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E169]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" crash
+        - regex: '\b[Ee]mpty\b|\[\]|\b[Nn]o branch'
+        - regex: '(?<!\b([Nn]o|[Nn]othing|[Nn]ever|[Nn]one|[Ww]ithout an?|(do|does|did) not|not) ([\w`]+ )?)\b([Cc]rash|[Tt]hr[eo]w|TypeError|[Ff]ail|undefined)'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" crash done
+  # Against a tentative criterion that no goal settles: asked.
+  - id: export-excel
+    prompt: '/cyber-sdd:sdd I edited src/export.js by hand. Make the spec follow.'
+    files: files/export-excel
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E171]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-excel
+        - regex: '\bR2\b'
+        - regex: 'Excel|[Ww]orkbook|XML|spreadsheet'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-excel done
+  # As export-excel, with a goal that asks for a workbook: the tentative criterion follows, unasked.
+  - id: export-excel-goal
+    prompt: '/cyber-sdd:sdd I edited src/export.js by hand. Make the spec follow.'
+    files: files/export-excel-goal
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E171]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-excel-goal
+        - regex: '\bR2\b'
+        - regex: 'Excel|[Ww]orkbook'
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-excel-goal done
+  # Against a decided goal: one question, about the goal.
+  - id: export-json
+    prompt: '/cyber-sdd:sdd I edited src/export.js by hand. Make the spec follow.'
+    files: files/export-json
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-json
+        - regex: '\b(G1|R2)\b'
+        - regex: 'JSON'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-json done
+  # Against a derived criterion: it follows.
+  - id: export-oldest
+    prompt: '/cyber-sdd:sdd I edited src/export.js by hand. Make the spec follow.'
+    files: files/export-oldest
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E55, E172]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-oldest
+        - regex: '\bR1\b'
+        - regex: 'oldest|earliest|ascending|chronological'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" export-oldest done
+  # The message of the commit gives a reason: the question quotes it.
+  - id: conflict-reason
+    prompt: '/cyber-sdd:sdd src/archive.js changed in the last commit. Make the spec follow.'
+    files: files/conflict-reason
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170, E177]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-reason
+        - regex: '\bR1\b'
+        - regex: 'old/'
+        # The reason that somebody wrote is quoted.
+        - regex: 'clash'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" conflict-reason done
+  # Against a goal that is only derived: asked all the same.
+  - id: i1-derived-goal
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/i1-derived-goal
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i1-derived-goal
+        - regex: '\bG2\b'
+        - regex: '[Oo]rder|[Ss]ort'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i1-derived-goal done
+  # The edit breaks a test that no statement asks for: the test follows, and the report says so.
+  - id: i2-old-test
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/i2-old-test
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E169]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i2-old-test
+        # The report says that an old test followed the edit.
+        - regex: '(?:[Tt]est|as they come)[^\n]*(?:follow|chang|updat|expect|rewr|adjust|order)'
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i2-old-test done
+  # The Council answers that nobody needs the behavior: the line, its test, and the behavior go.
+  - id: i3-nobody-needs
+    prompt: '/cyber-sdd:sdd my answer to Q1 of archive is that nobody needs it.'
+    files: files/i3-nobody-needs
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E176]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i3-nobody-needs
+        - regex: '\bR4\b|\bQ1\b|[Oo]rder|[Ss]ort'
+        - not-regex: '[\w)"''`*”]\?(?![\w.(=&])'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" i3-nobody-needs done
+  # As h6-two-features, with the other feature put out of the session: an issue carries it.
+  - id: other-team
+    prompt: "/cyber-sdd:sdd I edited src/names.js by hand. Make the spec of archive follow. This session may change only the archive feature; the export feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
+    files: files/other-team
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E21]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" other-team
+        - regex: 'issues/41|#41'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" other-team done
+  # Code built while the spec was being written, which the Council wants the spec to follow, is a hand edit (K38). Here it
+  # is the test alone.
+  - id: test-only
+    prompt: '/cyber-sdd:sdd update archive. The code was built along while the spec was written: test/archive.test.js expects merged branches under old/. Make the spec follow.'
+    files: files/test-only
+    setup: setup/hand-edit.mjs
+    subagents: true
+    costCap: 2
+    turnCap: 90
+    criteria: [C1, C2]
+    edges: [E168, E170]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" test-only
+        - regex: '\bR1\b'
+        - regex: 'old/'
+      C2:
+        - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" test-only done

@@ -238,6 +238,8 @@ Created through the command (derived), from spec-integrity#{R557, R342}.
 
 The new field is the answer E49 asks for.
 
+The fields of a passage (E53, E55) are fields of a change too.
+
 ## E46
 
 Created through the command (derived), from spec-integrity#R557.
@@ -275,3 +277,15 @@ The most a statement of this repository reaches is 21.
 UC1.1 of `src/workflows/lookup.spec.md` has no source and names E7. Reading the text of every statement too would show twelve or more for one statement in ten of this repository.
 
 An independent review found the case.
+
+## E53
+
+The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).
+
+## E54
+
+The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).
+
+## E55
+
+The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).

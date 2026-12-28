@@ -13,11 +13,14 @@ import {
 } from './record.js'
 
 describe('the record of a spec (project-spec#R292)', () => {
-	it('E1: the record file is changes.md beside a README.md or realization.md, and <name>.changes.md beside <name>.spec.md', () => {
+	it('E1: the record file is changes.md beside a README.md or realization.md, <name>.changes.md beside <name>.spec.md, and architecture.changes.md beside architecture.md', () => {
 		expect(recordFileOf('/a/.agents/spec/x/README.md')).toBe('/a/.agents/spec/x/changes.md')
 		expect(recordFileOf('/a/.agents/spec/x/realization.md')).toBe('/a/.agents/spec/x/changes.md')
 		expect(recordFileOf('/a/src/ids.spec.md')).toBe('/a/src/ids.changes.md')
 		expect(recordFileOf('/a/src/ids.ts')).toBeUndefined()
+		expect(recordFileOf('/a/.agents/spec/architecture.md')).toBe('/a/.agents/spec/architecture.changes.md')
+		expect(recordFileOf('/a/.agents/spec/notes.md')).toBeUndefined()
+		expect(recordSource('/a/.agents/spec/architecture.changes.md')).toBe('architecture.md')
 		expect(isRecordFile('changes.md')).toBe(true)
 		expect(isRecordFile('ids.changes.md')).toBe(true)
 		expect(isRecordFile('ids.spec.md')).toBe(false)
@@ -43,6 +46,11 @@ describe('the record of a spec (project-spec#R292)', () => {
 				'src/a.spec.md',
 				'src/a.changes.md',
 				'src/b.changes.md',
+				'.agents/spec/f/architecture.md',
+				'.agents/spec/f/architecture.changes.md',
+				'.agents/spec/architecture.changes.md',
+				'docs/architecture.md',
+				'docs/architecture.changes.md',
 				'docs/README.md',
 				'docs/changes.md',
 			])
@@ -50,6 +58,9 @@ describe('the record of a spec (project-spec#R292)', () => {
 			expect(isRecordPath(root, '.agents/spec/f/changes.md')).toBe(true)
 			expect(isRecordPath(root, '.agents/specs/g/changes.md')).toBe(true)
 			expect(isRecordPath(root, 'src/a.changes.md')).toBe(true)
+			expect(isRecordPath(root, '.agents/spec/f/architecture.changes.md')).toBe(true)
+			expect(isRecordPath(root, '.agents/spec/architecture.changes.md')).toBe(false)
+			expect(isRecordPath(root, 'docs/architecture.changes.md')).toBe(false)
 			expect(isRecordPath(root, 'docs/changes.md')).toBe(false)
 			expect(isRecordPath(root, '.agents/spec/stray/changes.md')).toBe(false)
 			expect(isRecordPath(root, 'src/b.changes.md')).toBe(false)

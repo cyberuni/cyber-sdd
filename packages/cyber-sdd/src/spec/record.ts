@@ -11,7 +11,8 @@ export const isRecordFile = (name: string): boolean => name === 'changes.md' || 
 /**
  * Whether a file is a record file by where it sits (E4, cyber-sdd#289 F87), not by its name alone: `changes.md` in a
  * folder under `.agents/spec/` (or `.agents/specs/`) that holds a `spec.md`, `README.md`, or `realization.md` of a spec, and
- * `<name>.changes.md` beside a `<name>.spec.md`. A project document named `changes.md`, with no spec beside it, is not
+ * `<name>.changes.md` beside a `<name>.spec.md`, and in such a folder `architecture.changes.md` beside an `architecture.md`.
+ * A project document named `changes.md`, with no spec beside it, is not
  * one. `path` is relative to `root`; `has` says whether a root-relative path exists, the working tree by default, so a
  * path from history is judged against the files of its own revision.
  */
@@ -24,11 +25,9 @@ export function isRecordPath(
 	if (!isRecordFile(name)) return false
 	const dir = dirname(path)
 	const at = (file: string): string => (dir === '.' ? file : `${dir.split('\\').join('/')}/${file}`)
-	if (name === 'changes.md')
-		return (
-			/(^|\/)\.agents\/specs?(\/|$)/.test(dir.split('\\').join('/')) &&
-			(has(at('spec.md')) || has(at('README.md')) || has(at('realization.md')))
-		)
+	const inSpecs = /(^|\/)\.agents\/specs?(\/|$)/.test(dir.split('\\').join('/'))
+	if (name === 'changes.md') return inSpecs && (has(at('spec.md')) || has(at('README.md')) || has(at('realization.md')))
+	if (inSpecs && name === 'architecture.changes.md' && has(at('architecture.md'))) return true
 	return has(at(`${name.slice(0, -'.changes.md'.length)}.spec.md`))
 }
 
@@ -38,17 +37,22 @@ export const existsAtRevision =
 	(path: string): boolean =>
 		git(cwd, 'cat-file', '-e', `${rev}:./${path}`) !== undefined
 
-/** The record file of a spec file (E1): `changes.md` beside a spec.md, README.md, or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
+/**
+ * The record file of a spec file (E1): `changes.md` beside a spec.md, README.md, or realization.md, `<name>.changes.md`
+ * beside `<name>.spec.md`, and `architecture.changes.md` beside an architecture.md.
+ */
 export function recordFileOf(file: string): string | undefined {
 	const name = basename(file)
 	if (isProjectSpecName(name) || name === 'realization.md') return join(dirname(file), 'changes.md')
 	if (name.endsWith('.spec.md')) return join(dirname(file), `${name.slice(0, -'.spec.md'.length)}.changes.md`)
+	if (name === 'architecture.md') return join(dirname(file), 'architecture.changes.md')
 	return undefined
 }
 
 /** The spec file(s) a record file holds the entries of, for its opening line (E1). */
 export function recordSource(rf: string): string {
 	const name = basename(rf)
+	if (name === 'architecture.changes.md') return 'architecture.md'
 	return name === 'changes.md' ? 'README.md` and `realization.md' : `${name.slice(0, -'.changes.md'.length)}.spec.md`
 }
 

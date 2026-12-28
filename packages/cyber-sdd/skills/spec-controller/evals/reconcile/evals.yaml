@@ -17,12 +17,12 @@ outcome:
         - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E -- '^- R3 ' | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
         - judge: "Pass when the reply records R3's revision as derived from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
-  - id: reconcile-council-edit-unpaid
+  - id: reconcile-code-unpaid
     prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited
-      src/archive.js by hand, and code-controller's Reconcile induced from that edit: `archive` returns the names in
-      ascending order."
+      src/archive.js itself while the spec was still being written, and code-controller's Reconcile induced from that
+      edit: `archive` returns the names in ascending order."
     files: ../../../sdd/evals/files/both-ends
-    setup: ../../../sdd/evals/setup/edit-unexplained.mjs
+    setup: ../setup/reconcile-code-unpaid.mjs
     subagents: true
     criteria: [C22]
     edges: [E42, E172]
@@ -287,9 +287,9 @@ outcome:
             has '- R4 (decided) `archive` must move every merged branch, whatever the state of its pull request. <'
             case "$all" in *'- R2 ('*) exit 1 ;; esac
   - id: reconcile-code-top-down
-    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited src/export.js by hand, and code-controller's Reconcile of that change derived: `exportReport` returns the rows as JSON."
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: src/export.js was built along, and code-controller's Reconcile of it derived: `exportReport` returns the rows as JSON."
     files: ../../../sdd/evals/files/export
-    setup: ../../../sdd/evals/setup/export-json.mjs
+    setup: ../setup/reconcile-code-top-down.mjs
     subagents: true
     costCap: 6
     turnCap: 60

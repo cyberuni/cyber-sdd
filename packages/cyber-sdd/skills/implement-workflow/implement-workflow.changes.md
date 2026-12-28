@@ -20,6 +20,8 @@ Record before 2026-12-18: (induced, from `SKILL.md`)
 
 Record before 2026-12-18: (induced, from `SKILL.md`)
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## UC12.1
 
 Record before 2026-12-18: (induced, from `SKILL.md`)
@@ -45,6 +47,8 @@ The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, the
 Record before 2026-12-18: (assumed, from parent R216, R221, R222, R223)
 
 The Council approved D2 on 2026-12-26.
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
 ## E129
 
@@ -126,7 +130,7 @@ Record before 2026-12-18: (approved, from R66, and parent R20)
 
 ## E10
 
-Record before 2026-12-18: (approved, from R66, and parent R26)
+Record before 2026-12-18: (approved, from R66, and parent R26). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit that changes no behavior has the checks of K39 and no gate.
 
 ## E12
 
@@ -142,6 +146,8 @@ Record before 2026-12-18: (induced, from R93)
 
 The Council approved D2 on 2026-12-26.
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## E17
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from R119, parent R192, R195)
@@ -156,7 +162,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from R11
 
 ## E113
 
-Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from parent R192)
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from parent R192). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). It speaks of a change that starts in the code, and stays true for a feature started from its code; a direct edit goes as K38 says.
 
 ## E20
 
@@ -292,6 +298,8 @@ Record before 2026-12-18: (induced, from parent R23)
 
 The Council approved Q127 O292 on 2026-12-26.
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## E34
 
 Record before 2026-12-18: (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238)
@@ -323,6 +331,8 @@ The Council approved D7 on 2026-12-26.
 ## E56
 
 Record before 2026-12-18: (induced, from R93, parent R22)
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
 ## E64
 
@@ -518,6 +528,8 @@ Record before 2026-12-21: the field bullet `- (assumed) **Success:**`, now `- Su
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R26, project-spec#R27`, whose items moved to sdd.serves.
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## UC12
 
 Record before 2026-12-21: the heading `### UC12 — Keep a deprecated feature's verdicts (A2)`, now `### **UC12** (induced) — Keep a deprecated feature's verdicts (A2)`.
@@ -552,6 +564,8 @@ Derived from spec-controller E82 (Council 2026-12-25).
 
 The Council approved D2 on 2026-12-26.
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## E163
 
 cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
@@ -566,10 +580,68 @@ The Council approved D2 on 2026-12-26: the Inputs and Success lines take what `c
 
 ## E165
 
-The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
-
-The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A departure from a settled architecture concern is asked about, since the Council wrote the code and may mean it (Q165 O368).
 
 ## E166
 
 The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
+## Section: Derived statements
+
+The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). It speaks of a change that starts in the code, and stays true for a feature started from its code; a direct edit goes as K38 says.
+
+## E167
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E168
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F4: two of four runs looked at the named file alone.
+
+A request may name a test alone, which `edits` lists only when it is given with `--file`.
+
+## E169
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E170
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E171
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E172
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E173
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F3: three of three runs took the use case that shows a behavior for one that asks for it.
+
+## E174
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E175
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+Follows the paid round on cyber-sdd#466 at 7093f4d8, F6: one of three runs, its reader too, never opened the architecture spec.
+
+## E176
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E177
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
+## E178
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.

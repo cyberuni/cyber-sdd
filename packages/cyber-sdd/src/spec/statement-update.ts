@@ -14,6 +14,7 @@ import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from '.
 import { locate } from './locate.js'
 import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
+import { replacePassage } from './passage.js'
 import { type Reading, readProject } from './reading.js'
 import { entryBody } from './record-entries.js'
 import { type Ctx, expandRange, member } from './reference.js'
@@ -48,6 +49,10 @@ export interface UpdateInput {
 	cwd?: string
 	/** The new text, with no state: one line. */
 	text?: string
+	/** A passage of the statement past its first paragraph, one line, which `with` takes the place of (E53). */
+	replace?: string
+	/** The words put in the place of `replace`, one line. */
+	with?: string
 	/** The new state. */
 	state?: string
 	addFrom?: string[]
@@ -461,6 +466,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	const listChange = LISTS.some((l) => adds[l].length + removes[l].length > 0)
 	const recordOnly =
 		input.text === undefined &&
+		input.replace === undefined &&
+		input.with === undefined &&
 		input.state === undefined &&
 		input.why === undefined &&
 		!listChange &&
@@ -476,6 +483,14 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		return failed('usage', 'the new why is one line of text, so nothing was written')
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
 		return failed('form', 'the statement text is one line, so nothing was written')
+	const passage = input.replace !== undefined || input.with !== undefined
+	if (passage && [input.replace, input.with].some((t) => t === undefined || t.trim() === '' || /[\r\n]/.test(t)))
+		return failed(
+			'usage',
+			'a passage is replaced by --replace and --with together, each one line that is not empty, so nothing was written',
+		)
+	if (passage && input.text !== undefined)
+		return failed('usage', '--text gives the whole text, so it is not given with --replace, so nothing was written')
 
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) {
@@ -609,7 +624,12 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	if (!parsed.ok)
 		return failed('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	// The words or the state of a settled statement, or a state that makes one settled, change only on a decision of the Council.
-	const rewords = input.text !== undefined && input.text.trim() !== parsed.text.trim()
+	if (passage && (isTitle || parsed.field !== undefined))
+		return failed(
+			'form',
+			`${at.address} is a use case or a field of one, whose words --text replaces whole, so nothing was written`,
+		)
+	const rewords = passage || (input.text !== undefined && input.text.trim() !== parsed.text.trim())
 	const restates = input.state !== undefined && input.state !== parsed.state
 	const settled = isSettled(parsed.state)
 		? parsed.state
@@ -867,6 +887,19 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		if (newState !== parsed.state) changes.push(`state ${parsed.state} to ${newState}`)
 		if (newText !== parsed.text) changes.push('text')
 	}
+	// The paragraphs, tables, and lists between the statement's own text and its annotation (E53).
+	let rest = lines.slice(textEnd, annotationAt)
+	if (passage) {
+		const replaced = replacePassage(
+			doc,
+			{ first: i, textEnd, end: annotationAt },
+			input.replace as string,
+			input.with as string,
+		)
+		if (!replaced.ok) return failed(replaced.reason, `${at.address}: ${replaced.message}, so nothing was written`)
+		if (replaced.lines.join('\n') !== rest.join('\n')) changes.push('text')
+		rest = replaced.lines
+	}
 	const annotationNow = bareHeading ? '<!-- ail -->' : (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
 	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
@@ -899,7 +932,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		i,
 		annotationAt - i + 1,
 		...replacement,
-		...lines.slice(textEnd, annotationAt),
+		...rest,
 		...(bareHeading ? [''] : []),
 		`${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)

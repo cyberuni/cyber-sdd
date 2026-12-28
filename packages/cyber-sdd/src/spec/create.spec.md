@@ -65,7 +65,7 @@ flowchart TD
   C -->|E25: a use case in a section| o25[Appended in order, the placeholder replaced]
   C -->|E26: an extension of a use case| o26[Written under its Extensions bullet]
   C -->|E27: an extension of no use case| o27[Refused, the use case named]
-  C -->|E28: a criterion of a use case| o28[Written in the group of its use case, made when missing]
+  C -->|E28: a criterion of a use case| o28[Written in the group of its use case, made when missing, or at the end of a plain list]
   C -->|E29: a criterion in place of the placeholder| o29[The placeholder replaced]
   C -->|E30: the use-case options of the command line| o30[The same result]
   C -->|E31: a statement in place of a placeholder| o31[The placeholder replaced]
@@ -128,7 +128,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R199 -->
 - **E27** (derived) an extension of a use case that the `## Use cases` section does not hold is refused, the use case is named, and no file is changed
   <!-- ail sdd.from: UC1 -->
-- **E28** (derived) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it has none
+- **E28** (derived) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it is missing, except that a section `Criteria` that holds criteria and no heading keeps its plain list, and the criterion goes at its end
   <!-- ail sdd.from: project-spec#R199 -->
 - **E29** (derived) a placeholder `None yet.` of the `## Criteria` section is removed by the first criterion written there
   <!-- ail sdd.from: UC1 -->

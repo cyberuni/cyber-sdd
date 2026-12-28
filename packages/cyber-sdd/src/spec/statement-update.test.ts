@@ -94,6 +94,17 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(RECORD)).toMatch(/## R4\n\n.*\n\nUpdated through the command: text[^\n]*\.\n$/)
 		expect(get(RECORD).match(/## R4/g)).toHaveLength(1)
 	})
+	it('E1: the record of an architecture.md is its own, apart from the entry of the same ID of the README.md beside it (record.spec.md E1)', () => {
+		put('.agents/spec/architecture.md', spec('', stmt('R4')))
+		run({ text: 'new words.', record: 'Of the spec.' }, `${DESIGN}#R4`)
+		const r = run(
+			{ text: 'other words.', record: 'Of the architecture.', addDecidedBy: DECIDED() },
+			'.agents/spec/architecture.md#R4',
+		)
+		expect(r).toMatchObject({ updated: true, record: '.agents/spec/architecture.changes.md' })
+		expect(get('.agents/spec/architecture.changes.md')).toMatch(/## R4\n\nOf the architecture\.\n$/)
+		expect(get(RECORD)).not.toContain('Of the architecture.')
+	})
 	it('E36: a change of references or of the why alone adds no record paragraph, and a record text given with it is the paragraph', () => {
 		expect(run({ addFrom: ['R6'] })).toMatchObject({ updated: true, changes: ['added sdd.from R6'] })
 		run({ why: 'because.' })
@@ -792,6 +803,106 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		)
 		expect(out).toContain('- **R3** (assumed)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->')
 	})
+	describe('a passage past the first paragraph (spec-integrity#UC20.21, R564)', () => {
+		const LONG = [
+			'- **R4** (derived) The ways are narrow. They are:',
+			'',
+			'  | Way | Reads |',
+			'  | --- | --- |',
+			'  | `one` | the spec and is ready |',
+			'',
+			'  A change waits until the spec holds it and is',
+			'  ready (R2). It goes up by',
+			'  placement: twice, twice.',
+			'',
+			'  - an item that names the way',
+			'  - **R4.1** (derived) another statement waits here.',
+			'    <!-- ail sdd.from: R1 -->',
+			'',
+			'  ```text',
+			'  a fence waits here',
+			'  ```',
+			'  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->',
+		]
+		const long = (state = 'derived') =>
+			put(
+				DESIGN,
+				spec('', stmt('R1'), stmt('R2'), stmt('R3'), `${LONG.join('\n').replace('derived', state)}\n`, stmt('R6')),
+			)
+		beforeEach(() => long())
+
+		it('E53: it is replaced across its line breaks, and every other line keeps its bytes', () => {
+			const before = get(DESIGN).split('\n')
+			const r = run({ replace: 'holds it and is ready (R2).', with: 'holds it, and no more (R2).', record: 'Said so.' })
+			expect(r).toMatchObject({ updated: true, id: 'R4', changes: ['text'], next: expect.any(String) })
+			const at = before.indexOf('  A change waits until the spec holds it and is')
+			before.splice(at, 2, '  A change waits until the spec holds it, and no more (R2). It goes up by')
+			expect(get(DESIGN)).toBe(before.join('\n'))
+			expect(get(RECORD)).toMatch(/## R4\n\nSaid so\.\n$/)
+			expect(checkProject(root).failures).toEqual([])
+		})
+		it('E53: a settled statement needs a decision, an unsettled one the answer of E49, and the entry left is to compact', () => {
+			const words = { replace: 'It goes up', with: 'It goes down' }
+			expect(refused({ ...words, stillTrue: undefined }).reason).toBe('settled-source')
+			long('decided')
+			expect(refused(words).reason).toBe('settled')
+			expect(run({ ...words, addDecidedBy: DECIDED(1), record: 'One.' })).toMatchObject({ updated: true })
+			const r = run({ replace: 'It goes down', with: 'It goes up', addDecidedBy: DECIDED(2), record: 'Two.' })
+			expect(r).toMatchObject({ updated: true, compact: expect.stringContaining('2 paragraphs') })
+			expect(get(DESIGN)).toContain('sdd.decided-by: Council 2026-01-01, Council 2026-01-02')
+		})
+		it('E53: two passages of one statement are replaced in one call, and an item of a list in it too', () => {
+			const change = { statement: 'R4', cwd: root, stillTrue }
+			const r = updateStatements(
+				root,
+				[
+					{ ...change, replace: 'It goes up', with: 'It goes down' },
+					{ ...change, replace: 'names the way', with: 'names a way' },
+				],
+				{ history: noHistory },
+			)
+			expect(r).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toContain('It goes down by')
+			expect(get(DESIGN)).toContain('  - an item that names a way\n')
+		})
+		it.each([
+			['twice', 'ambiguous', 'stands 2 times'],
+			['no such words', 'missing', 'stands 0 times'],
+			['The ways are narrow', 'missing', 'it stands in the first paragraph'],
+			['the spec and is ready', 'missing', 'stands 0 times'],
+			['another statement waits', 'missing', 'stands 0 times'],
+			['a fence waits', 'missing', 'stands 0 times'],
+			['sdd.serves: R3', 'missing', 'stands 0 times'],
+			['text of R6', 'missing', 'stands 0 times'],
+			['twice. - an item', 'missing', 'stands 0 times'],
+		])('E54: "%s" is refused with its count', (replace, reason, message) => {
+			const r = refused({ replace, with: 'other words' })
+			expect(r.reason).toBe(reason)
+			expect(r.message).toContain(message)
+		})
+		it.each([
+			['no words', { replace: 'It goes up' }, 'usage'],
+			['no passage', { with: 'It goes up' }, 'usage'],
+			['empty words', { replace: 'It goes up', with: ' ' }, 'usage'],
+			['two lines', { replace: 'It goes up', with: 'a\nb' }, 'usage'],
+			['a whole text beside it', { replace: 'It goes up', with: 'a', text: 'b' }, 'usage'],
+			['a comment mark', { replace: 'It goes up', with: 'It <!-- goes' }, 'form'],
+			['the end of a comment', { replace: 'It goes up', with: 'It --!> goes' }, 'form'],
+			['a list item', { replace: 'placement: twice,', with: '- placement:' }, 'form'],
+			['a table row', { replace: 'placement: twice,', with: '| placement:' }, 'form'],
+			['a heading', { replace: 'A change waits', with: '# A change waits' }, 'form'],
+		])('E55: a change with %s is refused', (_, input, reason) => {
+			expect(refused(input).reason).toBe(reason)
+		})
+		it('E55: a use case and its fields are refused', () => {
+			put(
+				FN,
+				`${spec(IMP, stmt('E1', 'sdd.from: spec#R1'))}\n### **UC1** — Go (A1)\n\n<!-- ail sdd.from: spec#R1 -->\n\n(derived)\n\n- Trigger (derived) it goes.\n  <!-- ail sdd.from: spec#R1 -->\n`,
+			)
+			for (const name of [`${FN}#UC1`, `${FN}#UC1 Trigger`])
+				expect(refused({ replace: 'it goes', with: 'it stays' }, name).reason).toBe('form')
+		})
+	})
 	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
 		put(
 			DESIGN,
@@ -1045,6 +1156,12 @@ describe('update --batch through rules.mjs (spec-integrity#UC20)', () => {
 		expect(bad.status).toBe(1)
 		expect(JSON.parse(bad.stdout)).toMatchObject({ updated: false, at: 2, statement: 'R9', reason: 'missing' })
 		expect(get(DESIGN)).toBe(before)
+	})
+	it('E45: replace and with are fields of a change (E53)', () => {
+		put(DESIGN, get(DESIGN).replace('text of R1.\n', 'text of R1.\n\n  More words here.\n'))
+		const r = exec([{ statement: 'R1', replace: 'More words', with: 'Fewer words', addDecidedBy: DECIDED() }])
+		expect(r.status).toBe(0)
+		expect(get(DESIGN)).toContain('  Fewer words here.\n')
 	})
 	it.each([
 		['no JSON', 'nope', 'cannot be read as JSON'],

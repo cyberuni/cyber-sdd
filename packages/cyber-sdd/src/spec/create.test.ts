@@ -527,6 +527,17 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		)
 		expect(failing()).toEqual([])
 	})
+	it('E28: criteria that stand under no heading stay a plain list, unless the section names the use case', () => {
+		useCase()
+		criterion({ text: 'one.' })
+		put(PS, get(PS).replace('### UC1\n\n', ''))
+		expect(criterion({ text: 'two.' })).toMatchObject({ created: true, id: 'R2' })
+		expect(get(PS)).toMatch(/## Criteria\n\n- \*\*R1\*\*[^\n]*\n[^\n]*\n- \*\*R2\*\* \(derived\) two\.\n/)
+		expect(get(PS)).not.toContain('### UC1')
+		expect(failing()).toEqual([])
+		expect(criterion({ section: 'UC1', text: 'three.' })).toMatchObject({ created: true, id: 'R3' })
+		expect(get(PS)).toContain('### UC1\n\n- **R3**')
+	})
 	it('E29: the placeholder of Criteria is removed by the first criterion', () => {
 		useCase()
 		criterion()

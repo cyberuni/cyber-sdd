@@ -14,6 +14,9 @@ metadata:
 
 Terms project-spec#{K1..K11, K13} are in the parent, [SDD](../README.md), and hold here. A bare ID names an item of this file, and an item of another file is cited as G21 says; the parent, the project's root project spec, is cited through the `imports:` key `project-spec`, the key a command gives the root project spec in every file, not derived from its folder name (R498): project-spec#R282, and several of its items as one braced group, project-spec#{R282, R295}. This spec serves project-spec#{R282, R295} for the agents that write specs. It is the first feature to cover every change to a spec.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 ## What
 
 The Council's specs cite each other: a statement names its sources and the statements it serves, and a reference can name a statement that was since removed, renumbered, or replaced. Today an agent edits these references by hand, and nothing stops a write from leaving one pointing at nothing, at itself, or at a removed statement. The check that finds it runs after the write, and on the project and feature specs only, so a broken reference reaches the Council as a failure to chase.
@@ -139,7 +142,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q421, O790} -->
 - Entry points (derived) the package's command line, `cyber-sdd spec update`, and the `spec-controller` skill's script, `rules.mjs update`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
-- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
+- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, or a passage of it and the words to put in its place (R564), the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {F256, Q421, O790} -->
 - Success (derived) the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, to the statement it resolved to before, and a reference it adds goes into its list as R482 says.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q281, O488} -->
@@ -180,6 +183,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422, Council 2026-12-26 -->
   - **UC20.20** (derived) the agent gives an unsettled statement new words, and it rests on a settled statement. New words can go against the settled one, or hide that the code no longer does what it says, so the command writes nothing and shows the settled one in full, until the agent says that it still holds.
     <!-- ail sdd.from: project-spec#K7 -->
+  - **UC20.21** (derived) the agent gives a passage of a statement and the words to put in its place, and the passage does not stand exactly once past the first paragraph of the statement. The command says how often it stands there, and changes no file.
+    <!-- ail sdd.from: G18, R345 -->
 
 ### **UC21** — Remove a statement and repair its citers (A8)
 
@@ -809,6 +814,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
 - **R563** (derived) when an agent gives an unsettled statement new words through the command, and it rests on a settled statement that the call does not say still holds, the command refuses, shows those settled statements in full, three at most in one refusal, with the statements between and the way to answer, and changes no file. A statement rests on the first settled statement on each path up through its `sdd.from` and that of each unsettled statement on the way; one with no such source, on the way too, rests on the statements its text names. It still holds when the code still does what it says, for new words that say what the code now does, and when the new words agree with it, for all others. A change of anything but the words asks nothing.
   <!-- ail sdd.from: UC20.20, project-spec#{K7, R339}; sdd.serves: G18 -->
+- **R564** (derived) when an agent gives a passage of a statement and the words to put in its place, the command replaces the passage where it stands exactly once in the paragraphs past the statement's first one, whatever its line breaks, and leaves the statement's other words as they are. A passage that stands there more than once, or not at all, is refused with the count, and no file is changed. The passage is never looked for in another statement, in an annotation, or in a table. Everything else holds as for a whole new text: the decision a settled statement needs, the question of R563, the record, and the registry.
+  <!-- ail sdd.from: UC20, UC20.21; sdd.serves: G18 -->
 
 ### UC21
 
@@ -1030,7 +1037,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC25.13; sdd.decided-by: cyber-sdd#289 {F240, Q270, O464}; sdd.serves: G18, G20 -->
 - **R483** (derived) the realization section that a removal, a renumbering, or a move of a statement changes (R369, R370, R376) is the whole section of the realization for that criterion, its realization key (the heading) included: its heading, each edge line `R<n>.<m>` under it, and each such line's annotation (project-spec#R285); a removal drops the whole section, and a renumbering or a move rewrites the heading and each edge ID `R<old>.<m>` under it to `R<new>.<m>`, a move placing the section in the destination's realization and rewriting each item of its edges' annotations that would no longer resolve from the destination to what it resolved to before to name the same item in the form R472 gives, as R454 does for a statement's items, an `imports:` entry added to that realization as R473 says when it declares no key for the item's file; and each item in an edge's annotation of any realization that cites the moved statement names it by its new ID in the form R472 gives.
   <!-- ail sdd.from: UC21, UC22, UC25, project-spec#R285; sdd.decided-by: cyber-sdd#289 {F242, F253, Q400, O741, F267}, cyber-sdd#304 {F10, Q11, O30}; sdd.serves: G18, G20, G22 -->
-- **R540** (derived) when an agent moves a statement to another spec file (R357, R458), the statement goes under the section the agent names, else, for a criterion that cites a use case the destination holds, under that use case's group in Criteria, made when missing, else the section that holds the last statement of its prefix in the destination, else the section whose heading it was under in the source, else, for a criterion of a project or feature spec, Criteria; with none of them in the destination the command refuses, says the section must be named, and changes no file.
+- **R540** (derived) when an agent moves a statement to another spec file (R357, R458), the statement goes under the section the agent names, else, for a criterion that cites a use case the destination holds, under that use case's group in Criteria, made when missing unless Criteria holds criteria and no heading, and then at its end, else the section that holds the last statement of its prefix in the destination, else the section whose heading it was under in the source, else, for a criterion of a project or feature spec, Criteria; with none of them in the destination the command refuses, says the section must be named, and changes no file.
   <!-- ail sdd.from: UC25, R357, R458, UC25.17, UC25.18; sdd.decided-by: cyber-sdd#304 {F71, F79}; sdd.serves: G18 -->
 - **R541** (derived) when an agent moves a statement to the spec file it is already in, the move has no effect (R535), and the command names the spec file.
   <!-- ail sdd.from: UC25, R535, UC25.19; sdd.decided-by: cyber-sdd#304 {F72, F79, F80}; sdd.serves: G18 -->

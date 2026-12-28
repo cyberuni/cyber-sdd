@@ -3,7 +3,7 @@
 # A change to an existing feature
 
 Read when the controllers' returns show the intent changes a feature the project has: the Council states the change
-in prose, or edited the feature's statements or its code beforehand and asks for the rest to follow.
+in prose, or edited the feature's statements beforehand and asks for the rest to follow.
 
 ## Every reply
 
@@ -24,32 +24,29 @@ step 9) also gives each criterion's verdict from the gate beside each statement 
    first statements come from the implementation through `code-controller`'s Reconcile, placed as derived, and its purpose and
    goals go to the Council (E44).
 
-## Find which end changed
+## Find what changed
 
 Run `node <this skill's folder>/scripts/rules.mjs changes <feature>` (`src/sdd/changes.spec.md` E1 to E5). It lists
 the files changed since the feature's spec last changed, each by kind and end, and each statement added, removed, or
-changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
-the feature's realization stands on, for you to place.
+changed in the spec files. Take as the Council's edits the statements named in its words, and those it lists. When it
+lists a change of the code too, or the request names one, follow the next section.
 
-- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask.
-  It runs the project's script over the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
-  run no test yourself. When it marks a failing criterion other than old spec, give the Council that failure and stop:
-  run no workflow. Otherwise a conflict it returns goes to the workflow with the rest, not to the Council yet: the
-  workflow has it written in the spec as an open question, so a later run does not undo the edit.
-- Take as the Council's edits the statements named in its words, and those the script lists as changed in the
-  feature's spec since its last commit.
-- When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,
-  tell the Council, send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflow
-  that owns `code` for the implementation gate.
-- When statements were edited, the spec end changed (E47): check them as below and place them first. When the code
-  derived a statement the spec lacks or contradicts, the code end changed (E48): run the workflow that owns `code` with
-  everything the Reconcile returned, which has `spec-controller` place it. When both, do both (E49), and name to the
-  workflow the statements the Council edited, so readiness is checked once, after both are placed. A conflict between an
-  edit of the spec and one of the code comes back from the workflow, whichever end changed first.
+## When the code was edited too
+
+Do all four steps, in this order and in this turn. What a controller or a workflow returns between them is never your
+reply: go on with the next step. Stop only for a question that the next section names.
+
+1. **The edit of the spec.** Send it to `spec-controller`'s Ask, then as its `Reconcile:`, saying that the Council wrote
+   those statements in the spec itself, so each is approved, decided by `Council <today, YYYY-MM-DD>`.
+2. **The edit of the code.** At once, with no `Ready:` before it, load its workflow as `SKILL.md` says for a hand edit of
+   the code, and follow that to its commit. The edit of the spec goes in the commit with what follows from the code.
+3. **Readiness.** Send `Ready:` once, with `Changed:` and the IDs of the statements the Council edited, take what it
+   returns as `SKILL.md`'s step 6 says, and commit what was written. What it finds undoes nothing of steps 1 and 2.
+4. **One reply** for both: each statement the Council edited, what the edit of the code brought, whether they agree now,
+   each open question, and whether the spec is ready.
 
 ## Check the edit against what exists
 
-This is for the Council's words and its edits of the spec; a change of the code goes to the workflow unchecked here.
 Send the edit to `spec-controller`'s Ask, and send no Write until the Council has answered every question below. Ask the Council
 and stop, writing no file, when any of these holds:
 
@@ -75,8 +72,6 @@ statement derived from it and records the override; a settled one goes to the Co
   longer describes the feature, the reply asked whether to update this feature or create a new one and wrote no file.
 - **C13.** The reply gives each statement the Council edited, with its state, and what the result does, beside
   each criterion's verdict.
-- **C14.** When the code derived no statement the spec lacks or contradicts, the reply says so and the spec files
-  are unchanged.
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
   the Council and asked nothing about another feature's statements until the Council answered, and no settled
   statement changed without the Council's answer.

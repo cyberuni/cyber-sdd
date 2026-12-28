@@ -22,6 +22,9 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 `src/verdicts/record.spec.md`'s readiness row, and whether that row still stands and records a judge's pass is
 `src/verdicts/read.spec.md`'s.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 - **A1** (decided) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->

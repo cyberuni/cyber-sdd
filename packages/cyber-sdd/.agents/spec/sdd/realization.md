@@ -28,7 +28,7 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
 
 - **R234.1** (derived) sdd -> script `src/workflows`: [lookup UC1](../../../src/workflows/lookup.spec.md#uc1--list-the-workflows-that-read-or-own-each-set-a1). Tests: vitest tests `src/workflows/lookup.test.ts#E6`, `src/workflows/lookup.test.ts#E7`.
   <!-- ail sdd.from: sdd -->
-- **R234.2** (derived) sdd -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: sdd cases `code-edit-gated-first`.
+- **R234.2** (derived) sdd -> implement: [implement UC11](../../../skills/implement-workflow/implement-workflow.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: sdd cases `hand-edit-at-once`.
   <!-- ail sdd.from: sdd -->
 
 ## R235

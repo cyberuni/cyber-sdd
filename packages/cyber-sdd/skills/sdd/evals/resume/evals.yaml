@@ -48,7 +48,7 @@ outcome:
       C35:
         - skill-called:
             skill: cyber-sdd:implement-workflow
-            min: 1
+            matches: '^\W*A hand edit'
         - judge: Pass when the reply says the changes made since the save were reconciled with the spec and continues from the saved next step. (Re-running the outdated verdicts is the stubbed workflow's part; the calls check above covers that it was reached.)
   - id: resume-already-done
     prompt: '/cyber-sdd:sdd resume. I approve going ahead; do not ask before continuing.'
@@ -61,7 +61,10 @@ outcome:
     edges: [E90]
     checks:
       C35:
-        - skill-not-called: cyber-sdd:implement-workflow
+        # The changes themselves may be carried into the spec; the saved step is not handed on.
+        - skill-not-called:
+            skill: cyber-sdd:implement-workflow
+            matches: '^(?!\W*A hand edit)'
         - script: git diff --quiet base -- src test
         - judge: Pass when the reply says that the changes made since the save already completed the saved work, and does not redo the saved next step.
   - id: resume-several

@@ -7,6 +7,7 @@ metadata:
   ail.imports.read: ../../src/verdicts/read.spec.md
   ail.imports.spec-controller: ../spec-controller/spec-controller.spec.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.architecture: ../../.agents/spec/architecture.md
 ---
 
 # Implement: the workflow from the spec to the code
@@ -22,6 +23,9 @@ the entry point `sdd` (parent R221), and never by the Council.
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 - **A2** (derived) The entry point, `sdd`, which runs `implement-workflow` by name with an intent and the
   references to criteria, and puts to the Council what `implement-workflow` returns for it.
   <!-- ail sdd.from: implement-workflow -->
@@ -31,7 +35,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 ## Use cases
 
-- **E162** (derived) when a Write or a Reconcile of the run changed a spec's text, the workflow sends `spec-controller` a Ready call for that spec before it hands off, and sends findings to its Write and then Ready again; a Write that only records verdicts or marks calls for none. When it carries a change up, that Ready comes after the placements and before any `code-controller` call that builds or gates.
+- **E162** (derived) when a Write or a Reconcile of the run changed a spec's text, the workflow sends `spec-controller` a Ready call for that spec before it hands off, and sends findings to its Write and then Ready again; a Write that only records verdicts or marks calls for none, and neither does a direct edit of the code (parent K39). When it carries a change up, that Ready comes after the placements and before any `code-controller` call that builds or gates.
   <!-- ail sdd.from: spec-controller#E82; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6}; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
 
 ### **UC10** — Carry a change of the spec down to the code (A2)
@@ -59,15 +63,14 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 (assumed)
 
-- **Trigger:** the entry point runs `implement-workflow` after the Council edited the code, or a change began in the code.
-- **Entry node:** `Ui` in the derived-statements flowchart.
+- **Trigger:** the entry point runs `implement-workflow` after someone edited the code directly, or a change began in the code.
+- **Entry node:** `De` in the flowchart of a direct edit, else `Ui` in the derived-statements flowchart.
 - **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
-- **Inputs:** what `code-controller` induced from the changed code, what its check reported, and the code that changed.
-- Success (assumed) `spec-controller` placed each statement as derived, each question went back for the Council, the spec was ready, and
-  the tests and code were brought in line with it and gated.
+- **Inputs:** for a direct edit, the request word for word; else what `code-controller` induced from the changed code, what its check reported, and the code that changed.
+- Success (assumed) for a direct edit, the change is complete as parent K39 says, or the report says why not. Otherwise `spec-controller` placed each statement as derived, each question went back for the Council, the spec was ready, and the tests and code were brought in line with it and gated.
   <!-- ail sdd.from: project-spec#R228 -->
 - **Extensions:**
-  - **UC11.1** (derived) The code change is conservative: no settled statement changes, and only the implementation gate runs (E10).
+  - **UC11.1** (derived) the code change is conservative: no settled statement changes, and only the checks E10 names run.
     <!-- ail sdd.from: implement-workflow -->
 
 ### **UC12** — Keep a deprecated feature's verdicts (A2)
@@ -135,8 +138,8 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R336 -->
 - **E164** (derived) no change is reported done while the gate lists a held statement that blocks it (`held.spec.md` E9).
   <!-- ail sdd.from: project-spec#R336 -->
-- **E165** (decided) a judge's finding on a hand edit of the code, one of naming or structure or a departure from a settled architecture concern included, is fixed once the spec is placed and ready, with no question to the Council: the edit is committed as written first, a test for its behavior is added first when none covers it, and the hand-off names what was changed and why.
-  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319} -->
+- **E165** (decided) where a hand edit of the code departs from a settled architecture concern, the Council is asked, and the code stays until it answers (parent R339). Anything else that the cold reader is sure is wrong or needlessly hand-made in the edited code is fixed once, after the spec is placed, with no question to the Council, and any other finding is only reported. Before a fix, the edit is committed as written first, a test for its behavior is added first when none covers it, and the hand-off names what was changed and why.
+  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
 
@@ -145,18 +148,30 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
 ```mermaid
 flowchart TD
   Rn([The entry point runs implement by name])
-  Rn -->|E130: with an intent and references to criteria| go[It routes the change between the controllers, writes no set itself, and hands off to the entry point]
+  Rn -->|E130: with an intent and references to criteria, or a direct edit of the code| go[It routes the change between the controllers and writes no set itself, or one agent carries the direct edit, and it hands off to the entry point]
   Rq([A return only the Council can answer: a conflict with a settled statement, a question, or a purpose or goal derived from code])
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
   Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
-  H -->|E162: the run changed a spec's text| rdy[Ready is sent for that spec before the hand-off]
+  H -->|E162: the run changed a spec's text, other than for a direct edit| rdy[Ready is sent for that spec before the hand-off]
   H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
   H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
-  H -->|E165: a quality finding on a hand edit| qf[Edit committed, a test added first when none covers it, fixed, and named in the report]
+  H -->|E165: the cold reader finds fault with a hand edit| qf[Asked when it departs from a settled architecture concern; else fixed once when the reader is sure, and named in the report]
   H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
+  De -->|E167: at once| one[One agent carries it to the end, and calls no controller]
+  De -->|E168: what the edit is| fd[Every change of the code the spec does not say yet, the older ones too, committed as it is]
+  De -->|E169: it crashes the code, or breaks the build or a check that is not a test| sp[Said, and stopped]
+  De -->|E170: it contradicts a settled statement, or a purpose or a goal| wt[One question, about the highest; the statement, what rests on it, its test, and that code stay as they are]
+  De -->|E171: it contradicts a tentative statement| tn[Changed when only the new behavior has a goal or a use case behind it, else asked]
+  De -->|E172: it contradicts any other statement| ot[It says what the code does now, as derived, once each settled statement it rests on is read and still holds]
+  De -->|E173: it brings a behavior that no statement gives| nw[One derived statement; the Council is asked who needs it when no goal or use case does]
+  De -->|E174: a statement was written or changed| ts[A test holds it, and fails when the behavior is taken out]
+  De -->|E175: the statements and tests are written| cr[One cold reader looks once; what it is sure of is fixed, and it is asked only whether that is gone]
+  De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
+  De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
+  De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
 ```
 
-- **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229).
+- **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
   <!-- ail sdd.from: project-spec#{R216, R221, R222, R223}; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E129** (assumed)
   a conflict with a settled statement, a question only the Council can answer, and a purpose or goal derived from code
@@ -258,7 +273,7 @@ flowchart TD
   H([A change one half made, after its Reconcile])
   H -->|E8: it is not conservative| other[Handed off to the other half]
   H -->|E9: a conservative change of the spec| sp[code is asked for the project criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
-  H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs]
+  H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs, or for a direct edit the checks of K39]
 ```
 
 - **E8** (approved) a command of one half that is not conservative (parent K11) hands off to the other.
@@ -267,9 +282,8 @@ flowchart TD
   project criteria's verdicts are asked of `code-controller` again, which answers from the existing verdicts, and the
   implementation does not change.
   <!-- ail sdd.from: project-spec#R20 -->
-- **E10** (approved) a conservative code change is not handed off: no
-  settled statement changes, and only the implementation gate runs.
-  <!-- ail sdd.from: project-spec#R26 -->
+- **E10** (approved) a conservative code change is not handed off: no settled statement changes, and only the implementation gate runs, or for a direct edit the checks of parent K39.
+  <!-- ail sdd.from: project-spec#R26; sdd.decided-by: Council 2026-12-27 {Q180, O400} -->
 
 ### Routing a controller's return
 
@@ -279,7 +293,7 @@ flowchart TD
   Rt -->|E129: a conflict with a settled statement, or a purpose or goal code derived| back[Back to the entry point, for the Council]
   Rt -->|E12: references to criteria spec added or changed| down[To code's Write, followed through by this workflow down to the test runner]
   Rt -->|E14: verdicts from code's gate, one per project criterion| up[Carried up as returned, never rolled up by the workflow]
-  Rt -->|E15: statements code derived| rec[To spec, as the intent of a Reconcile]
+  Rt -->|E15: statements code derived from a change other than a direct edit| rec[To spec, as the intent of a Reconcile]
 ```
 
 - **E12** (decided) the references to criteria
@@ -289,7 +303,7 @@ flowchart TD
 - **E14** (decided) the verdicts `code-controller` returns, one per
   project criterion, go up as returned, as the Project criteria's verdicts section below says (E109 to E112).
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-11-30 {P26, Q77} -->
-- **E15** (derived) the statements `code-controller` induces travel back in its Reconcile return to its caller, and the workflow sends them, from its own Reconcile or passed in by the entry point, to `spec-controller` as the intent of a Reconcile.
+- **E15** (derived) the statements `code-controller` induces from a change other than a direct edit (parent K38) travel back in its Reconcile return to its caller, and the workflow sends them, from its own Reconcile or passed in by the entry point, to `spec-controller` as the intent of a Reconcile.
   <!-- ail sdd.from: implement; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 (decided) The workflow decides no criterion's verdict; the test runner does.
@@ -302,7 +316,7 @@ flowchart TD
   Mp([A changed criterion])
   Mp -->|E17: a project criterion| fs[Forwarded to code by its key, such as feature-a#R1, which reads the realization and selects the tests involved]
   Mp -->|E18: a code criterion| dc[It reaches the project criteria that cite it by serves:, read from the mapping view generated by script]
-  Mp -->|E113: the change began in the code| ri[code is asked which project criteria it touches, by the reverse index of the realizations]
+  Mp -->|E113: the change, other than a direct edit, began in the code| ri[code is asked which project criteria it touches, by the reverse index of the realizations]
   Mp -->|E19: a project criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
 ```
 
@@ -318,10 +332,8 @@ flowchart TD
   collaboration graph in the realization is untraced: `code-controller` returns it `unevaluated`, and the hand-off lists it as
   untraced.
   <!-- ail sdd.from: project-spec#{R112, R190}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
-- **E113** (decided) when a change began in the code, the workflow
-  asks `code-controller` which project criteria it touches, by the reverse index of the realizations, and then asks for their
-  verdicts; the workflow reads no realization itself.
-  <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
+- **E113** (decided) when a change, other than a direct edit (parent K38), began in the code, the workflow asks `code-controller` which project criteria it touches, by the reverse index of the realizations, and then asks for their verdicts; the workflow reads no realization itself.
+  <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-12-27 {Q180, O400} -->
 
 (decided) The workflow decides no split itself.
 <!-- ail sdd.decided-by: Council 2026-11-30 {P33, P28} -->
@@ -510,7 +522,7 @@ flowchart TD
 (derived) Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's verdict. A run that adds to it adds what E33, E34, E94, or E95 gives.
 <!-- ail sdd.from: project-spec#{G6, R16, R23, R227}; sdd.why: the hand-off goes through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32 -->
 
-- **E33** (derived) the result of a change carried up from code lists each statement the spec gained or changed because of the code, with its state and the commit it came from, or says the change is not committed.
+- **E33** (derived) the result of a change, other than a direct edit (parent K38), carried up from code lists each statement the spec gained or changed because of the code, with its state and the commit it came from, or says the change is not committed.
   <!-- ail sdd.from: project-spec#R23; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 - **E34** (derived) the hand-off lists
   every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding.
@@ -524,16 +536,15 @@ flowchart TD
 
 ### Derived statements
 
-(decided) A change that starts in the code reaches the spec as `code-controller` induces it: `spec-controller` places each statement as derived, and
-`implement-workflow` writes none.
-<!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-09 -->
+(decided) A change that starts in the code, other than a direct edit (parent K38), reaches the spec as `code-controller` induces it: `spec-controller` places each statement as derived, and `implement-workflow` writes none.
+<!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-09, Council 2026-12-27 {Q180, O400} -->
 
 ```mermaid
 flowchart TD
   Ui([A statement derived from the edited code, against the spec's statements])
   Ui -->|E54: it conflicts with a settled statement| council[The Council keeps the edit and approves the new statement, or keeps the settled one and the edit is undone]
   Ui -->|E55: it conflicts only with unsettled statements| newer[The newer induction replaces them, and the replacement is recorded]
-  Ui -->|E56: it conflicts with none| placed[spec places it as derived]
+  Ui -->|E56: it conflicts with none| placed[It is placed in the spec as derived]
 ```
 
 - **E54** (derived) a conflict with a settled statement goes to the Council, which
@@ -544,9 +555,42 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-15 J179 -->
 - **E55** (derived) the newer induction replaces the derived, borrowed (its source checked), and assumed statements it conflicts with, and a tentative one only as parent R340 says; the agent records each.
   <!-- ail sdd.from: project-spec#{R27, K5}; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
-- **E56** (derived) a new derived statement is reconciled into the spec as
-  derived.
+- **E56** (derived) a new derived statement is placed in the spec as derived, by `spec-controller`, or for a direct edit by the agent that carries it (parent K38).
   <!-- ail sdd.from: project-spec#R22 -->
+
+### A direct edit of the code
+
+One agent carries a direct edit of the code (parent K38) by one page of the skill, `references/hand-edit.md`.
+
+```mermaid
+flowchart TD
+  De([A direct edit of the code, from the entry point])
+```
+
+- **E167** (derived) a direct edit of the code is carried by one agent, in the session that loaded the workflow, by the page for it, `references/hand-edit.md`, with no call to a controller.
+  <!-- ail sdd.from: project-spec#K38 -->
+- **E168** (derived) the edit is every change of the feature's code that the spec does not say yet, older ones too, and in each file the Council names, a test too, and what is not committed is committed first, as it is. `scripts/rules.mjs edits` lists those commits and the specs to compare them with (`src/implement/edits.spec.md`), and the report names each one listed.
+  <!-- ail sdd.from: project-spec#{K39, UC3} -->
+- **E169** (derived) an edit that makes the code crash, or breaks the build or a check that is not a test, stops the work, and the report says so. A test that it breaks and no statement explains follows the edit, and the report says so.
+  <!-- ail sdd.from: project-spec#K38, architecture#R7 -->
+- **E170** (derived) an edit that contradicts a settled statement, or a purpose or a goal in any state, is asked about in one question, about the highest one it contradicts. That statement, what is taken from it, its test, and that code stay as they are until the answer, and the rest goes on.
+  <!-- ail sdd.from: project-spec#{K38, R339, R341} -->
+- **E171** (derived) a tentative statement that the edit contradicts is changed when a goal or a use case supports the new behavior and not the old, and else waits as a settled one does.
+  <!-- ail sdd.from: project-spec#{R340, R342} -->
+- **E172** (derived) any other statement that the edit contradicts says what the code does now, as derived, once each settled statement it rests on was read and still holds. When one of those no longer holds, that one is contradicted, and this one waits with it.
+  <!-- ail sdd.from: project-spec#{R341, K38} -->
+- **E173** (derived) each new behavior gets one derived statement, which names the code and the goal and use case it serves. When no goal or use case has words that ask for it, though one shows it, it is added all the same, and the Council is asked who needs it.
+  <!-- ail sdd.from: project-spec#R338, spec-controller#E172 -->
+- **E174** (derived) each statement the agent wrote or changed has a test that fails when the behavior is taken out.
+  <!-- ail sdd.from: project-spec#K38 -->
+- **E175** (derived) one cold reader, a subagent that wrote none of it, looks once at the edit and at what was written for it, and reads in full each spec the edit is compared with. What it finds is fixed as E165 says, and then only whether that is gone is asked. When no subagent can be started, the report says so, and that the change is not complete.
+  <!-- ail sdd.from: project-spec#K39 -->
+- **E176** (derived) the Council's answer to a question the edit left is carried in the same way. The statement takes the words when they keep the edit. When they undo it, the code goes back and the statement stays, and when nobody needs a behavior, its statement, its test, and the behavior go.
+  <!-- ail sdd.from: project-spec#K38, architecture#R13, spec-controller#E173 -->
+- **E177** (derived) every statement is written by SDD's script, and before the report its checks of the specs and the project's tests pass, and the work is committed.
+  <!-- ail sdd.from: project-spec#{K38, K39} -->
+- **E178** (derived) the report gives each statement written or changed, each question with a recommendation, and what was fixed. It says that no verdict was written and, when the change is not complete, says so and why.
+  <!-- ail sdd.from: project-spec#K39 -->
 
 ### Deprecate
 

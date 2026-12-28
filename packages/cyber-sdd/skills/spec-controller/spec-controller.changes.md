@@ -702,7 +702,7 @@ Created through the command (accepted), from project-spec#R228, Council 2026-12-
 
 ## E173
 
-Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}.
+Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The agent that carries the answer takes out the statement and the behavior together.
 
 ## E174
 
@@ -717,3 +717,5 @@ Created through the command (derived), from E82, E85.
 The Council approved D7 on 2026-12-26.
 
 Fix 2 of paid round U2, approved: repair asks what the level above allows of the old and of the new behavior, since one free-form judgment replaced a tentative statement wrongly.
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.

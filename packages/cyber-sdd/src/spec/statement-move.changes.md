@@ -138,6 +138,8 @@ cyber-sdd#335: a spec could not be split by command, since no command moved a us
 
 Updated through the command: text.
 
+Follows a run of the eval h7-earlier-edit, where the command put one criterion of three plain ones under a new `### UC1` heading: agents took the heading for a mistake, took it out by hand, and broke the line under it.
+
 ## E23
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

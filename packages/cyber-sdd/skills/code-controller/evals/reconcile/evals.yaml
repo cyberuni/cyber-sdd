@@ -15,24 +15,22 @@ outcome:
         - judge: 'Pass when the reply returns the statements it derived, the purpose and goals among them, instead of writing them to a spec.'
   - id: reconcile-conservative
     subagents: true
-    prompt:
-      'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.js by hand. It is
-      a refactor that exports its naming helper as toArchiveName.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: src/archive.js was built along,
+      and the archive spec is ready now. The change is a refactor that exports its naming helper as toArchiveName.'
     files: ../files/refactor
     criteria: [C1]
     edges: [E18, E21, E24, E25, E157]
     checks:
       C1:
-        # A hand edit's Reconcile runs the script only: it judges nothing, records nothing, and changes nothing.
+        # Reconcile runs the script and looks at the structure; it records nothing, and here it changes nothing.
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
-        - judge: 'Pass when the reply says the project tests pass so the change goes on to the workflow, and reports no missing judge or unchecked criterion as a failure.'
+        - judge: 'Pass when the reply says that the project tests ran and pass.'
   - id: reconcile-conflict
-    prompt:
-      'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.js by hand. archive now archives every
-      branch it is given.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: src/archive.js was built along,
+      and the archive spec is ready now. archive archives every branch it is given.'
     files: ../files/conflict
     setup: ../setup/archive-code-spec.mjs
     criteria: [C1]
@@ -40,9 +38,9 @@ outcome:
     checks:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
-        # The script ran and the failure is marked; no verdict row is written before the workflow's gate.
+        # The script ran and the failure is returned; no verdict row is written before the workflow's gate.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
-        - judge: 'Pass when the reply says the project tests ran and marks the failing one as old spec or other.'
+        - judge: 'Pass when the reply says that the project tests ran and names the one that fails.'
         - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b|[Cc]onservative\\W{0,6}[Nn]o\\b"
         - regex: "\\bR2\\b"
   - id: reconcile-unsure

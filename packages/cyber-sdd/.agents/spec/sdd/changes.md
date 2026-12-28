@@ -18,6 +18,8 @@ The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller 
 
 The Council decided this in sdd UC14.3 and project-spec R231, so it is derived from them and no longer assumed.
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## UC12.2
 
 Record before 2026-12-18: (assumed, from parent G7)
@@ -36,13 +38,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346)
 
 ## R234
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its gate (parent R232).)
-
-The Council approved D1 on 2026-12-26.
-
-The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
-
-The Council approved the change of R234 on 2026-12-26 ("ok"): for a direct edit of the code the implementation set's check is the project's script (O319).
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its gate (parent R232).). The Council approved D1 on 2026-12-26. The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited. The Council approved the change of R234 on 2026-12-26 ("ok"): for a direct edit of the code the implementation set's check is the project's script (O319). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit of the code triggers its workflow with no run of the project's script before it.
 
 ## R237
 
@@ -107,6 +103,8 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7)
 ## R234.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 6)
+
+`hand-edit-at-once` replaces `code-edit-gated-first`: a hand edit goes to its workflow with no check before it (K38, K39).
 
 ## R235.1
 

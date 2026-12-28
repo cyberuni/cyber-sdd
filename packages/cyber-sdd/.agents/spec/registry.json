@@ -1,10 +1,6 @@
 {
 	"version": 1,
 	"files": {
-		".agents/spec/architecture.changes.md": {
-			"statements": {},
-			"retired": []
-		},
 		".agents/spec/architecture.md": {
 			"statements": {
 				"R1": {
@@ -17,6 +13,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -60,6 +61,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {Q122, O284}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -88,6 +94,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -101,6 +112,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -144,6 +160,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -158,6 +179,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -171,6 +197,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -1262,6 +1293,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 {Q19, O50}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -1712,6 +1748,38 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#414",
+							"resolved": []
+						}
+					]
+				},
+				"K38": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/README.md#UC3"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400, Q178, O396}",
+							"resolved": []
+						}
+					]
+				},
+				"K39": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -2990,6 +3058,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -3847,6 +3920,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-03 {Q137, O136}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -4690,6 +4768,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -4745,6 +4828,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 {Q16, Q21, O54}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -4963,6 +5051,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q215, O313}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -5059,6 +5152,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, O318, O319}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -5124,6 +5222,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -6315,6 +6418,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 {Q28, O72, F4, F5}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -8207,6 +8315,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {Q127, O292, Q128, D7, O301}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -8275,6 +8388,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {Q127, O292, Q128, D7, O301}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -8475,10 +8593,22 @@
 					]
 				},
 				"UC3.2": {
-					"references": []
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
+						}
+					]
 				},
 				"UC3.3": {
-					"references": []
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
+						}
+					]
 				},
 				"UC3.4": {
 					"references": [
@@ -11782,6 +11912,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, R234}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -21536,6 +21671,31 @@
 						}
 					]
 				},
+				"R564": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC20",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC20.21",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20.21"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
 				"UC18": {
 					"references": [
 						{
@@ -22405,6 +22565,24 @@
 							"item": "project-spec#K7",
 							"resolved": [
 								".agents/spec/README.md#K7"
+							]
+						}
+					]
+				},
+				"UC20.21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
 							]
 						}
 					]
@@ -35081,6 +35259,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"R564.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R564",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
@@ -36186,6 +36380,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-03 {Q137, O136}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -36851,51 +37050,13 @@
 						}
 					]
 				},
-				"E156": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "E21",
-							"resolved": [
-								"skills/code-controller/code-controller.spec.md#E21"
-							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
-							"resolved": []
-						}
-					]
-				},
 				"E157": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "project-spec#R231",
+							"item": "project-spec#R232",
 							"resolved": [
-								".agents/spec/README.md#R231"
-							]
-						}
-					]
-				},
-				"E158": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R167",
-							"resolved": [
-								".agents/spec/README.md#R167"
-							]
-						}
-					]
-				},
-				"E159": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R342",
-							"resolved": [
-								".agents/spec/README.md#R342"
+								".agents/spec/README.md#R232"
 							]
 						}
 					]
@@ -37177,6 +37338,9 @@
 				"E52",
 				"E53",
 				"E64",
+				"E156",
+				"E158",
+				"E159",
 				"R82",
 				"R90",
 				"R91",
@@ -37279,6 +37443,11 @@
 							"resolved": [
 								".agents/spec/README.md#R26"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -37922,6 +38091,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-03 {Q137, O136}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -38438,6 +38612,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {O318, O319}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -38454,6 +38633,172 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 O318",
 							"resolved": []
+						}
+					]
+				},
+				"E167": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						}
+					]
+				},
+				"E168": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{K39, UC3}",
+							"resolved": [
+								".agents/spec/README.md#K39",
+								".agents/spec/README.md#UC3"
+							]
+						}
+					]
+				},
+				"E169": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "architecture#R7",
+							"resolved": [
+								".agents/spec/architecture.md#R7"
+							]
+						}
+					]
+				},
+				"E170": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{K38, R339, R341}",
+							"resolved": [
+								".agents/spec/README.md#K38",
+								".agents/spec/README.md#R339",
+								".agents/spec/README.md#R341"
+							]
+						}
+					]
+				},
+				"E171": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R340, R342}",
+							"resolved": [
+								".agents/spec/README.md#R340",
+								".agents/spec/README.md#R342"
+							]
+						}
+					]
+				},
+				"E172": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R341, K38}",
+							"resolved": [
+								".agents/spec/README.md#R341",
+								".agents/spec/README.md#K38"
+							]
+						}
+					]
+				},
+				"E173": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R338",
+							"resolved": [
+								".agents/spec/README.md#R338"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E172",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E172"
+							]
+						}
+					]
+				},
+				"E174": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						}
+					]
+				},
+				"E175": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K39",
+							"resolved": [
+								".agents/spec/README.md#K39"
+							]
+						}
+					]
+				},
+				"E176": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "architecture#R13",
+							"resolved": [
+								".agents/spec/architecture.md#R13"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E173",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E173"
+							]
+						}
+					]
+				},
+				"E177": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{K38, K39}",
+							"resolved": [
+								".agents/spec/README.md#K38",
+								".agents/spec/README.md#K39"
+							]
+						}
+					]
+				},
+				"E178": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K39",
+							"resolved": [
+								".agents/spec/README.md#K39"
+							]
 						}
 					]
 				},
@@ -38716,6 +39061,7 @@
 				"E123",
 				"E124",
 				"E125",
+				"E179",
 				"R63",
 				"R66",
 				"R83",
@@ -39692,6 +40038,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -39843,6 +40194,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -39863,6 +40219,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 O319",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -40131,6 +40492,24 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						}
+					]
+				},
+				"E167": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E49",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E49"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "architecture#R12",
+							"resolved": [
+								".agents/spec/architecture.md#R12"
+							]
 						}
 					]
 				},
@@ -40491,6 +40870,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {O318, O319}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
 						}
 					]
@@ -42323,6 +42707,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {Q114, O269}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q180, O400}",
+							"resolved": []
 						}
 					]
 				},
@@ -43379,6 +43768,125 @@
 							"list": "sdd.from",
 							"item": "coverage",
 							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/implement/edits.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "edits",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#{E170, E168}",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E170",
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/implement/edits.spec.md#UC1"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "edits",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#K38",
+							"resolved": [
+								".agents/spec/README.md#K38"
+							]
 						}
 					]
 				}
@@ -48728,6 +49236,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q89, O222, P26}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q191, O423}",
 							"resolved": []
 						}
 					]
@@ -54441,6 +54954,46 @@
 							"item": "spec-integrity#R563",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R563"
+							]
+						}
+					]
+				},
+				"E53": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R564",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
+				"E54": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R564, UC20.21}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564",
+								".agents/spec/spec-integrity/README.md#UC20.21"
+							]
+						}
+					]
+				},
+				"E55": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R564, R313}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564",
+								".agents/spec/spec-integrity/README.md#R313"
 							]
 						}
 					]

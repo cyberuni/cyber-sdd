@@ -639,6 +639,127 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		const done = run({ successor: 'none', reason: 'gone' })
 		expect(done, JSON.stringify(done)).toMatchObject({ done: true })
 	})
+	describe('a statement that a review holds a finding to answer on', () => {
+		const VERDICTS = '.agents/spec/verdicts.md'
+		/** The review row of the spec, with what its last reading left. */
+		const review = (left: string, closing = '') =>
+			put(
+				VERDICTS,
+				`# Verdicts: spec\n\n| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |\n| --- | --- | --- | --- | --- | --- | --- |\n\n## Review rounds\n\n| Spec | Findings | Left | Judge | Closing |\n| --- | --- | --- | --- | --- |\n| README.md | 1 | ${left} | haiku | ${closing} |\n`,
+			)
+		const drop = { successor: 'none', decidedBy: [] }
+		beforeEach(() => put(DESIGN, spec('', stmt('R1'), stmt('R5', '', 'assumed'), stmt('R10', '', 'assumed'))))
+
+		it('E26: it is not removed, and the refusal gives the finding and what to do instead', () => {
+			for (const label of ['case', 'data-case', 'fault']) {
+				review(`[${label}] R1, R5: C4 names no bound`)
+				const r = refused(drop, 'R5')
+				expect(r).toMatchObject({ reason: 'finding', item: '"R1, R5: C4 names no bound"' })
+				for (const way of ['exact with update', '--successor', '--unneeded']) expect(r.message).toContain(way)
+				expect(r.message).not.toContain('waits for the Council')
+			}
+		})
+		it('E26: it is not removed on words the finding does not say', () => {
+			review('[case] R5: C4 names no bound; [case] R10: C6 no goal needs it')
+			// The last three are in it, and quote nothing of what it says.
+			for (const unneeded of ['no goal needs it', ' ', 'R5: C4 names', 'C4', 'no bound'])
+				expect(refused({ ...drop, unneeded }, 'R5')).toMatchObject({ reason: 'finding' })
+			expect(refused({ ...drop, unneeded: 'no goal needs it' }, 'R5').message).toContain('says "no goal needs it"')
+		})
+		it('E26: it is removed when the call names the statement that keeps its outcome', () => {
+			review('[case] R5: C3 says what R1 says')
+			expect(done({ ...drop, successor: 'R1' }, 'R5')).toMatchObject({ action: 'removed' })
+			expect(get(DESIGN)).not.toContain('**R5**')
+		})
+		it('E26: it is removed when the call gives the words of the finding that say no goal needs it', () => {
+			review('[case] R5: C6 a build may add it, no goal  needs it')
+			expect(done({ ...drop, unneeded: 'A build may add it; no goal needs it' }, 'R5')).toMatchObject({
+				action: 'removed',
+			})
+			expect(get(DESIGN)).not.toContain('**R5**')
+		})
+		it('E26: it is not marked to be removed either, while something cites it', () => {
+			put(DESIGN, spec('', stmt('R1', 'sdd.from: R5'), stmt('R5', '', 'assumed')))
+			review('[case] R5: C4 names no bound')
+			expect(refused({ ...drop, reason: 'vague' }, 'R5')).toMatchObject({ reason: 'finding' })
+		})
+		it('E26: it is held only by a finding on it, that is to answer, in the review of its own spec', () => {
+			for (const left of [
+				'',
+				'[case] R10: C4 unlike R5 it names no bound',
+				'[case] none: C6 no actor is named, unlike R5',
+				'[wording] R5: C3 says it twice',
+				'[inside] R5: C7 the order',
+				'[case, stands: #9 Q50] R5: C4 names no bound',
+			]) {
+				put(DESIGN, spec('', stmt('R1'), stmt('R5', '', 'assumed'), stmt('R10', '', 'assumed')))
+				review(left)
+				expect(done(drop, 'R5'), left).toMatchObject({ action: 'removed' })
+			}
+		})
+		it('E26: it is held while the finding waits for the Council, and free once its question left the spec', () => {
+			const asked = `${spec('', stmt('R1'), stmt('R5', '', 'assumed'))}\n## Open questions\n\n- Q5: Keep it?\n`
+			put(DESIGN, asked)
+			review('[data-case] Q5: R5: C4 may lose data')
+			expect(refused(drop, 'R5').message).toContain('under Q5')
+			put(DESIGN, asked.replace('- Q5: Keep it?', '- None open.'))
+			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
+		})
+		it('E26: it is held while one finding on it waits for the Council, whatever another one says', () => {
+			put(DESIGN, `${spec('', stmt('R1'), stmt('R5', '', 'assumed'))}\n## Open questions\n\n- Q5: Keep it?\n`)
+			const unneeded = 'no goal needs it'
+			review('[case] R5: C6 no goal needs it; [data-case] Q5: R5: C4 may lose data')
+			expect(refused({ ...drop, unneeded }, 'R5').message).toContain('under Q5')
+			// The answers to a review that stopped leave what waits as it is.
+			review('[case] R1: C4 a; [data-case] Q5: R5: C4 may lose data', '2, answered')
+			expect(refused(drop, 'R5').message).toContain('under Q5')
+			review('[case] R5: C4 vague; [data-case] Q5: R5: C6 no goal needs it')
+			expect(done({ ...drop, unneeded }, 'R5')).toMatchObject({ action: 'removed' })
+		})
+		it("E26: it is free once the Council's answers to a review that stopped are recorded", () => {
+			review('[case] R5: C4 names no bound', '1, answered')
+			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
+		})
+		it('E26: it is held by a finding of an earlier version, which named no statement, when its text names it', () => {
+			// The agent gave that version's labels, so none of them says that a finding is not to answer.
+			for (const left of ['[case] C4 R10: names no bound; C4 R1', '[mechanics] C7 R10: the order']) {
+				review(left)
+				expect(refused(drop, 'R10'), left).toMatchObject({ reason: 'finding' })
+			}
+			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
+		})
+		it("E26: it is removed on the Council's decision, which the finding keeps, and refused without it", () => {
+			put(DESIGN, `${spec('', stmt('R1'), stmt('R5', '', 'assumed'))}\n## Open questions\n\n- Q5: Keep it?\n`)
+			const decidedBy = ['Council 2026-12-28 {O1}']
+			for (const left of [
+				'[case] R1: C4 a; [case] R5: C4 vague a\\|b',
+				// The cell of a finding on `C:\\x|y\\`, its last backslash next to the end of the cell.
+				'[case] R5: C4 vague C:\\\\x\\|y\\\\',
+				'[case] R1: C4 a; [data-case] Q5: R5: C4 may lose data',
+			]) {
+				const before = get(DESIGN)
+				review(left)
+				for (const none of [[], [' ']])
+					expect(refused({ ...drop, decidedBy: none }, 'R5').message).toContain('--decided-by')
+				expect(done({ ...drop, decidedBy }, 'R5'), left).toMatchObject({ action: 'removed' })
+				expect(get(DESIGN)).not.toContain('**R5**')
+				expect(get(VERDICTS)).toContain(`| ${left} (R5 removed by Council 2026-12-28 {O1}) |`)
+				put(DESIGN, before)
+			}
+		})
+		it("E26: the Council's decision is in the record entry of a statement that is only marked", () => {
+			put(DESIGN, spec('', stmt('R1', 'sdd.from: R5'), stmt('R5', '', 'assumed')))
+			review('[case] R5: C4 vague')
+			const given = { ...drop, reason: 'dropped', decidedBy: ['Council 2026-12-28'] }
+			expect(done(given, 'R5')).toMatchObject({ action: 'marked' })
+			expect(get('.agents/spec/changes.md')).toContain('Decided by Council 2026-12-28.')
+		})
+		it('E26: it is removed as before with no review open', () => {
+			expect(done(drop, 'R5')).toMatchObject({ action: 'removed' })
+			put(VERDICTS, '# Verdicts: spec\n')
+			expect(done(drop, 'R10')).toMatchObject({ action: 'removed' })
+		})
+	})
 	it('E20: rules.mjs remove gives the result of removeStatement for the same input', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'remove', ...args], { cwd: root, encoding: 'utf8' })

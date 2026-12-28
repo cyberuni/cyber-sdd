@@ -111,3 +111,7 @@ cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read 
 Record before 2026-12-21: the heading `### UC1 — Renumber a statement (A1)`, now `### **UC1** (induced) — Renumber a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R323`, whose items moved to sdd.serves.
+
+## E21
+
+cyber-sdd#474, from a cold review of the change: a statement renumbered while a finding was to answer on it was held by none under its new ID, so it could be removed.

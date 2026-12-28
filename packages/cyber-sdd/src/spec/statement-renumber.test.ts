@@ -483,6 +483,13 @@ describe('renumber: verdict rows (spec-integrity#UC22)', () => {
 		done('R9')
 		expect(get('.agents/spec/verdicts.md')).toBe(rows('R9', 'R9'))
 	})
+	it('E21: the findings of an open review of the spec name the new ID, and nothing else of the review changes', () => {
+		const review = (id: string) =>
+			`# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n\n## Review rounds\n\n| Spec | Findings | Left | Council | Found |\n| --- | --- | --- | --- | --- |\n| README.md | 1 | [case] ${id}, R6: C4 a \\| b, unlike R40 and x#R4 | #9 R4 | [case] ${id}: C4 a |\n| other.md | 1 | [case] R4: C4 a | | |\n\n## Readiness\n\n| Spec | Left |\n| --- | --- |\n| README.md | R4 |\n`
+		put('.agents/spec/verdicts.md', review('R4'))
+		done('R9')
+		expect(get('.agents/spec/verdicts.md')).toBe(review('R9'))
+	})
 })
 
 describe('the test names and verdict rows a renumbering rewrites (spec-integrity#R370, spec-integrity#R387)', () => {

@@ -8,8 +8,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { spliced } from '../realization/test-titles.js'
+import { editedFindings } from '../verdicts/findings.js'
 import {
 	annotationOf,
+	bareToken,
 	type Cite,
 	citersOf,
 	edgeRowsOf,
@@ -286,6 +288,11 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			lines[k] = cells.join('|')
 			renamed.push(`the verdicts row of ${id} in ${shown(verdicts)}`)
 		})
+		// The findings of an open review name the statement they are on (rounds.spec.md E19).
+		for (const [k, l] of editedFindings(lines, abs, (cell) => cell.replace(bareToken(id), newId))) {
+			lines[k] = l
+			renamed.push(`the findings on ${id} in ${shown(verdicts)}`)
+		}
 	}
 	// Its realization key and Untraced line (R370, R483), and the edge lines under the key: `R<old>.<m>` becomes `R<new>.<m>`.
 	const edgeId = (file: string, line: number, x: string | undefined): string | undefined => {

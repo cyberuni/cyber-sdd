@@ -60,7 +60,7 @@ type Parsed = {
 }
 
 /** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
-function cells(line: string): string[] {
+export function cells(line: string): string[] {
 	const out: string[] = []
 	let cell = ''
 	const body = line.trim().replace(/^\|/, '').replace(/\|$/, '')
@@ -110,7 +110,8 @@ export function parseRecord(text: string): Parsed {
 	return parsed
 }
 
-const cell = (text: string | undefined): string =>
+/** A text as a cell keeps it, which `cells` reads back. */
+export const cell = (text: string | undefined): string =>
 	(text ?? '')
 		.replace(/\s*\r?\n\s*/g, ' ')
 		.replace(/\\/g, '\\\\')

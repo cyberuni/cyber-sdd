@@ -263,7 +263,7 @@ general: read those two first.
   <!-- ail sdd.from: project-spec#R343, E165 -->
 - **E178** (derived) while a finding waits for the Council, `spec-controller` does not stop for the answer: it goes on with the review, and each return of a round, of a review that passed, and of one that stopped names that finding again, with its two results and its recommendation, until the spec holds the answer, or the Council chose to keep the question open.
   <!-- ail sdd.from: project-spec#{R309, R345}, E160 -->
-- **E179** (derived) when the agent or the Council answers a finding, the statement leaves the spec only when the finding says that no goal needs its outcome, or when another statement keeps it, in a rethink (E159) too, and the return names each one that left. Any other finding, such as that the statement is vague, is answered by making the statement exact.
+- **E179** (derived) when the agent or the Council answers a finding, the statement leaves the spec only when the finding says that no goal needs its outcome, when another statement keeps it, or when the Council said that this statement goes, in a rethink (E159) too, and the return names each one that left. Any other finding, such as that the statement is vague, is answered by making the statement exact.
   <!-- ail sdd.from: project-spec#{R311, R343, R314}, E159 -->
 
 ### Placement
@@ -806,6 +806,7 @@ branches of each exclude one another, so a finding has one outcome. `rounds.spec
 
 ```mermaid
 flowchart TD
+  Rq([A request to act on what a review recorded]) -->|E187: each finding of the record| Fg
   Fg([A finding of a reading, with the label the judge gave it])
   an{Is it from the closing read after the last round that may fail, not the one of the Council's answers?}
   who{Do parents R311 to R314 give the answer to the Council?}
@@ -820,8 +821,9 @@ flowchart TD
   wt -->|E178: until the spec holds the answer| wa[Each return names it again]
   who -->|E182: no| ans
   ans -->|E183: the text is right, and the program is not| st[Recorded as standing, and the statement stays]
-  ans -->|E179: the finding says that no goal needs the outcome, or another statement keeps it| out[The statement leaves the spec, and the return names it]
+  ans -->|E179: the finding says that no goal needs the outcome, another statement keeps it, or the Council said that the statement goes| out[The statement leaves the spec, and the return names it]
   ans -->|E179: any other| ex[The statement is made exact]
+  ex -->|E186: a removal is tried in its place, and gives no ground of E179| no[Refused by the script, and the statement stays]
   ot -->|E185: yes| li[Listed in the return, and left]
   ot -->|E184: no, and it is wording| re[The statement is reworded]
   ot -->|E171: no, and it is inside, of a statement that is not settled| hd[Held beside the spec until a code spec holds it]
@@ -840,6 +842,10 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R343 -->
 - **E185** (derived) a finding labeled inside or wording is not to answer. It is listed in the return and left when it comes from the closing read after the last round that may fail, or from another closing read that left the agent nothing to answer, since a change would call for another read. After any other reading, an inside one moves (E169, E171) and a wording one is reworded (E184).
   <!-- ail sdd.from: project-spec#{R343, R345} -->
+- **E186** (derived) a removal gives the script the ground E179 asks for: the statement that keeps the outcome, the words of the finding that say no goal needs it, or where the Council said that the statement goes. `rules.mjs remove` refuses a removal that gives none of them, of a statement that a finding to answer is on, so the statement stays until it is made exact (`statement-remove.spec.md` E26). The script checks that the finding holds the words; that they say so is for the agent to judge, as is that the Council spoke of that statement: a general approval, or a request to fix the spec, is no such word.
+  <!-- ail sdd.from: E179; sdd.serves: project-spec#R343 -->
+- **E187** (derived) a request to act on what the record of a review holds, which is its findings, a rethink that is due, or the answers of the Council, follows the rounds and this path as the review itself does, and is not taken as a Write alone. What `rounds` prints in `todo` for each finding is this path, as far as the record decides it (`rounds.spec.md` E20).
+  <!-- ail sdd.from: E179, E182, E159 -->
 
 ## Rules run by script
 

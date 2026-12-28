@@ -17,8 +17,8 @@ R247). The writer never grades its own draft.
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Check lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
    the spec records as a decided statement naming the check ID is not a finding (parent R252).
-2. The judge returns findings, not a verdict (parent R116): each names its label, the criterion or check, the file and
-   line, and what would fix it; or none. It records the model it ran on.
+2. The judge returns findings, not a verdict (parent R116): each names its label, the statement it is on, the criterion
+   or check, the file and line, and what would fix it; or none. It records the model it ran on.
 3. When the harness has no second model, run the judge on the writer's model and say so in the model it records (parent
    Q215, recommended: run and record).
 4. The judge always runs on a subagent, never in the session that wrote the spec (parent R278). When no subagent can be
@@ -43,9 +43,12 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
 2. The judge labels each finding ([As the judge](#as-the-judge)). Never change a label, nor what it says of data at
    risk; dispute one only as contested (step 3). This step alone says what happens to a finding, in a Review, a Ready
    call, and a rethink. First write each finding the Council answers, by question 3, under Open questions, with its two
-   results and a recommendation, and begin its text with that question's ID, as `--data-case "Q5: <the finding>"`. Then
-   record the round with `record round --judge <its model>` and one flag for each finding, holding its check, its line,
-   and what is wrong, a case with its two results; or `--none`. Then ask of each finding, in this order:
+   results and a recommendation. Then record the round with `record round --judge <its model>` and one flag for each
+   finding, or `--none`. A finding begins with the statement it is on, or `none` when it is on no statement of the spec,
+   after the ID of its question when it has one, as `--case "R3: <the finding>"` and `--data-case "Q5: R3: <the
+   finding>"`; then come its check, its line, and what is wrong, a case with its two results. Then ask of each finding,
+   in this order. `rounds` and `record round` print in `todo` what questions 1 to 3 come to for each finding, by what is
+   recorded, and the whole question of one that waits:
 
    1. **Is it to answer?** Its label says:
 
@@ -66,16 +69,21 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
       says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
    4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
-      source for the answer. When the finding says that no goal needs the outcome, or another statement keeps it,
-      `remove` the statement and name it in your return. In any other case, such as a statement that is vague, make the
-      statement exact, and never remove it.
+      source for the answer. When another statement keeps the outcome, `remove` the statement with that one as its
+      `--successor`; when the finding itself says that no goal needs the outcome, with `--successor none --unneeded
+      "<its words that say so>"`; and when the Council said that this statement goes, with `--successor none
+      --decided-by "Council <date>"`, or the label of its answer. Give `--decided-by` only for words the Council said
+      about that statement: a general approval, or a request to fix the spec, is none. Name each one removed in your
+      return. In any other case, such as a statement that is vague, make the statement exact: that no goal needs it is
+      not yours to add, and the script refuses a removal that gives none of these grounds.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
    it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and
    your recommendation, until the spec holds the answer. Report the judge's findings, or that it returned none; a pass is
    yours to state, never a grade you give as the judge's.
 3. In a Review of a spec you make the changes step 2 says, then go on with the next round. A Ready call runs one round
-   and changes no statement: return the findings, which the caller sends to Write before it sends `Ready:` again. When the answer to a program fault is that the text stands, record it with `record round --stands
+   and changes no statement, whatever `todo` says to do: return the findings, which the caller sends to Write before it
+   sends `Ready:` again. When the answer to a program fault is that the text stands, record it with `record round --stands
    <its number in left> --why "<the reason>"`: the finding needs no edit and no other round. Any other finding you hold
    to be wrong is contested: ask the Council, with your evidence, and when it rules that the text stands, add
    `--approved-by "<where it said so>"`.
@@ -160,5 +168,6 @@ When you are unsure which one it is, it is a case. When the brief lists gaps the
 as a finding of yours. When the brief gives an answer of the Council or of the writer to check, check that the text says
 that answer, and that it conflicts with nothing else.
 
-Return the findings, each naming its label, the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
+Return the findings, each naming its label, the ID of the statement it is on or `none`, the criterion or check, the file
+and line, and what would fix it; or say there are none. Name the model
 you ran on. Return no verdict: whether the spec passes is the controller's to say.

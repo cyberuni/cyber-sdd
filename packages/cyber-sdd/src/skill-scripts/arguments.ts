@@ -57,7 +57,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'sdd-status': ['sdd-status [<feature>] [--root <dir>]'],
 	uncovered: ['uncovered <code spec> --base <rev|none>'],
 	record: [
-		'record round --file <record> --spec <spec> --judge <model> [--case <text>]... [--data-case <text>]... [--fault <text>]... [--unmet <text>]... [--inside <text>]... [--wording <text>]...',
+		'record round --file <record> --spec <spec> --judge <model> [--case <finding>]... [--data-case <finding>]... [--fault <finding>]... [--unmet <finding>]... [--inside <finding>]... [--wording <finding>]..., a finding as "<ID of each statement it is on>|none: <text>", after "<Q>: " when it waits under that question',
 		'record round --file <record> --spec <spec> --judge <model> --none',
 		'record round --file <record> --spec <spec> --assumption <text> --showed <text>',
 		'record round --file <record> --spec <spec> --stands <number in left> --why <text> [--approved-by <where the Council said so>]',
@@ -84,7 +84,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	],
 	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
 	remove: [
-		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--decided-by <item>]... [--record <p>] [--root <dir>]',
+		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] [--unneeded <the words of a finding that say no goal needs it>] | --keep) [--decided-by <item>]... [--record <p>] [--root <dir>]',
 	],
 	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--root <dir>]'],
 	'create-spec': [

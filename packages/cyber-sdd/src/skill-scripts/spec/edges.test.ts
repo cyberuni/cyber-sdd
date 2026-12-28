@@ -171,7 +171,7 @@ it('spec-controller E159: after two rounds with findings the third is refused un
 		const at = ['--file', '.agents/spec/archive/verdicts.md', '--spec', '.agents/spec/archive']
 		const round = () => {
 			writeFileSync(spec, `${readFileSync(spec, 'utf8')}\n`)
-			return commands.record(['round', ...at, '--judge', 'haiku', '--case', 'C4 R1'])
+			return commands.record(['round', ...at, '--judge', 'haiku', '--case', 'R1: C4'])
 		}
 		round()
 		round()

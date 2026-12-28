@@ -742,6 +742,8 @@ cyber-sdd#445, from the cold judge: the rule covered only a finding that says va
 
 cyber-sdd#445: who answers is decided before this, by the path of a finding (E180, E182), so it says only what happens to the statement.
 
+cyber-sdd#477 O1: asked whether their own word is enough to remove a statement while a finding on it is open, with the decision recorded, the Council answered 2026-12-28: "yes".
+
 ## E180
 
 cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. Two texts competed over a case the agent may answer when no more rounds may fail; the order settles it.
@@ -771,3 +773,15 @@ cyber-sdd#445: five eval runs failed on what to do with a finding, though a text
 cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for a finding that is listed and left.
 
 cyber-sdd#445, from the cold judge: it follows which reading it was, as E180 does.
+
+## E186
+
+cyber-sdd#474: the path was right and a run that had read it left it, so the script holds this branch.
+
+Updated through the command: text.
+
+cyber-sdd#477 O1: asked whether their own word is enough to remove a statement while a finding on it is open, with the decision recorded, the Council answered 2026-12-28: "yes".
+
+## E187
+
+cyber-sdd#474: a run asked to do what the findings of the last round call for took the request as a Write, read only the text of a Write, and reworded two inside statements in place of holding them. The skill named no way to that request.

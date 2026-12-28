@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
+import { USAGE } from '../arguments.js'
 
 const references = resolve(import.meta.dirname, '../../../skills/spec-controller/references')
 const read = (name: string) => readFileSync(resolve(references, `${name}.md`), 'utf8')
@@ -37,4 +38,20 @@ it('no other file of the skill says what happens to a finding of a review', () =
 		expect(text).toMatch(/[Ss]tep 2\s+(there|of\s+(the\s+rounds|Rounds))/)
 		expect(text).not.toMatch(/yours to (answer|fix)|--(data-)?case|--wording|--fault/)
 	}
+})
+
+it('spec-controller E186: the step gives a removal each of its grounds, by the flags the script takes', () => {
+	const answer = step.split('**What is the answer?**')[1]?.replace(/\s+/g, ' ')
+	expect(answer).toMatch(/another statement keeps the outcome, `remove` .* `--successor`/)
+	expect(answer).toMatch(/finding itself says that no goal needs the outcome, with `--successor none --unneeded/)
+	expect(answer).toMatch(/Council said that this statement goes, with `--successor none --decided-by/)
+	expect(answer).toMatch(/only for words the Council said about that statement/)
+	expect(USAGE.remove?.[0]).toMatch(/--successor .*--unneeded .*--decided-by/)
+})
+
+it('spec-controller E187: a request to act on what a review recorded is sent to the rounds, by one row of the commands', () => {
+	const skill = readFileSync(resolve(references, '../SKILL.md'), 'utf8')
+	const rows = skill.split('\n').filter((l) => l.startsWith('| ') && l.includes('judge.md#rounds'))
+	expect(rows).toHaveLength(1)
+	expect(rows[0]).toMatch(/findings, a rethink that is due, or the Council's answers/)
 })

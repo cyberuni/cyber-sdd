@@ -66,6 +66,7 @@ import { brokenCycles, check as checkCycle, closeCycles, end, PHASES, type Phase
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, flakyReruns, getConfig, isKey, setConfig } from '../verdicts/config.js'
+import { type Finding, LABELS } from '../verdicts/findings.js'
 import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { holdStatement, releaseHeld, waiting } from '../verdicts/held.js'
@@ -73,15 +74,7 @@ import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
-import {
-	COUNCIL_WORDS,
-	type Finding,
-	judgeCell,
-	LABELS,
-	type RoundEntry,
-	recordRound,
-	rounds,
-} from '../verdicts/rounds.js'
+import { COUNCIL_WORDS, judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
@@ -868,6 +861,7 @@ export const commands = {
 				statement: name,
 				successor: optional('successor'),
 				reason: optional('reason'),
+				unneeded: optional('unneeded'),
 				keep: flags.has('keep'),
 				record: optional('record'),
 				decidedBy: flags.get('decided-by'),

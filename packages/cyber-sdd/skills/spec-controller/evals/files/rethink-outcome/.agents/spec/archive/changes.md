@@ -98,7 +98,7 @@ Record before 2026-12-18: (assumed)
 
 ## R12
 
-Council 2026-12-01: "write this as a criterion of the archive run".
+Options: write the archive entry first, or delete the branch first. The first, as git moves a ref. No words of the Council name an order.
 
 ## R14
 

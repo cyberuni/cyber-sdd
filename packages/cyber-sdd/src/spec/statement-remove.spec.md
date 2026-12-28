@@ -7,6 +7,8 @@ metadata:
   ail.imports.statement-remove: ./statement-remove.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
   ail.imports.project-spec: ../../.agents/spec/README.md
+  ail.imports.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.rounds: ../verdicts/rounds.spec.md
 ---
 
 # Remove: a statement through the spec reference graph
@@ -61,6 +63,7 @@ flowchart TD
   U -->|E23: evidence or a reason given with a successor| o23[Kept in the successor's record entry]
   U -->|E24: a statement already gone from its file| oE24[Its removal finished: the entry, the registry value, and the citers, or refused while one still cites it]
   U -->|E25: a settled statement, no Council decision| osc[Refused, nothing written]
+  U -->|E26: a finding of a review to answer on it, and no successor| oE26[Refused, the finding and what to do instead named, unless its own words say no goal needs the outcome]
 ```
 
 - **E1** (accepted) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -113,3 +116,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R317, R322, R391} -->
 - **E25** (derived) removing an approved, decided, or accepted statement is refused unless the command names the Council's decision with `--decided-by`.
   <!-- ail sdd.from: project-spec#K10 -->
+- **E26** (derived) while the review of its spec holds a finding to answer on a statement (`rounds.spec.md` E19), removing it with no successor is refused, whether or not something cites it, unless `--unneeded` gives words of such a finding that say no goal needs the outcome: the script checks that the finding holds those words, three or more of them after the fields it begins with, and not what they mean. A finding on the statement that waits for the Council holds it until that one says so too, or is answered. The refusal gives the finding, and says to make the statement exact, to name the statement that keeps its outcome, or to give those words. A finding the Council answered holds no statement: its question left the spec, or, when it waits under none, the answers to a review that stopped are recorded. A finding that is not to answer, one on another statement, and a spec with no review open change nothing, and neither do `hold` and a move to another spec, which keep the statement, and finishing the removal of a statement already gone from its file (E24).
+  <!-- ail sdd.from: spec-controller#E179, rounds#E19 -->

@@ -24,7 +24,7 @@ a call, the shape controller.md gives.
 
 ## Commands
 
-<!-- ail depends: references/controller.md, references/write.md, references/review.md, references/preview.md, references/split.md, references/ready.md, references/ask.md, references/write-call.md, references/deprecate-delete.md, references/record-verdicts.md, references/reconcile.md -->
+<!-- ail depends: references/controller.md, references/write.md, references/review.md, references/preview.md, references/split.md, references/ready.md, references/ask.md, references/write-call.md, references/deprecate-delete.md, references/record-verdicts.md, references/reconcile.md, references/judge.md#rounds -->
 
 | The caller's request | Mode |
 | --- | --- |
@@ -33,6 +33,7 @@ a call, the shape controller.md gives.
 | split a spec that has grown past what its readers need | [Write](references/write.md), then [`references/split.md`](references/split.md) |
 | see a whole spec at once, or build from it to find its gaps | [Preview](references/preview.md) |
 | judge a spec | [Review](references/review.md) |
+| act on what a review of a spec recorded: its findings, a rethink that is due, or the Council's answers to it | [Rounds](references/judge.md#rounds) |
 | decide whether a spec is ready before code is built from it, or a call of Ready | [Readiness](references/ready.md) |
 | a criterion whose verdict flipped on an unchanged state | [Write](references/write.md): split its graph path, placement test first |
 | a call of Ask: place statements without writing them | [Ask](references/ask.md), with [`controller.md`](references/controller.md) |

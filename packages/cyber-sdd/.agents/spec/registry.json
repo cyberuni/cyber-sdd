@@ -43284,6 +43284,49 @@
 						}
 					]
 				},
+				"E186": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E179",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E179"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R343",
+							"resolved": [
+								".agents/spec/README.md#R343"
+							]
+						}
+					]
+				},
+				"E187": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E179",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E179"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E182",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E182"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E159",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E159"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -54650,6 +54693,24 @@
 						}
 					]
 				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E179",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E179"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "rounds#E19",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E19"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -54941,6 +55002,17 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "rounds#E19",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E19"
+							]
 						}
 					]
 				},
@@ -59578,6 +59650,40 @@
 							"item": "record#E36",
 							"resolved": [
 								"src/verdicts/record.spec.md#E36"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E179",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E179"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R343",
+							"resolved": [
+								".agents/spec/README.md#R343"
+							]
+						}
+					]
+				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#{E180, E182, E185, E178, E171, E169}",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E180",
+								"skills/spec-controller/spec-controller.spec.md#E182",
+								"skills/spec-controller/spec-controller.spec.md#E185",
+								"skills/spec-controller/spec-controller.spec.md#E178",
+								"skills/spec-controller/spec-controller.spec.md#E171",
+								"skills/spec-controller/spec-controller.spec.md#E169"
 							]
 						}
 					]

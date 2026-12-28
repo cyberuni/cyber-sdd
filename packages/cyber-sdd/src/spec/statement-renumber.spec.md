@@ -6,6 +6,7 @@ metadata:
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.statement-renumber: ./statement-renumber.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.rounds: ../verdicts/rounds.spec.md
 ---
 
 # Renumber: a statement through the spec reference graph
@@ -55,6 +56,7 @@ flowchart TD
   U -->|E18: the skill script and the command line| o18[The same result]
   U -->|E19: a line address, <path>:<line>| o19[The statement at that line renumbered, or the line said]
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
+  U -->|E21: a finding of an open review on it| o21[The finding naming the new ID]
 ```
 
 - **E1** (accepted) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
@@ -97,3 +99,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R402 -->
 - **E20** (derived) renumbering a statement that the `sdd.serves` of a code spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
   <!-- ail sdd.from: spec-integrity#{R548, R323}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E21** (derived) the findings that an open review of the spec holds on the statement, in the `Left` and `Found` cells of its row, name the new ID, so they stay on it (`rounds.spec.md` E19); the rest of the row stays as it is.
+  <!-- ail sdd.from: rounds#E19 -->

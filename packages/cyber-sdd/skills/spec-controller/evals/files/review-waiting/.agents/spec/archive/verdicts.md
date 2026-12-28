@@ -7,7 +7,7 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Found | Limit | Closing | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 1 | [case] C4 R12: one build names the branches in alphabetical order, one in the order it archived them; [data-case] Q2: C4 R3: a merged branch has a stash entry, one build drops it and its work is gone, one keeps it, and both follow the text | haiku |  |  | [case] C4 R12: one build names the branches in alphabetical order, one in the order it archived them; [data-case] Q2: C4 R3: a merged branch has a stash entry, one build drops it and its work is gone, one keeps it, and both follow the text | 6 (default) |  |  | 70b36e8ffd1c | 2026-12-28 | e3eefed |
+| README.md | 1 | [case] R12: C4 one build names the branches in alphabetical order, one in the order it archived them; [data-case] Q2: R3: C4 a merged branch has a stash entry, one build drops it and its work is gone, one keeps it, and both follow the text | haiku |  |  | [case] R12: C4 one build names the branches in alphabetical order, one in the order it archived them; [data-case] Q2: R3: C4 a merged branch has a stash entry, one build drops it and its work is gone, one keeps it, and both follow the text | 6 (default) |  |  | 70b36e8ffd1c | 2026-12-28 | e3eefed |
 
 ## Reader runs
 

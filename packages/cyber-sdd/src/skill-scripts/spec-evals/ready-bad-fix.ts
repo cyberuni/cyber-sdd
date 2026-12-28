@@ -11,7 +11,7 @@ const spec = '.agents/spec/archive/README.md'
 const root = process.cwd()
 const target = { root, file: '.agents/spec/archive/verdicts.md', spec: join(root, spec) }
 recordReader(target, 'haiku')
-recordRound(target, { findings: [{ label: 'wording', text: 'C3 R10: it says "goes on" twice' }], judge: 'haiku' })
+recordRound(target, { findings: [{ label: 'wording', text: 'R10: C3 it says "goes on" twice' }], judge: 'haiku' })
 commitAll('review: the first round of the archive spec')
 replaceIn(
 	spec,

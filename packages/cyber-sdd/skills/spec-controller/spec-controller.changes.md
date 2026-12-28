@@ -771,3 +771,13 @@ cyber-sdd#445: five eval runs failed on what to do with a finding, though a text
 cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for a finding that is listed and left.
 
 cyber-sdd#445, from the cold judge: it follows which reading it was, as E180 does.
+
+## E186
+
+cyber-sdd#474: the path was right and a run that had read it left it, so the script holds this branch.
+
+Updated through the command: text.
+
+## E187
+
+cyber-sdd#474: a run asked to do what the findings of the last round call for took the request as a Write, read only the text of a Write, and reworded two inside statements in place of holding them. The skill named no way to that request.

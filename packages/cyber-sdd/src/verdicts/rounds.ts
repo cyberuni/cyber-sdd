@@ -8,19 +8,26 @@ import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, relative, resolve } from 'node:path'
 import { RETHINK_AFTER, type Rethink } from '../implement/revisions.js'
+import { facts } from '../spec/facts.js'
 import { openQuestions } from '../spec/folder-check.js'
-import { read } from '../spec/markdown.js'
+import { definedIds, read } from '../spec/markdown.js'
+import { isSettled } from '../spec/statement.js'
 import { type Source, specReviewRounds } from './config.js'
+import {
+	ANSWERED,
+	type Finding,
+	isAgents,
+	isCouncils,
+	isOn,
+	isToAnswer,
+	type Kept,
+	keptOf,
+	listed,
+	questionsIn,
+	STANDS,
+} from './findings.js'
 import { heldIn } from './held.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
-
-/** What the judge says a finding is (E13): `data-case` is a case that can lose or expose data, `unmet` a program fault against a settled statement. */
-export const LABELS = ['case', 'data-case', 'fault', 'unmet', 'inside', 'wording'] as const
-type Label = (typeof LABELS)[number]
-export type Finding = { text: string; label: Label }
-
-/** The labels that are to answer, by the agent or by the Council. */
-const TO_ANSWER: readonly (Label | undefined)[] = ['case', 'data-case', 'fault']
 
 /** What the Council gave a review that stopped (E5): only the last two start a new count. */
 export const COUNCIL_WORDS = ['answers', 'more-rounds', 'direction'] as const
@@ -44,6 +51,8 @@ type Rounds = {
 	grade: string
 	/** The findings the last reading left, each with its label, and the model of its judge. */
 	left?: string
+	/** What each finding of `left` that nothing answered yet calls for, by its number there (E20). */
+	todo?: Todo[]
 	judge?: string
 	/** The questions, still open in the spec, that hold what waits for the Council, whichever round found it (E13). */
 	waiting?: string[]
@@ -64,6 +73,16 @@ type Rounds = {
 	/** Where the Council gave its answers, or asked for this count. */
 	council?: string
 	next: string
+}
+
+/** What one finding calls for (E20). */
+type Todo = {
+	finding: number
+	/** The statements it is on. */
+	on?: string[]
+	do: string
+	/** The question it waits under, whole, as the spec holds it. */
+	question?: string
 }
 
 export type Target = { root: string; file: string; spec: string; cwd?: string }
@@ -132,56 +151,93 @@ function limitOf(target: Target, row: Row | undefined): { limit: number; limitFr
 	return { limit: value, limitFrom: source }
 }
 
-/** Parts a list cell. */
-const listed = (cell: string | undefined, by: string): string[] =>
-	(cell ?? '')
-		.split(by)
-		.map((part) => part.trim())
-		.filter((part) => part !== '')
-
-/** The mark a finding gets when its answer is that the text stands (E15). */
-const STANDS = ', stands: '
-/** One finding of the `Left` cell; an earlier version wrote some with no label, or with one of its own (E18). */
-type Kept = { text: string; label?: Label; stands: boolean; question?: string }
-
-function keptOf(item: string): Kept {
-	const m = /^\[([a-z-]+)(, stands: [^\]]*)?\] (.*)$/.exec(item)
-	const text = m?.[3] ?? item
-	const question = /^(Q\d+): /.exec(text)?.[1]
-	const label = LABELS.find((l) => l === m?.[1])
-	return {
-		text,
-		stands: m?.[2] !== undefined,
-		...(label ? { label } : {}),
-		...(label && question ? { question } : {}),
-	}
-}
-
-const isToAnswer = (f: Kept): boolean => !f.stands && (f.label === undefined || TO_ANSWER.includes(f.label))
-const isAgents = (f: Kept): boolean => isToAnswer(f) && f.question === undefined
-const isCouncils = (f: Kept): boolean => isToAnswer(f) && f.question !== undefined
-
-/** The IDs of the questions the spec holds open for the Council, or of those the Council chose to keep open. */
-const questionsIn = (target: Target, kind: 'open' | 'kept'): Set<string | undefined> =>
-	new Set(
-		openQuestions(read(readFileSync(target.spec, 'utf8')))
-			.filter((q) => q.kind === kind)
-			.map((q) => q.id),
-	)
-
 /** E13: the findings of the row that wait under a question the spec still holds open, as `Left` writes them. */
 function stillWaiting(target: Target, row: Row | undefined): string[] {
-	const open = questionsIn(target, 'open')
+	const open = questionsIn(target.spec, 'open')
 	return listed(row?.Left, '; ').filter((item) => {
 		const finding = keptOf(item)
 		return isCouncils(finding) && open.has(finding.question)
 	})
 }
 
-/** What the `Closing` cell holds where the Council's answers came (E5). */
-const ANSWERED = 'answered'
 /** Between two rethinks of one cell; a rethink of an earlier version holds none, so it stays one. */
 const NEXT_LINE = '<br>'
+
+/** The IDs of the statements a review moved out of the spec and no code spec holds yet (E12). */
+const movedOut = (target: Target): string[] =>
+	heldIn(dirname(target.spec)).map((entry) => entry.split(' ')[0] as string)
+
+const LEAVE = 'list it in your return, and leave the statement as it is'
+const ANSWER =
+	'answer it yourself, or ask when decide-or-ask says so: make the statement exact; remove it only when the finding says that no goal needs its outcome, or when another statement keeps it'
+
+/**
+ * E20: the path of each finding of the last reading (spec-controller.spec.md, A finding of a review), as far as the row
+ * and the spec decide it. `leaves` says that the reading was a closing read whose other findings are left as they are.
+ */
+function todoOf(target: Target, row: Row | undefined, at: { stop: boolean; again: boolean; leaves: boolean }): Todo[] {
+	const doc = read(readFileSync(target.spec, 'utf8'))
+	const known = new Set(definedIds(doc.lines, doc.skip))
+	const moved = new Set(movedOut(target))
+	const states = new Map(facts(target.spec).statements.map((s) => [s.id, s.state]))
+	const questions = openQuestions(doc)
+	// The number is the one in `left`, so an answered finding keeps its place.
+	const answered = listed(row?.Closing, ',').at(-1) === ANSWERED
+	const waits = stillWaiting(target, row)
+	const callsFor = (f: Kept): Omit<Todo, 'finding' | 'on'> | undefined => {
+		if (f.stands) return undefined
+		if (isCouncils(f)) {
+			const question = questions.find((q) => q.id === f.question && q.kind === 'open')
+			return (
+				question && {
+					do: 'it waits for the Council: name it again in your return, with its two results and the recommendation its question holds',
+					question: question.text,
+				}
+			)
+		}
+		const here = f.on ? f.on.filter((id) => known.has(id)) : [...states.keys()].filter((id) => isOn(f, id))
+		// Every statement it is on left the spec; what is to answer on one that `hold` keeps is still to answer.
+		const gone = !!f.on?.length && here.length === 0 && !(isToAnswer(f) && f.on.some((id) => moved.has(id)))
+		if (isToAnswer(f)) {
+			if (at.stop && !at.again)
+				return {
+					do: 'the Council answers it: give it in the one message, with its two results and your recommendation',
+				}
+			if (gone) return undefined
+			const fault = f.label === 'fault' ? '; or record that the text stands, when it is right' : ''
+			const spent = at.again ? "; the spent limit does not make it the Council's, which has answered already" : ''
+			return { do: `${ANSWER}${fault}${spent}` }
+		}
+		if (f.label === 'unmet')
+			return { do: 'return it for the build as a criterion that is not met, and leave the statement as it is' }
+		if (at.leaves) return { do: LEAVE }
+		if (gone) return undefined
+		if (f.label === 'wording') return { do: here.length > 0 ? 'reword the statement' : 'reword the text it names' }
+		// `hold` takes statements only, so what is on a use case, or on none, is taken out of its text.
+		const held = here.filter((id) => states.has(id))
+		if (f.on && held.length === 0) return { do: 'take the detail out of the text it names, and leave the outcome' }
+		const settled = held.filter((id) => isSettled(states.get(id) as string))
+		const others = held.filter((id) => !settled.includes(id))
+		return {
+			do: [
+				settled.length > 0
+					? `ask the Council, as an open question, to approve moving ${settled.join(', ')} to the code spec, and leave it until then, since it is settled`
+					: '',
+				others.length > 0 || settled.length === 0
+					? `take ${others.join(', ') || 'the statement'} out with hold, and do not reword it`
+					: '',
+			]
+				.filter(Boolean)
+				.join('; '),
+		}
+	}
+	return listed(row?.Left, '; ').flatMap((item, i) => {
+		if (answered && !waits.includes(item)) return []
+		const finding = keptOf(item)
+		const what = callsFor(finding)
+		return what ? [{ finding: i + 1, ...(finding.on?.length ? { on: finding.on } : {}), ...what }] : []
+	})
+}
 
 /** Where a review stands, with what only this file needs of it. */
 type Standing = Rounds & {
@@ -216,8 +272,13 @@ function standing(target: Target, row: Row | undefined): Standing {
 	const closing = !stop && (spent ? !passed || editedSince : editedSince)
 	const round = findings.length + reads.filter((r) => r !== ANSWERED).length + 1
 	const moved = heldIn(dirname(target.spec))
+	const again = reads.includes(ANSWERED)
+	// E20: a reading was a closing read when it came after the last round that may fail, or after a round that passed.
+	const wasClosing = reads.length > 0 || findings.at(-2) === 0
+	const leaves = wasClosing && ((reads.length > 0 && !again) || agents === 0)
+	const todo = todoOf(target, row, { stop, again, leaves })
 	const step = stop
-		? reads.includes(ANSWERED)
+		? again
 			? NEXT_STOP_AGAIN
 			: NEXT_STOP
 		: rethinkDue
@@ -251,6 +312,7 @@ function standing(target: Target, row: Row | undefined): Standing {
 		stop,
 		rethinkDue,
 		...(row?.Left ? { left: row.Left } : {}),
+		...(todo.length === 0 ? {} : { todo }),
 		...(row?.Judge ? { judge: row.Judge } : {}),
 		...(waiting.length === 0 ? {} : { waiting }),
 		...(rethinks.length === 0 ? {} : { rethinks }),
@@ -293,12 +355,29 @@ const joined = (by: string, ...parts: (string | undefined)[]): string => parts.f
 
 /** E13: refuses a finding that waits for the Council under an ID the spec does not hold open. */
 function requireOpen(target: Target, findings: Kept[]): void {
-	const open = questionsIn(target, 'open')
+	const open = questionsIn(target.spec, 'open')
 	for (const { question } of findings.filter(isCouncils))
 		if (!open.has(question))
 			throw new Error(
 				`${question} is no question the spec holds open: write it under Open questions first, or leave the ID out when the agent answers the finding; nothing was written`,
 			)
+}
+
+/** E19: refuses a finding that does not begin with the statements it is on, each one the spec has or a review moved out of it. */
+function requireStatement(target: Target, findings: Kept[]): void {
+	const doc = read(readFileSync(target.spec, 'utf8'))
+	const known = new Set([...definedIds(doc.lines, doc.skip), ...movedOut(target)])
+	for (const { text, on } of findings) {
+		if (on && /^(?:Q\d+: )?[^:]*: Q\d+: /.test(text))
+			throw new Error(
+				`the ID of the question a finding waits under comes first, as "Q5: R3: ..."; got "${text}"; nothing was written`,
+			)
+		const missing = on?.filter((id) => !known.has(id)) ?? []
+		if (on === undefined || missing.length > 0)
+			throw new Error(
+				`${missing.length > 0 ? `the spec has no ${missing.join(', ')}` : 'a finding begins with the statement it is on'}: write "R3: <what is wrong>", "R3, R4: ..." for several, or "none: ..." when it is on no statement of the spec, such as an actor it leaves out, after the ID of its question when it waits, as "Q5: R3: ..."; got "${text}"; nothing was written`,
+			)
+	}
 }
 
 type Open = { key: string; row: Row | undefined; state: Standing }
@@ -309,7 +388,7 @@ function roundRow(target: Target, { key, row, state }: Open, entry: { findings: 
 	// E4, E5, E9: refused here too, for a round that ran without asking first.
 	if (state.stop || state.rethinkDue || state.unchanged) throw new Error(`${state.next}; nothing was written`)
 	// E13: the Council's choice to keep a question open answers a finding under it.
-	const keptOpen = questionsIn(target, 'kept')
+	const keptOpen = questionsIn(target.spec, 'kept')
 	const findings = entry.findings
 		.map((f) => `[${f.label}] ${plain(f.text)}`)
 		.map((item) => {
@@ -319,6 +398,7 @@ function roundRow(target: Target, { key, row, state }: Open, entry: { findings: 
 				: item
 		})
 	const kept = findings.map(keptOf)
+	requireStatement(target, kept)
 	requireOpen(target, kept)
 	const agents = kept.filter(isAgents).length
 	// E13: a later round grades only what changed, so what waits from an earlier one stays, unless this one returns it again.

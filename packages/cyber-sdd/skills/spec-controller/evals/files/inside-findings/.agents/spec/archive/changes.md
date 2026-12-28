@@ -90,11 +90,11 @@ Record before 2026-12-18: Success (approved)
 
 ## R12
 
-Council 2026-12-01: "write this as a criterion of the archive run".
+Options: write the archive entry first, or delete the branch first. The first, as git moves a ref. No words of the Council name an order.
 
 ## R13
 
-Council 2026-12-01: "write this as a criterion of the archive run".
+Options: a lock file, or none. A lock file, as git guards a ref with one. No words of the Council name one.
 
 ## R14
 

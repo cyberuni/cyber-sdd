@@ -9,6 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { type Splice, spliced } from '../realization/test-titles.js'
+import { type Kept, says, toAnswerOn } from '../verdicts/findings.js'
 import {
 	citersOf,
 	coversOf,
@@ -54,6 +55,8 @@ export interface RemoveInput {
 	successor?: string
 	/** The reason of the removal, free text: the mark's when the statement is cited and no successor is named (R406), else kept in the successor's record entry (E23). */
 	reason?: string
+	/** The words of a finding of the spec's review that say no goal needs the statement's outcome (E26). */
+	unneeded?: string
 	/** Keeps a statement marked to be removed: removes the mark (R408). */
 	keep?: boolean
 	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
@@ -67,6 +70,7 @@ export interface RemoveInput {
 type Reason =
 	| 'usage'
 	| 'settled'
+	| 'finding'
 	| 'missing'
 	| 'ambiguous'
 	| 'key-name'
@@ -148,6 +152,28 @@ const refuse = (reason: Reason, message: string, more: Partial<Extract<Removed, 
 })
 
 const LISTS = ['from', 'serves', 'decided-by'] as const
+
+/** E26: why a statement with findings of its spec's review to answer is not removed, and what to do instead. */
+function refuseFinding(address: string, findings: Kept[], unneeded: string | undefined): Removed {
+	const texts = findings.map((f) => `"${f.text}"`).join(' and ')
+	const questions = [...new Set(findings.flatMap((f) => f.question ?? []))]
+	return refuse(
+		'finding',
+		[
+			`the review of the spec holds a finding to answer on ${address}: ${texts}`,
+			unneeded === undefined
+				? 'a removal does not answer it'
+				: `not each one that has to say so says "${unneeded}", in three words of its own or more`,
+			'so nothing was written. Make the statement exact with update instead. Remove it only when another statement keeps its outcome, named with --successor, or when the finding itself says that no goal needs the outcome, in its own words, copied into --unneeded "<those words>"',
+			...(questions.length > 0
+				? [
+						`it waits for the Council under ${questions.join(', ')}, so with its answer take that question out of the spec first`,
+					]
+				: []),
+		].join('; '),
+		{ item: texts },
+	)
+}
 
 /** The spec files that no longer hold a statement and still record it, by its record entry or its registry value (E24). */
 function leftOf(
@@ -244,6 +270,15 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	if (parsed && isSettled(parsed.state) && !input.keep && !input.moved && (input.decidedBy ?? []).length === 0)
 		return refuse('settled', onlyTheCouncil(at.address, parsed.state, 'removes', '--decided-by'))
+	// E26: a finding to answer is answered in the statement, so it takes none out by itself.
+	if (parsed && none && !input.keep && !input.moved) {
+		const findings = toAnswerOn(abs, id)
+		const saying = findings.filter((f) => says(f, input.unneeded ?? ''))
+		// One that waits for the Council is not answered by what another finding says.
+		const waits = findings.some((f) => f.question !== undefined && !saying.includes(f))
+		if (findings.length > 0 && (saying.length === 0 || waits))
+			return refuseFinding(at.address, findings, input.unneeded)
+	}
 	let annotationAt = -1
 	if (parsed) {
 		const span = statementSpan(doc, i)

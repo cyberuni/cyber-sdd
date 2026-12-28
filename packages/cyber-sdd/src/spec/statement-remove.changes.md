@@ -145,3 +145,9 @@ Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: t
 ## E25
 
 cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26
+
+## E26
+
+cyber-sdd#474: in three versions of the skill text a run removed a requirement that its judge had called vague, the last one after it had read the rule against it, deciding itself that no goal needs the outcome. So the script refuses. Options for the second way through: a flag that only claims it, or the words of the finding themselves. The words, since the run would have made the claim, and had nothing to quote.
+
+cyber-sdd#474, from a cold review of the change: the words of one finding let a statement go while another finding on it waited for the Council, and one letter of a finding was enough.

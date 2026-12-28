@@ -1,0 +1,103 @@
+// One finding of a spec's review as its row keeps it (rounds.spec.md): the label its judge gave it, the question it waits
+// under, the statements it is on, and whether its answer is that the text stands. The rounds read it, and so does the
+// command that removes a statement, which no finding to answer lets go by itself (statement-remove.spec.md E26).
+import { existsSync, readFileSync } from 'node:fs'
+import { basename } from 'node:path'
+import { bareToken, verdictsOf } from '../spec/citers.js'
+import { openQuestions } from '../spec/folder-check.js'
+import { ID, read } from '../spec/markdown.js'
+import { parseRecord } from './record.js'
+
+/** What the judge says a finding is (E13): `data-case` is a case that can lose or expose data, `unmet` a program fault against a settled statement. */
+export const LABELS = ['case', 'data-case', 'fault', 'unmet', 'inside', 'wording'] as const
+type Label = (typeof LABELS)[number]
+export type Finding = { text: string; label: Label }
+
+/** The labels that are to answer, by the agent or by the Council. */
+const TO_ANSWER: readonly (Label | undefined)[] = ['case', 'data-case', 'fault']
+
+/** The mark a finding gets when its answer is that the text stands (E15). */
+export const STANDS = ', stands: '
+/** What the `Closing` cell holds where the Council's answers came (E5). */
+export const ANSWERED = 'answered'
+
+/** One finding of the `Left` cell; an earlier version wrote some with no label, with one of its own, or with no statement (E18). */
+export type Kept = {
+	text: string
+	label?: Label
+	stands: boolean
+	question?: string
+	/** The statements it is on (E19), none of them for `none:`; not there when an earlier version named none. */
+	on?: string[]
+}
+
+// A check such as C4 or V7 is no statement of a spec, so an earlier version's `C4: ...` names none; nor is a question.
+const STATEMENT = `(?![CVQ]\\d)${ID}`
+const FIELDS = new RegExp(`^(?:(Q\\d+): )?(?:(none|${STATEMENT}(?:, ${STATEMENT})*): )?`)
+
+export function keptOf(item: string): Kept {
+	const m = /^\[([a-z-]+)(, stands: [^\]]*)?\] (.*)$/.exec(item)
+	const text = m?.[3] ?? item
+	const [, question, on] = FIELDS.exec(text) ?? []
+	const label = LABELS.find((l) => l === m?.[1])
+	return {
+		text,
+		stands: m?.[2] !== undefined,
+		...(label ? { label } : {}),
+		...(label && question ? { question } : {}),
+		...(on ? { on: on === 'none' ? [] : on.split(', ') } : {}),
+	}
+}
+
+export const isToAnswer = (f: Kept): boolean => !f.stands && (f.label === undefined || TO_ANSWER.includes(f.label))
+export const isAgents = (f: Kept): boolean => isToAnswer(f) && f.question === undefined
+export const isCouncils = (f: Kept): boolean => isToAnswer(f) && f.question !== undefined
+
+/** Parts a list cell. */
+export const listed = (cell: string | undefined, by: string): string[] =>
+	(cell ?? '')
+		.split(by)
+		.map((part) => part.trim())
+		.filter((part) => part !== '')
+
+/** The IDs of the questions a spec holds open for the Council, or of those the Council chose to keep open. */
+export const questionsIn = (spec: string, kind: 'open' | 'kept'): Set<string | undefined> =>
+	new Set(
+		openQuestions(read(readFileSync(spec, 'utf8')))
+			.filter((q) => q.kind === kind)
+			.map((q) => q.id),
+	)
+
+/** Whether a finding is on a statement; one of an earlier version, which named none, is on each one its text names (E19). */
+export const isOn = (f: Kept, id: string): boolean => (f.on ? f.on.includes(id) : bareToken(id).test(f.text))
+
+/**
+ * The findings still to answer on a statement of `spec`, by the review in the record beside it. One the Council answered
+ * is not among them: its question left the spec, or, when it waits under none, the answers to a review that stopped are
+ * recorded.
+ */
+export function toAnswerOn(spec: string, id: string): Kept[] {
+	const file = verdictsOf(spec)
+	if (file === undefined || !existsSync(file)) return []
+	const text = readFileSync(file, 'utf8')
+	if (!text.includes('## Review rounds')) return []
+	const row = parseRecord(text).review.find((r) => r.Spec === basename(spec))
+	const answered = listed(row?.Closing, ',').at(-1) === ANSWERED
+	const open = questionsIn(spec, 'open')
+	return listed(row?.Left, '; ')
+		.map(keptOf)
+		.filter((f) => isToAnswer(f) && (f.question === undefined ? !answered : open.has(f.question)))
+		.filter((f) => isOn(f, id))
+}
+
+/** Fewer words than this quote nothing: they are in most findings. */
+const QUOTE = 3
+
+/**
+ * Whether the finding says these words after the fields it begins with, whatever the spaces, the case, and the `;` its
+ * cell cannot hold (E2).
+ */
+export function says(finding: Kept, words: string): boolean {
+	const flat = (s: string): string => s.replace(/;/g, ',').replace(/\s+/g, ' ').trim().toLowerCase()
+	return flat(words).split(' ').length >= QUOTE && flat(finding.text.replace(FIELDS, '')).includes(flat(words))
+}

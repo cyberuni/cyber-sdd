@@ -102,6 +102,8 @@ flowchart TD
   Rn -->|E16: the text changed after a round that passed, or no more rounds may fail| cr[The next reading is a closing read]
   Rn -->|E17: any call| li[The limit, and the layer that set it]
   Rn -->|E18: an earlier version wrote the row| ol[The review goes on, with the rounds it recorded]
+  Rr -->|E19: a finding of a round| on[It begins with the statement it is on, or none]
+  Rn -->|E20: the last reading left findings| td[todo says what each calls for]
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
@@ -138,3 +140,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R344, R309}, E14 -->
 - **E18** (derived) a review whose row an earlier version wrote goes on where it was: its row holds no limit, so it takes the setting's as it is now; the rounds it recorded count as they stand; and the findings it recorded are asked for no label, while each later one has its label (E13).
   <!-- ail sdd.from: project-spec#{R309, R344}, record#E36 -->
+- **E19** (derived) each finding begins with the statement it is on: `R3: `, or `R3, R4: ` for several, or `none: ` when it is on no statement of the spec, such as an actor the spec leaves out. The ID of the question it waits under (E13) comes before it, as `Q5: R3: `. A finding without it, one that names an ID the spec does not have and no review moved out of it (E12), or one whose question comes after its statement, is refused. So a script knows which statement a finding is on without reading its text. A finding an earlier version recorded without it is on each statement its text names.
+  <!-- ail sdd.from: spec-controller#E179, project-spec#R343 -->
+- **E20** (derived) `todo` says what each finding of `left` calls for that neither the row nor the spec shows answered, by its number there and with the statements it is on (E19). It follows the path of a finding in `spec-controller.spec.md` as far as the row and the spec decide it: whether the finding is to answer; whether its reading was a closing read, which leaves an inside or a wording one as it is; whether the Council or the agent answers it; and, of an inside one, whether its statement is settled. A finding that waits for the Council carries the whole question, with its recommendation. What the answer is stays with the skill. A finding whose statements all left the spec calls for nothing more, but a case or a fault on one that a review moved out (E12) does. Whether an edit of the statement answered a finding is not in the row, so `todo` gives it until the next reading. An inside one on no statement, such as on a use case, is taken out of the text it names, since `hold` takes statements only. In a Ready call, which changes no statement, what it says to do to the spec is for Write.
+  <!-- ail sdd.from: spec-controller#{E180, E182, E185, E178, E171, E169} -->

@@ -141,3 +141,15 @@ From cyber-sdd#445. Options for a command run outside the project: the setting o
 From cyber-sdd#445. Options: start such a review over, or go on with it. Go on: its rounds were read by a judge, and a label an agent gave them afterwards would not be the judge's (parent R343).
 
 cyber-sdd#445, from the cold judge of the spec: one builder could take later findings without a label.
+
+## E19
+
+cyber-sdd#474: the row kept the statement only somewhere in the text of a finding, so no script could tell which statement a finding is on. Options: a flag of its own beside each finding, which many findings in one call would have to pair by order; the label cell; or a fixed place at the start of the text, as the ID of a question already has (E13). The last, since the row keeps its form and a finding stays one value. A check such as C4 is no statement ID.
+
+Updated through the command: text.
+
+## E20
+
+cyber-sdd#474, from the paid runs of 2026-12-28 on the released text: one read the first round as a closing read, since `rounds` said only that a closing read was due, and so did not ask about two settled inside statements; one named a waiting question with no recommendation, since `rounds` gave its ID and the run did not open the spec; one gave the Council all that a closing read of its answers left, since the limit was spent. The row and the spec decide each of these, so the script says it.
+
+cyber-sdd#474, from a cold review of the change: `todo` numbered what waits after the answers of the Council from 1 and not by its place in `left`, dropped a finding on a use case, and told the agent to make exact a statement it had removed.

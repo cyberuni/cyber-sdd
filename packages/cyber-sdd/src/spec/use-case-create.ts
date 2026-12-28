@@ -1,7 +1,7 @@
 // What the create command writes for a use case, and where it puts a use case, its extensions, and the group of its
 // criteria (create.spec.md E22 to E29). The form is the one the folder check reads: V4 the heading and the field bullets, V5 the
 // `### UC<n>` group of Criteria.
-import { type Doc, graph, isNoExtensions, namesNode, read, section, unbold } from './markdown.js'
+import { type Doc, graph, isNoExtensions, items, leadingId, namesNode, read, section, unbold } from './markdown.js'
 import { indentOf, statementSpan, writeAnnotation } from './statement.js'
 
 /** The field bullets of a use case, in the order V4 asks for, with the option each is given by. */
@@ -201,14 +201,18 @@ export function useCaseOfCriterion(sectionName: string, text: string, from: stri
 	return from.map((f) => /^(UC\d+)(\.\d+)?$/.exec(f.trim())?.[1]).find((id) => id !== undefined)
 }
 
-/** The text with the `### UC<n>` group of a use case under `## Criteria`, made at the section's end when it has none; `made` says whether the group is there to write into. */
-export function withCriteriaGroup(text: string, id: string): { text: string; grouped: boolean } {
+/**
+ * The text with the `### UC<n>` group of a use case under `## Criteria`, made at the section's end when it has none; `grouped`
+ * says whether the group is there to write into. With `keepPlain`, criteria that stand under no heading stay a plain list.
+ */
+export function withCriteriaGroup(text: string, id: string, keepPlain: boolean): { text: string; grouped: boolean } {
 	const doc = read(text)
 	const range = section(doc, 'Criteria')
 	if (!range || !useCaseRange(doc, id)) return { text, grouped: false }
 	const named = new RegExp(`^${id}(?![\\w.])`)
-	const held = doc.headings.some(
-		(h) => h.level >= 3 && h.line > range.from && h.line <= range.to && named.test(unbold(h.text)),
-	)
+	const groups = doc.headings.filter((h) => h.level >= 3 && h.line > range.from && h.line <= range.to)
+	const held = groups.some((h) => named.test(unbold(h.text)))
+	if (keepPlain && groups.length === 0 && items(doc, range).some((i) => leadingId(i.text) !== undefined))
+		return { text, grouped: false }
 	return { text: held ? text : appended(text, 'Criteria', [`### ${id}`]), grouped: true }
 }

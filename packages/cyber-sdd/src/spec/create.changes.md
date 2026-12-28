@@ -172,6 +172,8 @@ Added for cyber-sdd#325: no command wrote a use case, so a new project spec coul
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
 
+Follows a run of the eval h7-earlier-edit, where the command put one criterion of three plain ones under a new `### UC1` heading: agents took the heading for a mistake, took it out by hand, and broke the line under it.
+
 ## E29
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.

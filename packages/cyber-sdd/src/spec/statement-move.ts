@@ -702,7 +702,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				insertStatement(read(source), at, prefix, (indent) =>
 					statementLines.map((l) => (l.trim() === '' ? l : `${indent}${l.slice(Math.min(shift, indentOf(l)))}`)),
 				)
-			const group = ownGroup === undefined ? undefined : withCriteriaGroup(text, ownGroup)
+			const group = ownGroup === undefined ? undefined : withCriteriaGroup(text, ownGroup, true)
 			if (block) text = insertUseCaseLines(text, statementLines)
 			else if (group?.grouped) {
 				const from = sectionRange(read(group.text).lines, read(group.text).headings, ownGroup as string, prefix)

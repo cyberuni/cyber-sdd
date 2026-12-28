@@ -4734,6 +4734,8 @@ cyber-sdd#335: a spec could not be split by command, since no command moved a us
 
 Updated through the command: text.
 
+Follows a run of the eval h7-earlier-edit, where the command put one criterion of three plain ones under a new `### UC1` heading: agents took the heading for a mistake, took it out by hand, and broke the line under it.
+
 ## R541
 
 Agent-settled (induced), cyber-sdd#304 F72 (unit 7h F2): a move to the statement’s own spec is a request with no effect (R535).

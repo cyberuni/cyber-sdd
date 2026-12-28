@@ -103,7 +103,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R548, R456}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E21** (derived) a use case under `## Use cases` of a project or feature spec moves whole to another project or feature spec, its heading, fields, and extensions under its new ID there, each extension keeping its number under it, with their record entries, and each item that cites the use case or an extension names its new ID; a cited range that holds any of them refuses the move.
   <!-- ail sdd.from: spec-integrity#R349 -->
-- **E22** (derived) a criterion moved to a project or feature spec under no named section, or under Criteria, goes in the `### UC<n>` group of the use case of that spec its `sdd.from` cites, made when missing, and a group left with no criterion in the source goes with the last one.
+- **E22** (derived) a criterion moved to a project or feature spec under no named section, or under Criteria, goes in the `### UC<n>` group of the use case of that spec its `sdd.from` cites, made when missing, or at the end of a Criteria that holds criteria and no heading, and a group left with no criterion in the source goes with the last one.
   <!-- ail sdd.from: spec-integrity#R349 -->
 - **E23** (derived) a move refused because ranges cover what moves names each of them, with the file, the line, and the ID each covers, not only the first (R485).
   <!-- ail sdd.from: spec-integrity#R485 -->

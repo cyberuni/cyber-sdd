@@ -509,6 +509,14 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 			expect(get(DESIGN)).toContain('### UC1\n\n- **R1**')
 			expect(checkProject(root).failures).toEqual([])
 		})
+		it('E22: a criterion goes at the end of a Criteria whose criteria stand under no heading', () => {
+			run('UC2')
+			run('R2')
+			put(OTHER, get(OTHER).replace('## Criteria\n\n### UC1\n\n', '## Criteria\n\n'))
+			expect(run('R3')).toMatchObject({ moved: true, newId: 'R2' })
+			expect(get(OTHER)).toMatch(/## Criteria\n\n- \*\*R1\*\* [^\n]*\n[^\n]*\n- \*\*R2\*\* \(approved\) told\.\n/)
+			expect(checkProject(root).failures).toEqual([])
+		})
 		it('E21: a cited range that holds an extension, or a destination with no Use cases, refuses the move', () => {
 			put(DESIGN, PARENT.replace('sdd.from: UC2, UC2.1', 'sdd.from: UC1..UC2'))
 			expect(run('UC2')).toMatchObject({ moved: false, reason: 'range' })

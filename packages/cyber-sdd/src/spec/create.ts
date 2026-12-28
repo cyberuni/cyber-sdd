@@ -293,7 +293,8 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		let name = input.section
 		if (prefix === 'R') {
 			const uc = useCaseOfCriterion(sectionName, input.text, input.from ?? [])
-			const group = uc === undefined ? undefined : withCriteriaGroup(source, uc)
+			const group =
+				uc === undefined ? undefined : withCriteriaGroup(source, uc, sectionName.toLowerCase() === 'criteria')
 			if (group?.grouped) {
 				source = group.text
 				name = uc as string

@@ -14,7 +14,7 @@ Receives a change that landed in the spec set, or statements derived from code.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec-controller.spec.md`
    E48).
-3. Compare what a change of the code means with the spec from the top down: purpose, goals, use cases, criteria
+3. Compare what a change of the code, other than a hand edit, means with the spec from the top down: purpose, goals, use cases, criteria
    (parent R338 to R341, `spec-controller.spec.md` E176). At the highest level it contradicts, the state there decides.
    A settled statement: return one question about it and none on that point about those below; a settled statement below
    is still compared, and asked after the answer. A tentative one: for the goal or use case above it, answer two questions

@@ -1,11 +1,16 @@
 # implement
 
 The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
-`sdd`, runs it by name after a change to a feature's spec or code, or for criteria to implement, a feature to start
+`sdd`, runs it by name after a change to a feature's spec, after a hand edit of its code, or for criteria to implement, a feature to start
 from its code, a failing check, or tests to derive. It routes the change between the `spec-controller` and `code-controller` controllers,
 runs the gate, carries each project criterion's verdict to `spec-controller`'s Write, has the Oracle review every feature the
 change touched, and hands off to the entry point. It writes no statement and judges no criterion itself, and it never
 writes its inputs: the statements `code-controller` induces reach the spec through `spec-controller`.
+
+A hand edit of the code is the exception: one agent carries it by one page,
+[references/hand-edit.md](references/hand-edit.md), and writes the statements, their tests, and the fixes itself. It
+calls no controller, runs no gate, and records no verdict; another agent looks once at the edit and at what was
+written for it (parent K38 and K39).
 
 It is called by name only (`By name only`, `user-invocable: false`): the Council reaches it through `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`).
 

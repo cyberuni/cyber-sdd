@@ -11,21 +11,24 @@ metadata:
 
 # Implement
 
+<!-- ail depends: #commands -->
+
 The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
 `sdd`, loads it by name with an intent and the references to the criteria it touches; the Council never runs it. It
 routes the change between the two sets' controllers, runs the gate, carries the verdicts up, and has the Oracle review
 the result, then hands off to the entry point. It never writes its inputs: what reaches the spec, `spec-controller` places.
+
+**A hand edit of the code:** follow the file that [Commands](#commands) names for it, and nothing else in this file. You
+do that work yourself, in this session, the statements, the code, and the tests included.
 
 ## What the caller sends
 
 <!-- ail depends: #commands, #what-goes-back-to-the-caller, #roles, #the-loop, #done-when -->
 
 - the intent, in the Council's words as the entry point lifted them;
-- the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the code that
-  changed, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
-  tests from;
-- for a change of the code, or a feature started from its code: the statements `code-controller`'s Reconcile returned,
-  what its gate reported, whether the Council says it made the edit, and the spec statements it edited too;
+- the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the
+  criteria to implement, the feature to start from its code, the failing check, or the spec to derive tests from;
+- for a feature started from its code: the statements `code-controller`'s Reconcile returned;
 - the answers the Council gave to what this workflow returned on an earlier call.
 
 ## What goes back to the caller
@@ -79,13 +82,14 @@ A controller's reply is never your final reply: when it returns, go on with the 
 
 ## Commands
 
-<!-- ail depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md, references/tdd.md -->
+<!-- ail depends: references/hand-edit.md, references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md, references/tdd.md -->
 
 By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
 
 | What the caller sent | File |
 | --- | --- |
-| a change of the spec or the code | [update](references/update.md) |
+| a hand edit of the code | [hand edit](references/hand-edit.md), alone |
+| a change of the spec | [update](references/update.md) |
 | a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
 | a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
 | criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
@@ -118,7 +122,7 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    of its own when nothing else needs one, as for a conservative change. A deprecated feature's stays held. Send the references to `code-controller`'s Write. It plans the split, updates the code
    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
    change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
-   `serves:`. When a change began in the code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
+   `serves:`. When a change began in the code, such as a feature started from its code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
    on `code-controller` for changes to code or its tests. The Architect checks the structure within each rung the change touches and
    reconciles what is wrong within the change's scope; propose a wider improvement apart from the change. Send the
@@ -160,8 +164,6 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
 8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
    - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
      listed as untraced;
-   - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
-     gate ran and the spec gate did not (`implement-workflow.spec.md` E10);
    - for a change carried up from the code, each statement the spec gained or changed because of it, with its state and the
      commit it came from (`git log -1 --format=%h -- <file>`; say not committed when `git status --porcelain <file>`
      lists the file), and each question left open about a code spec's statement, with a recommendation and that commit;

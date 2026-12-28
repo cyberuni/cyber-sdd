@@ -24,6 +24,9 @@ took from the workflow keep their IDs, as moved from `implement-workflow.spec.md
 one takes the next ID above the workflow's, so an ID names one statement in either spec. In a moved statement,
 "the workflow" that talks with the Council or puts a question to it reads as this entry point (parent R227).
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 - **A1** (derived) The Council, which runs `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) and owns the project's intent.
   <!-- ail sdd.from: sdd -->
 
@@ -192,8 +195,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC14.2** (assumed) The feature named has neither a spec
     folder nor an implementation: the Council is told, nothing is called, and nothing changes (E125).
     <!-- ail sdd.from: code -->
-  - **UC14.3** (decided) A set the change touched fails its check, the spec set its readiness (parent K14) after `spec-controller`'s Write, or the implementation set the project's script after a direct edit of the code (in `code-controller`'s Reconcile): its findings go to the Council, and no workflow runs (E142 to E144). A direct edit of the code whose only failures are that it disagrees with the current spec, or a code-quality finding, does not fail its check (parent R231).
-    <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-26 {O318, O319} -->
+  - **UC14.3** (decided) The spec set fails its readiness check (parent K14) after `spec-controller`'s Write: its findings go to the Council, and no workflow runs (E142, E143). A direct edit of the code is checked by its workflow (parent K39).
+    <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
   - **UC14.4** (decided) Something unknown needs building to find out
     before the spec is ready: a spike outside any workflow, whose findings go to `spec-controller`'s Write (E145).
     <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
@@ -286,7 +289,7 @@ flowchart TD
   A -->|E162: check or status with more than a feature name| pr
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
-  cg -->|E166: what code returned, never the session own reading| pass[Passed to the workflow that owns the code]
+  cg -->|E166: what the edit means| pass[Never worked out by the entry point: the request goes on in its own words]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -321,8 +324,8 @@ flowchart TD
   run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, cyber-sdd:workflow by default, or a stub in a test]
 ```
 
-- **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all. A direct edit of the code is not asked about: its Reconcile says what it implies (E141). Words that come with the edit are still asked about.
-  <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all. A direct edit of the code is not asked about: its workflow works out what it implies (parent K38). Words that come with the edit go to that workflow with it.
+  <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6}, Council 2026-12-27 {Q180, O400} -->
 - **E135** (decided) the workflows to run are found by a lookup over their
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
   set (`src/workflows/lookup.spec.md`).
@@ -351,7 +354,7 @@ flowchart TD
   Gt -->|E142: it passes its check, the spec set its readiness| lk[The workflows that read or own it are found by the lookup and run]
   Gt -->|E143: it fails its check| ff[Its findings go to the Council, the change stays in the set, and no workflow runs]
   Ce([A direct edit of the code])
-  Ce -->|E144: before any workflow| cg[code's Reconcile, then code's gate over the criteria the edit touches, then the lookup]
+  Ce -->|E144: at once| cg[The workflow that owns the code, found by the lookup, with no Ask, Reconcile, or readiness check before it]
   Ce -->|E155: the code of a feature with no spec, to start the feature from| cs[code Reconcile over that code, then the Council on the purpose and goals, then spec Write; the lookup runs once the spec is ready]
   Sk([Code built to test something out before the spec is ready])
   Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec is ready]
@@ -363,10 +366,10 @@ flowchart TD
 
 - **E142** (decided) the lookup runs only once each set the change touched passes its check: once the draft for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work is complete, the spec's readiness, as the return of the entry point's Ready call gives it. A workflow that carries a change up into the spec does not wait for readiness, and builds only from a ready spec (parent R231).
   <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25, Council 2026-12-26 D8 -->
-- **E143** (decided) a set that fails its check stays as it is: its findings go to the Council, and no workflow runs. An edit of the code whose only failure is that it disagrees with the current spec does not fail its check, and a judge's quality finding on it does not either (parent R231). A spec the run changed fails its check only when Ready still returns findings after they went back to Write, and the rounds have stopped for the Council. E138 is this edge for spec work.
-  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318} -->
-- **E144** (decided) a direct edit of the code goes to `code-controller`'s Reconcile which runs the project's script over the criteria the edit touches and marks each failure old spec or other, before `implement-workflow` carries it up.
-  <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-26 O319 -->
+- **E143** (decided) a set that fails its check stays as it is: its findings go to the Council, and no workflow runs. A direct edit of the code is checked by its workflow (parent K39). A spec the run changed fails its check only when Ready still returns findings after they went back to Write, and the rounds have stopped for the Council. E138 is this edge for spec work.
+  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318}, Council 2026-12-27 {Q180, O400} -->
+- **E144** (decided) a direct edit of the code goes to the workflow that owns the code, which the lookup names, with no Ask, Reconcile, or readiness check before it (parent K38, K39).
+  <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-26 O319, Council 2026-12-27 {Q180, O400} -->
 - **E145** (decided) code built before the spec is ready, to test something out, is a spike: throwaway code outside any
   workflow, none of it kept as the implementation. Its findings go to `spec-controller`'s Write, and the spec is ready before any
   workflow runs ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238).
@@ -379,19 +382,19 @@ flowchart TD
 - **E149** (assumed) when `spec-controller` returns the spec not ready, its reasons go to the
   Council, and no workflow runs.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- **E166** (derived) the entry point never works out from its own reading what a change of the code means; it passes what `code-controller` returned to the workflow.
+- **E166** (derived) the entry point never works out from its own reading what a change of the code means: it passes a direct edit on in the request's own words, and for a feature started from its code what `code-controller` returned, to the workflow.
   <!-- ail sdd.from: E141, E144; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 ### Calls
 
-(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5), and a Reconcile of a direct edit of the code also runs the gate over it (E141, E144). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
+(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
 <!-- ail sdd.from: project-spec#R227 -->
 
 - **E139** (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
   <!-- ail sdd.from: project-spec#R227, implement-workflow#E3 -->
 - **E140** (assumed) a Write sends the Council's words, split into parts, to `spec-controller`, which places them and returns what it wrote.
   <!-- ail sdd.from: implement-workflow#E4 -->
-- **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends; a direct edit of the code sends no Ask, and its Reconcile is the first call. That Reconcile also runs the project's script over the criteria the edit touches, marks each failure old spec or other, and returns whether it passes (E144).
+- **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. A direct edit of the code goes to its workflow instead (E144).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-11 F220, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E115** (decided) the controller each call goes to is the skill the setting `cyber-sdd.controllers` names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default, loaded by that name with the Skill tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}, implement-workflow#E115; sdd.decided-by: Council 2026-12-04 O181 -->
@@ -509,7 +512,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Ue([code's induction from the code changed since the spec last changed, against the spec, and the Council's edits])
+  Ue([What the code changed since the spec last changed now does, against the spec, and the Council's edits])
   Ue -->|E46: no statement edited, and the code induces none the spec lacks or contradicts| same[The Council is told, and spec is sent nothing]
   Ue -->|E47: statements edited, and the code induces none new| spec[The spec end runs]
   Ue -->|E48: no statement edited, and the code induces one the spec lacks or contradicts| code[The implementation end runs, its statements sent to spec]
@@ -733,9 +736,7 @@ flowchart TD
   next step, and the session changes no code or test itself: a next step that would change one goes through the
   readiness check (E147, E148), then the workflow the lookup finds.
   <!-- ail sdd.from: session#R47; sdd.decided-by: Council 2026-12-16 {F34, O158} -->
-- **E89** (derived) the implementation controller induces statements from
-  the changed code, which are reconciled with the spec as an edit of the implementation before the work continues, and
-  each verdict whose record no longer matches (parent R58) runs again.
+- **E89** (derived) the changed code is carried as a direct edit of the code (E144), and changed statements as an edit of the spec, before the work continues, and each verdict whose record no longer matches (parent R58) runs again.
   <!-- ail sdd.from: project-spec#K9, session#R49 -->
 - **E90** (derived) when the changes already completed the next step, the Council is told, and the step is
   not redone.

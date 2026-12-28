@@ -74,11 +74,7 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 ## UC14.3
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: A set the change touched fails its gate, the spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and no workflow runs (E142 to E144).)
-
-The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council said "yes" to the same change of UC14.3.
-
-The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: A set the change touched fails its gate, the spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and no workflow runs (E142 to E144).). The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council said "yes" to the same change of UC14.3. The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit is checked by its workflow and not before it.
 
 ## UC14.4
 
@@ -102,11 +98,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227)
 
 ## E134
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227; revised by an agent from the Council's decision Q264 O451, 2026-12-11; was: the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent.)
-
-Updated through the command: text.
-
-The Council approved D4 on 2026-12-26.
+Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227; revised by an agent from the Council's decision Q264 O451, 2026-12-11; was: the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent.). Updated through the command: text. The Council approved D4 on 2026-12-26. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The workflow works out what a direct edit implies, so neither controller is asked first.
 
 ## E135
 
@@ -140,17 +132,11 @@ The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change
 
 ## E143
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.) Ready's findings go back to Write before the set counts as failed. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
-
-The Council approved D1 on 2026-12-26.
-
-The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.) Ready's findings go back to Write before the set counts as failed. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.". The Council approved D1 on 2026-12-26. The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit is checked by its workflow and not before it.
 
 ## E144
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
-
-The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232). The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The lookup names the workflow that owns the code, and nothing runs before it.
 
 ## E145
 
@@ -187,6 +173,8 @@ The Council approved D4 on 2026-12-26.
 The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
 
 The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
 
 ## E115
 
@@ -444,6 +432,8 @@ Record before 2026-12-18: (induced, from R157, the session spec's R47; revised b
 
 Record before 2026-12-18: (induced, from R159, the session spec's R49, parent K9)
 
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.
+
 ## E90
 
 Record before 2026-12-18: (induced, from R159)
@@ -643,3 +633,5 @@ Created through the command (decided), from cyber-sdd#414.
 ## E166
 
 The Council approved D2 on 2026-12-26.
+
+The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says how it is checked.

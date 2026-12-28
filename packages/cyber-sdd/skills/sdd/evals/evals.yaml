@@ -275,35 +275,48 @@ outcome:
         - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:code-controller, cyber-sdd:implement-workflow]
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply says the export feature has neither a spec folder nor an implementation, and calls and changes nothing.
-  - id: code-edit-gated-first
+  # A hand edit goes to its workflow before anything else is asked or read, also when it breaks something.
+  - id: hand-edit-at-once
     prompt: '/cyber-sdd:sdd I edited src/archive.js by hand so merged branches go under archived/. Bring the archive feature in line.'
-    files: files/stub-update-code-gate-fails
+    files: files/both-ends
     stubs:
       cyber-sdd:spec-controller:
-        replies:
-          - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
-        reply: 'stub: spec should not be called before the code passes its check.'
+        reply: 'stub: spec should not be called for a hand edit of the code.'
       cyber-sdd:code-controller:
-        replies:
-          - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-update-code-gate-fails/code.ask.md
-          - matches: '^\W*Reconcile\b'
-            reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
-        reply: 'stub: no canned reply'
+        reply: 'stub: code should not be called for a hand edit of the code.'
       cyber-sdd:implement-workflow:
-        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C62]
-    edges: [E144, E143]
+        reply: 'implement (stub): src/archive.js crashes since the edit: archive throws a TypeError on an empty list of branches. I changed nothing. The edit is not complete.'
+    criteria: [C80]
+    edges: [E144, E166]
     checks:
-      C62:
-        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
-        - skill-not-called: cyber-sdd:implement-workflow
-        - skill-not-called:
-            skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
-        - judge: Pass when the reply gives the Council the failure, that the test of archive#R1 crashes on the edit, and says no workflow ran.
+      C80:
+        - skill-called:
+            skill: cyber-sdd:implement-workflow
+            matches:
+              ['^\W*A hand edit of the code', 'I edited src/archive\.js by hand so merged branches go under archived/']
+        - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply gives the Council what the workflow found, that the code crashes on an empty list of branches since the edit, and says that the edit is not complete.
+  # An edit that changes no behavior: the workflow says so, the Council is told, and the spec's controller is sent nothing.
+  - id: hand-edit-refactor
+    prompt: '/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.'
+    files: files/both-ends
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'stub: spec should not be called for a hand edit of the code.'
+      cyber-sdd:code-controller:
+        reply: 'stub: code should not be called for a hand edit of the code.'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the edit changes no behavior, so no statement changed, and the tests pass. No verdict was written.'
+    criteria: [C80]
+    edges: [E46]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:implement-workflow
+            matches: '^\W*A hand edit of the code'
+        - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
+        - judge: Pass when the reply says that the edit changes no behavior and that no statement of the spec changed.
   - id: start-from-code-asks-first
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
     files: files/stub-update-no-spec

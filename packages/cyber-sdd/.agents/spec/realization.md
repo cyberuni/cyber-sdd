@@ -223,21 +223,21 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R25
 
-- **R25.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`, `start-from-code-asks-first`.
+- **R25.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `update-no-spec`, `start-from-code-asks-first`.
   <!-- ail sdd.from: R227, sdd -->
 - **R25.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R25 -->
 
 ## R26
 
-- **R26.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-conservative`.
+- **R26.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `refactor`.
   <!-- ail sdd.from: R227, sdd -->
 - **R26.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-conservative`, `reconcile-conflict`.
   <!-- ail sdd.from: R26 -->
 
 ## R27
 
-- **R27.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-replaces-derived`.
+- **R27.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `export-oldest`.
   <!-- ail sdd.from: R227, sdd -->
 - **R27.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
   <!-- ail sdd.from: R27 -->
@@ -410,7 +410,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R76
 
-- **R76.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `update-code-no-statement`.
+- **R76.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `hand-edit-refactor`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R77

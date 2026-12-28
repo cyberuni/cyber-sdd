@@ -46,6 +46,15 @@ prose, the first word included: "create", "update", "deprecate", "delete", "remo
 is part of what the Council said, not a command. Never pick a path by a verb or a keyword.
 `help`, `check`, and `status` change no file and do none of the steps below.
 
+## A hand edit of the code
+
+When the request says that the code of a feature with a spec was edited by hand, or answers a question that such an edit
+left in the spec, run `node <this skill's folder>/scripts/rules.mjs workflows code`. In this session at once, load what
+its `run` names, `cyber-sdd:<workflow>` or the name the `cyber-sdd.workflows` setting gives it, with `A hand edit of the
+code: <the request, word for word>`, and follow the file it names to the end. Its report is your reply. Nothing below
+holds for it: load no reference, call no controller, and ask for no readiness. When the request says that statements
+were edited too, start with [update](references/update.md) instead.
+
 ## Kinds of intent
 
 <!-- ail depends: references/create.md, references/update.md, references/deprecate.md, references/delete.md, references/spec.md, #commands, #roles, #steps, #done-when -->
@@ -65,8 +74,7 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 <!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.workflows -->
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
-record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
-check, then a workflow (step 7).
+record, no mark, and no code or test itself, and judges no criterion.
 
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
   `cyber-sdd.controllers` setting names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a
@@ -83,7 +91,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | --- | --- | --- |
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
-| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added; for an edit of the code, also the project's script: each failing criterion marked old spec or other, and whether it passes |
+| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
 | `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller`, with `Changed:` and the statement IDs the run's Writes added or reworded | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
@@ -113,13 +121,8 @@ statements (`sdd.spec.md` E7).
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
    edit of the spec is also sent, right after the Ask, to `spec-controller` as its own `Reconcile:` call, never folded into
-   the Ask's text (E141). **A direct edit of the code sends no Ask** (E134, E141): your first call is `Reconcile: <the files
-   edited>` to `code-controller`, which runs the project's script over the edit in that call (E144). Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
-   existing code is the same: `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs,
-   since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
-
-   What a change of the code means is only what `code-controller` returns: never work it out from your own reading of the
-   files or the diff (E166).
+   the Ask's text (E141). A request to start a feature from its existing code sends
+   `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs, since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
    rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
@@ -137,7 +140,7 @@ statements (`sdd.spec.md` E7).
    without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
    leash covers no gate: every four-try stop still goes to the Council. Name each statement you put to the Council by the ID
    the controller returned: an ID is unique within its spec file, so a feature's G1 and the project's G1 are two
-   statements. For a change of the code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
+   statements. For a feature started from its code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
    and goals go on to the workflow, and you ask what the workflow returns (step 8).
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
    one's state by its own rules (E6). A firm statement the Council makes in a message is
@@ -151,11 +154,8 @@ statements (`sdd.spec.md` E7).
    the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
    without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
-   rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
-   `code-controller`'s Reconcile, which runs the project's script over the edit (E144). When a check fails, give the Council
-   its findings, run no workflow, and stop (E143). A change of the code whose only failing criteria are marked old spec
-   passes its check: the spec is what is behind (parent R231). When the code was edited, or a feature starts from its code,
-   send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
+   rounds with findings it stops for the Council. When a check fails, give the Council its findings,
+   run no workflow, and stop (E143). When a feature starts from its code, send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
    a spike: it runs no workflow, and its findings go to `spec-controller`'s Write (E145).
 
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
@@ -169,9 +169,8 @@ statements (`sdd.spec.md` E7).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
-   returned (E136, E146). For a change of the code, or a
-   feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it,
-   with its check, whether the Council says it made the edit, and which spec statements it edited too. A set no workflow
+   returned (E136, E146). For a feature started from its code, run the workflow that owns `code`
+   with what the Reconcile returned, as it returned it. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
@@ -198,9 +197,7 @@ Before reporting done, check each of these against the result. Report any that f
   it, even when the controller's return named it without them.
 - **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
   the question, the recommendation, and the sign that fired.
-- **C80.** For a change of the code, `code-controller` got a `Reconcile:` of its own and no `Ask:`, no statement came
-  from the session's own reading, and the statements it returned went to the workflow that owns `code`, with no `Ready:`
-  before it.
+- **C80.** A hand edit of the code went at once to the workflow the lookup names, and no controller was called for it.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
   `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
 - **C61.** Each controller was called by the name `cyber-sdd.controllers` gives, and this skill wrote no statement, verdict

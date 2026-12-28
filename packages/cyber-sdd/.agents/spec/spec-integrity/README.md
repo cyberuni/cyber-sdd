@@ -14,6 +14,9 @@ metadata:
 
 Terms project-spec#{K1..K11, K13} are in the parent, [SDD](../README.md), and hold here. A bare ID names an item of this file, and an item of another file is cited as G21 says; the parent, the project's root project spec, is cited through the `imports:` key `project-spec`, the key a command gives the root project spec in every file, not derived from its folder name (R498): project-spec#R282, and several of its items as one braced group, project-spec#{R282, R295}. This spec serves project-spec#{R282, R295} for the agents that write specs. It is the first feature to cover every change to a spec.
 
+A direct edit of the code is carried as project K38 and K39 say, also where this spec says something else of changes in
+general: read those two first.
+
 ## What
 
 The Council's specs cite each other: a statement names its sources and the statements it serves, and a reference can name a statement that was since removed, renumbered, or replaced. Today an agent edits these references by hand, and nothing stops a write from leaving one pointing at nothing, at itself, or at a removed statement. The check that finds it runs after the write, and on the project and feature specs only, so a broken reference reaches the Council as a failure to chase.

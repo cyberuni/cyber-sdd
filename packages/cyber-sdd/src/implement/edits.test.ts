@@ -103,7 +103,7 @@ describe('the commits of a feature code that its spec does not say yet', () => {
 			{ commit: expect.any(String), subject: 'never archive main', files: ['src/archive.js'] },
 		])
 		expect(last.startsWith(r.edits[1]?.commit as string)).toBe(true)
-		expect(r.next).toEqual([expect.stringContaining('name every edit in the report')])
+		expect(r.next.at(-1)).toContain('name every edit in the report')
 	})
 	it('E3: a merge is no edit, and a commit it brings in is one', () => {
 		project()
@@ -165,7 +165,9 @@ describe('the commits of a feature code that its spec does not say yet', () => {
 			'.agents/spec/architecture.md',
 			'src/archive.spec.md',
 		])
-		expect(r.otherFeatures).toEqual([{ spec: '.agents/spec/export/README.md', files: ['src/names.js'] }])
+		expect(r.otherFeatures).toEqual([
+			{ feature: 'export', files: ['src/names.js'], compare: ['.agents/spec/export/README.md'] },
+		])
 	})
 	it('E6: only features are other features, for a code spec of theirs too; a realization and a code spec of no feature are none', () => {
 		project({
@@ -177,7 +179,46 @@ describe('the commits of a feature code that its spec does not say yet', () => {
 			'src/tool.spec.md': spec('implements.spec: ../.agents/spec/README.md', 'imports.names: ./names.js'),
 		})
 		commit('names', { 'src/names.js': 'export const names = 4\n' })
-		expect(edits(root, 'archive').otherFeatures.map((o) => o.spec)).toEqual(['.agents/spec/export/README.md'])
+		expect(edits(root, 'archive').otherFeatures).toEqual([
+			{
+				feature: 'export',
+				files: ['src/names.js'],
+				compare: ['.agents/spec/export/README.md', 'src/export.spec.md'],
+			},
+		])
+	})
+	it('E12: the other features are those the edit in hand touches, and not those an older commit does', () => {
+		project({
+			'.agents/spec/export/README.md': spec('imports.export-code: ../../../src/export.js'),
+			'src/export.js': "import { names } from './names.js'\n",
+		})
+		const names = () => edits(root, 'archive').otherFeatures.map((o) => o.feature)
+		const older = commit('names', { 'src/names.js': 'export const names = 4\n' })
+		const last = commit('archive', { 'src/archive.js': "import './names.js'\n" })
+		const r = edits(root, 'archive')
+		expect(r.edits.map((e) => e.subject)).toEqual(['names', 'archive'])
+		expect(last.startsWith(r.edit.join())).toBe(true)
+		expect(r.otherFeatures).toEqual([])
+		expect(r.next[0]).toMatch(/ is taken for the edit in hand: .*--edit for each$/)
+		// The other feature still finds the older one when it is edited itself.
+		expect(edits(root, 'export').edits.map((e) => e.subject)).toEqual(['names'])
+		// Named, it is the edit in hand.
+		const given = edits(root, 'archive', [], [older])
+		expect(given).toMatchObject({ edit: [older], otherFeatures: [{ feature: 'export', files: ['src/names.js'] }] })
+		expect(given.next.join()).not.toContain('--edit')
+		expect(() => edits(root, 'archive', [], ['0000000'])).toThrow('no such commit: 0000000')
+		// What is not committed is the edit in hand.
+		put('src/names.js', 'export const names = 5\n')
+		expect(edits(root, 'archive').edit).toEqual([])
+		expect(names()).toEqual(['export'])
+	})
+	it('E12: a file of the edit that only the other feature has counts', () => {
+		project({
+			'.agents/spec/export/README.md': spec('imports.export-code: ../../../src/export.js'),
+			'src/export.js': '1\n',
+		})
+		commit('both', { 'src/names.js': 'export const names = 4\n', 'src/export.js': '2\n' })
+		expect(edits(root, 'archive').otherFeatures).toMatchObject([{ feature: 'export', files: ['src/export.js'] }])
 	})
 	it('E7: a file whose imports it cannot read is named, to run again with the files it imports', () => {
 		project({
@@ -263,6 +304,8 @@ describe('the commits of a feature code that its spec does not say yet', () => {
 		const status = (...args: string[]) => spawnSync('node', [script, 'edits', ...args], { cwd: root }).status
 		expect(status()).toBe(2)
 		expect(status('archive', '--compared', '--file', 'src/other.js')).toBe(2)
+		expect(status('archive', '--compared', '--edit', 'HEAD')).toBe(2)
+		expect(status('archive', '--edit', 'HEAD')).toBe(0)
 		expect(git('status', '--porcelain')).toBe('')
 		expect(status('archive', '--compared')).toBe(0)
 		expect(git('status', '--porcelain', '-uall')).toBe('?? .agents/spec/archive/changes.md')

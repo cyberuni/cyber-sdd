@@ -22,8 +22,10 @@ export type Edits = {
 	edits: Edit[]
 	/** The spec files an edit is compared with. */
 	compare: string[]
-	/** The feature spec of each other feature whose code an edited file is, or is imported by, with those files. */
-	otherFeatures: { spec: string; files: string[] }[]
+	/** The commits taken for the edit in hand: those given with `--edit`, or the last one listed. */
+	edit: string[]
+	/** Each other feature whose code a file of the edit in hand is, or is imported by: those files, and its specs to compare them with. */
+	otherFeatures: { feature: string; files: string[]; compare: string[] }[]
 	next: string[]
 }
 
@@ -104,7 +106,12 @@ function onlyVersion(root: string, commit: string, file: string): boolean {
 const noSpec = (feature: string): Error =>
 	new Error(`no spec at .agents/spec/${feature}/README.md: name the feature by its folder under .agents/spec/`)
 
-export function edits(root: string, feature: string, extra: readonly string[] = []): Edits {
+export function edits(
+	root: string,
+	feature: string,
+	extra: readonly string[] = [],
+	inHand: readonly string[] = [],
+): Edits {
 	const own = `.agents/spec/${feature}/README.md`
 	if (!isFile(join(root, own))) throw noSpec(feature)
 	const missing = extra.filter((f) => !isFile(resolve(root, f)))
@@ -198,15 +205,40 @@ export function edits(root: string, feature: string, extra: readonly string[] = 
 	// E6: the specs to compare with.
 	const edited = new Set([...uncommitted, ...found.flatMap((e) => e.files)])
 	const project = ['.agents/spec/README.md', '.agents/spec/architecture.md'].filter((p) => isFile(join(root, p)))
-	/** The edited files a spec's code is, or imports. */
-	const touched = new Map([...specs.keys()].map((s) => [s, [...withImports(codeOf(s))].filter((f) => edited.has(f))]))
-	const compare = [own, ...project, ...[...mine].filter((s) => s !== own && touched.get(s)?.length)]
+	const codeWithImports = new Map([...specs.keys()].map((s) => [s, [...withImports(codeOf(s))]]))
+	/** The files of a set that a spec's code is, or imports. */
+	const touched = (spec: string, by: Set<string>): string[] =>
+		(codeWithImports.get(spec) ?? []).filter((f) => by.has(f))
+	const compare = [own, ...project, ...[...mine].filter((s) => s !== own && touched(s, edited).length > 0)]
+
+	// E12: what the edit in hand touches. An older commit is that of another feature only when that feature is edited.
+	const last = found.at(-1)
+	const edit = inHand.length > 0 ? [...inHand] : uncommitted.length === 0 && last ? [last.commit] : []
+	const byEdit = new Set([
+		...uncommitted,
+		...edit.flatMap((commit) => {
+			const changed = git(root, 'show', '--format=', '--name-only', '--relative', commit, '--')
+			if (changed === undefined) throw new Error(`no such commit: ${commit}`)
+			return lines(changed).filter((f) => !onlyVersion(root, commit, f))
+		}),
+	])
 	const otherFeatures = [...specs.keys()]
 		.filter((s) => /^\.agents\/spec\/.+\/README\.md$/.test(s) && s !== own)
-		.map((spec) => ({ spec, files: [...new Set([...specsOf(spec)].flatMap((s) => touched.get(s) ?? []))].sort() }))
+		.map((spec) => {
+			const its = [...specsOf(spec)]
+			return {
+				feature: spec.slice('.agents/spec/'.length, -'/README.md'.length),
+				files: [...new Set(its.flatMap((s) => touched(s, byEdit)))].sort(),
+				compare: [spec, ...its.filter((s) => s !== spec && touched(s, byEdit).length > 0)],
+			}
+		})
 		.filter(({ files }) => files.length > 0)
 
 	const next: string[] = []
+	if (inHand.length === 0 && uncommitted.length === 0 && found.length > 1)
+		next.push(
+			`${edit.join()} is taken for the edit in hand: when it is another, or more than one, run this again with --edit for each`,
+		)
 	if (uncommitted.length > 0) next.push(`commit ${uncommitted.join(', ')} as they are, then run this again`)
 	if (unread.length > 0)
 		next.push(`the imports of ${unread.join(', ')} are not read: run this again with --file for each file they import`)
@@ -217,5 +249,15 @@ export function edits(root: string, feature: string, extra: readonly string[] = 
 				? 'no commit before that is missing from the specs'
 				: 'every later commit of this code changed a spec too, or a record names it: compare what the code does now with each file under compare',
 	)
-	return { feature, ...(since ? { since } : {}), code: files, uncommitted, edits: found, compare, otherFeatures, next }
+	return {
+		feature,
+		...(since ? { since } : {}),
+		code: files,
+		uncommitted,
+		edits: found,
+		compare,
+		edit,
+		otherFeatures,
+		next,
+	}
 }

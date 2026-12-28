@@ -14,7 +14,7 @@
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
-//   | edits <feature> [--file <path>]... | edits <feature> --compared (src/implement/edits.spec.md) | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
+//   | edits <feature> [--file <path>]... [--edit <commit>]... | edits <feature> --compared (src/implement/edits.spec.md) | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
 //   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
@@ -480,11 +480,12 @@ export const commands = {
 		const { flags, rest } = parse(args, ['compared'])
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('edits takes the feature')
-		if (flags.has('compared') && flags.has('file')) throw new UsageError('edits takes --compared or --file, not both')
+		if (flags.has('compared') && (flags.has('file') || flags.has('edit')))
+			throw new UsageError('edits takes --compared alone')
 		return guard(() =>
 			flags.has('compared')
 				? markCompared(projectRoot(process.cwd()), feature)
-				: edits(projectRoot(process.cwd()), feature, flags.get('file')),
+				: edits(projectRoot(process.cwd()), feature, flags.get('file'), flags.get('edit')),
 		)
 	},
 	workflows: (args: Args) => {

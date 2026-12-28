@@ -170,6 +170,7 @@ flowchart TD
   De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
   De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
   Mp -->|E180: asked of a code spec itself| cw[Sent to code Write; spec writes no code spec]
+  De -->|E181: it also changes the code of another feature| ofe[That feature is compared with this edit alone; its older commits wait until it is edited itself]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
@@ -182,6 +183,8 @@ flowchart TD
 - **E138** (assumed) a controller's reply is what the call returns to the workflow, never the workflow's
   reply to its caller: the workflow reads it and goes on with the next step until the hand-off.
   <!-- ail sdd.from: E130; sdd.decided-by: cyber-sdd#289 F166 -->
+- **E181** (derived) for each other feature whose code a hand edit changes, only that edit is compared with the feature's specs, and what follows is carried and committed apart (E20), or filed as an issue when the feature is out of the session (E21). No older commit of that feature is taken up, and no mark says its code was compared.
+  <!-- ail sdd.from: E20 -->
 
 ### The code route
 
@@ -592,7 +595,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K38, architecture#R13, spec-controller#E173 -->
 - **E177** (derived) every statement is written by SDD's script, and before the report its checks of the specs and the project's tests pass, and the work is committed, with the mark of how far the code was compared, so the same commits do not come back.
   <!-- ail sdd.from: project-spec#{K38, K39}; sdd.decided-by: Council 2026-12-27 Q194 -->
-- **E178** (derived) the report gives each statement written or changed, each question with a recommendation, and what was fixed. It says that no verdict was written and, when the change is not complete, says so and why. It names apart each behavior that an older commit brought and no statement gave, with that commit, and strongly suggests that the Council settle it or correct it.
+- **E178** (derived) the report gives each statement written or changed, each question with a recommendation, and what was fixed. It says that no verdict was written and, when the change is not complete, says so and why. It names apart each behavior that an older commit brought and no statement gave, with that commit, and strongly suggests that the Council settle it or correct it. It names each other feature that was looked at for this edit alone.
   <!-- ail sdd.from: project-spec#K39; sdd.decided-by: Council 2026-12-27 Q194 -->
 
 ### Deprecate

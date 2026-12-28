@@ -261,6 +261,9 @@ function twoFeatures(also = () => {}) {
 	replaceIn('test/export.test.js', /test\('export gives the rows newest first'[\s\S]*?\n}\)\n\n/, '')
 	also()
 	asGiven()
+	// An older commit of the other feature, which no spec says. This edit is no reason to carry it.
+	replaceIn('src/export.js', 'inOrder(rows,', 'inOrder(rows.filter((r) => r.title),')
+	commit('leave out the rows with no title')
 	mark('setup')
 	replaceIn('src/names.js', '? -1 : 1', '? 1 : -1')
 	edited()

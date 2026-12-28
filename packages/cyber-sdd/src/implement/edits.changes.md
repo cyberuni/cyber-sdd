@@ -40,6 +40,8 @@ From `src/implement/edits.ts`, written for F4 and F6 of the paid round on cyber-
 
 src/implement/edits.ts: the list held 47 code specs and realizations and no feature.
 
+src/implement/edits.ts. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).
+
 ## E7
 
 From `src/implement/edits.ts`, written for F4 and F6 of the paid round on cyber-sdd#466: two of four runs looked at the named file alone and missed an older edit, and one never opened `architecture.md`.
@@ -61,3 +63,7 @@ src/implement/edits.ts, `comparedUpTo`.
 ## E11
 
 src/implement/edits.ts, `onlyVersion`. Of the 47 commits listed for `sdd`, 8 were version bumps of plugin.json. The Council on Q194, 2026-12-27: "I would say look at all of them as needed, and strongly suggest user to update the spec so that the decisions are properly captured."
+
+## E12
+
+src/implement/edits.ts. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).

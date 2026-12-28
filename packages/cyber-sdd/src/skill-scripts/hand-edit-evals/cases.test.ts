@@ -99,7 +99,15 @@ describe("the page's list of the edits that no spec says", { timeout: 30_000 }, 
 	})
 	test('the other feature that an edited file serves', () => {
 		const it = start('h6-two-features')
-		expect(listed(it.dir, 'archive').otherFeatures.map((o) => o.spec)).toEqual(['.agents/spec/export/README.md'])
+		it.commit('the edit')
+		expect(listed(it.dir, 'archive').otherFeatures).toEqual([
+			{ feature: 'export', files: ['src/names.js'], compare: ['.agents/spec/export/README.md'] },
+		])
+		// Its own older commit, which no spec says, is there to be left alone.
+		expect(listed(it.dir, 'export').edits.map((e) => e.subject)).toEqual([
+			'leave out the rows with no title',
+			'the edit',
+		])
 	})
 })
 

@@ -38828,6 +38828,17 @@
 						}
 					]
 				},
+				"E181": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E20",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E20"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
@@ -43970,6 +43981,17 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-27 Q194",
 							"resolved": []
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow#E168",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E168"
+							]
 						}
 					]
 				},

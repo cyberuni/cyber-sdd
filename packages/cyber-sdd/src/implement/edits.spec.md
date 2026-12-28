@@ -59,6 +59,7 @@ flowchart TD
   Ed -->|E9: --compared| mk[The mark: how far the code was compared, in the record of the feature]
   mk -->|E10: the next run| mn[Only the commits after it are listed]
   Ed -->|E11: only the version of a JSON file changed| vn[Not listed]
+  Ed -->|E12: the edit in hand| eh[What is not committed, the commits given with --edit, or else the last one listed; only it gives the other features]
 ```
 
 - **E1** (derived) the feature's code is each file that the front matter of its specs names, a spec and a record aside, each file of the project that one of those imports by a relative path, and each file given with `--file`. Its specs are its own, each code spec under it, and the code spec beside a file they name.
@@ -71,7 +72,7 @@ flowchart TD
   <!-- ail sdd.from: implement-workflow#E168 -->
 - **E5** (derived) the code files with a change that is not committed, a new file included, are named, and the next step is to commit them as they are and to run the command again.
   <!-- ail sdd.from: implement-workflow#E168 -->
-- **E6** (derived) the specs to compare with are the feature's, the project's, the architecture spec, and each code spec of the feature whose code was edited. The other features are listed apart: the feature spec of each one whose code, or the code of a code spec of its own, an edited file is, or is imported by, with those files. A realization, and a code spec of no feature, is none.
+- **E6** (derived) the specs to compare with are the feature's, the project's, the architecture spec, and each code spec of the feature whose code was edited. The other features the edit in hand touches (E12) are listed apart: each feature whose code, or the code of a code spec of its own, a file of that edit is, or is imported by, with those files, its feature spec, and each of those code specs. A realization, and a code spec of no feature, is none.
   <!-- ail sdd.from: implement-workflow#{E170, E168} -->
 - **E7** (derived) a named code file whose imports it cannot read, as one in Python, is named, and the next step is to run it again with `--file` for each file that one imports.
   <!-- ail sdd.from: UC1 -->
@@ -83,3 +84,5 @@ flowchart TD
   <!-- ail sdd.from: implement-workflow#E168; sdd.decided-by: Council 2026-12-27 Q194 -->
 - **E11** (derived) a file whose only change in a commit is the top-level `version` of its JSON is left out, and so is a commit with no other file of the code, since that cannot change what the code does. Any other change is listed: whether it matters takes judgment.
   <!-- ail sdd.from: implement-workflow#E168; sdd.decided-by: Council 2026-12-27 Q194 -->
+- **E12** (derived) the edit in hand is what is not committed, or the commits given with `--edit`, or else the last commit listed, and the output names it under `edit`. The other features are only those that it touches: an older commit is listed for another feature when that feature is the one edited, so one edit of a shared file does not bring back the history of every feature that shares it.
+  <!-- ail sdd.from: implement-workflow#E168 -->

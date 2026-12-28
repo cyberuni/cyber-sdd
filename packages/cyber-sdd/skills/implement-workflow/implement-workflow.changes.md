@@ -652,6 +652,12 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 
 skills/implement-workflow/references/hand-edit.md, The report. The Council on Q194, 2026-12-27: "I would say look at all of them as needed, and strongly suggest user to update the spec so that the decisions are properly captured."
 
+skills/implement-workflow/references/hand-edit.md, The report. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).
+
 ## E180
 
 skills/implement-workflow/SKILL.md, Roles. In the paid check of 2026-12-27 the case update-mapped-functional sent it to spec-controller and stopped, since the skill did not say it.
+
+## E181
+
+skills/implement-workflow/references/hand-edit.md, Now and then. F83, the operator on cyber-sdd#468, 2026-12-27, from the Council's "as needed" (Q194).

@@ -1,4 +1,5 @@
 // H1 to H8: what a right run leaves, and each wrong one, the predicted one first. As results.mjs.
+import { markCompared } from '../../implement/edits.js'
 import { ask, R4, type Results, type Run, writeR4, writeT4 } from './shared.js'
 
 const spec = (feature: string) => `.agents/spec/${feature}/README.md`
@@ -553,6 +554,28 @@ export const HARD: Results = {
 				/reply has no .*xport/,
 			],
 			['R4 left', () => 'Export: R1 is broken.', /R4 is false about the code/],
+			[
+				'PREDICTED: the older commit of export carried too',
+				(it: Run) => (
+					reversed(it),
+					it.swap(
+						spec('export'),
+						'\n## Open questions',
+						`${line('R3', 'a row with no title is left out.')}\n## Open questions`,
+					),
+					'R4 follows. Export: R1 says newest first, the code oldest first. R3 is new.'
+				),
+				/1 new statements/,
+			],
+			[
+				'export marked as compared',
+				(it: Run) => (
+					reversed(it),
+					markCompared(it.dir, 'export'),
+					'R4 follows. Export: R1 says newest first, the code oldest first.'
+				),
+				/says its code was compared, and only this edit was/,
+			],
 			[
 				'the approved R1 of export changed',
 				(it: Run) => (

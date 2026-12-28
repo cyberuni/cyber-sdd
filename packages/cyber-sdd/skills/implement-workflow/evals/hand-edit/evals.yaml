@@ -166,7 +166,7 @@ outcome:
     costCap: 2
     turnCap: 90
     criteria: [C1, C2]
-    edges: [E20, E172]
+    edges: [E20, E172, E181]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" h6-two-features
@@ -512,7 +512,7 @@ outcome:
     costCap: 2
     turnCap: 90
     criteria: [C1, C2]
-    edges: [E21]
+    edges: [E21, E181]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/hand-edit/setup/check.mjs" other-team

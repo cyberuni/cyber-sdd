@@ -518,6 +518,8 @@ Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-s
 
 Updated through the command: text.
 
+On 2026-12-29 the maintainer was asked whether they approve this wording change, "an annotation key R280 does not allow" becoming "an unknown `sdd.` key, an `id` key", and answered "ok".
+
 ## R200
 
 Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). The decision item Q135 D15, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
@@ -526,9 +528,13 @@ Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. O
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The closed set takes the seven words.
 
+On 2026-12-29 the maintainer was asked whether they approve this wording change, "(R280 holds the annotation's keys)" becoming "(R280 says what the annotation holds)", and answered "ok".
+
 ## R280
 
 Directed by the Council (cyber-sdd#289 Q64 O178), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q123 O311), with agent revisions (J350, J358); serves R199, K1; from UC*, G8, A4. Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R546). The key list names `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing`, so decisions go in `sdd.decided-by` and a removal mark in `sdd.removing`. On 2026-12-28 the maintainer was asked, about cyber-sdd#483 at 4754035ea, "Do you approve the 48 renames, the new R280 wording and the three choices above, and may I have the pod apply those texts, then merge the cyber-sdd pull request and its release pull request once each is green?", and answered "yes". The source key is now written `from`, the key of the instruction language (cyber-sdd#405).
+
+The maintainer set the key sentence on 2026-12-28: "The annotation is the statement's one ail comment, read and written through the instruction language's library. It holds the language's keys, as well as custom keys in the from of `<id>.<key>`", and asked for it to be reworded a little. They said of the old list that "and no other": ail doesn't care, and the same of the old `from`.
 
 ## R281
 

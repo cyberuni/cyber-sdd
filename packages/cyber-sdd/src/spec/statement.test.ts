@@ -298,10 +298,28 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(reason('- **R1** (assumed) text', '<!-- ail oops -->')).toBe('bad-annotation')
 		expect(reason('- **R1** (assumed) text', '<!-- ail oops; id: R1 -->')).toBe('bad-annotation')
 	})
-	it('E19: a key that is not from, sdd.from, sdd.decided-by, sdd.serves, sdd.why, or sdd.removing is refused', () => {
-		for (const key of ['sdd.state', 'sdd.history', 'depends', 'sdd.decided', 'sdd.remove'])
+	it('E19: an sdd key SDD does not know is refused, and a key that is not SDD’s is read past', () => {
+		for (const key of ['sdd.state', 'sdd.history', 'sdd.decided', 'sdd.remove'])
 			expect(reason('- **R1** (approved) text', `<!-- ail ${key}: x -->`)).toBe('unknown-key')
+		for (const key of ['seal', 'depends', 'acme.note'])
+			expect(ok('- **R1** (approved) text', `<!-- ail from: Q1; ${key}: x -->`)).toMatchObject({ from: ['Q1'] })
+		expect(reason('- **R1** (approved) text', '<!-- ail id: R1 -->')).toBe('old-form')
 	})
+
+	it('E32: a key SDD does not use keeps its values and its place when an annotation is written again', () => {
+		const line = '<!-- ail from: R4; seal: 78545d4a; depends: a.md, b.md; acme.note: x; sdd.serves: G1 -->'
+		const read = readAnnotation(line)
+		if (!read.ok) throw new Error(read.message)
+		expect(writeAnnotation(read.annotation)).toBe(line)
+		expect(writeAnnotation({ ...read.annotation, from: ['R5'] })).toBe(line.replace('R4', 'R5'))
+		expect(writeAnnotation({ ...read.annotation, from: [] })).toBe(line.replace('from: R4; ', ''))
+	})
+
+	it('E16: a value the library cannot write back is refused, naming the key and what to change', () => {
+		expect(() => writeAnnotation({ why: 'a; b' })).toThrow(/sdd\.why cannot hold: a; b \(take out any semicolon/)
+		expect(() => writeAnnotation({ why: 'an open { brace, and more' })).toThrow(/sdd\.why cannot hold/)
+	})
+
 	it('E36: `from` is read into the list `sdd.from` is read into, and is what an annotation is written with', () => {
 		const read = (annotation: string) => parseStatement('- **R2** (derived) text', annotation)
 		expect(read('<!-- ail from: R1, UC1 -->')).toEqual(read('<!-- ail sdd.from: R1, UC1 -->'))
@@ -656,4 +674,25 @@ describe('the state of a use case, read by cyber-agentkit (cyber-sdd#412)', () =
 		expect(ours.length).toBeGreaterThan(200)
 		expect(theirs).toEqual(ours)
 	}, 60_000)
+})
+
+describe('a sealed use case (statement.spec.md E24)', () => {
+	it('E24: a use case whose comment the instruction language sealed passes lint', () => {
+		const text = [
+			'<!-- ail 0.1 -->',
+			'',
+			'## Use cases',
+			'',
+			'### **UC1** — Do the thing (A1)',
+			'',
+			'<!-- ail sdd.decided-by: Council 2026-12-28; seal: 6bfe06d4 -->',
+			'',
+			'(decided)',
+			'',
+			'- Trigger (decided) a person asks',
+			'  <!-- ail sdd.decided-by: Council 2026-12-28 -->',
+			'',
+		].join('\n')
+		expect(lint(text)).toEqual({ statements: 2, malformed: [] })
+	})
 })

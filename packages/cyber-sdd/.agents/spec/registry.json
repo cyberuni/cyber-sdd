@@ -4271,6 +4271,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#412 Q95",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-29",
+							"resolved": []
 						}
 					]
 				},
@@ -6806,6 +6811,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#388 {Q57, O120}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-29",
 							"resolved": []
 						}
 					]

@@ -12,9 +12,11 @@ import {
 	isSettled,
 	isStatementLine,
 	parseStatement,
+	readAnnotation,
 	statementSpan,
 	stateWordOf,
 	WEIGHT_ORDER,
+	writeAnnotation,
 } from './statement.js'
 
 interface Entry {
@@ -98,13 +100,24 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 			id,
 			state,
 			text: squash(body),
-			annotation: span.annotation,
+			annotation: canonical(span.annotation),
 			parsed: parsed.ok,
 			line: i + 1,
 			...(label ? { useCase: useCase as string } : {}),
 		})
 	})
 	return { byId, twice: [...new Set(twice)] }
+}
+
+/** The annotation without the keys SDD does not use, so sealing a statement changes nothing of it; as it stands when unreadable. */
+function canonical(annotation: string | undefined): string | undefined {
+	if (annotation === undefined) return undefined
+	const read = readAnnotation(annotation)
+	try {
+		return read.ok ? writeAnnotation({ ...read.annotation, language: undefined }) : annotation
+	} catch {
+		return annotation
+	}
 }
 
 /** Reads K11 for a spec change: every settled statement before keeps its ID, stays settled, and keeps its text. */

@@ -620,7 +620,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	let parsed = parseAt(doc, i)
 	// A heading with no annotation line is read with an empty one, which the update then writes (E33).
 	if (!parsed.ok && isHeadingStatement(doc, i) && statementSpan(doc, i).annotation === undefined)
-		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->', statementSpan(doc, i).state?.line)
+		parsed = parseStatement(statementSpan(doc, i).text, writeAnnotation({}), statementSpan(doc, i).state?.line)
 	if (!parsed.ok)
 		return failed('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	// The words or the state of a settled statement, or a state that makes one settled, change only on a decision of the Council.
@@ -900,7 +900,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		if (replaced.lines.join('\n') !== rest.join('\n')) changes.push('text')
 		rest = replaced.lines
 	}
-	const annotationNow = bareHeading ? '<!-- ail -->' : (doc.lines[annotationAt] as string).trim()
+	const annotationNow = bareHeading ? writeAnnotation({}) : (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
 	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
 	const whyChanged = newWhy !== parsed.why
@@ -914,6 +914,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 				serves: out.serves,
 				...(newWhy !== undefined ? { why: newWhy } : {}),
 				...(parsed.removing !== undefined ? { removing: parsed.removing } : {}),
+				...(parsed.language !== undefined ? { language: parsed.language } : {}),
 			})
 		} catch (e) {
 			return failed('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)

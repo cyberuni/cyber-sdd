@@ -76,7 +76,7 @@ flowchart TD
   S -->|E16: sdd.from and sdd.serves| lst[Each read as a list]
   S -->|E17: sdd.why| one[Each read as one value]
   S -->|E18: a semicolon inside a value| rej
-  S -->|E19: a key that is not sdd.from, sdd.decided-by, sdd.serves, sdd.why, or sdd.removing| rej
+  S -->|E19: an sdd key that is not from, decided-by, serves, why, or removing| rej
   S -->|E22: sdd.why on any state| ok
   S -->|E23: a line that opens with its state and holds no ID| bare[Read with no id key]
   S -->|E24: a use-case heading with its state under it| hd[Read with its ID]
@@ -147,7 +147,7 @@ flowchart TD
 - **E18** (decided) a value never contains a semicolon: `ail` 2.29.0 silently drops an annotation with one in a value, so the
   reader refuses a value that holds one, and `lint` reports it.
   <!-- ail sdd.from: project-spec#R289; sdd.decided-by: cyber-sdd#289 P25, cyber-agentkit#737 -->
-- **E19** (assumed) a key of the annotation other than `from`, `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped key never reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292). The key `id` of an old form is refused as E15 says.
+- **E19** (assumed) a key of SDD, `sdd.<key>`, other than `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped one never reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292). `sdd.from`, the old name of `from`, is read as `from` and not written, until the specs that still use it are converted. A key SDD does not use, one of the instruction language, such as `seal` or `depends`, or one of another tool, is not refused. The key `id` of an old form is refused as E15 says.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R501, R502}, project-spec#R280 -->
 - **E20** (decided) a file that holds a statement is opted in by `metadata.ail: "0.1"` in its front matter when it has front matter, and by `<!-- ail 0.1 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 0.1 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 0.1`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
   <!-- ail sdd.from: project-spec#{R284, R301}; sdd.decided-by: cyber-sdd#289 {Q68, O188, J264, Q133, O334}, Council 2026-12-28 -->

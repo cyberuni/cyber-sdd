@@ -518,6 +518,8 @@ Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-s
 
 Updated through the command: text.
 
+On 2026-12-29 the maintainer was asked whether they approve this wording change, "an annotation key R280 does not allow" becoming "an unknown `sdd.` key, an `id` key", and answered "ok".
+
 ## R200
 
 Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). The decision item Q135 D15, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
@@ -525,6 +527,8 @@ Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. O
 ## R279
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The closed set takes the seven words.
+
+On 2026-12-29 the maintainer was asked whether they approve this wording change, "(R280 holds the annotation's keys)" becoming "(R280 says what the annotation holds)", and answered "ok".
 
 ## R280
 

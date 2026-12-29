@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { isAnnotationComment, isAnnotationLine, read } from '../spec/markdown.js'
-import { headingStateAt } from '../spec/statement.js'
+import { headingStateAt, partsOf } from '../spec/statement.js'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
 
@@ -61,14 +61,14 @@ export const STATEMENTS = 'statements:'
 /** The use cases and edges the `from` (or `sdd.from`) and `sdd.serves` of an annotation cite, each with its key (E17). */
 function cited(annotation: string): string[] {
 	const out = new Set<string>()
-	for (const [, value] of annotation.matchAll(
-		/(?:\bsdd\.(?:from|serves)|(?<=(?:<!--\s*ail|;)\s+)from): (.*?)(?=;|\s*-->)/g,
-	))
-		for (const item of (value as string).match(/(?:[^,{}]|\{[^}]*\})+/g) ?? []) {
+	for (const part of partsOf(annotation.trim()) ?? []) {
+		if ('unread' in part || !(part.key === 'from' || (part.tool === 'sdd' && part.key === 'serves'))) continue
+		for (const item of part.values) {
 			const at = item.indexOf('#')
 			const key = at < 0 ? '' : item.slice(0, at + 1).trim()
 			for (const [id] of item.slice(at + 1).matchAll(/\b(?:UC|E)(?:\d+(?:\.\d+)*|\*)/g)) out.add(`${key}${id}`)
 		}
+	}
 	return [...out].sort()
 }
 

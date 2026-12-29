@@ -319,6 +319,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 				serves: statement.serves,
 				...(statement.why !== undefined ? { why: statement.why } : {}),
 				...(removing !== undefined ? { removing } : {}),
+				...(statement.language !== undefined ? { language: statement.language } : {}),
 			})
 		} catch (e) {
 			return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
@@ -717,6 +718,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					serves: out.serves,
 					...(p.why !== undefined ? { why: p.why } : {}),
 					...(p.removing !== undefined ? { removing: p.removing } : {}),
+					...(p.language !== undefined ? { language: p.language } : {}),
 				})
 			} catch (e) {
 				return refuse(

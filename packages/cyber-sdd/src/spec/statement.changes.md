@@ -106,6 +106,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Brought up to date for cyber-sdd#405 with R280, whose new wording the maintainer approved on 2026-12-28: the source key is written `from`.
 
+R280 now says only that the annotation holds the keys of the instruction language and custom keys of the form `<id>.<key>` (Council 2026-12-28), so the refusal of an unknown key of SDD and the reading of `sdd.from` are said here.
+
 ## E20
 
 Directed by the Council, cyber-sdd#289 Q68 O188 (parent R284). From the Council's words 2026-12-18 on Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: a file with front matter opts in only by `metadata.ail: "1.0"`, since cyber-agentkit's `instruction check` does not read a comment there; the comment serves a file without front matter. Council 2026-12-28: the version of the instruction language changes from 1.0 to 0.1. The Council: "change every instance of 1.0 to 0.1. For the consumers, we can just do the same because I don't think anyone's using it except myself". State unchanged.

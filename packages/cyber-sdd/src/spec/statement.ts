@@ -1,8 +1,9 @@
 // The statement of parent R199 (statement.spec.md): the line `- **<ID>** (<state>) <text>` and the `ail` annotation under
-// it, `<!-- ail from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
+// it, `<!-- ail from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, which `cyber-agentkit` reads and writes, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form. A line in an old form, a bare `<ID>`, sources after
 // the state, or an `id` in the annotation, is refused, and the message names the line and gives the form to write
 // (E13, E15, E31).
+import { readAnnotationCommentByTool, writeAnnotationCommentByTool } from 'cyber-agentkit/instruction-language'
 import { isMap, parse, parseDocument } from 'yaml'
 import { FRONT_YAML } from './entries.js'
 import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
@@ -92,6 +93,11 @@ export interface Annotation {
 	why?: string
 	/** The mark of a statement to be removed (spec-integrity R406, E30); its value is kept as written. */
 	removing?: string
+	/**
+	 * The keys SDD does not use, the language's such as `seal` or another tool's, in the order they stand, with `from` marking
+	 * where the sources stood among them; absent when there is none. A rewrite keeps them.
+	 */
+	language?: AnnotationKey[]
 }
 
 export type Parsed =
@@ -110,6 +116,7 @@ export type Parsed =
 			serves: string[]
 			why?: string
 			removing?: string
+			language?: AnnotationKey[]
 	  }
 	| { ok: false; id: string; reason: Reason; message: string }
 
@@ -346,74 +353,138 @@ export function splitItems(value: string): string[] {
 	return out.map((s) => s.trim()).filter((s) => s !== '')
 }
 
+/** A key of a comment with its values: `tool` is the id of the tool it belongs to, absent for the language's own. */
+type AnnotationKey = { tool?: string; key: string; values: string[] }
+
+type CommentPart = AnnotationKey | { unread: string; empty?: string }
+
+/** The tool id SDD's keys stand under. */
+const TOOL = 'sdd'
+
+/** A key's name as a message writes it. */
+const nameOf = ({ tool, key }: { tool?: string; key: string }): string => (tool === undefined ? key : `${tool}.${key}`)
+
+/**
+ * The parts of one comment in the order they stand, each key with the id of its tool, or undefined when the line is no
+ * comment of keys. `cyber-agentkit` reads the comment and tells a tool's key from the language's.
+ */
+export function partsOf(comment: string): CommentPart[] | undefined {
+	const read = readAnnotationCommentByTool(comment)
+	if (read === undefined || read.version !== undefined) return undefined
+	const tools = Object.entries(read.tools).flatMap(([tool, keys]) => keys.map((k) => ({ ...k, tool })))
+	return [
+		...[...read.keys, ...tools].map((k) => ({
+			start: k.range.start,
+			part: { ...('tool' in k ? { tool: k.tool as string } : {}), key: k.key, values: k.values },
+		})),
+		...read.unread.map(({ text, range }) => {
+			// A key with no value is a key all the same, refused for its value and not for its form.
+			const empty = /^([A-Za-z][A-Za-z0-9.-]*):$/.exec(text.trim())?.[1]
+			return { start: range.start, part: { unread: text.trim(), ...(empty !== undefined ? { empty } : {}) } }
+		}),
+	]
+		.sort((a, b) => a.start - b.start)
+		.map((p) => p.part)
+}
+
+/** One comment of the keys, as `cyber-agentkit` writes it; a value it would not read back is refused. */
+function writeComment(keys: readonly AnnotationKey[]): string {
+	const own = keys.filter((k) => k.tool === undefined).map(({ key, values }) => ({ key, values }))
+	const tools: Record<string, { key: string; values: string[] }[]> = {}
+	for (const { tool, key, values } of keys) if (tool !== undefined) (tools[tool] ??= []).push({ key, values })
+	const written = writeAnnotationCommentByTool({ keys: own, tools })
+	if (written.status === 'written') return written.text
+	if (written.status !== 'invalid-value') throw new Error(written.message)
+	const at = { key: written.key, ...(written.tool !== undefined ? { tool: written.tool } : {}) }
+	const values = keys.find((k) => k.key === at.key && k.tool === at.tool)?.values.join(', ') ?? ''
+	throw cannotHold(nameOf(at), values)
+}
+
+const cannotHold = (name: string, value: string): Error =>
+	new Error(
+		`${name} cannot hold: ${value} (take out any semicolon, line break, or comment mark, and balance its braces)`,
+	)
+
 type AnnotationRead =
 	| { ok: true; annotation: Annotation; keys: string[] }
 	| { ok: false; reason: Reason; message: string }
 
 /**
- * Reads an annotation line, `<!-- ail <key>: <value>; ... -->` (E14 to E19). `ail` separates keys with `;` and items
- * with `,`, so a part with no `<key>: ` that follows another is a semicolon inside a value (E18), which `ail` 2.29.0
- * drops silently, and is refused as `semicolon`; one that opens the annotation is no `<key>: <value>` at all, and is
- * refused as `bad-annotation`.
+ * Reads an annotation, one comment `<!-- ail <key>: <value>; ... -->` (E14 to E19). `cyber-agentkit` reads the comment,
+ * and SDD judges its own keys and `from`. A part with no `<key>: ` that follows another is the rest of a value that held
+ * a semicolon (E18) and is refused as `semicolon`; one that opens the comment is no `<key>: <value>` at all, and is
+ * refused as `bad-annotation`. A key that is neither SDD's nor `from` is kept, and not judged.
  */
 export function readAnnotation(line: string): AnnotationRead {
-	const m = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())
-	if (!m) return { ok: false, reason: 'bad-annotation', message: `not an ail annotation: ${line.trim()}` }
-	const body = (m[1] ?? '').trim()
+	const comment = line.trim()
+	const parts = partsOf(comment)
+	if (parts === undefined) return { ok: false, reason: 'bad-annotation', message: `not an ail annotation: ${comment}` }
 	const out: Annotation = { from: [], decidedBy: [], serves: [] }
 	const keys: string[] = []
-	if (body === '') return { ok: true, annotation: out, keys }
-	for (const [n, part] of body.split(';').entries()) {
-		const kv = /^\s*([A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)*):(?:\s+(.*?))?\s*$/.exec(part)
-		if (!kv) {
-			// A part with no key that follows another is the rest of a value that held a semicolon; one that opens the
-			// annotation, or stands alone, is no `<key>: <value>` at all.
-			if (n === 0) return { ok: false, reason: 'bad-annotation', message: `not a <key>: <value> part: ${part.trim()}` }
+	const language: AnnotationKey[] = []
+	const marker: AnnotationKey = { key: 'from', values: [] }
+	let kept = false
+	const unknown = (name: string): AnnotationRead => ({
+		ok: false,
+		reason: 'unknown-key',
+		message: `${name} is not a key of the annotation; the keys are ${KEYS.join(', ')}`,
+	})
+	for (const [n, part] of parts.entries()) {
+		if ('unread' in part) {
+			if (part.empty !== undefined && part.empty !== 'id')
+				return { ok: false, reason: 'empty-value', message: `${part.empty} has no value` }
+			const name = /^([A-Za-z][A-Za-z0-9.-]*):\s/.exec(part.unread)?.[1]
+			if (name !== undefined) return unknown(name)
+			if (n === 0) return { ok: false, reason: 'bad-annotation', message: `not a <key>: <value> part: ${part.unread}` }
 			return {
 				ok: false,
 				reason: 'semicolon',
-				message: `a value holds a semicolon, which ail drops with the whole annotation (cyber-agentkit#737): ${part.trim()}`,
+				message: `a value holds a semicolon, which ail drops with the whole annotation (cyber-agentkit#737): ${part.unread}`,
 			}
 		}
-		const key = kv[1] as string
-		if (key === 'id')
+		const name = nameOf(part)
+		const items = part.values
+		if (name === 'id')
 			return {
 				ok: false,
 				reason: 'old-form',
-				message: `the annotation is in an old form, with an \`id\`, on the line \`${line.trim()}\`: write it as \`${withoutId(line)}\`, and write the ID in bold on the statement's line`,
+				message: `the annotation is in an old form, with an \`id\`, on the line \`${comment}\`: write it as \`${withoutId(line)}\`, and write the ID in bold on the statement's line`,
 			}
-		if (!(KEYS as readonly string[]).includes(key))
-			return {
-				ok: false,
-				reason: 'unknown-key',
-				message: `${key} is not a key of the annotation; the keys are ${KEYS.join(', ')}`,
-			}
-		if (keys.includes(key)) return { ok: false, reason: 'key-twice', message: `${key} appears twice` }
-		const items = splitItems(kv[2] ?? '')
-		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${key} has no value` }
-		keys.push(key)
+		const own = part.tool === TOOL || name === 'from'
+		if (own && !(KEYS as readonly string[]).includes(name)) return unknown(name)
+		// The language's other keys, and another tool's, are none of SDD's to judge.
+		if (!own && items.length > 0) {
+			language.push(part)
+			kept = true
+			continue
+		}
+		if (keys.includes(name)) return { ok: false, reason: 'key-twice', message: `${name} appears twice` }
+		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${name} has no value` }
+		keys.push(name)
+		if (name === 'from') language.push(marker)
 		// An annotation with both keys holds one list: an item both name is one source, not a repeat.
-		if (key === 'from' || key === 'sdd.from') out.from = [...out.from, ...items.filter((i) => !out.from.includes(i))]
-		else if (key === 'sdd.decided-by') out.decidedBy = items
-		else if (key === 'sdd.serves') out.serves = items
-		else if (key === 'sdd.removing') out.removing = items.join(', ')
+		if (name === 'from' || name === 'sdd.from') out.from = [...out.from, ...items.filter((i) => !out.from.includes(i))]
+		else if (name === 'sdd.decided-by') out.decidedBy = items
+		else if (name === 'sdd.serves') out.serves = items
+		else if (name === 'sdd.removing') out.removing = items.join(', ')
 		else out.why = items.join(', ')
 	}
+	if (kept) out.language = language
 	return { ok: true, annotation: out, keys }
 }
 
 /**
- * Writes an annotation line, keys in the order of KEYS (parent R199, R280): `<!-- ail -->` when it holds nothing. A value
- * with a semicolon, an empty item, or an item with a comma outside braces in a list is refused, since `ail` would not read it back.
+ * Writes an annotation (parent R199, R280): one comment, the keys SDD does not use in the order they stood with `from`, then
+ * SDD's in the order of KEYS; `<!-- ail -->` when it holds nothing. A value with a semicolon, an empty item, or an item
+ * with a comma outside braces in a list is refused, since `ail` would not read it back.
  */
 export function writeAnnotation(a: Partial<Annotation>): string {
-	const parts: string[] = []
-	const one = (key: string, v: string | undefined) => {
+	const one = (into: AnnotationKey[], key: string, v: string | undefined) => {
 		if (v === undefined) return
-		if (v.trim() === '' || v.includes(';') || v.includes('-->')) throw new Error(`${key} cannot hold: ${v}`)
-		parts.push(`${key}: ${v.trim()}`)
+		if (v.trim() === '' || v.includes(';') || v.includes('-->')) throw cannotHold(`${TOOL}.${key}`, v)
+		into.push({ tool: TOOL, key, values: splitItems(v) })
 	}
-	const list = (key: string, v: string[] | undefined) => {
+	const list = (into: AnnotationKey[], k: { tool?: string; key: string }, v: string[] | undefined) => {
 		if (!v || v.length === 0) return
 		for (const item of v)
 			if (
@@ -423,25 +494,28 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 				item.includes(';') ||
 				item.includes('-->')
 			)
-				throw new Error(`${key} cannot hold the item: ${item}`)
-		parts.push(`${key}: ${v.map((s) => s.trim()).join(', ')}`)
+				throw new Error(
+					`${nameOf(k)} cannot hold the item: ${item} (take out any semicolon or comment mark, keep commas inside balanced braces)`,
+				)
+		into.push({ ...k, values: v.map((s) => s.trim()) })
 	}
-	list('from', a.from)
-	list('sdd.decided-by', a.decidedBy)
-	list('sdd.serves', a.serves)
-	one('sdd.why', a.why)
-	one('sdd.removing', a.removing)
-	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
+	const from: AnnotationKey[] = []
+	list(from, { key: 'from' }, a.from)
+	const kept = a.language ?? []
+	const keys = kept.some((k) => k.key === 'from')
+		? kept.flatMap((k) => (k.key === 'from' ? from : [k]))
+		: [...from, ...kept]
+	list(keys, { tool: TOOL, key: 'decided-by' }, a.decidedBy)
+	list(keys, { tool: TOOL, key: 'serves' }, a.serves)
+	one(keys, 'why', a.why)
+	one(keys, 'removing', a.removing)
+	return writeComment(keys)
 }
 
-/** An annotation line with its `id` part taken out, the form that replaced it being the bold ID of the line (E15). */
+/** An annotation with its `id` part taken out, the form that replaced it being the bold ID of the line (E15). */
 function withoutId(line: string): string {
-	const body = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())?.[1] ?? ''
-	const parts = body
-		.split(';')
-		.map((p) => p.trim())
-		.filter((p) => p !== '' && !/^id:(\s|$)/.test(p))
-	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
+	const parts = partsOf(line.trim()) ?? []
+	return writeComment(parts.filter((p): p is AnnotationKey => !('unread' in p) && nameOf(p) !== 'id'))
 }
 
 /**
@@ -588,7 +662,7 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its ID and a dash`)
-	const { from, decidedBy, serves, why, removing } = a.annotation
+	const { from, decidedBy, serves, why, removing, language } = a.annotation
 	if ((state === 'derived' || state === 'borrowed') && from.length === 0 && decidedBy.length === 0)
 		return bad(`${state}-no-source`, `${label} is ${state} and names no source in from or sdd.decided-by`)
 	return {
@@ -601,6 +675,7 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 		serves,
 		...(why !== undefined ? { why } : {}),
 		...(removing !== undefined ? { removing } : {}),
+		...(language !== undefined ? { language } : {}),
 	}
 }
 

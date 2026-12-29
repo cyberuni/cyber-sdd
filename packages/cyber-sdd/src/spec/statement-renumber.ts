@@ -250,6 +250,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 				serves: parsed.serves,
 				...(parsed.why !== undefined ? { why: parsed.why } : {}),
 				...(parsed.removing !== undefined ? { removing: parsed.removing } : {}),
+				...(parsed.language !== undefined ? { language: parsed.language } : {}),
 			})
 		} catch (e) {
 			return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
@@ -382,6 +383,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 				serves: out.serves,
 				...(p.why !== undefined ? { why: p.why } : {}),
 				...(p.removing !== undefined ? { removing: p.removing } : {}),
+				...(p.language !== undefined ? { language: p.language } : {}),
 			})
 		} catch (e) {
 			return refuse(

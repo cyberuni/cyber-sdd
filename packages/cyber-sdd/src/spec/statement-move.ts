@@ -436,6 +436,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				serves: out.serves,
 				...(p.why !== undefined ? { why: p.why } : {}),
 				...(p.removing !== undefined ? { removing: p.removing } : {}),
+				...(p.language !== undefined ? { language: p.language } : {}),
 			})
 		} catch (e) {
 			return { ok: false, message: e instanceof Error ? e.message : String(e) }

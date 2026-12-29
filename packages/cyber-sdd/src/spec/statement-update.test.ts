@@ -1187,3 +1187,22 @@ describe('update --batch through rules.mjs (spec-integrity#UC20)', () => {
 		expect(get(DESIGN)).toBe(before)
 	})
 })
+
+describe('the keys of a comment that SDD does not use (statement.spec.md E32)', () => {
+	const sealed = () => put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R5', 'from: R1; seal: 78545d4a', 'derived')))
+
+	it('E32: a rewritten annotation keeps them in one comment', () => {
+		sealed()
+		expect(run({ addFrom: ['R2'] }, 'R5')).toMatchObject({ updated: true })
+		expect(ann('R5')).toBe('<!-- ail from: R1, R2; seal: 78545d4a -->')
+	})
+
+	it('E32: a value the library cannot write back is refused, naming the key, and no file changes', () => {
+		sealed()
+		const before = snapshot()
+		const result = run({ why: 'an open { brace, and more' }, 'R5')
+		expect(result).toMatchObject({ updated: false })
+		expect((result as { message: string }).message).toContain('sdd.why cannot hold')
+		expect(snapshot()).toEqual(before)
+	})
+})

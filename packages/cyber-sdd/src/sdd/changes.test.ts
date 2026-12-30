@@ -38,8 +38,7 @@ function repo() {
 		mkdirSync(dirname(join(root, path)), { recursive: true })
 		writeFileSync(join(root, path), text)
 	}
-	const git = (...a: string[]) =>
-		execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { encoding: 'utf8' })
+	const git = (...a: string[]) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' })
 	git('init', '-q')
 	put('.agents/spec/stale/README.md', spec('lists them.'))
 	put('.agents/spec/stale/realization.md', realization)

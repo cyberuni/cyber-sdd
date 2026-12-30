@@ -79,51 +79,19 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 /** A git repository at the project's folder, its `origin` on GitHub as `acme/proj`, with the files committed on `main`. */
 const repo = (): Repo => {
 	const git = (...args: string[]) =>
-		spawnSync(
-			'git',
-			[
-				'-c',
-				'user.name=t',
-				'-c',
-				'user.email=t@t',
-				'-c',
-				'commit.gpgsign=false',
-				'-c',
-				'tag.gpgSign=false',
-				'-c',
-				'core.editor=true',
-				...args,
-			],
-			{
-				cwd: root,
-				encoding: 'utf8',
-			},
-		)
+		spawnSync('git', [...args], {
+			cwd: root,
+			encoding: 'utf8',
+		})
 	git('init', '-q', '-b', 'main')
 	git('remote', 'add', 'origin', 'https://github.com/acme/proj.git')
 	return { owner: 'acme', name: 'proj', root, defaultBranch: 'main' }
 }
 const gitIn = (...args: string[]) =>
-	spawnSync(
-		'git',
-		[
-			'-c',
-			'user.name=t',
-			'-c',
-			'user.email=t@t',
-			'-c',
-			'commit.gpgsign=false',
-			'-c',
-			'tag.gpgSign=false',
-			'-c',
-			'core.editor=true',
-			...args,
-		],
-		{
-			cwd: root,
-			encoding: 'utf8',
-		},
-	)
+	spawnSync('git', [...args], {
+		cwd: root,
+		encoding: 'utf8',
+	})
 
 describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it('E1: each URL entry is reported with its file and line as verified, broken naming each missing ID, or unverified, and no file is written', async () => {

@@ -19,8 +19,6 @@ const p = (path: string) => join(root, path)
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'ids-'))
 	git('init', '-q')
-	git('config', 'user.email', 'a@b.c')
-	git('config', 'user.name', 'a')
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 

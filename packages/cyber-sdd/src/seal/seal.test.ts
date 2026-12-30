@@ -24,7 +24,7 @@ function sealed(sub = '') {
 	git(repo, 'init', '-q')
 	const commit = () => {
 		git(repo, 'add', '-A')
-		git(repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'c')
+		git(repo, 'commit', '-qm', 'c')
 		return git(repo, 'rev-parse', 'HEAD')
 	}
 	return { repo, root, commit, seal: commit() }

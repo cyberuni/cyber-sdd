@@ -16,8 +16,7 @@ const put = (path: string, text: string) => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-const git = (...a: string[]) =>
-	execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { encoding: 'utf8' }).trim()
+const git = (...a: string[]) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).trim()
 /** Writes the files and commits them, and gives the commit's hash. */
 const commit = (subject: string, files: Record<string, string>): string => {
 	for (const [path, text] of Object.entries(files)) put(path, text)

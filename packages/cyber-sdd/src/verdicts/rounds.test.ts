@@ -59,7 +59,7 @@ beforeEach(() => {
 	writeFileSync(join(root, SPEC), '# Archive\n\none\n')
 	git('init', '-q')
 	git('add', '-A')
-	git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'spec')
+	git('commit', '-qm', 'spec')
 })
 afterEach(() => {
 	process.env.HOME = userHome

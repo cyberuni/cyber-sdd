@@ -46,3 +46,5 @@ minimumReleaseAgeExclude:
   - 'cyber-agentkit@3.5.0'
   # min-release-age: exempt cyber-agentkit@3.7.0 until 2026-12-30T09:06:28Z
   - 'cyber-agentkit@3.7.0'
+  # min-release-age: exempt @repobuddy/vitest@3.1.0 until 2026-12-31T03:00:00Z
+  - '@repobuddy/vitest@3.1.0'

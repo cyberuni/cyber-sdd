@@ -18,9 +18,9 @@ export function runSetup(files: string, script?: string): string {
 	cpSync(join(packageRoot, files), dir, { recursive: true })
 	const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, stdio: 'pipe', encoding: 'utf8' }).trim()
 	git('init', '-q')
+	// The script runs with an empty home, so the identity its commits need is the repository's own.
 	git('config', 'user.name', 'skill-test')
 	git('config', 'user.email', 'skill-test@example.invalid')
-	git('config', 'commit.gpgsign', 'false')
 	git('add', '-A')
 	git('commit', '-q', '-m', 'case files')
 	mkdirSync(join(home, 'tmp'), { recursive: true })
@@ -30,7 +30,10 @@ export function runSetup(files: string, script?: string): string {
 		mkdirSync(join(home, '.skill-test-setup'))
 		copyFileSync(join(packageRoot, script), copy)
 		chmodSync(copy, 0o755)
-		execFileSync('/bin/bash', ['-c', `'${copy}'`], { cwd: dir, env: { ...process.env, HOME: home }, stdio: 'pipe' })
+		const env: NodeJS.ProcessEnv = { ...process.env, HOME: home }
+		// The setup file's global config would stand in for the home's own, and every run would share what a script writes.
+		delete env.GIT_CONFIG_GLOBAL
+		execFileSync('/bin/bash', ['-c', `'${copy}'`], { cwd: dir, env, stdio: 'pipe' })
 	}
 	return dir
 }

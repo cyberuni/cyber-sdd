@@ -63,12 +63,6 @@ const verdicts = (g: RecordGate) => Object.fromEntries(g.criteria.map((c) => [c.
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'gate-record-'))
 	git('init', '-q')
-	for (const [k, v] of [
-		['user.name', 't'],
-		['user.email', 't@example.invalid'],
-		['commit.gpgsign', 'false'],
-	])
-		git('config', k as string, v as string)
 	put('package.json', '{}')
 	put('.agents/spec/README.md', '# Spec\n')
 	put(SPEC, spec())

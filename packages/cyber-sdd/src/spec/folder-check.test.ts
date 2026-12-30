@@ -19,8 +19,6 @@ const commit = (msg: string) => {
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'folder-check-'))
 	git('init', '-q')
-	git('config', 'user.email', 'a@b.c')
-	git('config', 'user.name', 'a')
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 

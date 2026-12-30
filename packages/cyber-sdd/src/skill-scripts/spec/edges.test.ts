@@ -107,8 +107,8 @@ const readyProject = (fixture: string): string => {
 	const dir = makeTemp('spec-ready-')
 	cpSync(join(files, fixture), dir, { recursive: true })
 	execFileSync('git', ['init', '-q'], { cwd: dir })
-	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'add', '-A'], { cwd: dir })
-	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '-m', 'i'], { cwd: dir })
+	execFileSync('git', ['add', '-A'], { cwd: dir })
+	execFileSync('git', ['commit', '-q', '-m', 'i'], { cwd: dir })
 	return dir
 }
 const recordReady = (dir: string): { failed: boolean; result: Record<string, unknown> } => {

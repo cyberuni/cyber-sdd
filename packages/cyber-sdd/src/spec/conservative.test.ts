@@ -199,8 +199,6 @@ describe('whether a spec change is conservative', () => {
 		try {
 			const git = (...a: string[]) => execFileSync('git', ['-C', dir, ...a], { stdio: 'ignore' })
 			git('init', '-q')
-			git('config', 'user.email', 'a@b.c')
-			git('config', 'user.name', 'a')
 			writeFileSync(join(dir, 'README.md'), base)
 			git('add', '.')
 			git('commit', '-qm', 'base')

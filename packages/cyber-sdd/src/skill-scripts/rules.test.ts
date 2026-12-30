@@ -161,7 +161,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 	const recorded = (skill: string, kind: string) => {
 		const cwd = project({ 'a.md': 'one', 'src/archive.spec.md': 'spec' })
 		spawnSync('git', ['init', '-q'], { cwd })
-		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'init'], {
+		spawnSync('git', ['commit', '-q', '--allow-empty', '-m', 'init'], {
 			cwd,
 		})
 		return {
@@ -278,7 +278,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		const cwd = project({ '.agents/spec/archive/README.md': text, '.agents/spec/archive/changes.md': CHANGES })
 		spawnSync('git', ['init', '-q'], { cwd })
 		spawnSync('git', ['add', '-A'], { cwd })
-		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'i'], {
+		spawnSync('git', ['commit', '-q', '--allow-empty', '-m', 'i'], {
 			cwd,
 		})
 		return cwd

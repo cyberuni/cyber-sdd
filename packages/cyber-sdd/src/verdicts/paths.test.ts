@@ -49,7 +49,7 @@ describe('rules.mjs verdict commands from a subfolder', { timeout: 30_000 }, () 
 		const git = (...args: string[]) => {
 			// Fixed dates, so two projects with the same files have the same commit.
 			const date = '2026-01-01T00:00:00Z'
-			const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], {
+			const r = spawnSync('git', [...args], {
 				cwd: top,
 				env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
 			})

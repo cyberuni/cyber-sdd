@@ -72,8 +72,6 @@ describe('the verdicts of a record compared with the record before', () => {
 		try {
 			const git = (...a: string[]) => execFileSync('git', a, { cwd: root, encoding: 'utf8' })
 			git('init', '-q')
-			git('config', 'user.email', 'a@b.c')
-			git('config', 'user.name', 'a')
 			const file = join(root, 'a.verdicts.md')
 			expect(() => compareFiles({ before: join(root, 'no.md'), after: file })).toThrow('no record at')
 			writeFileSync(file, functional(['R1', 'holds']))

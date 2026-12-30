@@ -19,8 +19,6 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encodi
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'record-'))
 	git('init', '-q')
-	git('config', 'user.email', 'a@b.c')
-	git('config', 'user.name', 'a')
 	put('src/archive.spec.md', 'spec')
 	put(
 		'.agents/spec/archive/README.md',

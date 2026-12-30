@@ -37,8 +37,6 @@ const open = (path = SPEC) => run('none', path).changed.map((c) => c.id)
 beforeEach(() => {
 	root = realpathSync(mkdtempSync(join(tmpdir(), 'coverage-')))
 	git('init', '-q')
-	git('config', 'user.email', 'a@b.c')
-	git('config', 'user.name', 'a')
 	put('package.json', '{}')
 	put(SPEC, spec(two))
 })

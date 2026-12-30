@@ -27,6 +27,6 @@
 		"version": "universal-plugin plugin version --from-package"
 	},
 	"devDependencies": {
-		"universal-plugin": "^0.27.0"
+		"universal-plugin": "^0.28.0"
 	}
 }

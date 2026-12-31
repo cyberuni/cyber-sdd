@@ -153,3 +153,27 @@ A review (2026-12-31) found that R582, accepted for two features, leaves three o
 ## R585
 
 The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P9: "If a change couldn't be written to the spec, you're always told, even when the request covers only one feature."
+
+## R580.1
+
+Derived from how the code is split: sdd UC14 carries R580 (cyber-sdd#400).
+
+## R581.1
+
+Derived from how the code is split: sdd UC14 carries R581 (cyber-sdd#400).
+
+## R582.1
+
+Derived from how the code is split: sdd UC14 carries R582 (cyber-sdd#400).
+
+## R583.1
+
+Derived from how the code is split: sdd UC14 carries R583 (cyber-sdd#400).
+
+## R584.1
+
+Derived from how the code is split: sdd UC14 carries R584 (cyber-sdd#400).
+
+## R585.1
+
+Derived from how the code is split: sdd UC14 carries R585 (cyber-sdd#400).

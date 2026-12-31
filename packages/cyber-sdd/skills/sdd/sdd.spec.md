@@ -328,6 +328,12 @@ flowchart TD
   look -->|E136: each workflow listed| run[Run by name with the intent and the references, and what it returns goes to the Council]
   run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, cyber-sdd:workflow by default, or a stub in a test]
   Q -->|E164: project spec said about a feature| fs[The request is about that feature spec]
+  Q -->|E172: it asks for a build, or the agent is unsure and one could help| ba[Built outside any workflow; what it shows goes to spec Write]
+  Q -->|E173: the spec is ready and code was built along| bw[The workflow removes what the spec does not hold, and the rest passes code Reconcile]
+  Q -->|E174: it conflicts with pending or interrupted work| pa[The Council is asked, and nothing of the new change is sent]
+  Q -->|E175: one of several features fails or asks| mh[No workflow runs; the Council is told what was placed and what was not]
+  Q -->|E176: a change could not be written| wt[The Council is told]
+  Q -->|E177: a setting names a skill not installed| nt[Nothing runs in its place]
 ```
 
 - **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all. A direct edit of the code is not asked about: its workflow works out what it implies (parent K38). Words that come with the edit go to that workflow with it.
@@ -347,6 +353,18 @@ flowchart TD
 - **E125** (assumed) a feature that has neither a spec folder nor an implementation is told to the Council, and
   nothing is called.
   <!-- ail sdd.from: code -->
+- **E172** (derived) a build the Council asks for is run, whether or not the agent is unsure, as `references/build-along.md` says, which also holds how every build-along runs and what it settles.
+  <!-- ail from: project-spec#{R348, R349, R350, R351, R352, R353, R354, R359, R360, R361, R362, R363, R364, R365, R366, R367, R368, R369, R370, R371, R373} -->
+- **E173** (derived) once the spec is ready, code built along is named to the workflow, as `Built along:` with its files.
+  <!-- ail from: project-spec#R232 -->
+- **E174** (derived) a request on a feature with pending or interrupted work carries only the new change, names the pending work to the Council, and when the two conflict, asks first and sends nothing of the new change until answered.
+  <!-- ail from: sdd-design#R583 -->
+- **E175** (derived) when a request changes two or more features and a controller fails, cannot start, or returns a question for one, no workflow of the request runs, and the Council is told which changes were placed and which were not.
+  <!-- ail from: sdd-design#{R582, R584} -->
+- **E176** (derived) a change that could not be written to the spec is told to the Council.
+  <!-- ail from: sdd-design#R585 -->
+- **E177** (derived) a skill name a setting gives that is not installed is told to the Council, and nothing runs in its place: for a controller, no controller is called and no verdict recorded; for a workflow, that one does not run and the request's other workflows still do.
+  <!-- ail from: project-spec#R260 -->
 
 ### The check before the workflows
 
@@ -363,7 +381,7 @@ flowchart TD
   Ce -->|E144: at once| cg[The workflow that owns the code, found by the lookup, with no Ask, Reconcile, or readiness check before it]
   Ce -->|E155: the code of a feature with no spec, to start the feature from| cs[code Reconcile over that code, then the Council on the purpose and goals, then spec Write; the lookup runs once the spec is ready]
   Sk([Code built to test something out before the spec is ready])
-  Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec is ready]
+  Sk -->|E145: built along before the spec is ready| sp[Outside any workflow, what it shows going to spec Write; no workflow, Reconcile, or gate runs, and a spike is deleted]
   Nc([A request that changed no set, before the lookup])
   Nc -->|E147: the spec's readiness record stands| go[The lookup runs at once, and spec is not asked for readiness]
   Nc -->|E148: no standing readiness record| rd[spec is sent Ready, and the lookup runs once it returns the spec ready]
@@ -379,10 +397,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318}, Council 2026-12-27 {Q180, O400} -->
 - **E144** (decided) a direct edit of the code goes to the workflow that owns the code, which the lookup names, with no Ask, Reconcile, or readiness check before it (parent K38, K39).
   <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-26 O319, Council 2026-12-27 {Q180, O400} -->
-- **E145** (decided) code built before the spec is ready, to test something out, is a spike: throwaway code outside any
-  workflow, none of it kept as the implementation. Its findings go to `spec-controller`'s Write, and the spec is ready before any
-  workflow runs ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238).
-  <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
+- **E145** (decided) when the agent is not sure of an answer or a result, and a build could show something about it, it builds along before it asks the Council: outside any workflow, what it shows going to spec-controller's Write, and no workflow, Reconcile, or gate running while the spec is not ready. Code built only to answer one unknown is a spike, deleted once its finding is written. Once the spec is ready, code the spec does not hold is removed, and the rest passes code-controller's Reconcile.
+  <!-- ail from: project-spec#{R232, R348}; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-31 Q12 -->
 - **E147** (decided) when a request changed no set, such as one to implement criteria already in the spec or to fix a failing check, and the spec's readiness record stands for its current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the lookup runs at once, and `spec-controller` is not asked for readiness. A request to start a feature from its code is not such a request: what `code-controller` induces is not in the spec yet, so `implement-workflow` places it and gets the spec ready before building (E155).
   <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E148** (decided) when the spec has no standing readiness record, the

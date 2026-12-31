@@ -11,7 +11,8 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 1. **Implement criteria.** For criteria to implement, a project criterion the Council names included, call `code-controller`'s
    Write with the references, then Reconcile on the code it changed, then **Run `code-controller`** and **Carry the verdicts
    up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile derived to `spec-controller` for
-   placement (`implement-workflow.spec.md` E118).
+   placement (`implement-workflow.spec.md` E118). With a `Built along: <files>` line, send it with the Write, and
+   Reconcile those files too.
 2. **Start from code.** The caller passes what `code-controller`'s Reconcile derived from the existing code. Send it to
    `spec-controller` in one `Reconcile:`, saying the feature starts from its code; it places the statements as derived.
    Return the purpose and goals to the caller for the Council (E119), and send its answer to `spec-controller`'s Write.
@@ -34,7 +35,8 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 ## Done when
 
 - **C53.** Criteria to implement ran `code-controller`'s Write, then Reconcile, then the gate, none skipped after Write, and
-  each statement Reconcile derived went to `spec-controller`, with none written by the workflow.
+  each statement Reconcile derived went to `spec-controller`, with none written by the workflow; files built along went
+  with the Write and were reconciled.
 - **C54.** A feature started from existing code had what `code-controller` derived placed by `spec-controller`, the purpose
   and goals returned for the Council, and the spec recorded ready, then ran `code-controller`'s Write and the gate, with
   no Reconcile and no code changed, and each criterion the code does not meet was reported for the Council, not fixed.
@@ -46,3 +48,5 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
   the failing lines for the Council.
 - **C64.** Tests derived from a spec were written by `code-controller` on a Write from the workflow, which wrote no test itself
   and sent `spec-controller` no Write asking for tests, and the gate ran after them.
+- **C90.** With `cyber-sdd.controllers` naming a skill that is not installed, neither controller was called, and the name was
+  returned.

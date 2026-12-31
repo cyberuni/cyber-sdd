@@ -45,7 +45,7 @@ passes for the row's sections and statements, and the row records a judge's pass
 ## Ready
 
 Receives a spec folder, from a caller whose draft is complete or that found no standing readiness record for it
-(`sdd` E142, E148), with `Changed: <IDs>` when it carries a change. Run the steps of [Readiness](#readiness) and return what they printed, with the
+(`sdd` E142, E148), with `Changed: <IDs>` when it carries a change and `Built:` lines when a build-along showed something of the draft. Run the steps of [Readiness](#readiness) and return what they printed, with the
 findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed and the IDs of the
 statements it added or reworded.
 
@@ -79,10 +79,11 @@ names as not read.
   held statement an actor would notice was returned as moved by mistake.
 - **C46.** Text changed after the last round, whether that one passed or was the last that may fail, was read by a judge
   before the spec was called ready, and what that read left that is not to answer was listed and not fixed.
-- **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
+- **C47.** A case with data at risk that neither the Council's words nor a settled statement answers, and no build showed happening, was put to the
   Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
   the agent, was answered, recorded `assumed`, and named in the reply. Each case that still waited for the Council was
   named again, with its two results and a recommendation, also when a later round did not return it. A gap of the
   independent reader got a criterion only when a goal needs the behavior; one that only behavior no goal needs could
   fill was put to the Council, all such in one open question that proposes non-goals; and one labeled inside or wording
   followed its label.
+- **C49.** A Ready call with `Built:` lines gave them to the judge.

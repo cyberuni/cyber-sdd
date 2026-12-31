@@ -776,6 +776,8 @@ flowchart TD
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
   Rd -->|E189: rounds prints that no reader run is due| nr[No independent reader is run]
+  Rd -->|E190: a question a build could answer| bq[Returned with what to build]
+  Rd -->|E191: the call has Built lines| jb[The judge reads the text with what the build showed]
 ```
 
 - **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
@@ -822,6 +824,10 @@ flowchart TD
   <!-- ail from: project-spec#{R310, R314}, cyber-sdd#492 -->
 - **E162** (derived) the Council's word on a review that stopped, which is its answers, more rounds, a change of direction, or its acceptance, counts only when given after it was told of the stop and what is left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
   <!-- ail sdd.from: project-spec#{R309, R345} -->
+- **E190** (derived) a question a build could answer or sharpen is returned with what to build, so the caller builds along before it asks the Council; a question of fact a build settled, sent back with its evidence, is recorded `assumed`; and data at risk goes to the Council only when no build showed it happening.
+  <!-- ail from: project-spec#{R313, R348, R364, R371} -->
+- **E191** (derived) the judge is given what a build-along showed of the draft, the `Built:` lines of the Ready call, and a rethink includes a build when a build could test its assumption.
+  <!-- ail from: project-spec#{R308, R363} -->
 
 ### A finding of a review
 

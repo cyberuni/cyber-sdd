@@ -31,7 +31,7 @@ that archives merged branches".
    Council's words do not state. Take any edit the Council makes in the spec itself as approved.
 2. **Write the rest of the spec** as the explore method says: use cases and criteria, through `spec-controller`. When the method
    says to build, run the workflows as `SKILL.md`'s steps 6 and 7 say, once the `Ready:` call returns the spec ready
-   (E38, E142); a spike to test something out runs no workflow (E145).
+   (E38, E142); a build-along runs no workflow (E145).
 
 ## When the Council says the result misses its need
 

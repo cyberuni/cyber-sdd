@@ -1,0 +1,8 @@
+diff --git a/.agents/spec/archive/built.md b/.agents/spec/archive/built.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/built.md
+@@ -0,0 +1,3 @@
++# Note
++
++The build showed the collision.

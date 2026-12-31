@@ -2653,3 +2653,111 @@ The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you ag
 ## R373
 
 The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P10: "A build may read or copy your real files and data, but never changes them or sends them anywhere."
+
+## R260.1
+
+Derived from how the code is split: sdd UC14 carries R260 (cyber-sdd#400).
+
+## R260.2
+
+Derived from how the code is split: implement UC9 carries R260 (cyber-sdd#400).
+
+## R313.1
+
+Derived from how the code is split: spec UC1 carries R313 (cyber-sdd#400).
+
+## R348.1
+
+Derived from how the code is split: sdd UC14 carries R348 (cyber-sdd#400).
+
+## R348.2
+
+Derived from how the code is split: spec UC1 carries R348 (cyber-sdd#400).
+
+## R349.1
+
+Derived from how the code is split: sdd UC14 carries R349 (cyber-sdd#400).
+
+## R350.1
+
+Derived from how the code is split: sdd UC14 carries R350 (cyber-sdd#400).
+
+## R351.1
+
+Derived from how the code is split: sdd UC14 carries R351 (cyber-sdd#400).
+
+## R352.1
+
+Derived from how the code is split: sdd UC14 carries R352 (cyber-sdd#400).
+
+## R353.1
+
+Derived from how the code is split: sdd UC14 carries R353 (cyber-sdd#400).
+
+## R353.2
+
+Derived from how the code is split: spec UC1 carries R353 (cyber-sdd#400).
+
+## R354.1
+
+Derived from how the code is split: sdd UC14 carries R354 (cyber-sdd#400).
+
+## R359.1
+
+Derived from how the code is split: sdd UC14 carries R359 (cyber-sdd#400).
+
+## R360.1
+
+Derived from how the code is split: sdd UC14 carries R360 (cyber-sdd#400).
+
+## R361.1
+
+Derived from how the code is split: sdd UC14 carries R361 (cyber-sdd#400).
+
+## R362.1
+
+Derived from how the code is split: sdd UC14 carries R362 (cyber-sdd#400).
+
+## R363.1
+
+Derived from how the code is split: sdd UC14 carries R363 (cyber-sdd#400).
+
+## R363.2
+
+Derived from how the code is split: spec UC13 carries R363 (cyber-sdd#400).
+
+## R364.1
+
+Derived from how the code is split: spec UC1 carries R364 (cyber-sdd#400).
+
+## R365.1
+
+Derived from how the code is split: sdd UC14 carries R365 (cyber-sdd#400).
+
+## R366.1
+
+Derived from how the code is split: sdd UC14 carries R366 (cyber-sdd#400).
+
+## R367.1
+
+Derived from how the code is split: sdd UC14 carries R367 (cyber-sdd#400).
+
+## R368.1
+
+Derived from how the code is split: sdd UC14 carries R368 (cyber-sdd#400).
+
+## R369.1
+
+Derived from how the code is split: sdd UC14 carries R369 (cyber-sdd#400).
+
+## R370.1
+
+Derived from how the code is split: sdd UC14 carries R370 (cyber-sdd#400).
+
+## R371.1
+
+Derived from how the code is split: spec UC1 carries R371 (cyber-sdd#400).
+
+## R373.1
+
+Derived from how the code is split: sdd UC14 carries R373 (cyber-sdd#400).

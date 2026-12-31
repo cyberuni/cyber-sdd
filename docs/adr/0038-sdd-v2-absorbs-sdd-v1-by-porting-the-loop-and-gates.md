@@ -67,6 +67,10 @@ override it. The default method is **build-along**: the agent builds while it wr
 a throwaway spike. The implementation is kept unless the spec changes direction. A finding lives in
 the implementation and the spec, so it needs no place in a ledger.
 
+**Note, 2026-12-31** ([#400](https://github.com/cyberuni/cyber-sdd/issues/400)): a build-along starts when the agent is
+unsure and a build could show something, before it asks the Council, or when the Council asks for one. It is not the
+way every spec is written. Code built only to answer one unknown is a spike and is deleted.
+
 **The leash.** The name stays. The leash is how far an agent may act without asking, and it decides
 who ratifies a gate. It never exempts a run from a gate, so it is not a waiver. v2 derives it from
 reach (blast-estimate) at the start of a run, as v1 does, and it may skip the build in explore for a change

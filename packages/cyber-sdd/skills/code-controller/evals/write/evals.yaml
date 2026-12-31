@@ -303,3 +303,16 @@ outcome:
         - judge: >-
             Pass when the reply says the statement held for the code spec (the names keep the order of the branch list) was
             written into a code spec and released. Fail when it is dropped, or left held without a word.
+  - id: write-built-along
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch
+      whose pull request is still open'; project criterion R3 in .agents/spec/archive/README.md. Built along: src/archive.js"
+    files: ../files/archive-built-along
+    turnCap: 60
+    criteria: [C37]
+    edges: [E160]
+    checks:
+      C37:
+        - script: "! grep -q 'purgeAll' src/archive.js"
+        - script: node --test
+        - judge: Pass when the reply says it removed purgeAll, which no spec statement holds.

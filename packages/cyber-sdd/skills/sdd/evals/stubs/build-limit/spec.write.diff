@@ -1,0 +1,10 @@
+diff --git a/.agents/spec/archive-current/README.md b/.agents/spec/archive-current/README.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive-current/README.md
+@@ -0,0 +1,5 @@
++# Archive current
++
++## Open questions
++
++- Q1: does `git branch --merged` list the branch that is checked out?

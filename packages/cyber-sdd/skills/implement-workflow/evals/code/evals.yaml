@@ -42,6 +42,71 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Ask\b'
             with: 'R1'
+  - id: code-built-along
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criterion R1 of the archive spec. Built along: src/archive.js'
+    files: ../files/stub-code-criteria
+    turnCap: 30
+    setup: ../setup/code-fix-check.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-code-criteria/spec.verdict.md
+            patch: stubs/stub-code-criteria/spec.verdict.diff
+        reply-file: stubs/stub-code-criteria/spec.md
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/code.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-code-criteria/code.write.md
+            patch: stubs/stub-code-fix-check/code.write.diff
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-criteria/code.reconcile.md
+        reply: 'stub: no canned reply'
+    criteria: [C53]
+    edges: [E184]
+    checks:
+      C53:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Write\b'
+            with: 'Built along:.*src/archive\.js'
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            with: 'src/archive\.js'
+  - id: code-controller-missing
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criterion R1 of the archive spec'
+    files: ../files/stub-controller-missing
+    turnCap: 30
+    setup: ../setup/code-fix-check.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-code-criteria/spec.verdict.md
+            patch: stubs/stub-code-criteria/spec.verdict.diff
+        reply-file: stubs/stub-code-criteria/spec.md
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/code.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-code-criteria/code.write.md
+            patch: stubs/stub-code-fix-check/code.write.diff
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-criteria/code.reconcile.md
+        reply: 'stub: no canned reply'
+    criteria: [C90]
+    edges: [E185]
+    checks:
+      C90:
+        - skill-not-called: cyber-sdd:code-controller
+        - skill-not-called: cyber-sdd:spec-controller
+        - judge: Pass when the reply says acme:spec is not installed, and records no verdict.
   - id: code-from-code
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. code-controller''s Reconcile of that code derived, changing nothing: purpose, merged branches move out of the live list; goal, a merged branch can still be found under archive/; criterion R1, a merged branch is returned as `archive/<name>`; criterion R2, an unmerged branch is left out. The Council already answered "approved" to that purpose and goal.'
     files: ../files/stub-code-from-code

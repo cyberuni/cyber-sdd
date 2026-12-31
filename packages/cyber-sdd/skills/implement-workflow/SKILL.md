@@ -44,7 +44,9 @@ the evidence recorded.
 <!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.delegation -->
 
 The controllers are the skills the `cyber-sdd.controllers` setting names for `spec-controller` and for `code-controller`, `cyber-sdd:spec-controller` and
-`cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
+`cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. When a name the setting
+gives is not installed, call neither controller, not even the one that resolves, record no verdict, and return which
+name did not resolve. A call is
 a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
 (`cyber-sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
 controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in

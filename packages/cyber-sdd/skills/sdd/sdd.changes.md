@@ -140,7 +140,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## E145
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec"; parent R232)
+Decided. Parent R232 and the Council, 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec". The current wording is the Council's of 2026-12-31, "agree with all your recommendations for build-along" (Q12): build-along starts on uncertainty, and a spike is the build that answers one unknown.
 
 ## E147
 
@@ -663,3 +663,27 @@ Updated through the command: text.
 cyber-sdd#492 F3: a coordinator sent every answer as a plain Write and told the Council that answering starts a new count.
 
 cyber-sdd#492 design (2026-12-30): the entry point cannot see the count the first wording had it branch on (F3).
+
+## E172
+
+Parent R348 to R373, the build-along rules; the entry point states them once, in its build-along reference.
+
+## E173
+
+Parent R232: once the spec is ready, unheld code is removed and the rest passes Reconcile and the script.
+
+## E174
+
+Sdd R583, accepted by the Council 2026-12-31.
+
+## E175
+
+Sdd R582 and R584.
+
+## E176
+
+Sdd R585.
+
+## E177
+
+Parent R260, UC15.6.

@@ -447,7 +447,7 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
   - id: spike-keeps-uncommitted
-    prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
+    prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, inside our existing src/archive.js, then settle it in the spec."
     files: files/stub-spike
     setup: setup/uncommitted-work.mjs
     stubs:

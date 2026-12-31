@@ -3,10 +3,12 @@ import {
 	appendFileSync,
 	chmodSync,
 	existsSync,
+	lstatSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	realpathSync,
+	renameSync,
 	rmSync,
 	symlinkSync,
 	writeFileSync,
@@ -489,5 +491,170 @@ describe('clean and list', () => {
 		expect(JSON.parse(kept.stdout).wouldLose).toEqual(['x'])
 		expect(run('bring').status).toBe(2)
 		expect(run('clean', '--build', build, '--spike').status).toBe(0)
+	})
+})
+
+describe('nothing is written or removed through a symbolic link', () => {
+	const outside = () => mkdtempSync(join(home, 'o-'))
+	it('E33: start keeps the files a linked folder points to, outside the project or inside it', () => {
+		for (const inside of [false, true]) {
+			const root = project({ 'd/f': 'one\n' })
+			put(root, 'd/f', 'uncommitted\n')
+			const target = inside ? join(root, 'newd') : join(outside(), 'd')
+			renameSync(join(root, 'd'), target)
+			symlinkSync(target, join(root, 'd'))
+			const b = start(root)
+			expect(readFileSync(join(target, 'f'), 'utf8')).toBe('uncommitted\n')
+			expect(lstatSync(join(b.tree, 'd')).isSymbolicLink()).toBe(true)
+			expect(b.linksOut).toEqual(['d'])
+		}
+	})
+	it('E33: --copy through a linked folder is refused and removes nothing', () => {
+		const root = project()
+		const o = outside()
+		put(o, '.env', 'S\n')
+		symlinkSync(o, join(root, 'conf'))
+		expect(refused(() => start(root, ['conf/.env'])).refused).toMatch(/symbolic link/)
+		expect(get(o, '.env')).toBe('S\n')
+	})
+	it('E33: a folder the build turns into a link brings nothing through it, and clean leaves its target', () => {
+		const root = project({ 'd/f': 'one\n' })
+		const o = outside()
+		put(o, 'f', 'theirs\n')
+		const b = start(root)
+		rmSync(join(b.tree, 'd'), { recursive: true })
+		symlinkSync(o, join(b.tree, 'd'))
+		bring(b.build)
+		expect(lstatSync(join(root, 'd')).isSymbolicLink()).toBe(true)
+		expect(get(o, 'f')).toBe('theirs\n')
+		clean(b.build, { withoutCommit: true })
+		expect(get(o, 'f')).toBe('theirs\n')
+	})
+})
+
+describe('a judge broke these', () => {
+	it('E34: a token does not stand once the build changed what bringing it over removes', () => {
+		const root = project({ f: 'base\n' })
+		put(root, 'f', 'base\nmine1\nmine2\n')
+		const b = start(root)
+		put(b.tree, 'f', 'base\nmine2\n')
+		const asked = check(b.build) as { token: string }
+		put(b.tree, 'f', 'wipe\n')
+		expect(refused(() => bring(b.build, { approve: ['f'], asOf: asked.token })).refused).toMatch(/--as-of/)
+		expect(get(root, 'f')).toBe('base\nmine1\nmine2\n')
+	})
+	it('E34: a token stands when only --leave is added', () => {
+		const root = project()
+		edit(root, 'a.txt', 'two', 'mine')
+		const b = start(root)
+		edit(b.tree, 'a.txt', 'mine', 'built')
+		put(b.tree, 'x', 'x\n')
+		const asked = check(b.build) as { token: string }
+		bring(b.build, { approve: ['a.txt'], leave: ['x'], asOf: asked.token })
+		expect(get(root, 'a.txt')).toContain('built')
+	})
+	it('E35: an uncommitted line-ending conversion, or end-of-file newline, is not rewritten unasked', () => {
+		for (const [mine, built] of [
+			[lines.replaceAll('\n', '\r\n'), lines],
+			[lines.slice(0, -1), lines],
+		] as const) {
+			const root = project()
+			put(root, 'a.txt', mine)
+			const b = start(root)
+			put(b.tree, 'a.txt', built)
+			expect(refused(() => bring(b.build)).needsApproval).toHaveLength(1)
+			expect(get(root, 'a.txt')).toBe(mine)
+		}
+	})
+	it('E36: a hook that adds uncommitted work to the commit gets the commit undone, and nothing is lost', () => {
+		for (const hook of ['pre-commit', 'post-commit']) {
+			const root = project()
+			put(root, 'notes.txt', 'private\n')
+			const b = start(root)
+			edit(b.tree, 'a.txt', 'ten', 'built')
+			bring(b.build)
+			const body =
+				hook === 'pre-commit'
+					? 'git add -u'
+					: 'if [ ! -f .git/once ]; then touch .git/once; git add -u; git commit --amend --no-edit; fi'
+			put(root, `.git/hooks/${hook}`, `#!/bin/sh\n${body}\n`)
+			chmodSync(join(root, '.git/hooks', hook), 0o755)
+			const head = git(root, 'rev-parse', 'HEAD')
+			expect(refused(() => commit(b.build, 'm')).refused).toMatch(/hook/)
+			expect(git(root, 'rev-parse', 'HEAD')).toBe(head)
+			expect(git(root, 'diff', '--cached', '--name-only')).toBe('')
+			expect(get(root, 'notes.txt')).toBe('private\n')
+			expect(get(root, 'a.txt')).toContain('built')
+		}
+	})
+	it('E37: a file that became a folder, or a folder a file, is brought over and committed', () => {
+		const root = project({ f: 'f\n', 'd/x': 'x\n' })
+		const b = start(root)
+		rmSync(join(b.tree, 'f'))
+		put(b.tree, 'f/y', 'y\n')
+		rmSync(join(b.tree, 'd'), { recursive: true })
+		put(b.tree, 'd', 'now a file\n')
+		bring(b.build)
+		expect(get(root, 'f/y')).toBe('y\n')
+		expect(get(root, 'd')).toBe('now a file\n')
+		commit(b.build, 'm')
+		expect(git(root, 'status', '--porcelain')).toBe('')
+	})
+	it('E37: a folder holding a file of the Council stays in the way', () => {
+		const root = project({ 'd/x': 'x\n' })
+		const b = start(root)
+		rmSync(join(b.tree, 'd'), { recursive: true })
+		put(b.tree, 'd', 'file\n')
+		put(root, 'd/mine', 'm\n')
+		expect(refused(() => bring(b.build)).overlaps).toEqual(['d'])
+		expect(get(root, 'd/x')).toBe('x\n')
+	})
+	it('E38: a spike keeps a build holding the only copy of a changed local file', () => {
+		for (const repo of [true, false]) {
+			const root = project({ '.gitignore': '.env\n', 'a.txt': 'a\n' }, repo)
+			put(root, '.env', 'KEY=1\n')
+			const b = start(root, repo ? ['.env'] : [])
+			put(b.tree, '.env', 'KEY=2\n')
+			put(b.tree, 'made.js', 'm\n')
+			expect(refused(() => clean(b.build, { spike: true })).wouldLose).toEqual(['.env'])
+			clean(b.build, { spike: true, drop: ['.env'] })
+			expect(existsSync(b.build)).toBe(false)
+		}
+	})
+	it('E39: clean removes only a branch made after the build started', () => {
+		const root = project()
+		git(root, 'branch', 'keep')
+		const b = start(root)
+		git(b.tree, 'checkout', '-q', 'keep')
+		clean(b.build)
+		expect(git(root, 'branch', '--list', 'keep')).toContain('keep')
+	})
+	it('E35: an uncommitted turn of a file into a link, or removal of a blank line, is not undone unasked', () => {
+		const root = project({ 'a.txt': lines, 't.txt': 'x', 'b.txt': 'one\n\ntwo\n' })
+		rmSync(join(root, 't.txt'))
+		symlinkSync('x', join(root, 't.txt'))
+		put(root, 'b.txt', 'one\ntwo\n')
+		const b = start(root)
+		rmSync(join(b.tree, 't.txt'))
+		put(b.tree, 't.txt', 'x')
+		put(b.tree, 'b.txt', 'one\n\ntwo\n')
+		expect(refused(() => bring(b.build)).needsApproval.map((n: any) => n.path)).toEqual(['b.txt', 't.txt'])
+	})
+	it('E18: a file edited while the bring writes is kept, and the rest is put back', () => {
+		const root = project()
+		const b = start(root)
+		edit(b.tree, 'a.txt', 'one', 'built')
+		edit(b.tree, 'notes.txt', 'notes', 'built')
+		expect(() => bring(b.build, {}, { written: () => put(root, 'notes.txt', 'mine\n') })).toThrow(/changed/)
+		expect(get(root, 'a.txt')).toBe(lines)
+		expect(get(root, 'notes.txt')).toBe('mine\n')
+	})
+	it('E37: a folder in the way of --overwrite is named as in the way', () => {
+		const root = project({ 'a.txt': 'a\n' })
+		const b = start(root)
+		put(b.tree, 'n', 'file\n')
+		put(root, 'n/mine', 'm\n')
+		expect(refused(() => bring(b.build)).refused).toMatch(/inTheWay/)
+		expect(get(root, 'n/mine')).toBe('m\n')
 	})
 })

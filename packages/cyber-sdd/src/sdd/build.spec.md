@@ -57,6 +57,13 @@ flowchart TD
   take -->|E30: modes and links| only
   keep -->|E31: list| keep
   keep -->|E32: the built script| out[One JSON object]
+  S -->|E33: symbolic links| wt
+  wt -->|E34: an approval gone stale| ask
+  wt -->|E35: uncommitted endings and kinds| ask
+  take -->|E36: a hook changes the commit| none
+  wt -->|E37: a file and a folder swapped| take
+  only -->|E38: a spike with a changed local file| keep
+  only -->|E39: a branch that stood before| gone
 ```
 
 - **E1** (derived) a build of a project with a commit is a new git worktree outside the project, holding the Council's files as they stand, uncommitted and untracked ones included; the Council's tree and index are left as they were.
@@ -123,3 +130,17 @@ flowchart TD
   <!-- ail from: project-spec#R381 -->
 - **E32** (derived) the built script prints one JSON object, and fails with it when it refuses.
   <!-- ail from: project-spec#R350 -->
+- **E33** (derived) nothing is read, written, or removed through a symbolic link or outside the tree it belongs to; a file named to copy through a link is refused, and the links of a build that lead out of it are listed.
+  <!-- ail from: project-spec#R374 -->
+- **E34** (derived) an approval holds only while the Council's files, the build's files, and the commit it was asked from are as they were, whatever files are then named to leave.
+  <!-- ail from: project-spec#R389 -->
+- **E35** (derived) an uncommitted change of line endings, of the end of a file, of a blank line, or of a file into a link counts as uncommitted work.
+  <!-- ail from: project-spec#R389 -->
+- **E36** (derived) a commit that holds more or other than what was staged, as when a hook adds to it, is undone without writing any file.
+  <!-- ail from: project-spec#R376 -->
+- **E37** (derived) a path the build turned from a file into a folder, or back, is brought over when nothing else of the Council's stands there, and is otherwise named as in the way.
+  <!-- ail from: project-spec#R376 -->
+- **E38** (derived) a spike is not removed while the build changed a local file, until that file is named to drop.
+  <!-- ail from: project-spec#R385 -->
+- **E39** (derived) only a branch made after the build started is removed with it.
+  <!-- ail from: project-spec#R382 -->

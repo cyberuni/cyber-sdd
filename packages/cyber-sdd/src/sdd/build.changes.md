@@ -129,3 +129,31 @@ Created through the command (derived), from project-spec#R381.
 ## E32
 
 Created through the command (derived), from project-spec#R350.
+
+## E33
+
+Created through the command (derived), from project-spec#R374.
+
+## E34
+
+Created through the command (derived), from project-spec#R389.
+
+## E35
+
+Created through the command (derived), from project-spec#R389.
+
+## E36
+
+Created through the command (derived), from project-spec#R376.
+
+## E37
+
+Created through the command (derived), from project-spec#R376.
+
+## E38
+
+Created through the command (derived), from project-spec#R385.
+
+## E39
+
+Created through the command (derived), from project-spec#R382.

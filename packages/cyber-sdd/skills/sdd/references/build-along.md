@@ -54,13 +54,15 @@ prints JSON.
 | `commit --build <dir> --message <text>` | Commits only what was brought over, never the Council's uncommitted work. |
 | `clean --build <dir>` | Removes a build. |
 
+Never write through a link that `start` lists in `linksOut`: it leads out of the build.
 A command that refuses has changed nothing and says why. Its flags name what was decided; give one only for what it
 names. Commit nothing in the build's tree yourself.
 
 ## Keep or drop
 
 - While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built.
-- Code built only to answer one unknown is a spike: once its finding is written, `clean --build <dir> --spike`.
+- Code built only to answer one unknown is a spike: once its finding is written, `clean --build <dir> --spike`. It
+  still refuses while the build changed a local file: tell the Council, then name it with `--drop`.
 - Code worth keeping waits in its build until the spec is ready, or until the Council asks for the spec to follow
   it, which brings it over at once as a direct edit.
 - **To bring it over,** run `check`, then `bring`, then `commit`.

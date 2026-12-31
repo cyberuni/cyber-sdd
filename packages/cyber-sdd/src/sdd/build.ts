@@ -18,6 +18,7 @@ import {
 	renameSync,
 	rmdirSync,
 	rmSync,
+	type Stats,
 	symlinkSync,
 	writeFileSync,
 } from 'node:fs'
@@ -39,8 +40,8 @@ const PREFIX = 'sdd-build-'
 const STATE = 'build.json'
 
 type Meta = { kind: 'file' | 'link'; exec: boolean; sha: string }
-type Entry = { kind: 'file' | 'link'; exec: boolean; data: Buffer }
-/** `dir` is a directory where a file would be: a submodule, a nested repository, or a folder. */
+type Entry = { kind: 'file' | 'link'; exec: boolean; data: Buffer; perm?: number }
+/** `dir` is something no file can replace: a submodule, a nested repository, a folder, or a special file. */
 type Read = Entry | 'dir' | null
 type Change = { path: string; before: Meta | null; after: Meta | null }
 type State = {
@@ -52,7 +53,10 @@ type State = {
 	brought: Record<string, { before: Meta | null; after: Meta | null; built: Meta | null; mixed?: boolean }>
 	pending: (Change & { built: Meta | null })[] | null
 	committed: boolean
-	committing?: string[] | undefined
+	/** A commit in progress: the files staged, the commit it started from, and the tree it is to hold. */
+	committing?: { paths: string[]; from: string; tree: string } | undefined
+	/** The branches that stood when the build started, none of which is the build's to delete. */
+	branches: string[]
 	/** The files the last `check` or `bring` could not bring over without an answer. */
 	refused?: string[]
 }
@@ -106,50 +110,85 @@ const same = (a: Entry | Meta | null, b: Entry | Meta | null): boolean => {
 	return a.kind === b.kind && a.exec === b.exec && hash(a) === hash(b)
 }
 
-function read(path: string): Read {
-	let stat: ReturnType<typeof lstatSync>
+/**
+ * Where `path` of `root` is, or null when a part above it is a symbolic link or a file. Every file is read, written,
+ * and removed through here, so nothing is reached through a link or outside `root`.
+ */
+function inside(root: string, path: string): string | null {
+	const parts = path.split('/')
+	if (parts.some((p) => p === '' || p === '.' || p === '..' || p.toLowerCase() === '.git'))
+		throw new Error(`${path} is not a path this command reaches`)
+	for (let i = 1; i < parts.length; i++) {
+		const above = stats(join(root, ...parts.slice(0, i)))
+		if (above === null) break
+		if (!above.isDirectory()) return null
+	}
+	return join(root, ...parts)
+}
+
+/** The file itself, a link never followed; null when nothing is there. */
+function stats(full: string): Stats | null {
 	try {
-		stat = lstatSync(path)
+		return lstatSync(full) as Stats
 	} catch (e) {
 		const code = (e as NodeJS.ErrnoException).code
 		if (code === 'ENOENT' || code === 'ENOTDIR') return null
 		throw e
 	}
-	if (stat.isSymbolicLink()) return { kind: 'link', exec: false, data: Buffer.from(readlinkSync(path)) }
-	if (stat.isDirectory()) return 'dir'
-	if (!stat.isFile()) return null
-	return { kind: 'file', exec: (stat.mode & 0o111) !== 0, data: readFileSync(path) }
 }
-const readFile = (path: string): Entry | null => {
-	const e = read(path)
+
+function read(root: string, path: string): Read {
+	const full = inside(root, path)
+	const stat = full === null ? null : stats(full)
+	if (full === null || stat === null) return null
+	if (stat.isSymbolicLink()) return { kind: 'link', exec: false, data: Buffer.from(readlinkSync(full)) }
+	if (!stat.isFile()) return 'dir'
+	const mode = Number(stat.mode)
+	return { kind: 'file', exec: (mode & 0o111) !== 0, data: readFileSync(full), perm: mode & 0o777 }
+}
+const readFile = (root: string, path: string): Entry | null => {
+	const e = read(root, path)
 	return e === 'dir' ? null : e
 }
 
-/** Writes by a temporary file and a rename, so the file is never half written. */
-function write(path: string, entry: Entry | null, stopAt: string): void {
-	if (entry === null) {
-		rmSync(path, { force: true })
-		for (let dir = dirname(path); dir !== stopAt && dir.startsWith(stopAt); dir = dirname(dir)) {
-			try {
-				rmdirSync(dir)
-			} catch {
-				break
-			}
+/** Removes the file or link, or with `all` the folder, and the folders that leaves empty. */
+function drop(root: string, path: string, all = false): void {
+	const full = inside(root, path)
+	const stat = full === null ? null : stats(full)
+	if (full === null || stat === null || (stat.isDirectory() && !all)) return
+	rmSync(full, { force: true, recursive: all })
+	for (let dir = dirname(full); dir !== root && dir.startsWith(root + sep); dir = dirname(dir)) {
+		try {
+			rmdirSync(dir)
+		} catch {
+			break
 		}
+	}
+}
+
+const temporary = (path: string, tag: string): string =>
+	[...path.split('/').slice(0, -1), `.sdd-tmp-${tag}-${basename(path)}`.slice(0, 200)].join('/')
+
+/** Writes by a temporary file and a rename, so the file is never half written; null removes it. */
+function write(root: string, path: string, entry: Entry | null, tag: string): void {
+	if (entry === null) {
+		drop(root, path)
 		return
 	}
-	mkdirSync(dirname(path), { recursive: true })
-	const temp = join(dirname(path), `.sdd-tmp-${basename(path)}`.slice(0, 200))
+	const full = inside(root, path)
+	if (full === null) throw new Error(`${path}: a part above it is a symbolic link or a file, so it was not written`)
+	mkdirSync(dirname(full), { recursive: true })
+	const temp = join(root, temporary(path, tag))
 	rmSync(temp, { force: true })
 	if (entry.kind === 'link') symlinkSync(entry.data.toString('utf8'), temp)
 	else {
-		const old = read(path) !== null ? lstatSync(path).mode : undefined
-		writeFileSync(temp, entry.data)
-		let mode = old === undefined ? lstatSync(temp).mode : old
+		const old = stats(full)
+		writeFileSync(temp, entry.data, { flag: 'wx' })
+		let mode = old?.isFile() ? Number(old.mode) : (entry.perm ?? Number(lstatSync(temp).mode))
 		mode = entry.exec ? mode | ((mode & 0o444) >> 2) : mode & ~0o111
 		chmodSync(temp, mode & 0o7777)
 	}
-	renameSync(temp, path)
+	renameSync(temp, full)
 }
 
 /** Every file and link under `root`, as paths from it, leaving out each `.git`. */
@@ -165,14 +204,19 @@ function walk(root: string, under = ''): string[] {
 }
 
 function copy(from: string, to: string, path: string): void {
-	const source = join(from, path)
-	const target = join(to, path)
-	mkdirSync(dirname(target), { recursive: true })
-	rmSync(target, { force: true, recursive: true })
-	const stat = lstatSync(source)
-	if (stat.isSymbolicLink()) symlinkSync(readlinkSync(source), target)
-	else copyFileSync(source, target)
+	const entry = readFile(from, path)
+	if (entry === null) return
+	drop(to, path, true)
+	write(to, path, entry, 'copy')
 }
+
+/** The links of the build that lead out of it, where a write would change files that are not the build's. */
+const linksOut = (tree: string): string[] =>
+	walk(tree).filter((path) => {
+		const full = join(tree, path)
+		if (!lstatSync(full).isSymbolicLink()) return false
+		return !resolve(dirname(full), readlinkSync(full)).startsWith(tree + sep)
+	})
 
 const under = (path: string, names: readonly string[]): boolean =>
 	names.some((n) => {
@@ -182,11 +226,8 @@ const under = (path: string, names: readonly string[]): boolean =>
 
 // ---- the build's record ----
 
-const save = (build: string, state: State): void => {
-	const temp = join(build, `${STATE}.tmp`)
-	writeFileSync(temp, JSON.stringify(state, null, 1))
-	renameSync(temp, join(build, STATE))
-}
+const save = (build: string, state: State): void =>
+	write(build, STATE, { kind: 'file', exec: false, data: Buffer.from(JSON.stringify(state, null, 1)) }, 'state')
 
 function load(build: string): { dir: string; state: State } {
 	const dir = resolve(build)
@@ -196,14 +237,16 @@ function load(build: string): { dir: string; state: State } {
 	} catch {}
 	if (state?.tool !== 'cyber-sdd build')
 		return refuse(`${dir} is not a build this command made, so nothing was touched`)
+	for (const name of ['tree', 'base', 'blobs'])
+		if (stats(join(dir, name))?.isDirectory() === false)
+			return refuse(`${join(dir, name)} is no longer a folder of the build, so nothing was touched`)
 	return { dir, state }
 }
 
 const keep = (build: string, e: Entry | null): Meta | null => {
 	if (e === null) return null
 	const meta = metaOf(e)
-	mkdirSync(join(build, 'blobs'), { recursive: true })
-	writeFileSync(join(build, 'blobs', meta.sha), e.data)
+	write(build, `blobs/${meta.sha}`, { kind: 'file', exec: false, data: e.data }, 'blob')
 	return meta
 }
 const kept = (build: string, m: Meta | null): Entry | null =>
@@ -224,6 +267,8 @@ export type Started = {
 	mode: 'worktree' | 'copy'
 	copied: string[]
 	notCopied: string[]
+	/** Links of the build that lead out of it: writing through one changes files there. */
+	linksOut: string[]
 }
 
 /** E1..E6: a place to build, apart from the Council's tree, holding the project as it stands. */
@@ -233,11 +278,18 @@ export function start(cwd: string, copies: string[] = []): Started {
 	const temp = realpathSync(tmpdir())
 	if (temp === root || temp.startsWith(root + sep))
 		return refuse(`the temporary folder ${temp} is inside the project; set TMPDIR to one outside it`)
-	for (const path of copies) {
-		const full = resolve(root, path)
-		if (!full.startsWith(root + sep) || !existsSync(full))
-			return refuse(`--copy ${path}: no such file in the project; nothing was made`)
+	const fromRoot = (path: string) => relative(root, resolve(root, path)).split(sep).join('/')
+	for (const given of copies) {
+		const full = resolve(root, given)
+		if (!full.startsWith(root + sep) || fromRoot(given).split('/').includes('.git') || !read(root, fromRoot(given)))
+			return refuse(
+				`--copy ${given}: no such file in the project, or its path goes through a symbolic link; nothing was made`,
+			)
 	}
+	const all = project.git && project.head ? zList(git(root, 'ls-files', '-z', '-co', '--exclude-standard')) : walk(root)
+	if (all.some((p) => p.includes('\uFFFD')))
+		return refuse('a file name in the project is not UTF-8, which this command cannot build on; nothing was made')
+	const branches = project.git ? zList(git(root, 'for-each-ref', '--format=%(refname)%00', 'refs/heads')) : []
 	const build = mkdtempSync(join(temp, PREFIX))
 	const tree = join(build, 'tree')
 	const mode = project.git && project.head ? 'worktree' : 'copy'
@@ -246,22 +298,22 @@ export function start(cwd: string, copies: string[] = []): Started {
 	try {
 		if (mode === 'worktree') {
 			git(root, 'worktree', 'add', '-q', '--detach', tree, 'HEAD')
-			const listed = new Set(zList(git(root, 'ls-files', '-z', '-co', '--exclude-standard')))
-			for (const path of walk(tree)) if (!listed.has(path)) rmSync(join(tree, path), { force: true })
+			const listed = new Set(all.map((p) => p.replace(/\/$/, '')))
+			for (const path of walk(tree)) if (!listed.has(path)) drop(tree, path)
 			// what the Council no longer has goes first, so a folder can give its place to a file
 			const present: string[] = []
 			for (const path of listed) {
-				const now = read(join(root, path))
-				const there = read(join(tree, path))
+				const now = read(root, path)
+				const there = read(tree, path)
 				if (now !== null && now !== 'dir') present.push(path)
 				// a submodule or nested repository; a plain folder where a file was is listed by its files
-				else if (now === 'dir' && (there === null || there === 'dir')) notCopied.push(path.replace(/\/$/, ''))
-				else if (there !== null) rmSync(join(tree, path), { force: true, recursive: true })
+				else if (now === 'dir' && (there === null || there === 'dir')) notCopied.push(path)
+				else if (there !== null) drop(tree, path, true)
 			}
 			for (const path of present) copy(root, tree, path)
 			for (const given of copies) {
-				const path = relative(root, resolve(root, given)).split(sep).join('/')
-				const files = read(join(root, path)) === 'dir' ? walk(root, path) : [path]
+				const path = fromRoot(given)
+				const files = read(root, path) === 'dir' ? walk(root, path) : [path]
 				for (const file of files) {
 					if (listed.has(file)) continue
 					copy(root, tree, file)
@@ -270,17 +322,27 @@ export function start(cwd: string, copies: string[] = []): Started {
 			}
 		} else {
 			mkdirSync(tree)
-			for (const path of walk(root)) copy(root, tree, path)
+			for (const path of all) copy(root, tree, path)
 		}
 		mkdirSync(join(build, 'base'))
 		for (const path of walk(tree)) copy(tree, join(build, 'base'), path)
-		save(build, { tool: 'cyber-sdd build', root, mode, local, brought: {}, pending: null, committed: false })
+		const state: State = {
+			tool: 'cyber-sdd build',
+			root,
+			mode,
+			local,
+			brought: {},
+			pending: null,
+			committed: false,
+			branches: branches.map((b) => b.trim()).filter((b) => b !== ''),
+		}
+		save(build, state)
 	} catch (e) {
 		if (mode === 'worktree') gitTry(root, 'worktree', 'remove', '--force', tree)
 		rmSync(build, { recursive: true, force: true })
 		throw e
 	}
-	return { build, tree, mode, copied: local, notCopied }
+	return { build, tree, mode, copied: local, notCopied, linksOut: linksOut(tree) }
 }
 
 // ---- diffs and merges, apart from the user's settings ----
@@ -288,8 +350,8 @@ export function start(cwd: string, copies: string[] = []): Started {
 const isText = (e: Entry): boolean => e.kind === 'file' && !e.data.includes(0)
 
 const linesOf = (e: Entry): string[] => {
-	const text = e.data.toString('latin1').replace(/\r\n/g, '\n')
-	const lines = text.split('\n')
+	// a carriage return stays on its line, so a change of line endings is a change of every line
+	const lines = e.data.toString('latin1').split('\n')
 	if (lines.at(-1) === '') lines.pop()
 	return lines
 }
@@ -379,7 +441,9 @@ function removes(
 	const then = head?.entry ?? null
 	const modeLost = now.exec !== result.exec && (then === null || then.exec !== now.exec)
 	if (!isText(now) || !isText(result) || (then !== null && !isText(then)))
-		return now.data.equals(result.data) && !modeLost ? [] : ['rewrites the file, which is not text that can be merged']
+		return now.kind === result.kind && now.data.equals(result.data) && !modeLost
+			? []
+			: ['rewrites the file, which is not text that can be merged']
 	const mine = linesOf(now)
 	const theirs = linesOf(result)
 	const old = then === null ? [] : linesOf(then)
@@ -387,14 +451,17 @@ function removes(
 		then === null ? (mine.length ? [{ a: 0, b: 0, c: 1, d: mine.length }] : []) : hunks(scratch, old, mine)
 	const coming = hunks(scratch, mine, theirs)
 	const out: string[] = modeLost ? ['changes the file mode'] : []
+	const ends = (e: Entry) => e.data.at(-1) === 10
+	if (then !== null && ends(then) !== ends(now) && ends(result) !== ends(now))
+		out.push('rewrites your change of the end of the file')
 	for (const h of coming) {
 		for (let i = h.a; i < h.a + h.b; i++)
-			if (uncommitted.some((u) => u.d > 0 && i >= u.c && i < u.c + u.d)) out.push(`removes: ${mine[i - 1]}`)
+			if (uncommitted.some((u) => u.d > 0 && i >= u.c && i < u.c + u.d)) out.push(`removes: ${mine[i - 1]?.trimEnd()}`)
 	}
 	const present = new Set(mine)
 	for (const u of uncommitted) {
 		if (u.b === 0) continue
-		const gone = new Set(old.slice(u.a - 1, u.a - 1 + u.b).filter((l) => l.trim() !== ''))
+		const gone = new Set(old.slice(u.a - 1, u.a - 1 + u.b))
 		const from = u.d > 0 ? u.c - 1 : u.c
 		const to = from + u.d
 		for (const h of coming) {
@@ -402,7 +469,7 @@ function removes(
 			const near = start <= to && start + h.b >= from
 			for (const line of theirs.slice(h.c - 1, h.c - 1 + h.d))
 				if (gone.has(line) && (near || (line.trim().length >= 8 && !present.has(line))))
-					out.push(`restores what you deleted: ${line}`)
+					out.push(`restores what you deleted: ${line.trimEnd()}`)
 		}
 	}
 	return [...new Set(out)]
@@ -423,6 +490,8 @@ export type Plan = {
 	needsApproval: { path: string; why: string[] }[]
 	overlaps: string[]
 	left: { path: string; why: string }[]
+	/** Files a folder or file of the Council stands in the way of: `--overwrite` cannot write them. */
+	inTheWay: string[]
 	/** Directories in the build a file cannot come from: a submodule or nested repository. */
 	notBrought: string[]
 	changedCopies: string[]
@@ -462,14 +531,36 @@ function candidates(build: string, state: State): string[] {
 	return [...paths].sort()
 }
 
-function blocked(root: string, path: string): boolean {
+/** Whether a file, or a link, that the build does not delete stands where a folder above `path` would be. */
+function blocked(root: string, path: string, deleting: Set<string>): boolean {
 	const parts = path.split('/')
 	for (let i = 1; i < parts.length; i++) {
-		const above = read(join(root, ...parts.slice(0, i)))
-		if (above !== null && above !== 'dir') return true
+		const prefix = parts.slice(0, i).join('/')
+		const above = read(root, prefix)
+		if (above !== null && above !== 'dir' && !deleting.has(prefix)) return true
 	}
 	return false
 }
+
+/** Whether the folder at `path` holds only files the build deletes, so a file can take its place. */
+function emptied(root: string, path: string, deleting: Set<string>): boolean {
+	const full = inside(root, path)
+	if (full === null || !stats(full)?.isDirectory()) return false
+	const items = readdirSync(full, { withFileTypes: true })
+	return (
+		items.length > 0 &&
+		items.every((i) =>
+			i.name === '.git'
+				? false
+				: i.isDirectory()
+					? emptied(root, `${path}/${i.name}`, deleting)
+					: deleting.has(`${path}/${i.name}`),
+		)
+	)
+}
+
+/** All that bringing a file over depends on: an approval holds only while none of it changes. */
+const seenAs = (e: Read): string => (e === null || e === 'dir' ? String(e) : `${e.kind}${e.exec}${sha(e.data)}`)
 
 type Planned = Plan & { writes: { path: string; now: Entry | null; result: Entry | null; built: Entry | null }[] }
 
@@ -483,6 +574,7 @@ function plan(build: string, state: State, flags: Flags): Planned {
 		needsApproval: [],
 		overlaps: [],
 		left: [],
+		inTheWay: [],
 		notBrought: [],
 		changedCopies: [],
 		token: '',
@@ -492,38 +584,47 @@ function plan(build: string, state: State, flags: Flags): Planned {
 		const paths = candidates(build, state)
 		const skip = git_ ? new Set<string>() : ignored(build, root, paths)
 		const seen: string[] = []
+		const changed: { path: string; base: Entry | null; built: Entry | null }[] = []
 		for (const path of paths) {
-			const base = readFile(join(build, 'base', path))
-			const inTree = read(join(build, 'tree', path))
+			const base = readFile(join(build, 'base'), path)
+			const inTree = read(join(build, 'tree'), path)
 			if (inTree === 'dir') {
 				// a folder that took a file's place deletes that file, and its files are listed apart
-				if (
-					base === null &&
-					(existsSync(join(build, 'tree', path, '.git')) || walk(join(build, 'tree', path)).length === 0)
-				)
-					out.notBrought.push(path)
+				const full = join(build, 'tree', path)
+				if (base === null && (existsSync(join(full, '.git')) || walk(full).length === 0)) out.notBrought.push(path)
 				if (base === null) continue
 			}
 			const built = inTree === 'dir' ? null : inTree
 			if (same(base, built)) continue
+			changed.push({ path, base, built })
+			seen.push(JSON.stringify([path, ...[base, built, read(root, path)].map(seenAs), head?.(path)?.object]))
+		}
+		const leftWhy = (path: string): string | undefined => {
+			if (under(path, flags.leave ?? [])) return '--leave'
+			if (!git_ && !under(path, flags.take ?? []) && (skip.has(path) || basename(path).startsWith('.env')))
+				return 'an ignored or settings file; --take it only if it is project source'
+			return undefined
+		}
+		const deleting = new Set(
+			changed.filter((c) => c.built === null && !state.local.includes(c.path) && !leftWhy(c.path)).map((c) => c.path),
+		)
+		for (const { path, base, built } of changed) {
 			if (state.local.includes(path)) {
 				out.changedCopies.push(path)
 				continue
 			}
-			if (under(path, flags.leave ?? [])) {
-				out.left.push({ path, why: '--leave' })
+			const reason = leftWhy(path)
+			if (reason) {
+				out.left.push({ path, why: reason })
 				continue
 			}
-			if (!git_ && !under(path, flags.take ?? []) && (skip.has(path) || basename(path).startsWith('.env'))) {
-				out.left.push({ path, why: 'an ignored or settings file; --take it only if it is project source' })
-				continue
-			}
-			const read_ = read(join(root, path))
+			let read_ = read(root, path)
+			if (read_ === 'dir' && built !== null && emptied(root, path, deleting)) read_ = null
 			const now = read_ === 'dir' ? null : read_
-			seen.push(`${path}:${now ? `${now.exec}${sha(now.data)}` : read_}`)
 			const overwrite = under(path, flags.overwrite ?? [])
-			if (read_ === 'dir' || blocked(root, path)) {
+			if (read_ === 'dir' || blocked(root, path, deleting)) {
 				out.overlaps.push(path)
+				out.inTheWay.push(path)
 				continue
 			}
 			let result: Entry | null | undefined
@@ -577,28 +678,38 @@ export function check(build: string, flags: Flags = {}): Plan | Record<string, u
 
 export type Hooks = { written?: (path: string) => void }
 
-/** Writes every change, or none: an error puts back what was written, and a killed run leaves `pending` to say so. */
-function apply(build: string, state: State, changes: NonNullable<State['pending']>, hooks: Hooks): void {
+/** Keeps a signal from ending the run until the returned call. */
+function holdSignals(): () => void {
 	const signals: NodeJS.Signals[] = ['SIGINT', 'SIGTERM', 'SIGHUP']
 	const hold = () => {}
 	for (const s of signals) process.on(s, hold)
+	return () => {
+		for (const s of signals) process.off(s, hold)
+	}
+}
+
+/** Writes every change, or none: an error puts back what was written, and a killed run leaves `pending` to say so. */
+function apply(build: string, state: State, changes: NonNullable<State['pending']>, hooks: Hooks): void {
+	const release = holdSignals()
 	const done: Change[] = []
 	try {
 		state.pending = changes
 		save(build, state)
 		// deletions first, so a file can take the place of a folder's files
 		for (const c of [...changes].sort((x, y) => Number(x.after !== null) - Number(y.after !== null))) {
+			if (!same(readFile(state.root, c.path), kept(build, c.before)))
+				throw new Error(`${c.path} changed while the build was brought over, so nothing was brought over`)
 			done.push(c)
-			write(join(state.root, c.path), kept(build, c.after), state.root)
+			write(state.root, c.path, kept(build, c.after), basename(build))
 			hooks.written?.(c.path)
 		}
 	} catch (e) {
-		for (const c of done.reverse()) write(join(state.root, c.path), kept(build, c.before), state.root)
+		for (const c of done.reverse()) write(state.root, c.path, kept(build, c.before), basename(build))
 		state.pending = null
 		save(build, state)
 		throw e
 	} finally {
-		for (const s of signals) process.off(s, hold)
+		release()
 	}
 	settle(build, state, changes)
 }
@@ -631,7 +742,7 @@ function settle(build: string, state: State, changes: NonNullable<State['pending
 /** E18, E19: finishes or undoes an interrupted bring, or refuses when a file is neither as before nor as after. */
 function recover(build: string, state: State, undo: boolean): Record<string, unknown> {
 	const changes = state.pending ?? []
-	const at = (c: Change) => readFile(join(state.root, c.path))
+	const at = (c: Change) => readFile(state.root, c.path)
 	const odd = changes.filter((c) => !same(at(c), kept(build, c.before)) && !same(at(c), kept(build, c.after)))
 	if (odd.length > 0)
 		return refuse('a bring was interrupted, and these files changed since, so nothing was written', {
@@ -640,10 +751,10 @@ function recover(build: string, state: State, undo: boolean): Record<string, unk
 			before: odd.map((c) => c.before && join(build, 'blobs', c.before.sha)),
 			after: odd.map((c) => c.after && join(build, 'blobs', c.after.sha)),
 		})
-	for (const c of changes) {
-		rmSync(join(state.root, dirname(c.path), `.sdd-tmp-${basename(c.path)}`.slice(0, 200)), { force: true })
-		const want = kept(build, undo ? c.before : c.after)
-		if (!same(at(c), want)) write(join(state.root, c.path), want, state.root)
+	const wanted = changes.map((c) => ({ c, want: kept(build, undo ? c.before : c.after) }))
+	for (const { c, want } of wanted.sort((x, y) => Number(x.want !== null) - Number(y.want !== null))) {
+		drop(state.root, temporary(c.path, basename(build)))
+		if (!same(at(c), want)) write(state.root, c.path, want, basename(build))
 	}
 	if (undo) {
 		state.pending = null
@@ -673,7 +784,11 @@ export function bring(
 		)
 	if (shown.needsApproval.length > 0 || shown.overlaps.length > 0)
 		return refuse(
-			'bringing this over would delete or rewrite uncommitted work, or overlaps a later edit; nothing was brought over',
+			`bringing this over would delete or rewrite uncommitted work, or overlaps a later edit; nothing was brought over${
+				shown.inTheWay.length > 0
+					? '. A file in inTheWay has a folder or file of yours in its place, which --overwrite never removes: move yours away, or --leave it'
+					: ''
+			}`,
 			shown,
 		)
 	const changes = writes.map((w) => ({
@@ -698,11 +813,15 @@ export function commit(build: string, message: string, whole: string[] = []): Re
 	if (paths.length === 0) return refuse('nothing was brought over, so there is nothing to commit')
 	if (gitTry(root, 'rev-parse', '-q', '--verify', 'MERGE_HEAD') !== undefined)
 		return refuse('a merge is in progress; nothing was committed')
+	const unfinished = state.committing
+	if (unfinished) {
+		if (git(root, 'rev-parse', 'HEAD').trim() !== unfinished.from) return committedAs(dir, state)
+		// what an interrupted commit staged is taken back only while it is all that is staged
+		if (git(root, 'write-tree').trim() === unfinished.tree)
+			git(root, 'reset', '-q', 'HEAD', '--', ...unfinished.paths.map((p) => `:(literal)${p}`))
+	}
 	const staged = zList(git(root, 'diff-index', '--cached', '--no-renames', '--name-only', '-z', 'HEAD'))
-	const ours = state.committing
-	if (ours && staged.every((p) => ours.includes(p))) {
-		if (staged.length > 0) git(root, 'reset', '-q', 'HEAD', '--', ...staged.map((p) => `:(literal)${p}`))
-	} else if (staged.length > 0) return refuse('something is already staged; nothing was committed', { staged })
+	if (staged.length > 0) return refuse('something is already staged; nothing was committed', { staged })
 	const head = headOf(root)
 	const scratch = mkdtempSync(join(dir, 'scratch-'))
 	const index: { path: string; mode: string | null; object: string }[] = []
@@ -712,7 +831,7 @@ export function commit(build: string, message: string, whole: string[] = []): Re
 			const brought = state.brought[path] as State['brought'][string]
 			const before = kept(dir, brought.before)
 			const after = kept(dir, brought.after)
-			const now = readFile(join(root, path))
+			const now = readFile(root, path)
 			const then = head(path)
 			let entry: Entry | null
 			if (under(path, whole)) entry = now
@@ -766,49 +885,88 @@ export function commit(build: string, message: string, whole: string[] = []): Re
 		.filter((l) => l.startsWith('S '))
 		.map((l) => l.slice(2))
 		.filter((p) => index.some((i) => i.path === p))
-	const indexFile = resolve(root, git(root, 'rev-parse', '--git-path', 'index').replace(/\n$/, ''))
 	const backup = join(dir, 'index.backup')
-	copyFileSync(indexFile, backup)
-	state.committing = index.map((i) => i.path)
-	save(dir, state)
+	copyFileSync(indexOf(root), backup)
+	const from = git(root, 'rev-parse', 'HEAD').trim()
+	const release = holdSignals()
 	try {
-		for (const i of index) {
-			if (i.mode === null) git(root, 'update-index', '--force-remove', '--', i.path)
-			else git(root, 'update-index', '--add', '--cacheinfo', `${i.mode},${i.object},${i.path}`)
+		try {
+			// removals first, so a path can turn from a file into a folder
+			for (const i of [...index].sort((x, y) => Number(x.mode !== null) - Number(y.mode !== null))) {
+				if (i.mode === null) git(root, 'update-index', '--force-remove', '--', i.path)
+				else git(root, 'update-index', '--add', '--cacheinfo', `${i.mode},${i.object},${i.path}`)
+			}
+			state.committing = { paths: index.map((i) => i.path), from, tree: git(root, 'write-tree').trim() }
+			save(dir, state)
+			git(root, 'commit', '-q', '-m', message)
+		} catch (e) {
+			if (git(root, 'rev-parse', 'HEAD').trim() === from) {
+				copyFileSync(backup, indexOf(root))
+				state.committing = undefined
+				save(dir, state)
+				const stderr = (e as { stderr?: Buffer }).stderr?.toString() ?? String(e)
+				return refuse(`git could not commit, and the index is as it was: ${stderr.trim()}`)
+			}
 		}
-		git(root, 'commit', '-q', '-m', message)
+		const done = committedAs(dir, state)
 		for (const path of skipped) git(root, 'update-index', '--skip-worktree', '--', path)
-	} catch (e) {
-		copyFileSync(backup, indexFile)
+		return done
+	} finally {
+		release()
+	}
+}
+
+const indexOf = (root: string): string =>
+	resolve(root, git(root, 'rev-parse', '--git-path', 'index').replace(/\n$/, ''))
+
+/**
+ * E36: keeps the commit that was made only when it holds what was staged and nothing else, as a hook may add to it.
+ * Otherwise HEAD and the index go back, and no file of the tree is written.
+ */
+function committedAs(build: string, state: State): Record<string, unknown> {
+	const { root } = state
+	const { from, tree, paths } = state.committing as NonNullable<State['committing']>
+	const at = git(root, 'rev-parse', 'HEAD').trim()
+	const exact =
+		git(root, 'rev-list', '--parents', '-n', '1', at).trim() === `${at} ${from}` &&
+		git(root, 'rev-parse', `${at}^{tree}`).trim() === tree
+	if (!exact) {
+		if (gitTry(root, 'merge-base', '--is-ancestor', from, at) === undefined)
+			return refuse(`a hook moved HEAD away from ${from}, so check the commit ${at}; it could not be undone`)
+		git(root, 'update-ref', '-m', 'cyber-sdd build: undo', 'HEAD', from, at)
+		copyFileSync(join(build, 'index.backup'), indexOf(root))
 		state.committing = undefined
-		save(dir, state)
-		const stderr = (e as { stderr?: Buffer }).stderr?.toString() ?? String(e)
-		return refuse(`git could not commit, and the index is as it was: ${stderr.trim()}`)
+		save(build, state)
+		return refuse(
+			`a commit hook changed what was committed, so the commit was undone and no file was touched; it was ${at}. Commit what was brought over by hand`,
+		)
 	}
 	state.committing = undefined
 	state.committed = true
 	// what is committed is not committed again
 	for (const b of Object.values(state.brought)) b.before = b.after
-	save(dir, state)
-	return { committed: git(root, 'rev-parse', 'HEAD').trim(), paths: index.map((i) => i.path) }
+	save(build, state)
+	return { committed: at, paths }
 }
 
 // ---- clean and list ----
 
 /** What the build's tree holds that did not come over: a new folder is named once, with a closing slash. */
-function notBroughtOver(build: string, state: State, drop: string[]): string[] {
+function notBroughtOver(build: string, state: State, named: string[]): string[] {
 	const tree = join(build, 'tree')
 	const base = join(build, 'base')
 	const baseFiles = walk(base)
 	const out = new Set<string>()
 	for (const path of new Set([...baseFiles, ...walk(tree)])) {
-		const was = readFile(join(base, path))
-		const is = readFile(join(tree, path))
-		if (same(was, is) || under(path, drop)) continue
+		const was = readFile(base, path)
+		const is = readFile(tree, path)
+		if (under(path, named) || (same(was, is) && !path.includes('\uFFFD'))) continue
 		const brought = state.brought[path]
 		if (brought && !state.local.includes(path) && same(brought.built, is)) continue
 		const parts = path.split('/')
-		const fresh = parts.findIndex((_, i) => i < parts.length - 1 && !existsSync(join(base, ...parts.slice(0, i + 1))))
+		const fresh = parts.findIndex(
+			(_, i) => i < parts.length - 1 && read(base, parts.slice(0, i + 1).join('/')) === null,
+		)
 		out.add(was === null && fresh >= 0 ? `${parts.slice(0, fresh + 1).join('/')}/` : path)
 	}
 	return [...out].sort()
@@ -816,12 +974,31 @@ function notBroughtOver(build: string, state: State, drop: string[]): string[] {
 
 export type CleanFlags = { drop?: string[]; spike?: boolean; withoutCommit?: boolean }
 
+/** The local files the build changed: the Council's settings, secrets, or data, whose changed copy is nowhere else. */
+function changedLocals(build: string, state: State, named: string[]): string[] {
+	const base = join(build, 'base')
+	const paths = walk(base)
+	const skip = state.mode === 'copy' ? ignored(build, state.root, paths) : new Set<string>()
+	return paths.filter(
+		(path) =>
+			(state.local.includes(path) ||
+				(state.mode === 'copy' && (skip.has(path) || basename(path).startsWith('.env')))) &&
+			!under(path, named) &&
+			!same(readFile(base, path), readFile(join(build, 'tree'), path)),
+	)
+}
+
 /** E26..E30: removes a build's worktree or copy, unless it holds what would be lost. */
 export function clean(build: string, flags: CleanFlags = {}): Record<string, unknown> {
 	const { dir, state } = load(build)
 	const tree = join(dir, 'tree')
 	if (state.pending) return refuse('a bring was interrupted; finish or undo it first', interrupted(state))
-	if (!flags.spike) {
+	if (flags.spike) {
+		// a spike's code is the build's own to drop; a changed local file is told of first
+		const wouldLose = existsSync(tree) ? changedLocals(dir, state, flags.drop ?? []) : []
+		if (wouldLose.length > 0)
+			return refuse('the build changed local files, so it was kept: tell the Council, then --drop them', { wouldLose })
+	} else {
 		const wouldLose = existsSync(tree) ? notBroughtOver(dir, state, flags.drop ?? []) : []
 		if (wouldLose.length > 0)
 			return refuse('removing this build would destroy what was not brought over, so it was kept', { wouldLose })
@@ -838,7 +1015,8 @@ export function clean(build: string, flags: CleanFlags = {}): Record<string, unk
 	if (state.mode === 'worktree' && existsSync(tree)) {
 		ref = gitTry(tree, 'symbolic-ref', '-q', 'HEAD')?.trim()
 		git(state.root, 'worktree', 'remove', '--force', tree)
-		// a branch checked out in the build's worktree was made for it: git lets no other checkout hold it
+		// a branch made after the build started and checked out in its worktree was made for it
+		if (ref && state.branches.includes(ref)) ref = undefined
 		if (ref) git(state.root, 'update-ref', '-d', ref)
 	}
 	rmSync(dir, { recursive: true, force: true })

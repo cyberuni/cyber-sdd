@@ -929,7 +929,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R374.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-keeps-uncommitted`, `build-keeps-dirty-work`.
   <!-- ail sdd.from: sdd -->
-- **R374.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E1`, `src/sdd/build.test.ts#E2`, `src/sdd/build.test.ts#E4`, `src/sdd/build.test.ts#E6`.
+- **R374.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E1`, `src/sdd/build.test.ts#E2`, `src/sdd/build.test.ts#E4`, `src/sdd/build.test.ts#E6`, `src/sdd/build.test.ts#E33`.
   <!-- ail sdd.from: build -->
 
 ## R375
@@ -943,7 +943,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R376.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-before-spec`, `build-once-ready`.
   <!-- ail sdd.from: sdd -->
-- **R376.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E7`, `src/sdd/build.test.ts#E11`, `src/sdd/build.test.ts#E14`, `src/sdd/build.test.ts#E18`, `src/sdd/build.test.ts#E19`, `src/sdd/build.test.ts#E20`, `src/sdd/build.test.ts#E21`, `src/sdd/build.test.ts#E22`, `src/sdd/build.test.ts#E23`, `src/sdd/build.test.ts#E30`.
+- **R376.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E7`, `src/sdd/build.test.ts#E11`, `src/sdd/build.test.ts#E14`, `src/sdd/build.test.ts#E18`, `src/sdd/build.test.ts#E19`, `src/sdd/build.test.ts#E20`, `src/sdd/build.test.ts#E21`, `src/sdd/build.test.ts#E22`, `src/sdd/build.test.ts#E23`, `src/sdd/build.test.ts#E30`, `src/sdd/build.test.ts#E36`, `src/sdd/build.test.ts#E37`.
   <!-- ail sdd.from: build -->
 
 ## R377
@@ -983,7 +983,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R382.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-keeps-dirty-work`.
   <!-- ail sdd.from: sdd -->
-- **R382.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E29`.
+- **R382.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E29`, `src/sdd/build.test.ts#E39`.
   <!-- ail sdd.from: build -->
 
 ## R383
@@ -1002,7 +1002,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R385.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
   <!-- ail sdd.from: sdd -->
-- **R385.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E10`.
+- **R385.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E10`, `src/sdd/build.test.ts#E38`.
   <!-- ail sdd.from: build -->
 
 ## R386
@@ -1030,7 +1030,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R389.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-asks-before-removing`.
   <!-- ail sdd.from: sdd -->
-- **R389.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E12`, `src/sdd/build.test.ts#E13`, `src/sdd/build.test.ts#E15`, `src/sdd/build.test.ts#E16`, `src/sdd/build.test.ts#E24`.
+- **R389.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E12`, `src/sdd/build.test.ts#E13`, `src/sdd/build.test.ts#E15`, `src/sdd/build.test.ts#E16`, `src/sdd/build.test.ts#E24`, `src/sdd/build.test.ts#E34`, `src/sdd/build.test.ts#E35`.
   <!-- ail sdd.from: build -->
 
 ## R390

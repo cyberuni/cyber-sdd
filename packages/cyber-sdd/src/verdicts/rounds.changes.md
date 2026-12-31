@@ -52,6 +52,8 @@ cyber-sdd#492 Q5: the rethinks after the Council's answers are counted apart fro
 
 cyber-sdd#492, from the final review: the failed rounds of the counts that ended were shown nowhere. A released version refuses a column it does not know, so the total is in a cell it keeps; the `Limit` and `Findings` cells it would misread.
 
+cyber-sdd#492, from the cold judges of b60a731e: an inside or wording finding a later reading of the same text leaves to act on is marked in `Left`, since its number in `Findings` can no longer say that its own reading was no closing read.
+
 ## E3
 
 From cyber-sdd#280.
@@ -84,6 +86,8 @@ cyber-sdd#492 Q4: before any such change the next reading is still one of the sa
 
 cyber-sdd#492, from the final review: another round over unchanged text, or the pass after an inside finding became an open question, ended a count while an edit or the Council's answer was still due. Also: the failures of closed counts vanished, though the Council was told that their total still shows.
 
+cyber-sdd#492, from the cold judges of b60a731e: a question that closed dropped a finding whose edit nobody made; a question naming the statement of a finding fixed long before held the count open; and replacing the number of the last round took the closing-read status from the next one.
+
 ## E7
 
 From cyber-sdd#280.
@@ -103,6 +107,8 @@ cyber-sdd#492 Q9 (parent R310, Council 2026-12-31): an acceptance after a stop n
 cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.
 
 cyber-sdd#492, from the final review: text put under Open questions that no judge read could be accepted. Also: the refusal sent the agent to a read that started a new count, in which the acceptance was then refused.
+
+cyber-sdd#492, from the cold judges of b60a731e: a spec nobody edited was refused where git writes other line ends, or no longer has the text that was read.
 
 ## E9
 
@@ -131,6 +137,8 @@ cyber-sdd#445, from the cold judge of the spec: a wording note under the same qu
 cyber-sdd#445, from the second round of the cold judge: the rule was a list of exceptions, and left out a case returned again under a question the Council kept open. It goes by the question's own state now.
 
 cyber-sdd#445, from the third round of the cold judge: when a finding that already waits leaves, and that a question which only confirms an assumed statement holds none.
+
+cyber-sdd#492, from the cold judges of b60a731e: `waiting` says which questions hold something still to act on, and not each one that names a statement of the count.
 
 ## E14
 
@@ -181,6 +189,8 @@ Updated through the command: text.
 cyber-sdd#474, from the paid runs of 2026-12-28 on the released text: one read the first round as a closing read, since `rounds` said only that a closing read was due, and so did not ask about two settled inside statements; one named a waiting question with no recommendation, since `rounds` gave its ID and the run did not open the spec; one gave the Council all that a closing read of its answers left, since the limit was spent. The row and the spec decide each of these, so the script says it.
 
 cyber-sdd#474, from a cold review of the change: `todo` numbered what waits after the answers of the Council from 1 and not by its place in `left`, dropped a finding on a use case, and told the agent to make exact a statement it had removed.
+
+cyber-sdd#492, from the cold judges of b60a731e: an `owed` finding is still to act on after a closing read.
 
 ## E22
 

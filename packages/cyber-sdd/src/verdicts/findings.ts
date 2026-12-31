@@ -18,6 +18,8 @@ const TO_ANSWER: readonly (Label | undefined)[] = ['case', 'data-case', 'fault']
 
 /** The mark a finding gets when its answer is that the text stands (E15). */
 export const STANDS = ', stands: '
+/** The mark an inside or wording finding gets when a later reading of the same text leaves it still to act on (E6). */
+export const OWED = ', owed'
 /** What the `Closing` cell holds where the Council's answers came (E5). */
 export const ANSWERED = 'answered'
 /** What the `Closing` cell holds where a rethink came after the Council's answers (E16). */
@@ -28,6 +30,8 @@ export type Kept = {
 	text: string
 	label?: Label
 	stands: boolean
+	/** An inside or wording finding of an earlier reading whose edit is still to make, though a later one read the same text (E6). */
+	owed?: boolean
 	question?: string
 	/** The statements it is on (E19), none of them for `none:`; not there when an earlier version named none. */
 	on?: string[]
@@ -38,13 +42,14 @@ const STATEMENT = `(?![CVQ]\\d)${ID}`
 const FIELDS = new RegExp(`^(?:(Q\\d+): )?(?:(none|${STATEMENT}(?:, ${STATEMENT})*): )?`)
 
 export function keptOf(item: string): Kept {
-	const m = /^\[([a-z-]+)(, stands: [^\]]*)?\] (.*)$/.exec(item)
-	const text = m?.[3] ?? item
+	const m = /^\[([a-z-]+)(, owed)?(, stands: [^\]]*)?\] (.*)$/.exec(item)
+	const text = m?.[4] ?? item
 	const [, question, on] = FIELDS.exec(text) ?? []
 	const label = LABELS.find((l) => l === m?.[1])
 	return {
 		text,
-		stands: m?.[2] !== undefined,
+		stands: m?.[3] !== undefined,
+		...(m?.[2] ? { owed: true } : {}),
 		...(label ? { label } : {}),
 		...(label && question ? { question } : {}),
 		...(on ? { on: on === 'none' ? [] : on.split(', ') } : {}),
@@ -57,10 +62,10 @@ export const isCouncils = (f: Kept): boolean => isToAnswer(f) && f.question !== 
 
 /**
  * Whether the finding asks for a change of the spec (E6), as its label says: not one that stands or is for the build,
- * nor an inside or wording one of a closing read, which is left as it is.
+ * nor an inside or wording one of a closing read, which is left as it is, unless an earlier reading called for it.
  */
 export const asksForEdit = (f: Kept, ofClosingRead: boolean): boolean =>
-	isToAnswer(f) || (!f.stands && f.label !== 'unmet' && !ofClosingRead)
+	isToAnswer(f) || (!f.stands && f.label !== 'unmet' && (!ofClosingRead || f.owed === true))
 
 /** Parts a list cell. */
 export const listed = (cell: string | undefined, by: string): string[] =>

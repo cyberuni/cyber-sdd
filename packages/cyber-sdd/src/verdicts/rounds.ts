@@ -25,6 +25,7 @@ import {
 	type Kept,
 	keptOf,
 	listed,
+	OWED,
 	questionsIn,
 	RETHOUGHT,
 	STANDS,
@@ -147,6 +148,10 @@ function gradeOf(target: Target, row: Row): string {
 const beyondQuestions = (text: string): string =>
 	text.replace(/^## Open questions[ \t]*\n[\s\S]*?(?=^## |(?![\s\S]))/m, '').trim()
 
+/** The text with the line ends git keeps, since a checkout may write others. */
+const unix = (text: string): string => text.replace(/\r\n/g, '\n')
+const specText = (target: Target): string => unix(readFileSync(target.spec, 'utf8'))
+
 /** The text the last reading graded, as `grade` finds it (E3), or none when neither the blob nor the commit is there. */
 function gradedText(target: Target, row: Row | undefined): string | undefined {
 	for (const from of [row?.Graded, row?.Commit && `${row.Commit}:./${basename(target.spec)}`]) {
@@ -162,8 +167,9 @@ function gradedText(target: Target, row: Row | undefined): string | undefined {
 
 /** E6: whether the spec, but for its open questions, reads as the last reading graded it; not, when that text is not found. */
 function sameBeyondQuestions(target: Target, row: Row | undefined): boolean {
+	if (row?.Graded === blobOf(target)) return true
 	const graded = gradedText(target, row)
-	return graded !== undefined && beyondQuestions(graded) === beyondQuestions(readFileSync(target.spec, 'utf8'))
+	return graded !== undefined && beyondQuestions(unix(graded)) === beyondQuestions(specText(target))
 }
 
 /** The spec's lines without these questions, each with the lines indented under it, and without what stands for no question. */
@@ -185,10 +191,10 @@ function withoutQuestions(text: string, ids: string[]): string {
  * with none named, it is exactly the text that was read.
  */
 function readButFor(target: Target, row: Row | undefined, ids: string[]): boolean {
-	const graded = gradedText(target, row)
-	if (graded === undefined) return false
-	const now = readFileSync(target.spec, 'utf8')
-	return ids.length === 0 ? graded === now.trim() : withoutQuestions(graded, ids) === withoutQuestions(now, ids)
+	// By the name git gives the text, which needs neither the text itself nor its line ends.
+	if (row?.Graded === blobOf(target)) return true
+	const graded = ids.length > 0 ? gradedText(target, row) : undefined
+	return graded !== undefined && withoutQuestions(unix(graded), ids) === withoutQuestions(specText(target), ids)
 }
 
 /** What the `Found` cell begins with once a count of the review ended (E6): an earlier version keeps it as one more finding. */
@@ -197,25 +203,46 @@ const closedOf = (row: Row | undefined): number => Number(CLOSED.exec(listed(row
 /** Every finding of the count. */
 const foundOf = (row: Row | undefined): string[] => listed(row?.Found, '; ').filter((item) => !CLOSED.test(item))
 
-/** The open questions of a text that one of these findings waits under, or that name a statement one is on. */
-const askedIn = (text: string, findings: Kept[]): string[] =>
-	openQuestions(read(text)).flatMap((q) =>
-		q.id &&
-		q.kind === 'open' &&
-		findings.some((f) => f.question === q.id || f.on?.some((id) => bareToken(id).test(q.text)))
-			? [q.id]
-			: [],
-	)
+/** E6: the `Found` cell a new count begins with, which holds the failed rounds of the review so far. */
+const foundAfter = (row: Row | undefined, failed: number): string =>
+	closedOf(row) + failed > 0 ? `closed counts: ${closedOf(row) + failed} failed` : ''
 
-/** E6: the `Found` cell a new count begins with: the failed rounds so far, and each finding still asked of the Council. */
-function foundAfter(target: Target, row: Row | undefined, failed: number): string {
-	const now = readFileSync(target.spec, 'utf8')
-	const closed = closedOf(row) + failed
-	return joined(
-		'; ',
-		closed > 0 ? `closed counts: ${closed} failed` : '',
-		...foundOf(row).filter((item) => !isToAnswer(keptOf(item)) && askedIn(now, [keptOf(item)]).length > 0),
-	)
+/** The open questions that name a statement the finding is on. */
+const naming = (questions: ReturnType<typeof openQuestions>, f: Kept) =>
+	questions.filter((q) => q.kind === 'open' && q.id && f.on?.some((id) => bareToken(id).test(q.text)))
+
+/** The text of a finding without the question it waits under. */
+const withoutQuestion = (f: Kept): string => (f.question ? f.text.slice(f.question.length + 2) : f.text)
+
+/**
+ * E6, E13: each inside finding of the row that waits for the Council to let a settled statement move, with the ID of the
+ * open question that asks it: the one it was kept under, or, for one still to act on, one that names its statement.
+ */
+function askedToMove(target: Target, row: Row | undefined, toAct: string[]): Map<string, string> {
+	const items = listed(row?.Left, '; ').filter((item) => {
+		const f = keptOf(item)
+		return f.label === 'inside' && !f.stands
+	})
+	const asked = new Map<string, string>()
+	if (items.length === 0) return asked
+	const questions = openQuestions(read(specText(target)))
+	const states = new Map(facts(target.spec).statements.map((s) => [s.id, s.state]))
+	for (const item of items) {
+		const f = keptOf(item)
+		const settled = f.on?.filter((id) => isSettled(states.get(id) ?? '')) ?? []
+		const question =
+			questions.find((q) => q.kind === 'open' && q.id === f.question) ??
+			(toAct.includes(item) ? naming(questions, { ...f, on: settled })[0] : undefined)
+		if (question?.id) asked.set(item, question.id)
+	}
+	return asked
+}
+
+/** An inside or wording finding as `Left` keeps it after a later reading: still to act on, under its question, or both. */
+function carried(item: string, owed: boolean, question: string | undefined): string {
+	const f = keptOf(item)
+	const text = f.label === 'inside' ? withoutQuestion(f) : f.text
+	return `[${f.label}${owed ? OWED : ''}] ${question ? `${question}: ` : ''}${text}`
 }
 
 /** E17, E18: the limit the count began with, or the setting's when no count began or an earlier version began it. */
@@ -252,12 +279,12 @@ const ANSWER =
 /**
  * E20: the path of each finding of the last reading (spec-controller.spec.md, A finding of a review), as far as the row
  * and the spec decide it. `allCouncils` says that the review stopped with all that is left the Council's; `leaves`, that
- * the reading was a closing read whose other findings are left as they are.
+ * the reading was a closing read whose other findings are left as they are; `asked`, the question an inside one waits under.
  */
 function todoOf(
 	target: Target,
 	row: Row | undefined,
-	at: { allCouncils: boolean; again: boolean; leaves: boolean },
+	at: { allCouncils: boolean; again: boolean; leaves: boolean; asked: Map<string, string> },
 ): Todo[] {
 	const doc = read(readFileSync(target.spec, 'utf8'))
 	const known = new Set(definedIds(doc.lines, doc.skip))
@@ -271,7 +298,7 @@ function todoOf(
 		do: 'it waits for the Council: name it again in your return, with its two results and the recommendation its question holds',
 		question,
 	})
-	const callsFor = (f: Kept): Omit<Todo, 'finding' | 'on'> | undefined => {
+	const callsFor = (f: Kept, askedUnder: string | undefined): Omit<Todo, 'finding' | 'on'> | undefined => {
 		if (f.stands) return undefined
 		if (isCouncils(f)) {
 			const question = questions.find((q) => q.id === f.question && q.kind === 'open')
@@ -292,7 +319,9 @@ function todoOf(
 		}
 		if (f.label === 'unmet')
 			return { do: 'return it for the build as a criterion that is not met, and leave the statement as it is' }
-		if (at.leaves) return { do: LEAVE }
+		const asked = questions.find((q) => q.id !== undefined && q.id === askedUnder)
+		if (asked && at.leaves) return waitsUnder(asked.text)
+		if (at.leaves && (at.allCouncils || !f.owed)) return { do: LEAVE }
 		if (gone) return undefined
 		if (f.label === 'wording') return { do: here.length > 0 ? 'reword the statement' : 'reword the text it names' }
 		// `hold` takes statements only, so what is on a use case, or on none, is taken out of its text.
@@ -300,7 +329,6 @@ function todoOf(
 		if (f.on && held.length === 0) return { do: 'take the detail out of the text it names, and leave the outcome' }
 		const settled = held.filter((id) => isSettled(states.get(id) as string))
 		const others = held.filter((id) => !settled.includes(id))
-		const asked = questions.find((q) => q.kind === 'open' && settled.some((id) => bareToken(id).test(q.text)))
 		if (asked && others.length === 0) return waitsUnder(asked.text)
 		return {
 			do: [
@@ -316,9 +344,9 @@ function todoOf(
 		}
 	}
 	return listed(row?.Left, '; ').flatMap((item, i) => {
-		if (answered && !waits.includes(item)) return []
+		if (answered && !waits.includes(item) && !at.asked.has(item)) return []
 		const finding = keptOf(item)
-		const what = callsFor(finding)
+		const what = callsFor(finding, at.asked.get(item))
 		return what ? [{ finding: i + 1, ...(finding.on?.length ? { on: finding.on } : {}), ...what }] : []
 	})
 }
@@ -334,8 +362,10 @@ type Standing = Rounds & {
 	again: boolean
 	/** The review stopped with all that is left the Council's to answer (E5, E16). */
 	allCouncils: boolean
-	/** What the last reading, which passed, still calls for an edit on, as `Left` writes it (E6). */
-	owes: string[]
+	/** The findings of `Left` that still call for an edit (E6). */
+	toAct: string[]
+	/** Its inside findings that wait for the Council, each with its question (E13). */
+	asked: Map<string, string>
 	/** The last reading passed, called for no edit, and left nothing waiting, so its count ends with the next edit (E6). */
 	ends: boolean
 }
@@ -347,15 +377,10 @@ function standing(target: Target, row: Row | undefined): Standing {
 	const spent = failed >= limit
 	const reads = listed(row?.Closing, ',')
 	const lastReadDue = spent && (reads.length === 0 || reads.at(-1) === ANSWERED)
-	const left = reads.at(-1) === ANSWERED ? [] : listed(row?.Left, '; ').map(keptOf)
+	const items = reads.at(-1) === ANSWERED ? [] : listed(row?.Left, '; ')
+	const left = items.map(keptOf)
 	const councils = left.filter(isCouncils).length
 	const found = foundOf(row)
-	const waiting = [
-		...new Set([
-			...stillWaiting(target, row).map((item) => keptOf(item).question as string),
-			...askedIn(readFileSync(target.spec, 'utf8'), found.map(keptOf)),
-		]),
-	]
 	// Before the last round that may fail, the count is the row's, since an earlier version labeled no finding (E18).
 	const agents = reads.length > 0 ? left.filter(isAgents).length : (findings.at(-1) ?? 0)
 	const toAnswer = agents + councils
@@ -383,12 +408,20 @@ function standing(target: Target, row: Row | undefined): Standing {
 	// E20: a reading was a closing read when it came after the last round that may fail, or after a round that passed.
 	const wasClosing = reads.length > 0 || findings.at(-2) === 0
 	const leaves = wasClosing && (allCouncils || agents === 0)
-	const todo = todoOf(target, row, { allCouncils, again, leaves })
+	const toAct = items.filter((item) => asksForEdit(keptOf(item), leaves))
+	const asked = askedToMove(target, row, toAct)
+	const questions = openQuestions(read(specText(target)))
+	const waiting = [
+		...new Set([
+			...stillWaiting(target, row).map((item) => keptOf(item).question as string),
+			...asked.values(),
+			...toAct.flatMap((item) => naming(questions, keptOf(item)).map((q) => q.id as string)),
+		]),
+	]
+	const todo = todoOf(target, row, { allCouncils, again, leaves, asked })
 	// E6: by the row alone, since the edit a finding called for takes the sign of it out of the spec.
-	const owes = passed ? listed(row?.Left, '; ').filter((item) => asksForEdit(keptOf(item), wasClosing)) : []
-	// What was asked of the Council on a finding is in the text that reading graded, since the answer takes it out.
-	const asked = () => askedIn(gradedText(target, row) ?? readFileSync(target.spec, 'utf8'), found.map(keptOf))
-	const ends = passed && owes.length === 0 && asked().length === 0
+	// So does one that waits under a question, since the answer takes the question out.
+	const ends = passed && toAct.length === 0 && !left.some((f) => f.label === 'inside' && !f.stands && f.question)
 	const closed = closedOf(row)
 	const step = stop
 		? allCouncils
@@ -443,7 +476,8 @@ function standing(target: Target, row: Row | undefined): Standing {
 		spent,
 		again,
 		allCouncils,
-		owes,
+		toAct,
+		asked,
 		ends,
 	}
 }
@@ -461,7 +495,7 @@ function comingFrom(target: Target, row: Row | undefined, state: Standing): { ro
 	if (row === undefined || !state.ends || !state.editedSince || sameBeyondQuestions(target, row)) return { row, state }
 	const kept = ['Spec', 'Graded', 'Date', 'Commit']
 	const next: Row = Object.fromEntries(kept.map((column) => [column, row[column] ?? '']))
-	next.Found = foundAfter(target, row, state.failed)
+	next.Found = foundAfter(row, state.failed)
 	return {
 		row: next,
 		state: { ...standing(target, next), passed: true, editedSince: true, next: NEXT_NEW_COUNT },
@@ -474,7 +508,8 @@ const shown = ({
 	spent: _s,
 	again: _g,
 	allCouncils: _c,
-	owes: _o,
+	toAct: _t,
+	asked: _q,
 	ends: _e,
 	...state
 }: Standing): Rounds => state
@@ -557,27 +592,29 @@ function roundRow(target: Target, at: Open, entry: { findings: Finding[]; judge:
 	const agents = kept.filter(isAgents).length
 	// E13: a later round grades only what changed, so what waits from an earlier one stays, unless this one returns it again.
 	const again = new Set(kept.filter(isCouncils).map((f) => f.question))
-	// E6: a round over the text that passed is one more reading of it, so what that text still calls for stays, unless the
-	// Council answered what was asked on it.
-	const graded = state.owes.length > 0 && sameBeyondQuestions(target, row) ? gradedText(target, row) : undefined
-	const open = questionsIn(target.spec, 'open')
-	const owed =
-		graded === undefined
-			? []
-			: state.owes.filter(
-					(item) => !isToAnswer(keptOf(item)) && askedIn(graded, [keptOf(item)]).every((q) => open.has(q)),
-				)
+	// E6: while only the questions changed, what is inside or wording and still to act on stays so, whichever question
+	// closed. What waits for the Council to let its statement move stays until the question closes.
+	const unedited = state.toAct.length > 0 && sameBeyondQuestions(target, row)
+	const earlier = listed(row?.Left, '; ').flatMap((item) => {
+		const owed = unedited && state.toAct.includes(item) && !isToAnswer(keptOf(item))
+		const question = state.asked.get(item)
+		return owed || question ? [carried(item, owed, question)] : []
+	})
+	const same = (a: string, b: string): boolean => {
+		const [x, y] = [keptOf(a), keptOf(b)]
+		return x.label === y.label && withoutQuestion(x) === withoutQuestion(y)
+	}
 	const left = [
 		...stillWaiting(target, row).filter((item) => !again.has(keptOf(item).question)),
-		...owed.filter((item) => !findings.includes(item)),
-		...findings,
+		...earlier,
+		...findings.filter((item) => !earlier.some((e) => same(e, item))),
 	]
 	return {
 		...row,
 		Spec: key,
 		...(state.spent
 			? { Closing: joined(', ', row?.Closing, String(left.map(keptOf).filter(isToAnswer).length)) }
-			: { Findings: [...(owed.length > 0 ? state.findings.slice(0, -1) : state.findings), agents].join(', ') }),
+			: { Findings: [...state.findings, agents].join(', ') }),
 		Left: left.join('; '),
 		Found: joined('; ', row?.Found, ...findings),
 		Limit: `${state.limit} (${state.limitFrom})`,
@@ -642,8 +679,11 @@ function councilRow(target: Target, { key, row, state }: Open, entry: Extract<Ro
 	if (!answers)
 		return {
 			Spec: key,
-			Found: foundAfter(target, row, state.failed),
-			Left: stillWaiting(target, row).join('; '),
+			Found: foundAfter(row, state.failed),
+			Left: [
+				...stillWaiting(target, row),
+				...[...state.asked].map(([item, question]) => carried(item, false, question)),
+			].join('; '),
 			Council: entry.council,
 			...stampOf(repoOf(target)),
 		}

@@ -884,6 +884,49 @@ describe('verdict record rows', () => {
 			expect(readerDue(reader())).toBe(false)
 		})
 	})
+	const KEPT = "- Q1: (kept open by the Council's choice) Warn?"
+	const oneCase = { findings: [{ text: 'none: C1', label: 'case' as const }], judge: 'haiku' }
+	const accepting = (at: string[]) =>
+		commands.record([
+			'ready',
+			...at,
+			'--judge',
+			'haiku',
+			'--kind',
+			'standalone',
+			'--accepted-by',
+			'#9 Q31',
+			'--left',
+			'Q1',
+		])
+	it('E8, E46: a stop of an earlier count waives no reader run, so an acceptance with findings left writes no row', () => {
+		answeredAndRead(fork)
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 6 }')
+		recordRound(reader(), { council: '#9 Q50', as: 'more-rounds' })
+		excluding('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		put(SPEC_README, read(SPEC_README).replace('- None open.', KEPT))
+		expect(recordRound(reader(), oneCase)).toMatchObject({ readerDue: true })
+		inRoot((at) => {
+			expect(() => accepting(at)).toThrow('independent reader is called for')
+			expect(rows(DS).ready).toEqual([])
+		})
+	})
+	it('E8: a row accepted with findings left after a stop names the intent the reader has not read', () => {
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 1 }')
+		ran(fork)
+		recordRound(reader(), oneCase)
+		excluding('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		expect(recordRound(reader(), oneCase)).toMatchObject({ stop: true, readerDue: true })
+		put(SPEC_README, read(SPEC_README).replace('- None open.', KEPT))
+		inRoot((at) =>
+			expect(accepting(at)).toMatchObject({
+				row: {
+					Judge:
+						'haiku; findings left: Q1; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31',
+				},
+			}),
+		)
+	})
 	it('E46: the accepted row of a spec no reader ever read names every item of its intent', () => {
 		answeredAndRead(fork)
 		put(DS, read(DS).replace(/\n## Reader runs[\s\S]*/, ''))

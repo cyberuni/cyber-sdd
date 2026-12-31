@@ -2790,6 +2790,10 @@ Decided: the Council added this to O23. The Council, 2026-12-31, "generally ok. 
 
 Assumed: what "the work is done" covers. Options: remove when the request ends; or when each build's result is safe elsewhere. Chosen the second: the finding or the commit holds what was built, so removing loses nothing.
 
+Reworded: the design no longer commits or makes a branch or ref, so removal waits on the changes being checked present in the Council's files, and the branch and ref sentence is dropped. Still assumed, on the same question (Q231). The finding, or the Council's files, hold what was built, so removing loses nothing.
+
+Added after a judge's finding: with the branch and ref sentence dropped, nothing said a build may not make one. It states what the design does; still assumed, on Q231.
+
 ## R381
 
 Assumed. Options: remove every worktree when the work ends; or keep and name one that holds code found nowhere else. Chosen the second: removing it cannot be undone.

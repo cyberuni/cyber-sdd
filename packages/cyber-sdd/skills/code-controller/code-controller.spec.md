@@ -176,6 +176,18 @@ general: read those two first.
 
 ### Deletion
 
+```mermaid
+flowchart TD
+  Del([An Ask or a deletion of a feature])
+  Del -->|E1: an Ask, code no other feature uses| oE1[Returns the own code and tests, changes nothing]
+  Del -->|E2: an Ask, code another feature also uses| oE2[Returned as shared, changes nothing]
+  Del -->|E3: an Ask, other features refer to it| oE3[Returned as a reference, changes nothing]
+  Del -->|E4: a deletion, code no other feature uses| oE4[Removed with its code specs and citations]
+  Del -->|E5: a deletion, a part another feature uses| oE5[Kept]
+  Del -->|E6: a deletion, other code and tests referred to it| oE6[Updated and returned to be reconciled]
+  Del -->|E7: a deletion, other documents refer to it| oE7[Updated and returned to be reconciled]
+```
+
 - **E1** (derived) an Ask returns the feature's own code and tests that no other feature uses, and changes nothing.
   <!-- ail sdd.from: project-spec#{R36, R40} -->
 - **E2** (derived) an Ask returns each part of that code another feature also uses, as shared, and changes nothing.
@@ -201,16 +213,6 @@ general: read those two first.
 flowchart TD
   K([An Ask, whose intent deletes no feature])
   K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
-  plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
-  rec -->|E146: every gate call, asked to record or not, passing or not| recw[The rows are written, the record made when missing]
-  V -->|E147: its statement changed since its row| cmp[Each of its tests or eval cases is compared with the new text, and updated or said to still fit, before it runs]
-  unev -->|E148: older than the change, as rules.mjs uncovered lists it| rep[Reported, and left out of the gate]
-  upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
-  named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
-  V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
-  rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
-  upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
-  V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
   H([A Reconcile of code built along, once the spec is ready]) -->|E157: in the same call| hg[The project's script runs over the criteria that code touches, and its failures are returned]
 ```
 
@@ -241,6 +243,9 @@ flowchart TD
   custom --> ret
   ev --> ret
   plan -->|E143: the feature starts from its existing code| fcw[Its code specs and realization are written, no code or test changes, and each criterion the code does not meet is returned]
+  plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
+  upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
+  upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
 ```
 
 - **E8** (decided) the Architect decides which pieces change or are
@@ -463,6 +468,13 @@ flowchart TD
   fl --> rec
   dec --> rec
   ki --> rec
+  rec -->|E146: every gate call, asked to record or not, passing or not| recw[The rows are written, the record made when missing]
+  V -->|E147: its statement changed since its row| cmp[Each of its tests or eval cases is compared with the new text, and updated or said to still fit, before it runs]
+  unev -->|E148: older than the change, as rules.mjs uncovered lists it| rep[Reported, and left out of the gate]
+  named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
+  V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
+  rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
+  V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
 ```
 
 E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
@@ -589,12 +601,22 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  PV([A project criterion needs its verdict])
   G(["A call with references to project criteria, such as feature-a#R1, R2?"])
   G -->|E65: it names them| rd[code reads the realization itself, and the workflow never does]
   rd -->|E66: which tests are involved| sel[Chosen by scripts/select.mjs from the realization's edges, never by judgment, and run]
   sel -->|E67: one verdict per project criterion| ret[Returned with the edge and test verdicts as evidence, for the workflow to send to spec]
   Ix([An Ask for the project criteria a change touches])
   Ix -->|E77: the change, other than a direct edit, began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the project criteria they carry out]
+  PV -->|E68: no collaboration graph in the realization| oE68[unevaluated and listed as untraced, does not pass]
+  PV -->|E69: the Ask carries the thin mark| oE69[Marked criterion unevaluated and listed as thin, does not pass]
+  PV -->|E70: every verdict over its realization holds| oE70[holds, and passes the gate]
+  PV -->|E71: one verdict is strained| oE71[strained, does not pass]
+  PV -->|E72: only failing verdicts are known-failing| oE72[known-failing, passes the gate]
+  PV -->|E73: a verdict unevaluated or declined, none strained or flaky| oE73[unevaluated when one is, else known-issue, known-failing, then declined]
+  PV -->|E74: a verdict is flaky and none strained| oE74[flaky, does not pass]
+  PV -->|E75: failing verdicts are accepted known issues| oE75[known-issue, passes the gate]
+  PV -->|E76: failing verdicts are both known-failing and known-issue| oE76[known-issue, passes the gate]
 ```
 
 - **E65** (decided) given references to project criteria,
@@ -645,6 +667,19 @@ It takes each edge and test verdict exactly as the code verdicts above decide it
 
 ### Gate
 
+```mermaid
+flowchart TD
+  Gat([The gate decides on the criteria and pieces])
+  Gat -->|E46: verdict is holds, known-failing, known-issue or declined| oE46[Only these pass a gate]
+  Gat -->|E47: a criterion is strained| oE47[Does not pass]
+  Gat -->|E48: a criterion is unevaluated| oE48[Does not pass, unless older than the change and unchecked]
+  Gat -->|E49: a criterion is declined| oE49[Passes, and the runner never gives that verdict]
+  Gat -->|E50: the project verify or test script fails| oE50[The gate does not pass]
+  Gat -->|E59: a criterion is flaky| oE59[Does not pass]
+  Gat -->|E60: a criterion is known-issue| oE60[Passes the gate]
+  Gat -->|E130: the judge verdict on a changed piece does not hold| oE130[The gate does not pass]
+```
+
 - **E46** (derived) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
   <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
@@ -688,6 +723,7 @@ flowchart TD
   again -->|E128: four failed rounds on one finding| council[The Council gets the finding]
   holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
   strained --> row
+  P -->|E129: the piece has its verdict| oE129[One row in the verdicts record beside the piece code spec]
 ```
 
 - **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.

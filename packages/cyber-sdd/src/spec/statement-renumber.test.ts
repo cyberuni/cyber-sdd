@@ -167,6 +167,37 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(get(FN)).toContain('| E1 | one |')
 		expect(checkProject(root).failures).toEqual([])
 	})
+	const codeGraph = (graph: string, items: string) =>
+		`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n${graph}\n\n## Rest\n\n${items}`
+
+	it('E3: every edge form that defines the ID is renamed, each label of a line keeping its own list', () => {
+		const graph =
+			'```mermaid\nflowchart TD\n  U([Do it]) -->|E1, E2.1: one| o1[E2.1 kept] -->|E3: two| o2[y]\n  U -.->|E2.1: three| o3[y]\n  U ==>|E2.1: four| o4[y]\n  U -- E2.1: five --> o5[y]\n```'
+		put(FN, codeGraph(graph, stmt('E1') + stmt('E2.1') + stmt('E3')))
+		done('E2.7', `${FN}#E2.1`)
+		expect(get(FN)).toContain('U([Do it]) -->|E1, E2.7: one| o1[E2.1 kept] -->|E3: two| o2[y]')
+		expect(get(FN)).toContain('U -.->|E2.7: three| o3[y]')
+		expect(get(FN)).toContain('U ==>|E2.7: four| o4[y]')
+		expect(get(FN)).toContain('U -- E2.7: five --> o5[y]')
+	})
+
+	it('E22: an item that wraps, or that opens with a bold name, is found', () => {
+		put(FN, codeGraph('- **idle** (start): to busy\n  when E2\n- busy', stmt('E2')))
+		expect(done('E7', `${FN}#E2`).toEdit).toEqual([expect.stringContaining('state-list item on line')])
+	})
+
+	it('E22: a numbered item and a later paragraph of an item are found', () => {
+		put(FN, codeGraph('1) idle to busy: E2\n\n- busy\n\n  back on E2', stmt('E2')))
+		expect(done('E7', `${FN}#E2`).toEdit).toHaveLength(2)
+	})
+
+	it('E22: a state-list item that names the statement is left, and the command says to edit it (spec-integrity#R573)', () => {
+		put(FN, codeGraph('- idle to busy: E2', stmt('E2')))
+		const r = done('E7', `${FN}#E2`)
+		expect(get(FN)).toContain('- idle to busy: E2')
+		expect(r.toEdit).toEqual([expect.stringContaining('state-list item')])
+	})
+
 	it("E4: a new ID in use in the statement's spec file, or used there before and removed, is refused", () => {
 		const held = refused('R6')
 		expect(held).toMatchObject({ reason: 'in-use' })

@@ -42,6 +42,7 @@ The code spec of how a `rules.mjs` command reports a setting file still named as
 
 ```mermaid
 flowchart TD
+  U([A repository or user file is read])
   U -->|E1: an old name in a repository or user file| o1[Reported with its new name]
   U -->|E2: a project section or local file| o2[Reported]
   U -->|E3: any other name| o3[Nothing]

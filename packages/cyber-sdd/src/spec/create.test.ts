@@ -641,3 +641,119 @@ describe('from create-spec, commands alone reach a spec with no failing check (s
 		expect(checkProject(root).failures).toEqual([])
 	}, 30_000)
 })
+
+describe('an edge of a code spec (spec-integrity R578, R579)', () => {
+	const two = `---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Requirements\n\n${stmt('E1', 'from: spec#R1')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  F([A change]) -->|E1: x| an[y]\n\`\`\`\n\n### A finding of a review\n\n\`\`\`mermaid\nflowchart TD\n  Fg([A finding]) --> an[Answered]\n\`\`\`\n`
+	const edge = (e: string): Partial<CreateInput> => ({ prefix: 'E', from: ['spec#R1'], edge: e })
+	const graphFailures = () =>
+		checkFolder(at(FN))
+			.checks.flatMap((c) => c.findings.map((f) => f.message))
+			.filter((m) => m.startsWith('Decision graph'))
+	const charts = (text: string) =>
+		text
+			.split('```mermaid')
+			.slice(1)
+			.map((c) => c.split('```')[0] as string)
+
+	it.each(['F[a] --> an[b] -->|{id}: w| x[y]', 'F -->|{id}: w| x[y] --> p[z]', 'F & an -->|{id}: w| x'])(
+		'E35: the line %s holds more than one edge, so it is refused',
+		(e) => {
+			put(FN, two)
+			expect(refused(edge(e), FN).reason).toBe('form')
+		},
+	)
+
+	it('E36: the edge goes into the chart that declares the node it starts from, not the first (cyber-sdd#473)', () => {
+		put(FN, two)
+		expect(make({ section: 'A finding of a review', ...edge('Fg -->|{id}: a case| an') }, FN).created).toBe(true)
+		const [first, second] = charts(get(FN))
+		expect(first).not.toContain('a case')
+		expect(second).toContain('  Fg -->|E2: a case| an\n')
+		expect(graphFailures()).toEqual([])
+	})
+
+	it('E37: a start node of no chart is refused, and the charts are named', () => {
+		put(FN, two)
+		const r = refused(edge('Z -->|{id}: a case| an'), FN)
+		expect(r.message).toContain('no chart that declares the node Z')
+		expect(r.message).toContain('under Decision graph')
+		expect(r.message).toContain('under A finding of a review')
+	})
+
+	it('E37: a start node of more than one chart is refused, and those charts are named', () => {
+		put(FN, two)
+		const r = refused(edge('an -->|{id}: a case| b'), FN)
+		expect(r.message).toMatch(/holds the node an.*under Decision graph and .*under A finding of a review/)
+	})
+
+	it.each([
+		'A -.->|{id}: a case| b',
+		'A ==>|{id}: a case| b',
+		'A -- {id}: a case --> b',
+		'A -->|"{id}: a case"| b',
+		'A -->|{id}: a case| b[y];',
+		'A -->|"{id}: a | c"| b[x]',
+		'A <-->|{id}: c| b',
+		'A o--o|{id}: c| b',
+		'A --{id}: c--> b',
+		'A e1@-->|{id}: c| b',
+		'A -->|{id}: c| b@{ shape: rect }',
+	])('E35: the edge %s, written another way, is taken (spec-integrity#R578)', (e) => {
+		expect(make(edge(e), FN).created).toBe(true)
+		expect(get(FN)).toContain(`  ${e.replace('{id}', 'E2')}\n`)
+	})
+
+	it.each(['A -->|{id}, E1: a case| b', 'A -->|E9: a case| b'])(
+		'E35: the edge %s does not open with the ID alone, so it is refused',
+		(e) => {
+			expect(refused(edge(e), FN).reason).toBe('form')
+		},
+	)
+
+	it('E39: a chart in any fence form is a chart, so its edge is asked for', () => {
+		coded('## Decision graph\n\n~~~mermaid\nflowchart TD\n  A([a]) -->|E1: x| b\n~~~\n\n')
+		expect(refused({ prefix: 'E', from: ['spec#R1'] }, FN).message).toContain('--edge')
+	})
+
+	it('E36: a node named x keeps its name before a link with no space', () => {
+		coded('## Decision graph\n\n```mermaid\nflowchart TD\n  x([A])\n```\n\n')
+		expect(make(edge('x-->|{id}: y| b'), FN).created).toBe(true)
+		expect(JSON.stringify(checkFolder(at(FN)))).not.toContain('E2: no edge label')
+	})
+
+	it('E3: an extension of an E ID needs its edge too', () => {
+		expect(refused({ prefix: 'E1', from: ['spec#R1'] }, FN).reason).toBe('usage')
+		expect(make(edge('A -->|{id}: a case| b'), FN).created).toBe(true)
+		expect(make({ ...edge('A -->|{id}: x| c'), prefix: 'E1' }, FN)).toMatchObject({ created: true, id: 'E1.1' })
+	})
+
+	it('E38: an edge for a statement that is no E statement of a code spec is refused', () => {
+		expect(refused({ edge: 'A -->|{id}: z| b' }).reason).toBe('usage')
+		expect(refused({ prefix: 'R', from: ['spec#R1'], edge: 'A -->|{id}: z| b' }, FN).reason).toBe('usage')
+	})
+
+	const coded = (graph: string) =>
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R1')).replace(/## Decision graph[\s\S]*?(?=## Notes)/, graph))
+
+	it('E39: with a graph that has no chart the statement is created with no edge, and its row is asked for', () => {
+		coded('## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | x |\n\n')
+		const r = make({ prefix: 'E', from: ['spec#R1'] }, FN)
+		expect(r).toMatchObject({ created: true, id: 'E2', next: expect.stringContaining('row or item of E2') })
+	})
+
+	it('E40: a code spec with no decision graph section takes no E statement but an accepted departure', () => {
+		coded('')
+		expect(refused({ prefix: 'E', from: ['spec#R1'] }, FN).message).toContain('no ## Decision graph section')
+		expect(refused(edge('A -->|{id}: z| b'), FN).reason).toBe('usage')
+		expect(make({ prefix: 'E', from: ['spec#R1'], text: 'SHP-25: copied.' }, FN).created).toBe(true)
+	})
+
+	it.each(['L -->\\|{id}: none\\| n[Nothing]', 'nonsense {id}', 'A -->|a case| b', 'A -->|{id}: a case|', 'A --> b'])(
+		'E35: the edge %s defines no ID, so it is refused and nothing is written (cyber-sdd#451)',
+		(e) => {
+			const r = refused(edge(e), FN)
+			expect(r.reason).toBe('form')
+			expect(r.message).toContain('<node> -->|{id}: <when>| <node>')
+		},
+	)
+})

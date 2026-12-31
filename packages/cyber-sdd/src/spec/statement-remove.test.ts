@@ -557,6 +557,62 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(get(FN)).not.toContain('E2')
 		expect(checkProject(root).failures).toEqual([])
 	})
+	const codeGraph = (graph: string, items: string) =>
+		`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n${graph}\n\n## Rest\n\n${items}`
+	const chartOf = (...lines: string[]) => `\`\`\`mermaid\nflowchart TD\n${lines.map((l) => `  ${l}\n`).join('')}\`\`\``
+
+	it('E17: every edge form that defines the ID goes, an extension ID too, and a shared label keeps its other IDs', () => {
+		const graph = chartOf(
+			'U([Do it]) -->|E1, E2.1: one| o1[E2.1 kept]',
+			'U -.->|E2.1: two| o2[y]',
+			'U ==>|E2.1: three| o3[y]',
+			'U -- E2.1: four --> o4[y]',
+			'U -->|"E2.1: five"| o5[y]',
+		)
+		put(
+			FN,
+			codeGraph(`${graph}\n\n| Edge | When |\n| --- | --- |\n| E2.1 | six |\n| E1 | E2.1 |`, stmt('E1') + stmt('E2.1')),
+		)
+		done({ successor: 'none' }, `${FN}#E2.1`)
+		expect(get(FN)).toContain('  U([Do it]) -->|E1: one| o1[E2.1 kept]\n```')
+		expect(get(FN)).not.toMatch(/o[2-5]\[y\]|six/)
+		expect(get(FN)).toContain('| E1 | E2.1 |')
+	})
+
+	it('E27: a defining line that holds another edge refuses the removal (spec-integrity#R576)', () => {
+		put(FN, codeGraph(chartOf('U([A]) -->|E2: x| o2[y] --> p[z]'), stmt('E2')))
+		const before = snapshot()
+		const r = run({ successor: 'none' }, `${FN}#E2`)
+		expect(r).toMatchObject({ done: false, reason: 'form' })
+		expect(snapshot()).toEqual(before)
+	})
+
+	it('E28: an edge the removal leaves failing the check is named (spec-integrity#R574)', () => {
+		put(FN, codeGraph(chartOf('U([A])', 'U -->|E2: x| o2[y]', 'o2 -->|E3: z| o3[w]'), stmt('E2') + stmt('E3')))
+		const r = done({ successor: 'none' }, `${FN}#E2`)
+		expect(r.failing).toEqual([expect.stringContaining('o2 -->|E3: z| o3[w]: it starts at o2')])
+	})
+
+	it('E28: the edge the removal breaks is named, not one of the same start node that already failed', () => {
+		const graph = `${chartOf('V([A])', 'V -->|E2: x| t[y]', 't -->|E3: z| w')}\n\n${chartOf('U([A])', 'U --> q', 't -->|E4: k| q')}`
+		put(FN, codeGraph(graph, stmt('E2') + stmt('E3') + stmt('E4')))
+		const r = done({ successor: 'none' }, `${FN}#E2`)
+		expect(r.failing).toEqual([expect.stringContaining('t -->|E3: z| w: it starts at t')])
+	})
+
+	it("E17: a node's words are no label", () => {
+		put(FN, codeGraph(chartOf('V[see -- E2] -->|E3: x| b', 'V -->|E2: x| c'), stmt('E2') + stmt('E3')))
+		done({ successor: 'none' }, `${FN}#E2`)
+		expect(get(FN)).toContain('  V[see -- E2] -->|E3: x| b\n```')
+	})
+
+	it('E29: a state-list item that names the statement is left, and the command says to edit it (spec-integrity#R573)', () => {
+		put(FN, codeGraph('- idle to busy: E2', stmt('E2')))
+		const r = done({ successor: 'none' }, `${FN}#E2`)
+		expect(get(FN)).toContain('- idle to busy: E2')
+		expect(r.toEdit).toEqual([expect.stringContaining('state-list item')])
+	})
+
 	it('E10: the field bullets of a use case that carry no state go with it, and other text stays', () => {
 		put(
 			DESIGN,

@@ -1,8 +1,9 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { graphFindings } from './edge-graph.js'
 import { checkFolder, type Options } from './folder-check.js'
 
 let root: string
@@ -1143,4 +1144,79 @@ describe('a spec with both a parent and children (spec-integrity#R443)', () => {
 		expect(messages(crit('- **R90** (assumed) a reworded choice.'), 'V16')).toHaveLength(1)
 		expect(messages(crit('- **R9** (assumed) a.', '- Q1: Right (R9.1)? It is assumed.'), 'V16')).toHaveLength(1)
 	})
+})
+
+describe('the decision graph of a code spec (spec-integrity#R568)', () => {
+	const code = (edges: string, ids = ['E1']) => {
+		const items = ids.map((id) => `- **${id}** (derived) text.\n  <!-- ail sdd.from: UC1 -->\n`).join('')
+		put(
+			'src/a.spec.md',
+			`<!-- ail 0.1 -->\n# A\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  F([A change])\n${edges}\`\`\`\n\n### A review\n\n\`\`\`mermaid\nflowchart TD\n  Fg([A finding]) --> an[Answered]\n\`\`\`\n\n${items}`,
+		)
+		put('src/a.changes.md', recordFor(get('src/a.spec.md')))
+		return messages(join(root, 'src/a.spec.md'), 'V2')
+	}
+	const get = (path: string) => readFileSync(join(root, path), 'utf8')
+
+	it('E46: an edge whose first node its own chart neither declares nor reaches fails (cyber-sdd#473)', () => {
+		expect(code('  Fg -->|E1: a case| x[Y]\n')).toEqual([
+			'Decision graph: the edge starts at Fg, which the chart on line 6 under Decision graph neither declares nor reaches',
+		])
+		expect(code('  F -->|E1: a case| x[Y]\n  x -->|E2: more| y\n', ['E1', 'E2'])).toEqual([])
+	})
+
+	it('E47: a node named like a keyword, a quoted label, and a longer link still define their IDs', () => {
+		const edges = [
+			'endpoint([a]) -->|E1: x| o1[y]',
+			'F -->|"E2: a file (x)"| o2[y]',
+			'F -- "E3: x" --> o3[y]',
+			'F -- E4: count > 1 --> o4[y]',
+			'F --->|E5: x| o5[y]',
+			'F --x|E6: x| o6[y]',
+		]
+		expect(code(edges.map((e) => `  ${e}\n`).join(''), ['E1', 'E2', 'E3', 'E4', 'E5', 'E6'])).toEqual([])
+	})
+
+	it('E46: a dotted edge with a plain label reaches its node, and dotted and thick cross links define their IDs', () => {
+		const edges = ['F -. no .-> b[x]', 'b -->|E1: x| c', 'F -.-x|E2: a| d[x]', 'F ==o|E3: x| e', 'F == E4: x ==x f']
+		expect(code(edges.map((e) => `  ${e}\n`).join(''), ['E1', 'E2', 'E3', 'E4'])).toEqual([])
+	})
+
+	it('E47: a circle or cross head with no space before the node defines IDs, as Mermaid reads it', () => {
+		const labeled = ['F --o|E1: x| b', 'F -- E2: y --ob', 'F == E3: z ==xc', 'F -. E4: w .-od']
+		expect(code(labeled.map((e) => `  ${e}\n`).join(''), ['E1', 'E2', 'E3', 'E4'])).toEqual([])
+		expect(code('  F --ob\n  b -->|E1: x| c\n', ['E1'])).toEqual([])
+	})
+
+	it('E46: a graph with no chart has no edge of it reported', () => {
+		const table = '---\nmetadata:\n  ail: "0.1"\n---\n\n# T\n\n## Decision graph\n\n- idle\n\n- **E1** (derived) x.\n'
+		expect(graphFindings(table)).toEqual([])
+	})
+
+	it('E46: each node of an & group is a start node or a reached one', () => {
+		expect(code('  F --> a & b\n  b -->|E1: x| o1\n')).toEqual([])
+		expect(code('  F & D -->|E1: x| o1\n')).toEqual([
+			'Decision graph: the edge starts at D, which the chart on line 6 under Decision graph neither declares nor reaches',
+		])
+	})
+
+	it('E47: an E statement whose ID no edge label defines fails, but not an accepted departure (cyber-sdd#451)', () => {
+		expect(code('  F -->\\|E1: a case\\| x[Y]\n  nonsense E2\n', ['E1', 'E2'])).toEqual([
+			'E1: no edge label of the decision graph defines it',
+			'E2: no edge label of the decision graph defines it',
+		])
+		expect(code('  F -->|E1: a case| x[Y]\n')).toEqual([])
+	})
+})
+
+it("every code spec of this package has a graph that passes the check's rules (spec-integrity#R568)", () => {
+	const pkg = resolve(import.meta.dirname, '../..')
+	const specs = execFileSync('git', ['ls-files', '*.spec.md'], { cwd: pkg, encoding: 'utf8' })
+		.split('\n')
+		.filter(Boolean)
+	const failing = specs.flatMap((f) =>
+		graphFindings(readFileSync(join(pkg, f), 'utf8')).map((x) => `${f}:${x.line ?? ''} ${x.message}`),
+	)
+	expect(specs.length).toBeGreaterThan(50)
+	expect(failing).toEqual([])
 })

@@ -21,11 +21,13 @@ import {
 	namesOf,
 	rangeEndOf,
 	realizationOf,
+	stateItemsOf,
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
 import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
+import { definingEdges, isEdgeStatement, relabel } from './edge-graph.js'
 import { readEntries } from './entries.js'
 import { historyIds, prefixOf, registryIds } from './ids.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
@@ -82,6 +84,8 @@ export type Renumbered =
 			record: string
 			files: string[]
 			registry: string
+			/** The state-list items that name the statement, left for the agent to edit (R573). */
+			toEdit?: string[]
 	  }
 	| {
 			done: false
@@ -263,20 +267,22 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		lines[i] = line
 		lines[annotationAt] = `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? ''}${annotation}`
 	}
-	// A decision-graph edge label that defines an `E` ID of a code spec (R323).
-	if (abs.endsWith('.spec.md'))
-		doc.lines.forEach((l, k) => {
-			if (doc.skip[k] && new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`).test(l)) {
-				linesOf(abs)[k] = l.replace(new RegExp(`(-->\\s*\\|\\s*)${esc(id)}(?=\\s*[:|])`), `$1${newId}`)
-				renamed.push(`the decision-graph edge label ${id} in ${rel}:${k + 1}`)
-			}
-		})
-	// The rows of a decision graph written as a table refer to the statement, so they carry its new ID (R546).
-	if (/^E\d+$/.test(id))
+	// The decision graph of a code spec (R323): every edge label that defines the ID, the other IDs of a shared one
+	// kept, and each table row that names it.
+	const isEdgeId = isEdgeStatement(abs, id)
+	const toEdit: string[] = []
+	if (isEdgeId) {
+		const text = original(abs)
+		for (const e of definingEdges(text, id)) {
+			linesOf(abs)[e.index] = relabel(doc.lines[e.index] as string, id, newId)
+			renamed.push(`the decision-graph edge label ${id} in ${rel}:${e.index + 1}`)
+		}
 		for (const k of edgeRowsOf(doc, id)) {
 			linesOf(abs)[k] = (doc.lines[k] as string).replace(id, newId)
 			renamed.push(`the decision-graph row ${id} in ${rel}:${k + 1}`)
 		}
+		toEdit.push(...stateItemsOf(text, rel, id))
+	}
 	// Its own `verdicts.md` row (R370).
 	const verdicts = verdictsOf(abs)
 	if (verdicts && reading.fs.isFile(verdicts)) {
@@ -444,5 +450,6 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		record: shown(recordFileOf(abs)),
 		files: w.files,
 		registry: w.registry,
+		...(toEdit.length > 0 ? { toEdit } : {}),
 	}
 }

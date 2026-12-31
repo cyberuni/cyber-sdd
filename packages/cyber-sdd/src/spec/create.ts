@@ -7,6 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { type CommitReason, commitEdits } from './commit.js'
+import { chartFor, edgeFormProblem, graphKind, isDeparture, isEdgeStatement, withEdge } from './edge-graph.js'
 import { removalMark } from './entries.js'
 import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
@@ -228,13 +229,35 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			'missing-section',
 			`${shown(abs)} holds no use case ${extended} under ## Use cases, so nothing was written`,
 		)
+	// Only an `E` statement of a code spec, an extension such as `E6.1` among them, takes an edge (R365, R578).
+	const isEdgeId = isEdgeStatement(abs, id)
+	if (input.edge !== undefined) {
+		if (!isEdgeId)
+			return refuse('usage', `${id} is no E statement of a code spec, so it takes no edge, and nothing was written`)
+		const malformed = edgeFormProblem(input.edge, id)
+		if (malformed) return refuse('form', `${malformed}, so nothing was written`)
+	}
+
 	// An accepted departure from a check, `SHP-25: <reason>`, says what does not apply, so it decides nothing (E3).
-	const departure = input.edge === undefined && /^[A-Z]{2,5}-\d+: /.test(input.text.trim())
-	if (isFunctional && /^E\d+$/.test(id) && !departure && !input.edge?.includes('{id}'))
-		return refuse(
-			'usage',
-			`a statement ${id} of a code spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
-		)
+	const departure = input.edge === undefined && isDeparture(input.text.trim())
+	// R573: a graph with no chart takes a row or an item, written by hand; a spec with no graph section is not covered.
+	let byHand = false
+	if (isEdgeId && !departure) {
+		const graph = graphKind(before)
+		if (graph === 'none')
+			return refuse(
+				'usage',
+				`${shown(abs)} has no ## Decision graph section, so no E statement but an accepted departure from a check is created in it, and nothing was written`,
+			)
+		if (input.edge === undefined) {
+			if (graph === 'chart')
+				return refuse(
+					'usage',
+					`a statement ${id} of a code spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
+				)
+			byHand = true
+		}
+	}
 
 	if (isSettled(input.state) && (input.decidedBy ?? []).length === 0)
 		return refuse('settled', onlyTheCouncil(`a new ${input.state} statement`, input.state, 'writes', '--decided-by'))
@@ -307,15 +330,12 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
 	}
 
-	// The edge label of an `E` ID of a code spec (R365): before the close of the first decision graph.
-	if (input.edge?.includes('{id}')) {
-		const out = text.split('\n')
-		const open = out.findIndex((l) => /^\s*```mermaid/.test(l))
-		const close = open < 0 ? -1 : out.findIndex((l, i) => i > open && /^\s*```\s*$/.test(l))
-		if (open < 0 || close < 0)
-			return refuse('form', `${shown(abs)} holds no decision graph for the edge, so nothing was written`)
-		out.splice(close, 0, `  ${input.edge.replaceAll('{id}', id).trim()}`)
-		text = out.join('\n')
+	// The edge label of an `E` ID of a code spec (R365): in the chart that holds the node it starts from (R579).
+	if (input.edge !== undefined) {
+		const edge = input.edge.replaceAll('{id}', id)
+		const placed = chartFor(text, edge)
+		if (!placed.ok) return refuse('form', `${shown(abs)} ${placed.message}, so nothing was written`)
+		text = withEdge(text, placed.chart, edge)
 	}
 
 	// The record entry: a paragraph under the heading that is its ID (record-entries step 2).
@@ -339,6 +359,9 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	return {
 		created: true,
 		...reminder(abs),
+		...(byHand
+			? { next: `write the row or item of ${id} in the decision graph of ${shown(abs)}, which has no chart` }
+			: {}),
 		id,
 		file: shown(abs),
 		line:

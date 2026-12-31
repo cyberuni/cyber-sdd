@@ -1,8 +1,10 @@
 // The structural checks V1 to V16 of the `spec` skill's folder check (folder-check.spec.md), run over a spec folder.
+
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
 import { entries } from './conservative.js'
+import { graphFindings } from './edge-graph.js'
 import { type Failure, fileFindings, makeContext, recordFailures } from './integrity.js'
 import {
 	type Doc,
@@ -808,10 +810,15 @@ export const NEXT_JUDGE =
 export function checkFolder(path: string, opts: Options = {}): FolderCheck {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
-	// A code spec runs only the record check of E32 and the check of its records, E36 (UC1 Inputs).
+	// A code spec runs only the record check of E32, the check of its records, E36, and of its decision graph, E46, E47.
 	if (basename(file).endsWith('.spec.md')) {
 		const doc = read(readFileSync(file, 'utf8'))
-		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)))])
+		const v2 = check('V2', [
+			...records(file),
+			...recordFailures(file, doc, makeContext(packageRootOf(file))),
+			// R568: a code spec's edges sit on the chart that holds their start node, and each `E` ID is on one.
+			...graphFindings(doc.lines.join('\n')),
+		])
 		const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 		summary[v2.status]++
 		return { file, kind: 'standalone', checks: [v2], summary, ok: v2.status === 'pass' }

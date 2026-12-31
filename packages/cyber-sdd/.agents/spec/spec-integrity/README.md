@@ -5,6 +5,7 @@ metadata:
   ail.imports.spec-urls: ../../../src/spec/spec-urls.spec.md
   ail.imports.statement-update: ../../../src/spec/statement-update.spec.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.statement-move: ../../../src/spec/statement-move.spec.md
 ---
 
 # Spec integrity
@@ -82,7 +83,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G17 -->
 - Entry points (derived) the package's command line, `cyber-sdd spec create`, and the `spec-controller` skill's script, `rules.mjs create`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G17; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
-- Inputs (derived) the spec file, the section, the statement's text and state, the sources and upward links it carries, and the decisions it rests on, as `sdd.decided-by` items (UC24.24), and, when it asks for one, the ID it wants (UC18.3, UC18.6, UC18.7).
+- Inputs (derived) the spec file, the section, the statement's text and state, the sources and upward links it carries, and the decisions it rests on, as `sdd.decided-by` items (UC24.24), and, when it asks for one, the ID it wants (UC18.3, UC18.6, UC18.7), and for an `E` statement of a code spec its edge.
   <!-- ail sdd.from: G18, G17; sdd.decided-by: cyber-sdd#289 {Q421, O790}, cyber-sdd#304 F25 -->
 - Success (derived) the statement exists in its spec with the next ID (R303, R365), its line, its annotation, and its record entry, every reference it carries resolves, and each `sdd.decided-by` item it carries is valid (UC24.24).
   <!-- ail sdd.from: G18, G17; sdd.decided-by: cyber-sdd#289 {Q421, O790}, cyber-sdd#304 F41 -->
@@ -109,6 +110,12 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G17, UC27.11; sdd.decided-by: cyber-sdd#289 F268 -->
   - **UC18.11** (approved) a `sdd.decided-by` item the statement carries is not valid (UC24.24): its shape is no form the field takes, it cites through a key the file does not declare, or it is a reference to a file's item that does not resolve. The command refuses, names each such item, and changes no file.
     <!-- ail sdd.from: G18, G21, UC24.24; sdd.decided-by: cyber-sdd#289 {Q421, O790, F278, Q432, O816, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38} -->
+  - **UC18.12** (derived) the edge the agent gives for an `E` statement of a code spec is not of the form R578 gives. The command refuses, and changes no file.
+    <!-- ail from: G18, G17 -->
+  - **UC18.13** (derived) no one chart of the code spec takes the edge of a new `E` statement (R579). The command refuses, names the charts, and changes no file.
+    <!-- ail from: G18, G17 -->
+  - **UC18.14** (derived) the agent gives no edge for a new `E` statement of a code spec that is no accepted departure from a check and that R573 does not cover, or gives an edge for a statement that is no `E` statement of a code spec. The command refuses, and changes no file.
+    <!-- ail from: G18, G17 -->
 
 ### **UC19** — Read a statement and its references (A1, A8)
 
@@ -142,7 +149,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q421, O790} -->
 - Entry points (derived) the package's command line, `cyber-sdd spec update`, and the `spec-controller` skill's script, `rules.mjs update`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
-- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, or a passage of it and the words to put in its place (R564), the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
+- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, or a passage of it and the words to put in its place (R564), the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove, or for an `E` statement of a code spec the edge.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {F256, Q421, O790} -->
 - Success (derived) the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, to the statement it resolved to before, and a reference it adds goes into its list as R482 says.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q281, O488} -->
@@ -175,7 +182,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G21, UC24.24; sdd.decided-by: cyber-sdd#289 {Q421, O790, F278}, cyber-sdd#342 {Q35, O52, Q38} -->
   - **UC20.16** (approved) the change adds a reference to an item of a file of another project through a key the citing file does not declare, and the agent gives the key and the URL of that file. The command adds the entry, to the file's `imports:`, and the reference in the same change, and says which entry it added; it never derives a URL, and a reference through an undeclared key given no URL does not resolve and is refused (UC20.1).
     <!-- ail sdd.from: G18, G21, UC24.30, UC24.31; sdd.decided-by: cyber-sdd#289 {Q428, O818}, cyber-sdd#304 F5, cyber-sdd#342 {Q35, O52, Q38} -->
-  - **UC20.17** (derived) the change gives the statement the text or the state it already holds. The command refuses, says the statement already holds it, and changes no file (R535).
+  - **UC20.17** (derived) the change gives the statement the text or the state it already holds, or the edge it already has on a chart that takes it. The command refuses, says the statement already holds it, and changes no file (R535).
     <!-- ail sdd.from: G18, G19, R535; sdd.decided-by: cyber-sdd#304 F80 -->
   - **UC20.18** (derived) the agent gives several changes in one call, one of which the command would refuse on its own, judged with the changes before it made, or whose final result would create an invalid reference. The command writes none of them, names which change it refused and why, and changes no file.
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422 -->
@@ -185,6 +192,12 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: project-spec#K7 -->
   - **UC20.21** (derived) the agent gives a passage of a statement and the words to put in its place, and the passage does not stand exactly once past the first paragraph of the statement. The command says how often it stands there, and changes no file.
     <!-- ail sdd.from: G18, R345 -->
+  - **UC20.22** (derived) the change gives an edge that is not of the form R578 gives, or that no chart takes as R567 says, or gives one for a statement that is no `E` statement of a code spec or whose ID more than one edge defines. The command refuses, and changes no file.
+    <!-- ail from: G18, G19 -->
+  - **UC20.23** (derived) the change gives an `E` statement of a code spec new words and no edge. The words are written, and the command shows each edge line that defines the ID, for the agent to read, or, when the graph has a chart and none defines it, says to give one; for an accepted departure that no edge defines it asks for none.
+    <!-- ail from: G18, G19 -->
+  - **UC20.24** (assumed) the line that defines the ID also defines another ID or holds another edge, and the change gives an edge. The command refuses, and changes no file (R570).
+    <!-- ail from: R570 -->
 
 ### **UC21** — Remove a statement and repair its citers (A8)
 
@@ -233,6 +246,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, UC21, R369, R536; sdd.decided-by: cyber-sdd#304 F79 -->
   - **UC21.18** (derived) the agent asks to keep a statement that is not marked to be removed (UC21.14). The command refuses, says the statement carries no mark, and changes no file (R535).
     <!-- ail sdd.from: G18, UC21.14, R535; sdd.decided-by: cyber-sdd#304 F80 -->
+  - **UC21.19** (assumed) the line of an edge that defines the ID of the `E` statement to remove also holds another edge. The command refuses, and changes no file (R576).
+    <!-- ail from: R576 -->
 
 ### **UC22** — Renumber a statement (A8)
 
@@ -278,7 +293,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) the Council or an agent wants to know whether every reference of the spec set is valid, after a change or at any time.
   <!-- ail sdd.from: G19, G22, G23 -->
-- Entry points (derived) the package's command line, `cyber-sdd spec check-spec`, and the `spec-controller` skill's script, `rules.mjs check-spec`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec check-spec`, and the `spec-controller` skill's script, `rules.mjs check-spec`, which give the same result for the same input (R342) (primary); and `check <name>.spec.md` of one code spec, by the same two, for its decision graph (R568).
   <!-- ail sdd.from: G19, G22, G23; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec set as its files hold it now, or a part of it, the spec files or folders the caller names.
   <!-- ail sdd.from: G19, G22, G23 -->
@@ -317,6 +332,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G19, G22, G23; sdd.decided-by: cyber-sdd#289 {Q305, O544, Q308, O549} -->
   - **UC23.18** (approved) an entry of an `implements:` or `imports:` record, written by hand, is one a command refuses to add (UC32): its key breaks the key rule or is declared twice in the file (UC24.13, UC24.26), it is a second `implements:` or `imports:` entry for one file, its reference is not valid for its record, as a path that names no file, for `implements:` a file that is not a spec file, a path that leaves the project (UC24.32), or an absolute path (UC24.23), or it is a child's `implements:` entry for its parent (UC24.29); an `imports:` entry may name any file, a spec file or not (UC24.13). It is reported with its file and line, and the check's outcome is not valid; one rule holds for both records, so the check reports what a command refuses. An entry written as a URL is checked as UC24.31 says.
     <!-- ail sdd.from: G19, G22, G21, UC32.5, UC24.30, UC24.13, UC24.29, UC24.32; sdd.decided-by: cyber-sdd#289 {Q391, F269, Q419, O786, Q424, O803, Q432, O816, Q429, O811, F289, Q437, O833}, cyber-sdd#304 {Q4, O9, F24}, cyber-sdd#342 {Q35, O52, Q39} -->
+  - **UC23.19** (derived) a code spec whose decision graph has a chart holds an edge or an `E` statement that R568 fails. `check <name>.spec.md` of that code spec fails, and names each; `check-spec` does not.
+    <!-- ail from: G19, G22 -->
 
 ### **UC24** — Name a reference the way the author means it (A8)
 
@@ -434,6 +451,10 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G20, UC25, R540; sdd.decided-by: cyber-sdd#304 F79 -->
   - **UC25.19** (derived) the destination is the spec file the statement is already in. The command refuses, says the move has no effect, names the spec file, and changes no file (R535, R541).
     <!-- ail sdd.from: G18, G20, UC25, R535, R541; sdd.decided-by: cyber-sdd#304 {F79, F80} -->
+  - **UC25.20** (derived) the statement moved is an `E` statement that an edge label defines, and no one chart of the destination takes its edge. The edge goes into the first chart, and the command says that it did; when the destination has no chart, the command refuses and changes no file.
+    <!-- ail from: G18, G20 -->
+  - **UC25.21** (assumed) the moved `E` statement's defining edge line also defines another ID or holds another edge, or the edges that define the ID and the table rows that name it are more than one in all. The command refuses, and changes no file (R575).
+    <!-- ail from: R575 -->
 
 ### **UC26** — Create a spec file (A8)
 
@@ -743,7 +764,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC26, UC27, UC30, G18, R345; sdd.decided-by: cyber-sdd#289 F186; sdd.serves: G18 -->
 - **R364** (derived) when a file a command is about to write, a spec file, the registry, or any other file the change rewrites, was changed by another writer after the command read it, the command writes no file and names the file that changed.
   <!-- ail sdd.from: UC18.5, UC20.7, UC21.10, UC22.9, UC25.5, UC26.4, UC27.3, UC29.3, UC30.5, UC32.6, UC33.6; sdd.decided-by: cyber-sdd#289 F220; sdd.serves: G18 -->
-- **R365** (derived) when an agent creates a statement through the command in a code spec (`*.spec.md`), the statement gets the next number of its prefix, as `E`, one past the highest that prefix ever had in that file, or, when the prefix is itself an ID, as `E6`, the next extension of it at its level (R490), one past the highest extension number it ever had in that file (`../../../src/spec/ids.spec.md#E6`), and its line, its annotation, its record entry, and for an `E` ID, but one that accepts a departure from a check, the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`) are all written by that one command run or none of them is.
+- **R365** (derived) when an agent creates a statement through the command in a code spec (`*.spec.md`), the statement gets the next number of its prefix, as `E`, one past the highest that prefix ever had in that file, or, when the prefix is itself an ID, as `E6`, the next extension of it at its level (R490), one past the highest extension number it ever had in that file (`../../../src/spec/ids.spec.md#E6`), and its line, its annotation, its record entry, and for an `E` ID, an extension such as E6.1 included, but one that accepts a departure from a check or one R573 covers, the decision-graph edge label that defines it (R571) are all written by that one command run or none of them is.
   <!-- ail sdd.from: UC18; sdd.decided-by: cyber-sdd#304 F41; sdd.serves: G18, G17 -->
 - **R384** (approved) when a command's write would create an invalid reference, or leave one among the references it touches (those it adds, rewrites, or drops, and those that cite a statement it removes, renumbers, or moves), the command refuses it; an invalid reference already present elsewhere in the spec set does not block the write, and the check goes on reporting it.
   <!-- ail sdd.from: UC18, UC20, UC21, UC22, UC25, UC26; sdd.decided-by: cyber-sdd#289 {Q281, O488, F138}; sdd.serves: G18, G19 -->
@@ -755,6 +776,16 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC18.10, UC25.15, R496; sdd.decided-by: cyber-sdd#289 F268; sdd.serves: G18, G20 -->
 - **R512** (approved) when an agent creates a statement that carries a `sdd.decided-by` list, or adds an item to a statement's `sdd.decided-by` list or removes one through the update command, the command writes each item that is valid as R501 says, adds and removes as R518 says for every reference list, leaves the list's other items as they are, and the statement's annotation and record entry agree with the change; for an item that is not valid, by its shape, by a key the file does not declare, or as a reference to a file's item that does not resolve, the command refuses, names the item, and changes no file.
   <!-- ail sdd.from: UC18.11, UC20.15, R501, R518; sdd.decided-by: cyber-sdd#289 {Q421, O790, F278, Q432, O816, F288, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38}; sdd.serves: G18, G21 -->
+- **R578** (derived) when the edge an agent gives for an `E` statement of a code spec is not one edge between two nodes whose label opens with that ID alone and then gives its condition, in whatever way a chart writes an edge (R571), or when an edge is given for a statement that is no `E` statement of a code spec, the command refuses and changes no file.
+  <!-- ail from: cyber-sdd#451, UC18.12, UC20.22; sdd.serves: G18 -->
+- **R579** (derived) when an agent creates an `E` statement of a code spec with its edge, the edge goes into the one chart of the decision graph that takes it (R571, R572); when no one chart takes it, the command refuses, names the charts, and changes no file.
+  <!-- ail from: cyber-sdd#473, UC18.13; sdd.serves: G18 -->
+- **R571** (derived) an edge of a code spec's decision graph defines an `E` ID when its label opens with that ID, alone or in a comma-separated list of IDs that shares the edge among them, in whatever way the chart writes an edge and its label; a line that names more than two nodes, joined with `&` or chained, holds more than one edge; a node is known by its name, whatever its words; a chart declares a node it gives a shape or names on a line of its own, and reaches a node one of its edges ends in, starting an edge being neither; a chart takes an edge when it declares or reaches each node the edge starts from, and a spec's only chart also as R572 says; so no one chart takes an edge that none or more than one of the charts takes; and a row of a table of the decision graph names an `E` ID when its first cell is that ID alone, no other row and no mention in a cell naming it.
+  <!-- ail from: UC18.13, cyber-sdd#473, R546, N17; sdd.serves: G18, G19 -->
+- **R572** (assumed) a spec's only chart also takes an edge that declares its own start node, so the first edge of an empty chart can be written.
+  <!-- ail from: UC18.13, cyber-sdd#473; sdd.serves: G18 -->
+- **R573** (assumed) in a code spec whose `## Decision graph` section holds no chart, as one written as a table or a state list (project-spec#R168), an agent creates an `E` statement with no edge, the command saying to write its row or item in the graph, and no check of the code spec reports its edges; a removal, a renumbering, or a move leaves an item of a state list as it is, the command saying to edit it; and a code spec with no `## Decision graph` section is not covered, so no `E` statement but an accepted departure from a check is created in it.
+  <!-- ail from: UC18.13, cyber-sdd#473; sdd.serves: G18, G19 -->
 
 ### UC19
 
@@ -796,7 +827,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#289 {Q269, O462, Q271, O466}, Council 2026-12-19, Council 2026-12-27, Council 2026-12-27 {Q173, O383}; sdd.serves: G18 -->
 - **R519** (approved) when an agent creates a statement, or updates one, to add a reference to an item of a file of another project through a key the citing file does not declare, and gives the key and the URL of that file, the command adds the entry, to the citing file's `imports:`, held to the key rule and to uniqueness (R446, R503), writes the reference through it in the same all-or-nothing change (R320), and says which entry it added; it never derives a URL, and a reference through a key the file does not declare, given no URL, does not resolve and is refused as R311 says.
   <!-- ail sdd.from: UC20.16, UC18, R513, R514; sdd.decided-by: cyber-sdd#289 {Q428, O818}, cyber-sdd#304 F5, cyber-sdd#342 {Q35, O52, Q38}; sdd.serves: G18, G21 -->
-- **R535** (derived) a specific change a command is asked for has no effect when the files the command would write are the files as they are; the command then refuses, says what is already so, and changes no file. The changes with no effect are: removing a reference the statement does not carry (R312), adding one it already carries (R348), giving a statement the text or the state it already holds (UC20.17), removing the mark of a statement that is not marked (UC21.18), renumbering a statement to its own ID (R354), giving an entry the key it already holds (R468), moving an entry to the record that already holds it (R497, UC32.13), moving a statement to the spec file it is already in (R541), and moving or renaming a spec file or folder to its own path (UC30.16). A call that asks for several changes, one of which has no effect, is refused as a whole, and none of its changes is made. A removal that names a successor which a list citing the removed statement already holds is not a call with no effect: it removes the statement, and the list keeps the successor once (UC21.9, R367). A command asked to bring the spec set to a state, as the format command is (R477), succeeds when the set already holds that state, saying so and changing no file.
+- **R535** (derived) a specific change a command is asked for has no effect when the files the command would write are the files as they are; the command then refuses, says what is already so, and changes no file. The changes with no effect are: removing a reference the statement does not carry (R312), adding one it already carries (R348), giving a statement the text or the state it already holds (UC20.17), removing the mark of a statement that is not marked (UC21.18), renumbering a statement to its own ID (R354), giving an `E` statement the edge it already has on a chart that takes it (R567), giving an entry the key it already holds (R468), moving an entry to the record that already holds it (R497, UC32.13), moving a statement to the spec file it is already in (R541), and moving or renaming a spec file or folder to its own path (UC30.16). A call that asks for several changes, one of which has no effect, is refused as a whole, and none of its changes is made. A removal that names a successor which a list citing the removed statement already holds is not a call with no effect: it removes the statement, and the list keeps the successor once (UC21.9, R367). A command asked to bring the spec set to a state, as the format command is (R477), succeeds when the set already holds that state, saying so and changing no file.
   <!-- ail sdd.from: UC20.2, UC20.6, UC22.6, UC33.1, UC20.17, UC21.9, UC21.14, UC21.18, UC25.19, UC30.16, UC32.4, UC32.8, UC32.13, R367, R497, R541; sdd.decided-by: cyber-sdd#304 {F59, F63, F73, F80}; sdd.serves: G18 -->
 - **R548** (derived) when an agent updates a use case of a code spec in R199's form through the command, it names the use case by `<path>#UC<n>`, since a bare `UC<n>` is ambiguous across code specs (R493), and the command applies to it every update a statement takes but its state: its text, and an item added to or removed from `sdd.from`, `sdd.decided-by`, or `sdd.serves`; an upward link is an item of `sdd.serves` in the annotation under its heading, written in the form R472 gives and checked as R311 says, so the check, a renumber, a removal, and a move read and rewrite it as they do any `sdd.serves` item (R333, R323, project-spec#R282, R456); a state given for it is refused, naming project-spec#R305, since its state is derived from its field bullets and not set; when the heading has no annotation line yet, the command writes one under the heading; a use case still written as a plain heading is no statement, and the command refuses it, naming the heading form project-spec#R199 gives, and changes no file.
   <!-- ail sdd.from: UC20, project-spec#{R199, R286, R305}; sdd.decided-by: cyber-sdd#304 {Q37, O91, Q34, O84}; sdd.serves: G18, G19, G22 -->
@@ -820,6 +851,10 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail from: UC20, statement-update; sdd.serves: G18 -->
 - **R566** (derived) when an agent gives a state to a use case field bullet that has none, the command writes the bullet with that state and an annotation under it, so that it carries references and a reason as any field bullet does; a command that names such a bullet and cannot act on it says that it has no state and how to give it one.
   <!-- ail from: UC20, R402, statement-update; sdd.serves: G18 -->
+- **R567** (derived) when an agent updates an `E` statement of a code spec and gives an edge, held to the form a new one is held to (R578), the edge takes the place of the one that defines the ID, in that line when its chart, read without the edge it replaces, takes it (R571), a start node that both that line and the new edge declare counting as declared, else in the one chart that takes it, the command refusing when no one chart does, or is added as a new one is (R579) when none defines the ID, in the same change; an edge given for a statement that is no `E` statement of a code spec, or for an ID more than one edge defines, is refused and no file is changed; the edge the statement already has, on a chart that takes it, is a change with no effect (R535); when the text changes and no edge is given, the result shows each edge line that defines the ID and says to read it, or, when the graph has a chart and none defines it, says to give one, and for an accepted departure from a check that no edge defines, or in a graph with no chart, it asks for none.
+  <!-- ail from: cyber-sdd#452, UC20.22, UC20.23, statement-update, R365; sdd.serves: G18 -->
+- **R570** (assumed) when the line of the edge that defines an `E` ID of a code spec also defines another ID or holds another edge, an update that gives an edge for that ID is refused and no file is changed.
+  <!-- ail from: UC20.22; sdd.serves: G18 -->
 
 ### UC21
 
@@ -827,7 +862,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#304 F10; sdd.serves: G20, project-spec#R282 -->
 - **R316** (derived) when an agent removes a statement and names no successor, and nothing cites it (R409), an item in the annotation of a realization's edge line outside its own section (R483) counting as a citer, whether it is marked to be removed or not, the command removes it as R317 says and retires its ID, and no item citing it remains; the command drops no citing item itself (R406).
   <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#289 {Q307, O547}, cyber-sdd#304 {F10, F14}; sdd.serves: G20, project-spec#R282 -->
-- **R317** (derived) when a statement is removed, its line, its annotation, its record entry, and for an `E` ID of a code spec the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`) are gone, and each citing statement's record entry gets the paragraph project-spec#R282 requires.
+- **R317** (derived) when a statement is removed, its line, its annotation, and its record entry are gone, and for an `E` ID of a code spec its ID is gone from every edge label of the decision graph that defines it (R571): an edge line whose label defines that ID alone is gone, and a line whose label other IDs share stays, defining those; and each table row of the decision graph that names it (R571) is gone, whether or not the graph has a chart; and each citing statement's record entry gets the paragraph project-spec#R282 requires.
   <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#289 {F137, F161}; sdd.serves: G20, G18, project-spec#R282 -->
 - **R318** (derived) after a removal, the check of the graph reports no reference to the removed ID, in any project or code spec, realization key, item in the annotation of a realization's edge line, verdict row, or test name; a range that spans the ID without ending on it does not cite it (R351).
   <!-- ail sdd.from: UC21.2; sdd.decided-by: cyber-sdd#304 F10; sdd.serves: G20, G19, G22 -->
@@ -857,10 +892,12 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC21, UC21.12, R536; sdd.decided-by: cyber-sdd#289 {Q307, O547, Q309, O551}, cyber-sdd#304 {F10, F88}; sdd.serves: G18, G22 -->
 - **R536** (derived) a statement's own verdict row (R369, R409) is any row of the verdict record beside its spec file, `verdicts.md` for a project or feature spec and `<name>.verdicts.md` for a code spec, whose first cell is its ID, and a removal, a renumbering, or a move of the statement acts on each such row.
   <!-- ail sdd.from: UC21, R369, R409, UC21.17; sdd.decided-by: cyber-sdd#304 {F61, F79}; sdd.serves: G18 -->
+- **R576** (assumed) when an agent removes an `E` statement of a code spec and the line of an edge that defines its ID also holds another edge, the command refuses and changes no file, so no other edge is lost.
+  <!-- ail from: R317, UC21; sdd.serves: G18, G20 -->
 
 ### UC22
 
-- **R323** (derived) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a code spec in the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`); each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID, in every project and code spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, test name, and item of a realization edge's annotation that cited it cites the new ID as R370 says; and no citing statement's record entry gets a paragraph (project-spec#R282).
+- **R323** (derived) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a code spec in every edge label of the decision graph that defines it (R571), the other IDs a shared label holds kept, and in each table row of the decision graph that names it (R571); each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID, in every project and code spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, test name, and item of a realization edge's annotation that cited it cites the new ID as R370 says; and no citing statement's record entry gets a paragraph (project-spec#R282).
   <!-- ail sdd.from: UC22; sdd.decided-by: cyber-sdd#289 {Q276, O479, F122, F142, F253}; sdd.serves: G20, G18, project-spec#R282 -->
 - **R324** (derived) when the new ID of a renumbering is in use in the statement's spec file, or was used there before and removed, the command refuses and changes no file.
   <!-- ail sdd.from: UC22.1; sdd.decided-by: cyber-sdd#289 {Q334, O604, F207}; sdd.serves: G18, G20 -->
@@ -931,6 +968,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC24.24, R501; sdd.decided-by: Council 2026-12-19, cyber-sdd#289 {Q404, O757, Q415, O776, Q423, O794, Q432, O816, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38}; sdd.serves: G19, G21 -->
 - **R549** (derived) when the check reads a code spec, a use case written as a plain heading `### UC<n> — <title>`, or holding a `- **serves:**` field bullet, fails it, naming the line and saying that the heading form is project-spec#R199's and the link goes to the `sdd.serves` of the annotation under the heading; this always holds, with no setting that turns it on, and the failure says how to write that form. A use case in R199's form is declared by its bold label (R546). The other field bullets of a use case (Trigger, Entry points, Inputs, Success, Extensions) stay visible fields.
   <!-- ail sdd.from: UC23, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91, Q34, O84}, Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419; sdd.serves: G22 -->
+- **R568** (derived) when an agent checks one code spec, as `check <name>.spec.md`, and its decision graph has a chart, that check fails for each edge of a chart that starts from a node that chart neither declares nor reaches (R571), and for each `E` statement, but an accepted departure from a check, whose ID no edge label defines and no table row of the graph opens with; this is the check that guards a hand-edited edge (N19), and the check of the whole graph (`check-spec`) reports neither.
+  <!-- ail from: cyber-sdd#451, cyber-sdd#473, UC23.19, N19; sdd.serves: G19 -->
 
 ### UC24
 
@@ -1045,6 +1084,14 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC25, R357, R458, UC25.17, UC25.18; sdd.decided-by: cyber-sdd#304 {F71, F79}; sdd.serves: G18 -->
 - **R541** (derived) when an agent moves a statement to the spec file it is already in, the move has no effect (R535), and the command names the spec file.
   <!-- ail sdd.from: UC25, R535, UC25.19; sdd.decided-by: cyber-sdd#304 {F72, F79, F80}; sdd.serves: G18 -->
+- **R569** (derived) when an agent moves an `E` statement of a code spec that an edge label defines to another code spec, and R575 does not refuse it, its edge goes into the one chart of the destination's decision graph that takes it (R571, R572); when no one chart takes it, it goes into the first chart, and the command says that it did; R568 reports the edge when the first chart neither declares nor reaches its start node, and a destination with no chart is refused; a statement that only a table row names (R571) has that row moved to the end of the last table of the destination's decision graph, the move refused when that graph has no table or its last one has a different number of columns.
+  <!-- ail from: UC25.20, statement-move; sdd.serves: G18 -->
+- **R574** (assumed) when a move, an update, or a removal makes an edge that passed the check of the one code spec (R568) fail it, in any code spec it writes, the change is written and the command names each such edge, since the invalid state G18 keeps out is an invalid reference (G19); a move that puts an `E` statement that no edge label or table row names, but an accepted departure from a check, into a code spec whose decision graph has a chart is written and names it; and a move that places an edge names the chart it went into, matched by the node's name, for the agent to read.
+  <!-- ail from: UC25.20, cyber-sdd#473; sdd.serves: G18 -->
+- **R575** (assumed) when an agent moves an `E` statement of a code spec and the line of the edge that defines its ID also defines another ID or holds another edge, or the edges that define the ID and the table rows that name it (R571) are more than one in all, the command refuses and changes no file, as an update does (R570).
+  <!-- ail from: UC25.20, R570; sdd.serves: G18 -->
+- **R577** (derived) when the chart a moved edge goes into already names the node the edge ends in, the move gives that node, in the moved edge, a name the chart does not use and no start node of the edge has, when, in the source's charts, only the edge's own line names it and the edge does not also start from it; else it keeps the name and says that the chart already names it.
+  <!-- ail from: UC25.20, statement-move; sdd.serves: G18 -->
 
 ### UC26
 
@@ -1202,3 +1249,9 @@ This capability reads a project's spec set as a whole and holds its statements a
 ## Open questions
 
 - Q338: (kept open by the Council's choice, carrying cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
+- Q348: Is an edge update refused when the line that defines the ID also defines another ID or holds another edge (R570, UC20.24)? It is assumed.
+- Q349: What does a move do with the line of the moved `E` statement's edge when that line also defines another ID or holds another edge (R569, UC25.20)? One result: the whole line goes to the destination, and the source loses the edge of a statement that stays. The other: the line is split, or the move is refused. R575 holds the refusal as assumed, chosen by the session running this change and not by you. Recommend: refuse the move and change no file, as R570 does for an update. Unsure: a wrong guess can lose data, and neither your words nor a settled statement says what happens to the other ID or edge; R458 says only that the moved label is gone from the source.
+- Q350: Does a spec's only chart take an edge that declares its own start node (R572), and in a graph with no chart, as a table or a state list, is an `E` statement created with no edge, no edge of it checked, and a state list's item left for the agent to edit, while a code spec with no decision graph section takes no `E` statement but an accepted departure (R573)? It is assumed.
+- Q351: Is a change that makes an edge that passed the check of the code spec fail it written, with the edge named, rather than refused, and a move that leaves an `E` statement no edge or row names in a spec with a chart written, with the statement named (R574)? It is assumed.
+- Q352: Does a move refuse an ID whose defining edges and naming table rows are more than one in all (R575, UC25.21), and a removal refuse a defining line that holds another edge (R576, UC21.19)? It is assumed.
+- Q353: When a move renames the end node of the moved edge and that node has no words but its name (R577), do the words it showed stay on it? One result: `a -->|E1: x| done` arrives as `a -->|E5: x| o5`, and the outcome word `done` is in neither graph. The other: it arrives as `o5[done]`. Recommend: keep the old name as the node's words and say that it was renamed. Unsure: the first result loses words the graph showed, and neither your words nor a settled statement says what a rename keeps.

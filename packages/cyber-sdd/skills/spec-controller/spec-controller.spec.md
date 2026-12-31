@@ -294,11 +294,19 @@ decision graph.
 
 ```mermaid
 flowchart TD
+  Pl([The words Council gave are placed])
   F([A part placed as a goal, a done check, its proof, or a constraint])
   F -->|E8: firm words, such as must or a plain statement| dir[decided]
   F -->|E9: hedged words, such as likely or I think| ten[tentative]
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
   F -->|E157: carried over from a spec that gives it no state| nos[assumed, and one question asks the Council to approve them as a group]
+  Pl -->|E1: a goal| oE1[Placed as the purpose or a goal]
+  Pl -->|E2: a done check| oE2[Placed as a criterion]
+  Pl -->|E3: the proof of a done check| oE3[Placed as how the criterion is verified]
+  Pl -->|E4: a constraint| oE4[Placed as a non-goal or a criterion]
+  Pl -->|E5: the Council knows or thinks a cause| oE5[Written as a tentative statement under Causes and returned for code-controller]
+  Pl -->|E6: a method| oE6[Returned for the implementation unless the user would see the change, then a criterion]
+  Pl -->|E7: words that could be intent or a middle statement or criterion| oE7[Placed as intent]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -579,6 +587,18 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R53; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 - **E47** (decided) a statement that still agrees is not changed.
   <!-- ail -->
+
+```mermaid
+flowchart TD
+  Cf([Statements in the set conflict])
+  Cf -->|E48: an unsettled statement against a settled one| oE48[Unsettled one revised or removed, and only a settled change goes to the Council]
+  Cf -->|E49: an agent repairs a conflict| oE49[Lowest-ranked statement changed, assumed first]
+  Cf -->|E50: no assumed statement in it| oE50[The derived one is changed]
+  Cf -->|E51: only tentative statements in it| oE51[One is changed only with evidence]
+  Cf -->|E52: tentative statements and no evidence| oE52[Neither changes, written under Open questions, not ready]
+  Cf -->|E53: two of the same unsettled state other than derived| oE53[The older one is changed and the newer wins]
+  Cf -->|E74: two conflicting derived statements| oE74[The older one is changed]
+```
 
 - **E48** (approved) a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
   naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.

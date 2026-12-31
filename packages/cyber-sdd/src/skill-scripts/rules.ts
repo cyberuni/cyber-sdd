@@ -822,6 +822,7 @@ export const commands = {
 				state: optional('state'),
 				why: optional('why'),
 				removeWhy: flags.has('remove-why'),
+				edge: optional('edge'),
 				addFrom: flags.get('add-from'),
 				removeFrom: flags.get('remove-from'),
 				addServes: flags.get('add-serves'),

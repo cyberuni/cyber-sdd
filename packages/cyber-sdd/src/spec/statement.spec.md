@@ -103,6 +103,7 @@ flowchart TD
   S -->|E34: an old state word, directed or induced| rej
   S -->|E35: an annotation that opens with no key and value| rej
   S -->|E36: from, or both from and sdd.from| fk[Read as one list, written as from]
+  S -->|E27: a colon after the state| oE27[The old form and refused]
 ```
 
 - **E1** (derived) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).

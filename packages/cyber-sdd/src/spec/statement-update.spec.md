@@ -96,6 +96,10 @@ flowchart TD
   U -->|E55: words that would break the paragraph| obreak[Refused, nothing written]
   U -->|E56: a why to remove| oE56[Removed, the rest kept]
   U -->|E57: a state for a field with none| oE57[Written as a field bullet with its annotation]
+  U -->|E60: an edge given for an E statement| oedge[Written as its edge label, or refused]
+  U -->|E61: a changed text of an E statement, no edge| oread[Written, its edge lines shown to read]
+  U -->|E58: a defining line that holds another ID or edge| oshared[Refused, nothing written]
+  U -->|E59: an edge left failing the check| ofail[Written, each such edge named]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told, once the caller has answered what E49 asks, and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -210,3 +214,11 @@ flowchart TD
   <!-- ail from: spec-integrity#{R313, R565}; sdd.why: a reason that no longer holds had no command that dropped it -->
 - **E57** (derived) a state given for a use case's field bullet that has none writes the line as `- <Label> (<state>) <text>`, its label not in bold, with an annotation under it, so that it is read as a field bullet (statement.spec.md E21) from then on, and is named by its use case as before whether or not the use case's heading is a statement; the text, the why, the references, and the decisions of the same call are written with it and checked as for any statement, a derived state needing a source and a settled one a decision (E47), and a paragraph is added to the use case's record entry as E1 says. A command that changes a statement, given such a bullet by that name and unable to act on it, says that it has no state and gives this call, not that the use case holds no such line.
   <!-- ail from: spec-integrity#{R313, R402, R566}; sdd.why: statements change only through the script, so a bullet with no state could only be edited by hand -->
+- **E60** (derived) an `E` statement of a code spec updated with an edge has that edge as its label: it takes the place of the one edge that defines the ID, in that line when its chart, read without the edge it replaces, takes it, a start node that line declared staying declared when the edge declares it too, else in the one chart that takes it, the command refusing when no one chart does, and it is added as a new one is when no edge defines the ID; the edge is refused as `create` refuses it, and also for a statement of another prefix or of another file, or for an ID more than one edge defines, and the edge the statement already has, on a chart that takes it, is refused as a change with no effect (R567, R571, R535).
+  <!-- ail from: spec-integrity#R567 -->
+- **E61** (derived) a changed text of an `E` statement of a code spec given no edge returns `edge`: each line of the decision graph that defines the ID, and what to do, read it and give `--edge` when it no longer holds, or, when the graph has a chart and no line defines it, give one; an accepted departure from a check that no edge defines, and a graph with no chart, return none (R567).
+  <!-- ail from: spec-integrity#R567 -->
+- **E58** (assumed) an edge given for an ID whose defining line also defines another ID or holds another edge is refused and no file is changed (R570).
+  <!-- ail from: spec-integrity#R570 -->
+- **E59** (assumed) an update that makes an edge that passed the check of the code spec fail it is written, and the result names each such edge under `failing` (R574).
+  <!-- ail from: spec-integrity#R574 -->

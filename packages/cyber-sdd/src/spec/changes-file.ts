@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import type { UpdateInput } from './statement-update.js'
 
-const TEXTS = ['statement', 'text', 'replace', 'with', 'state', 'why', 'record'] as const
+const TEXTS = ['statement', 'text', 'replace', 'with', 'state', 'why', 'edge', 'record'] as const
 const LISTS = [
 	'addFrom',
 	'removeFrom',

@@ -72,13 +72,20 @@ flowchart TD
   C -->|E32: the prefix of an open question| o32[Refused, nothing written]
   C -->|E33: a statement of a project or feature spec| next[Created, what is left to do returned]
   C -->|E34: a settled state, no Council decision| osc[Refused, nothing written]
+  C -->|E35: an edge that defines no ID| oform[Refused, nothing written]
+  C -->|E36: an edge of one of several charts| ochart[Written into the chart that holds its start node]
+  C -->|E37: a start node of no chart, or of several| ono[Refused, the charts named]
+  C -->|E20: a key and URL for a file of another project| oE20[Added to imports with the statement, and a bad key refused]
+  C -->|E38: an edge for a statement that takes none| onone[Refused, nothing written]
+  C -->|E39: a graph with no chart| orow[Written, its row or item asked for]
+  C -->|E40: a code spec with no graph section| onograph[Refused, nothing written]
 ```
 
 - **E1** (derived) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391} -->
 - **E2** (derived) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R365} -->
-- **E3** (derived) a statement `E<n>` of a code spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused, except an accepted departure from a check, whose text opens with the check ID, as `SHP-25: <reason>`: it decides nothing, so it takes no edge (R365).
+- **E3** (derived) a statement `E<n>` of a code spec, an extension such as `E6.1` included, is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused, except in a graph with no chart (E39) and except an accepted departure from a check, whose text opens with the check ID, as `SHP-25: <reason>`: it decides nothing, so it takes no edge (R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R365 -->
 - **E4** (derived) an ID the agent asks for that is the next ID of its prefix is written as any other (R404).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R404 -->
@@ -140,3 +147,15 @@ flowchart TD
   <!-- ail sdd.from: UC1 -->
 - **E34** (derived) a new statement given an approved, decided, or accepted state is refused unless it names the Council's decision in `sdd.decided-by`.
   <!-- ail sdd.from: project-spec#K10 -->
+- **E35** (derived) an edge given that is not one edge between two nodes whose label opens with that ID alone and then gives its condition, in whatever way a chart writes an edge, is refused and no file is changed, whether it is for a new statement or a changed one (R578, R571).
+  <!-- ail from: spec-integrity#R578 -->
+- **E36** (derived) the edge goes at the end of the chart of the decision graph that declares or reaches the node it starts from: a chart declares a node it gives a shape or names on a line of its own, and reaches a node one of its edges ends in; a spec's only chart also takes an edge that declares its own start node (R579).
+  <!-- ail from: spec-integrity#R579 -->
+- **E37** (derived) an edge whose start node no chart holds, or more than one does, is refused, the charts are named by their lines and headings, and no file is changed (R579).
+  <!-- ail from: spec-integrity#R579 -->
+- **E38** (derived) an edge given for a statement that is no `E` statement of a code spec is refused and no file is changed (R578).
+  <!-- ail from: spec-integrity#UC18.14 -->
+- **E39** (assumed) in a code spec whose `## Decision graph` section holds no chart, an `E` statement is created with no edge, and the result says to write its row or item in the graph (R573).
+  <!-- ail from: spec-integrity#R573 -->
+- **E40** (assumed) a code spec with no `## Decision graph` section takes no `E` statement but an accepted departure from a check: the command refuses and changes no file (R573).
+  <!-- ail from: spec-integrity#R573 -->

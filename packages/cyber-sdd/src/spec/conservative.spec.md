@@ -59,6 +59,7 @@ flowchart TD
   Cv -->|E10: a settled field bullet of a use case changes| uc[compared as a statement, named by use case and field]
   Cv -->|E11: a settled use case is gone with its fields| no
   Cv -->|E12: the command prints its answer| nx[next says the review is still owed]
+  Cv -->|E9: a use case carries a state| oE9[It is a statement of the spec like any other]
 ```
 
 - **E1** (decided) when every statement settled before the change is still in the spec

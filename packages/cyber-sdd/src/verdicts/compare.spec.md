@@ -53,6 +53,7 @@ flowchart TD
   P -->|E4: a criterion only after, or only before| ar[added, or removed]
   P -->|E6: none changed, added, or removed| sm[same]
   P -->|E7: a criterion named with the path of its spec| bi[Read as its bare ID]
+  P -->|E5: the file was not there or the record has no version at the revision| oE5[An error is named, and nothing is compared against a guess]
 ```
 
 - **E1** (derived) a criterion whose verdict is the same

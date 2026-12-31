@@ -283,17 +283,12 @@ flowchart TD
   A -->|E131: save| sv[The save steps run]
   A -->|E132: resume| rs[The resume steps run]
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
-  Gt -->|E156: a draft the run changed is complete| rdy[spec is sent Ready once, and its findings go back to Write]
-  Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
   A -->|E158: help, or nothing| hp[The commands are listed]
   A -->|E159: check, with a feature or none| ck[The spec checks run by script]
   A -->|E160: status, with a feature or none| st2[What is recorded is shown]
   st2 -->|E161: questions| aq[The assumed ones apart, never said to block]
   A -->|E162: check or status with more than a feature name| pr
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
-  Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
-  cg -->|E166: what the edit means| pass[Never worked out by the entry point: the request goes on in its own words]
-  Nc -->|E168: it asks a change of a code spec| cs2[The workflow carries it to code; spec is sent no Write of it]
   Nc2([A request about a feature that has a spec])
   Nc2 -->|E169: it answers a question a hand edit of the code left| ah[A direct edit of the code, carried as E144 says]
 ```
@@ -328,6 +323,7 @@ flowchart TD
   sets -->|E135: listed by scripts/rules.mjs workflows| look[The workflows that own or read each set, by their declarations]
   look -->|E136: each workflow listed| run[Run by name with the intent and the references, and what it returns goes to the Council]
   run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, cyber-sdd:workflow by default, or a stub in a test]
+  Q -->|E164: project spec said about a feature| fs[The request is about that feature spec]
 ```
 
 - **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all. A direct edit of the code is not asked about: its workflow works out what it implies (parent K38). Words that come with the edit go to that workflow with it.
@@ -368,6 +364,9 @@ flowchart TD
   Nc -->|E147: the spec's readiness record stands| go[The lookup runs at once, and spec is not asked for readiness]
   Nc -->|E148: no standing readiness record| rd[spec is sent Ready, and the lookup runs once it returns the spec ready]
   rd -->|E149: spec returns the spec not ready| nr[Its reasons go to the Council, and no workflow runs]
+  Gt -->|E156: a draft the run changed is complete| rdy[spec is sent Ready once, and its findings go back to Write]
+  cg -->|E166: what the edit means| pass[Never worked out by the entry point: the request goes on in its own words]
+  Nc -->|E168: it asks a change of a code spec| cs2[The workflow carries it to code; spec is sent no Write of it]
 ```
 
 - **E142** (decided) the lookup runs only once each set the change touched passes its check: once the draft for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work is complete, the spec's readiness, as the return of the entry point's Ready call gives it. A workflow that carries a change up into the spec does not wait for readiness, and builds only from a ready spec (parent R231).
@@ -396,6 +395,15 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K38, E144 -->
 
 ### Calls
+
+```mermaid
+flowchart TD
+  Cl([The entry point calls a controller])
+  Cl -->|E139: an Ask sends an intent| oE139[Returns what it implies for the set, and whether the set already holds it]
+  Cl -->|E140: a Write sends the Council words, split into parts| oE140[spec-controller places them and returns what it wrote]
+  Cl -->|E141: a direct edit the Council made to a set| oE141[That controller Reconcile checks it and returns it kept, changed, and added]
+  Cl -->|E115: any call| oE115[Goes to the skill the setting cyber-sdd.controllers names, loaded by that name]
+```
 
 (assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
 <!-- ail sdd.from: project-spec#R227 -->
@@ -432,6 +440,7 @@ flowchart TD
   Qc([A return that only the Council can answer])
   Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as a settled statement]
   Qc -->|E16: a purpose or goal code derived| goal[To the Council for approval before the spec's readiness check]
+  Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
 ```
 
 - **E11** (accepted) a conflict with a settled statement that a controller returns goes to the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer back as a settled statement: approved, decided, or accepted, as the answer gives it (K3, K4, K32). The workflow resolves no conflict itself.
@@ -443,6 +452,13 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R320 -->
 
 ### Hand-off
+
+```mermaid
+flowchart TD
+  Ho([The Council gets the result])
+  Ho -->|E31: a result of creating a feature| oE31[Names each unsettled statement it rests on and the verdict of each criterion]
+  Ho -->|E32: the end of an update| oE32[The statement edited with its state and verdict, and unsettled statements]
+```
 
 (assumed) The entry point gives the Council the hand-off a workflow returns (`implement-workflow.spec.md` E33, E34, E94, E95), and adds
 what only it knows: the Council's words it placed.
@@ -583,9 +599,15 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  Dep([A request to deprecate a feature])
   Dd([The features spec's return lists as depending on the feature])
   Dd -->|E62: one or more| shown[Shown to the Council, and the deprecation goes on without waiting]
   Dd -->|E63: none| no[No dependent is shown]
+  Dep -->|E57: the feature does not exist| oE57[Reported, and nothing changes]
+  Dep -->|E58: already deprecated, with no other replacement named| oE58[Reported, and no Write is sent]
+  Dep -->|E59: the replacement does not exist| oE59[Council asked, and no Write is sent until it answers]
+  Dep -->|E60: a different replacement| oE60[Goes on to the Write, which changes the recorded replacement]
+  Dep -->|E61: the Write is sent| oE61[Spec marked deprecated, a complete change]
 ```
 
 - **E62** (derived) dependents are shown to the Council, and the deprecation

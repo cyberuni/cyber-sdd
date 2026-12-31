@@ -399,6 +399,168 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(JSON.stringify(r)).toContain('holds no decision-graph table')
 		expect(get(FN)).toBe(table)
 	})
+	it('E25: the edge of a moved E statement goes into the chart that holds its start node, else the first, and says so', () => {
+		const code = (charts: string, items: string) =>
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n${charts}## Rest\n\n${items}`
+		const chart = (...lines: string[]) =>
+			`\`\`\`mermaid\nflowchart TD\n${lines.map((l) => `  ${l}\n`).join('')}\`\`\`\n\n`
+		put(FN, code(chart('V([A])', 'V -->|E1: one| o1[One]', 'V -->|E2: two| o2[Two]'), stmt('E1') + stmt('E2')))
+		put(
+			FN2,
+			code(chart('U([Do])', 'U -->|E1: a| a1[A]') + chart('V([A])', 'V -->|E2: b| b1[B]'), stmt('E1') + stmt('E2')),
+		)
+		done(`${FN}#E2`, FN2)
+		expect(get(FN2)).toContain('  V -->|E2: b| b1[B]\n  V -->|E3: two| o2[Two]\n')
+		put(FN2, code(chart('U([Do])', 'U -->|E1: a| a1[A]'), stmt('E1')))
+		const r = done(`${FN}#E1`, FN2)
+		expect(get(FN2)).toMatch(/V -->\|E\d+: one\| o1\[One\]/)
+		expect(JSON.stringify(r)).toContain('no chart that declares the node V')
+	})
+	it('E8: an edge in any form that defines the ID moves with its statement', () => {
+		const code = (line: string, items: string) =>
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  V([A])\n  ${line}\n\`\`\`\n\n## Rest\n\n${items}`
+		for (const line of ['V -.->|E2: x| o2[y]', 'V ==>|E2: x| o2[y]', 'V -- E2: x --> o2[y]']) {
+			put(FN, code(line, stmt('E1') + stmt('E2')))
+			put(FN2, code('V -->|E1: a| a1[A]', stmt('E1')))
+			done(`${FN}#E2`, FN2)
+			expect(get(FN)).not.toContain('o2[y]')
+			// The destination's number grows with each pass, since a retired ID is not used again.
+			expect(get(FN2).replace(/E\d+(?=: x)/, 'E2')).toContain(line)
+		}
+	})
+
+	const codeGraph = (graph: string, items: string) =>
+		`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n${graph}\n\n## Rest\n\n${items}`
+	const chartOf = (...lines: string[]) => `\`\`\`mermaid\nflowchart TD\n${lines.map((l) => `  ${l}\n`).join('')}\`\`\``
+	const dest = () => put(FN2, codeGraph(chartOf('V([A])', 'V -->|E1: a| a1[A]'), stmt('E1')))
+
+	it('E8: only the label is renamed, and the words of a node are left', () => {
+		put(FN, codeGraph(chartOf('V([after E3]) -->|E3: x| o3[y]'), stmt('E3')))
+		put(FN2, codeGraph(chartOf('V([A])', 'V -->|E1: a| a1[A]'), stmt('E1')))
+		done(`${FN}#E3`, FN2)
+		expect(get(FN2)).toContain('  V([after E3]) -->|E2: x| o3[y]\n')
+	})
+
+	it.each([
+		['a line that defines another ID', chartOf('V([A]) -->|E2, E3: x| o2[y]')],
+		['a line that holds another edge', chartOf('V([A]) -->|E2: x| o2[y] --> p[z]')],
+		['two edges that define the ID', chartOf('V([A]) -->|E2: x| o2[y]', 'V -.->|E2: z| o4[w]')],
+		['an edge and a table row', `${chartOf('V([A]) -->|E2: x| o2[y]')}\n\n| Edge | When |\n| --- | --- |\n| E2 | x |`],
+	])('E26: %s refuses the move, and no file changes (spec-integrity#R575)', (_, graph) => {
+		put(FN, codeGraph(graph, stmt('E2') + stmt('E3')))
+		dest()
+		expect(refused(`${FN}#E2`, FN2).reason).toBe('form')
+	})
+
+	it('E25: the command says which chart the edge went into (spec-integrity#R574)', () => {
+		put(FN, codeGraph(chartOf('V([A])', 'V -->|E2: x| o2[y]'), stmt('E2')))
+		dest()
+		const r = done(`${FN}#E2`, FN2)
+		expect(r.carried.join('\n')).toMatch(
+			/the edge is in the chart on line \d+ under Decision graph of src\/b\.spec\.md/,
+		)
+		expect(r.failing).toBeUndefined()
+	})
+
+	it('E27: an edge the move leaves failing the check is named, in the source and the destination (spec-integrity#R574)', () => {
+		put(FN, codeGraph(chartOf('V([A])', 'V -->|E2: x| o2[y]', 'o2 -->|E3: z| o3[w]'), stmt('E2') + stmt('E3')))
+		put(FN2, codeGraph(chartOf('U([A])', 'U -->|E1: a| a1[A]'), stmt('E1')))
+		const r = done(`${FN}#E2`, FN2)
+		expect(r.failing).toEqual([
+			expect.stringMatching(/^src\/a\.spec\.md line \d+, o2 -->\|E3: z\| o3\[w\]: it starts at o2/),
+			expect.stringMatching(/^src\/b\.spec\.md line \d+, V -->\|E2: x\| o2\[y\]: it starts at V/),
+		])
+	})
+
+	it('E27: an edge that already failed in another chart does not hide the one the move breaks', () => {
+		put(FN, codeGraph(chartOf('V([A])', 'V -->|E2: x| o2[y]'), stmt('E2')))
+		put(
+			FN2,
+			codeGraph(
+				`${chartOf('U([A])', 'U -->|E1: x| q')}\n\n${chartOf('W([A])', 'W --> q2', 'V -->|E3: k| q2')}`,
+				stmt('E1') + stmt('E3'),
+			),
+		)
+		expect(done(`${FN}#E2`, FN2).failing).toEqual([expect.stringContaining('V -->|E4: x| o2[y]')])
+	})
+
+	it('E25: an end node that is also the start node keeps its name', () => {
+		put(FN, codeGraph(chartOf('V([A]) -->|E2: retry| V'), stmt('E2')))
+		dest()
+		done(`${FN}#E2`, FN2)
+		expect(get(FN2)).toContain('  V([A]) -->|E2: retry| V\n')
+	})
+
+	it("E25: renaming the end node leaves the start node's words, and a spec's only chart takes an edge declaring its start", () => {
+		put(FN, codeGraph(chartOf('V["go --> t"] -->|E2: x| t[y]'), stmt('E2')))
+		put(FN2, codeGraph(chartOf('U([A])', 'U -->|E1: a| t[A]'), stmt('E1')))
+		const r = done(`${FN}#E2`, FN2)
+		expect(get(FN2)).toContain('  V["go --> t"] -->|E2: x| o2[y]\n')
+		expect(r.carried.join('\n')).not.toContain('no chart that declares')
+	})
+
+	it.each(['V -->|"E2: a | c"| t[y]', 'V -- "E2: go --> t" --> t[y]'])(
+		'E25: the end node of %s is renamed, and the label left',
+		(line) => {
+			put(FN, codeGraph(chartOf('V([A])', line), stmt('E2')))
+			put(FN2, codeGraph(chartOf('V([A])', 'V -->|E1: a| t[z]'), stmt('E1')))
+			done(`${FN}#E2`, FN2)
+			expect(get(FN2)).toContain(`  ${line.replace(/ t\[y\]$/, ' o2[y]')}\n`)
+		},
+	)
+
+	it('E25: a destination with no chart is refused', () => {
+		put(FN, codeGraph(chartOf('V([A])', 'V -->|E2: x| o2[y]'), stmt('E2')))
+		put(FN2, codeGraph('- idle', stmt('E1')))
+		expect(refused(`${FN}#E2`, FN2).message).toContain('holds no chart')
+	})
+
+	it('E29: a moved E statement no edge or row names is named when the destination has a chart (spec-integrity#R574)', () => {
+		put(FN, codeGraph(chartOf('V([A])', 'V -->|E3: x| o2[y]'), stmt('E2') + stmt('E3')))
+		put(FN2, codeGraph(chartOf('U([A])', 'U -->|E1: a| a1[A]'), stmt('E1')))
+		expect(done(`${FN}#E2`, FN2).failing).toEqual(['src/b.spec.md E2: no edge label of the decision graph defines it'])
+	})
+
+	it.each([
+		['V([A])', 'V -->|E2: x| é[y]', 'V -->|E1: a| é[other]', ' V -->|E2: x| o2[y]\n'],
+		['V([A])', 'V -->|E2: x| t[y]', 'V -->|E1: a t b| u', ' V -->|E2: x| t[y]\n'],
+		['V([A])', 'V -->|E2: x| b[y]', 'V -->|E1: a| b-c', ' V -->|E2: x| b[y]\n'],
+		['V([see t])', 'V -->|E2: x| t[y]', 'V -->|E1: a| t', ' V -->|E2: x| o2[y]\n'],
+	])('E25: the end node is matched by its name, not by words (%s, %s, %s)', (start, edge, held, expected) => {
+		put(FN, codeGraph(chartOf(start, edge), stmt('E2')))
+		put(FN2, codeGraph(chartOf('V([A])', held), stmt('E1')))
+		done(`${FN}#E2`, FN2)
+		expect(get(FN2)).toContain(expected)
+	})
+
+	it('E25: a renamed end node does not take the name of the node its edge starts from', () => {
+		put(FN, codeGraph(chartOf('o2([A])', 'o2 -->|E2: x| t[y]'), stmt('E2')))
+		put(FN2, codeGraph(chartOf('V([A])', 'V -->|E1: a| t'), stmt('E1')))
+		done(`${FN}#E2`, FN2)
+		expect(get(FN2)).toContain(' o2 -->|E2: x| o2_2[y]\n')
+	})
+
+	it('E29: an accepted departure from a check is not named', () => {
+		put(
+			FN,
+			codeGraph(
+				chartOf('V([A])', 'V -->|E3: x| o2[y]'),
+				stmt('E2').replace('text of E2.', 'SHP-25: it does not apply.') + stmt('E3'),
+			),
+		)
+		put(FN2, codeGraph(chartOf('U([A])', 'U -->|E1: a| a1[A]'), stmt('E1')))
+		expect(done(`${FN}#E2`, FN2).failing).toBeUndefined()
+		expect(get(FN2)).toContain('SHP-25')
+	})
+
+	it('E28: a state-list item that names the statement is left, and the command says to edit it (spec-integrity#R573)', () => {
+		put(FN, codeGraph('- idle to busy: E2', stmt('E2')))
+		put(FN2, codeGraph('- idle', stmt('E1')))
+		const r = done(`${FN}#E2`, FN2)
+		expect(get(FN)).toContain('- idle to busy: E2')
+		expect(r.toEdit).toEqual([expect.stringContaining('state-list item')])
+	})
+
 	it("E10: a project or feature spec's statement moves only to a project or feature spec of the project tree, and between a project or feature spec and a code spec nothing moves", () => {
 		put('docs/README.md', '# Docs\n')
 		const outside = refused('R4', 'docs/README.md')

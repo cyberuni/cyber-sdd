@@ -18,11 +18,25 @@ import {
 	heldBy,
 	rangesCovering,
 	realizationOf,
+	stateItemsOf,
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
+import {
+	chartFor,
+	chartName,
+	chartsOf,
+	definingEdges,
+	failingEdges,
+	graphFindings,
+	isEdgeStatement,
+	newlyFailing,
+	relabel,
+	renameEnd,
+	withEdge,
+} from './edge-graph.js'
 import { removalMark } from './entries.js'
 import { nextId, prefixOf } from './ids.js'
 import { render } from './list-items.js'
@@ -103,6 +117,10 @@ export type StatementMoved =
 			record: string
 			files: string[]
 			registry: string
+			/** What the move left failing the check of a code spec it writes: an edge that passed it before, or the statement (R574). */
+			failing?: string[]
+			/** The state-list items that name the statement, left for the agent to edit (R573). */
+			toEdit?: string[]
 	  }
 	| {
 			moved: false
@@ -124,9 +142,6 @@ const refuse = (
 ): StatementMoved => ({ moved: false, reason, message, ...more })
 
 const LISTS = ['from', 'serves', 'decided-by'] as const
-
-/** The edge of a decision graph that defines an `E` ID: `-->|E3: text| node`. */
-const edgeOf = (id: string): RegExp => new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`)
 
 /** The line that starts with an ID, bold or bare: a list item's, or a use case's heading. */
 const labelled = (id: string): RegExp =>
@@ -502,26 +517,51 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		if (emptied) op(abs, { at: head.line - 1, drop: end - head.line + 1, put: [] })
 		else op(abs, { at: i, drop: annotationAt + 1 - i, put: [] })
 	}
-	// The decision-graph edge label of an `E` ID of a code spec (R365, R458).
+	// The decision-graph edge of an `E` ID of a code spec (R365, R458).
+	const isEdgeId = isEdgeStatement(abs, id)
 	let edge: string | undefined
 	let edgeNodeOnce = false
+	/** The node the edge ends in. */
+	let edgeEnd: string | undefined
+	/** The nodes the edge starts from, none of which a renamed end node takes. */
+	let edgeStarts: string[] = []
+	/** Whether the edge already failed the check where it was. */
+	let edgeFailed = false
 	/** The row of a graph written as a table, when no edge label names the statement. */
 	let edgeRow: string | undefined
-	if (abs.endsWith('.spec.md')) {
-		const k = doc.lines.findIndex((l, n) => doc.skip[n] && edgeOf(id).test(l))
-		if (k >= 0) {
+	if (isEdgeId) {
+		const source = doc.lines.join('\n')
+		const defining = definingEdges(source, id)
+		const rows = edgeRowsOf(doc, id)
+		// R575: one edge or one row goes with the statement; a shared line or more than one of them is left to the agent.
+		const shared = defining.find((e) => e.ids.length > 1 || e.nodes > 2)
+		if (shared)
+			return refuse(
+				'form',
+				`${shown(abs)}:${shared.index + 1} defines another ID or holds another edge on the line of the edge that defines ${id}, so write ${id}'s edge on its own line first; nothing was written`,
+			)
+		if (defining.length + rows.length > 1)
+			return refuse(
+				'form',
+				`${shown(abs)} defines or names ${id} on lines ${[...defining.map((e) => e.index), ...rows].map((k) => k + 1).join(', ')} of its decision graph, so which one moves is not said; nothing was written`,
+			)
+		const old = defining[0]
+		if (old) {
 			// The node an edge ends in is renamed only when this edge is the one line of the graph that names it.
-			const name = /-->\s*\|[^|]*\|\s*([A-Za-z_]\w*)/.exec(doc.lines[k] as string)?.[1]
+			edgeEnd = old.to[0]
+			edgeStarts = old.from
 			edgeNodeOnce =
-				name !== undefined &&
-				doc.lines.filter((l, n) => doc.skip[n] && new RegExp(`\\b${esc(name)}\\b`).test(l)).length === 1
-			edge = (doc.lines[k] as string).replace(new RegExp(`(-->\\s*\\|\\s*)${esc(id)}(?=\\s*[:|])`), `$1${newId}`)
-			op(abs, { at: k, drop: 1, put: [] })
+				edgeEnd !== undefined &&
+				!old.from.includes(edgeEnd) &&
+				chartsOf(source).reduce((n, c) => n + (c.names.get(edgeEnd as string) ?? 0), 0) === 1
+			edgeFailed = failingEdges(source).some((f) => f.index === old.index)
+			edge = relabel(doc.lines[old.index] as string, id, newId)
+			op(abs, { at: old.index, drop: 1, put: [] })
 			carried.push(`the decision-graph edge label ${id} of ${shown(abs)}`)
 		}
-		// The rows of a graph written as a table refer to the statement, so none stays behind (R546).
-		for (const r of edgeRowsOf(doc, id)) {
-			if (edge === undefined) edgeRow ??= (doc.lines[r] as string).replace(id, newId)
+		// The row of a graph written as a table refers to the statement, so it does not stay behind (R546).
+		for (const r of rows) {
+			edgeRow = (doc.lines[r] as string).replace(id, newId)
 			op(abs, { at: r, drop: 1, put: [] })
 			carried.push(`the decision-graph row ${id} of ${shown(abs)}`)
 		}
@@ -681,6 +721,10 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	}
 	carried.unshift(`the record entry ${id} of ${shown(aRecord)} as ${newId} in ${shown(dRecord)}`)
 
+	/** The edge line as the destination holds it, and why no one chart takes it. */
+	let moved: string | undefined
+	let unplaced: string | undefined
+
 	// Assemble the files: replacements by index are made already; then structural changes from the bottom, the statement into the destination, and entries into front matter.
 	const edits: Edit[] = []
 	const files = new Set<string>([
@@ -735,27 +779,29 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				text = to.lines.join('\n')
 			}
 			if (edge !== undefined) {
-				const out = text.split('\n')
-				const open = out.findIndex((l) => /^\s*```mermaid/.test(l))
-				const close = open < 0 ? -1 : out.findIndex((l, n) => n > open && /^\s*```\s*$/.test(l))
-				if (open < 0 || close < 0)
-					return refuse('form', `${shown(dst)} holds no decision graph for the edge, so nothing was written`)
-				// The edge's own node is renamed when the destination's graph names another by it.
-				const node = /(-->\s*\|[^|]*\|\s*)([A-Za-z_]\w*)/.exec(edge)
+				// The chart that takes the edge (R579); with no one such chart, the first, and the command says so.
+				const placed = chartFor(text, edge)
+				const chart = placed.ok ? placed.chart : chartsOf(text)[0]
+				if (!chart)
+					return refuse(
+						'form',
+						`${shown(dst)} holds no chart in its decision graph for the edge, so nothing was written`,
+					)
+				if (!placed.ok) unplaced = `${shown(dst)} ${placed.message}: it is in the first chart, so read it there`
+				// The edge's own node is renamed when the destination's chart names another by it.
 				let line = edge.trim()
-				if (node && edgeNodeOnce) {
-					const used = (name: string): boolean =>
-						out.some((l, n) => n > open && n < close && new RegExp(`\\b${esc(name)}\\b`).test(l))
-					let name = node[2] as string
-					if (used(name)) {
+				const used = (name: string): boolean => chart.names.has(name)
+				if (edgeEnd !== undefined && used(edgeEnd)) {
+					if (edgeNodeOnce) {
 						const stem = `o${newId.replace(/\D/g, '')}`
-						name = stem
-						for (let n = 2; used(name); n++) name = `${stem}_${n}`
-						line = line.replace(node[0], `${node[1]}${name}`)
-					}
+						let name = stem
+						for (let n = 2; used(name) || edgeStarts.includes(name); n++) name = `${stem}_${n}`
+						line = renameEnd(line, edgeEnd, name)
+					} else
+						carried.push(`the edge ends in ${edgeEnd}, which that chart of ${shown(dst)} already names: read it there`)
 				}
-				out.splice(close, 0, `  ${line}`)
-				text = out.join('\n')
+				moved = line
+				text = withEdge(text, chart, line)
 			}
 		}
 		for (const e of plan.planned.filter((p) => p.file === file)) {
@@ -772,6 +818,33 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	for (const [file, text] of records)
 		if (text !== undefined)
 			edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
+	const textsOf = (file: string): [string, string] => {
+		const e = edits.find((x) => x.path === file)
+		const before = e?.before ?? (reading.fs.isFile(file) ? reading.fs.read(file) : '')
+		return [before, e?.after ?? before]
+	}
+	const failing: string[] = []
+	const toEdit: string[] = []
+	if (isEdgeId) {
+		const [sourceBefore, sourceAfter] = textsOf(abs)
+		const [destBefore, destAfter] = textsOf(dst)
+		failing.push(
+			...newlyFailing(sourceBefore, sourceAfter).map((f) => `${shown(abs)} ${f}`),
+			...newlyFailing(destBefore, destAfter, edgeFailed ? moved : undefined).map((f) => `${shown(dst)} ${f}`),
+		)
+		// R574: a statement no edge or row names fails a destination with a chart, so the move names it too.
+		const unnamed = graphFindings(destAfter).find((f) => f.message.startsWith(`${newId}: `))
+		if (unnamed) failing.push(`${shown(dst)} ${unnamed.message}`)
+		toEdit.push(...stateItemsOf(sourceAfter, shown(abs), id))
+		if (moved !== undefined) {
+			// R574: the chart the edge joined, matched by the node's name, for the agent to read.
+			const at = destAfter.split('\n').findIndex((l) => l.trim() === moved)
+			const chart = chartsOf(destAfter).find((c) => c.open < at && at < c.close)
+			if (unplaced !== undefined) carried.push(unplaced)
+			const matched = unplaced === undefined ? ', matched by the node it starts from' : ''
+			if (chart) carried.push(`the edge is in ${chartName(chart)} of ${shown(dst)}${matched}`)
+		}
+	}
 	const w = commitEdits(base, edits, options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {
@@ -801,5 +874,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		record: shown(dRecord),
 		files: w.files,
 		registry: w.registry,
+		...(failing.length > 0 ? { failing } : {}),
+		...(toEdit.length > 0 ? { toEdit } : {}),
 	}
 }

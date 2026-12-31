@@ -114,8 +114,8 @@ files, and find there each statement and question you name.
 - **The front matter does not name the other spec:** `rules.mjs entry add <spec file> imports <its path> --key <name>`.
 - **No use case shows the behavior:** name none, and say in the report that `check` fails on that line.
 - **By hand:** a question, and the list above.
-- **A line of a code spec changed:** no command changes its label in the graph yet. When it is now false, say so in the
-  report.
+- **A line of a code spec changed:** the result shows its line in the graph under `edge`. When that line is now false,
+  give the true one with `rules.mjs update <spec file>#<ID> --edge '<node> -->|{id}: <when>| <node>'`.
 - **A code file moved:** its code spec moves with `rules.mjs move <from> <to>`, not with git. In each spec that names
   the file, `rules.mjs entry add` the new path under a new name, give each statement that cites the old name, a settled
   one too, the new one with `rules.mjs update <spec file>#<ID> --add-from <new name> --remove-from <old name>`, then

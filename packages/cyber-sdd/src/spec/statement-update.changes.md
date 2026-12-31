@@ -305,3 +305,29 @@ From cyber-sdd#431. Assumed by the agent.
 From cyber-sdd#431. Assumed by the agent.
 
 From cyber-sdd#431. Assumed by the agent.
+
+## E60
+
+cyber-sdd#452.
+
+Updated through the command: text.
+
+cyber-sdd#473, #451, #452: the chart is read without the replaced edge, and the same edge off its chart is moved.
+
+Changed in a Reconcile of 56581a35: with several charts, a start node declared only on the replaced line made the command refuse an edge that restated it, so the edge could be neither reworded nor reported unchanged (R535). Departs from the wording of spec-integrity#R567, returned to spec-controller.
+
+## E61
+
+cyber-sdd#452.
+
+Updated through the command: text.
+
+cyber-sdd#473, #451, #452: a graph with no chart was unsaid.
+
+## E58
+
+From the cold review of the Reconcile: replacing such a line dropped the other ID or edge with no word. Assumed by an agent, asked as Q348 of spec-integrity.
+
+## E59
+
+cyber-sdd#473, #451, #452: replacing an edge can leave another starting from a node its chart no longer reaches.

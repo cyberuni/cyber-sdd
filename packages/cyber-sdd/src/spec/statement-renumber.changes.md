@@ -22,6 +22,8 @@ Source: spec-integrity R323 (in the states the project spec holds them), unit 7d
 
 Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+cyber-sdd#473, #451, #452: shared labels, other edge forms, and extension IDs.
+
 ## E4
 
 Source: spec-integrity R324 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E4`.
@@ -115,3 +117,7 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 ## E21
 
 cyber-sdd#474, from a cold review of the change: a statement renumbered while a finding was to answer on it was held by none under its new ID, so it could be removed.
+
+## E22
+
+cyber-sdd#473, #451, #452: an item of a state list is prose the command cannot rewrite.

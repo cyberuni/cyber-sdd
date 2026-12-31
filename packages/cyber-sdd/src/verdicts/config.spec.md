@@ -77,6 +77,7 @@ flowchart TD
   S -->|E7: valid for the key| w[Written to the layer's file, made when missing, its other keys kept]
   S -->|E8: not valid for the key| r[Nothing written, and the reason returned]
   S -->|E9: the layer's file holds no JSON object| keep[Nothing written, and the reason names the file]
+  get([The mode key])
   get -->|E10: mode| mode[default or tdd]
 ```
 

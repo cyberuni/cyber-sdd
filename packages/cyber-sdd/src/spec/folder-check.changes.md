@@ -255,3 +255,17 @@ From parent R319: in eval runs of cyber-sdd#347 a question went back with no rec
 ## E45
 
 Created through the command (derived), from project-spec#R321.
+
+## E46
+
+cyber-sdd#473.
+
+cyber-sdd#473, #451, #452: each start node of an edge is checked, not the first.
+
+## E47
+
+cyber-sdd#451.
+
+Updated through the command: text.
+
+cyber-sdd#473, #451, #452: a label defines an ID and a row opens with it; a mention names none.

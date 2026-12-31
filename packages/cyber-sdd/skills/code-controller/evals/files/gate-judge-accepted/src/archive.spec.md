@@ -31,6 +31,7 @@ flowchart TD
   B([A branch in the list])
   B -->|E1: it is merged| a[Its name is returned under archive/]
   B -->|E2: it is not merged| out[It is left out]
+  B -->|E3: the departure from check CMT-1 is accepted| c[archive carries no comment]
 ```
 
 - **E1** (approved) a merged branch's name is returned as `archive/<name>`.

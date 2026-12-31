@@ -59,6 +59,11 @@ flowchart TD
   U -->|E22: a criterion of a use case in the destination| o22[In that use case's group, an emptied group gone]
   U -->|E23: ranges in the way| o23[Refused, each range named]
   U -->|E24: several verdict rows| o24[Every row moves]
+  U -->|E25: an E statement with its edge| ochart[Put in the chart that holds its start node]
+  U -->|E26: a shared line, or several edges or rows| oshared[Refused, nothing written]
+  U -->|E27: an edge left failing the check| ofail[Written, each such edge named]
+  U -->|E28: a state-list item names it| oitem[Moved, the item left to edit]
+  U -->|E29: a statement no edge or row names| ounnamed[Moved, the statement named]
 ```
 
 - **E1** (derived) a statement moved to another spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -75,7 +80,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R376, R387} -->
 - **E7** (derived) its realization key moves to the destination's realization, its edge lines renamed `R<new>.<m>`, the head with its ID in bold, with their annotations written from there and their record entries, the annotation items of any realization that cite it name the new ID, its Untraced line moves too, and a realization or verdict record the destination lacks is made (UC25, R376, R483).
   <!-- ail sdd.from: spec-integrity#{R376, R483} -->
-- **E8** (derived) a code spec's statement moves to another code spec of the project as the project or feature spec's does, under the next `E` number, with its decision-graph edge label, its test names, its verdicts row, and a `<key>#<ID>` citation rewritten through the key of each citer, or bare in the destination's own file (UC25.8, UC25.10, R365, R458). A statement that only a row of a decision graph written as a table names has the row moved to the end of the destination's table, and the move is refused when the destination has no such table with as many columns.
+- **E8** (derived) a code spec's statement moves to another code spec of the project as the project or feature spec's does, under the next `E` number, with its decision-graph edge label, its test names, its verdicts row, and a `<key>#<ID>` citation rewritten through the key of each citer, or bare in the destination's own file (UC25.8, UC25.10, R365, R458). A statement that only a row of a decision graph written as a table names, its first cell being that ID alone, has the row moved to the end of the destination's table, and the move is refused when the destination has no such table with as many columns (R569, R571).
   <!-- ail sdd.from: spec-integrity#{UC25.8, UC25.10, R365, R458}; sdd.decided-by: Council 2026-12-24 -->
 - **E9** (derived) a statement or a destination spec that does not exist is named, with the way to create a destination, and no file changes (UC25.1, R322).
   <!-- ail sdd.from: spec-integrity#{UC25.1, R322} -->
@@ -109,3 +114,13 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R485 -->
 - **E24** (derived) every row of the source verdict record whose first cell is the ID moves to the destination record under the new ID (R376, R536).
   <!-- ail sdd.from: spec-integrity#R536 -->
+- **E25** (derived) the edge of a moved `E` statement, written in any way a chart writes one, goes into the one chart of the destination that takes it, else into its first chart, and the command says in what it carried which chart it went into, matched by the node's name, and, when no one chart takes it, that none does, so it is read; a destination with no chart is refused (R569, R571, R574).
+  <!-- ail from: spec-integrity#R569 -->
+- **E26** (assumed) a move is refused and no file is changed when the line of an edge that defines the ID also defines another ID or holds another edge, or when the edges that define the ID and the table rows that name it are more than one in all (R575).
+  <!-- ail from: spec-integrity#R575 -->
+- **E27** (assumed) a move that makes an edge that passed the check of its code spec fail it, in the source or the destination, is written, and the result names each such edge under `failing` (R574).
+  <!-- ail from: spec-integrity#R574 -->
+- **E28** (assumed) a move in a code spec whose decision graph has no chart leaves a state-list item that names the statement as it is, and the result says under `toEdit` to edit it (R573).
+  <!-- ail from: spec-integrity#R573 -->
+- **E29** (assumed) a move of an `E` statement that no edge label or table row names, into a code spec whose decision graph has a chart, is written, and the result names the statement under `failing`; an accepted departure from a check is not named (R574).
+  <!-- ail from: spec-integrity#R574 -->

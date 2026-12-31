@@ -37,8 +37,7 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 - **Entry node:** `V` in the check flowchart.
 - **Entry points:** `rules.mjs check <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split
   <commit>] [--tests <path>]...` (primary).
-- **Inputs:** the spec folder or its README.md, or a code spec (`<name>.spec.md`), for which only the record check of E32 and the records of E36 run, and the context some checks need: whether it is a child, whether it is
-  presented as ready, the revision a review started from, a split commit, the project's tests.
+- **Inputs:** the spec folder or its README.md, or a code spec (`<name>.spec.md`), for which only the record check of E32, the records of E36, and the decision graph of E46 and E47 run, and the context some checks need: whether it is a child, whether it is presented as ready, the revision a review started from, a split commit, the project's tests.
 - **Success:** one result per check, `pass`, `fail` with each finding and its line, `manual`, or `na`, and a failing exit
   code when any check fails.
 - **Extensions:** none, every check has a result.
@@ -90,6 +89,11 @@ flowchart TD
   V -->|E42: a spec passes| nx[next names the cold judge and the readiness still owed]
   V -->|E43: a child that has children| both[Held to the parts of both]
   V -->|E45: V16, an assumed statement| c16[V16 pass, fail, or manual]
+  V -->|E46: an edge of a code spec chart| cfrom[V2 fail when its start node is not of that chart]
+  V -->|E47: an E statement of a code spec| cdef[V2 fail when no edge names its ID]
+  V -->|E17: a link text or target contains research| oE17[A research artifact]
+  V -->|E18: the word open is in a node label| oE18[The node is marked open]
+  V -->|E19: an Entry node names a node ID or label| oE19[It names that node]
 ```
 
 - **E1** (derived) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -197,3 +201,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R319 -->
 - **E45** (derived) a new or reworded `assumed` statement fails V16 unless an open question ending `It is assumed.` names its ID, a use case field by its use case; a statement the last commit holds is left alone, and with no git history V16 is `manual`.
   <!-- ail sdd.from: project-spec#R321 -->
+- **E46** (derived) a code spec whose decision graph has a chart fails V2 for each edge that starts from a node its own chart neither declares nor reaches, each start node of an edge with several among them, naming the chart (R568, R571).
+  <!-- ail from: spec-integrity#R568 -->
+- **E47** (derived) such a code spec fails V2 for each `E` statement whose ID no edge label of its decision graph defines and no table row of it opens with, except an accepted departure from a check (R568, R571).
+  <!-- ail from: spec-integrity#R568 -->

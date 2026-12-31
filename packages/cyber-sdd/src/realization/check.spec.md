@@ -64,6 +64,8 @@ flowchart TD
   tst -->|E6: a runner or link outside this repository| sk[Not judged]
   sec --> all{All checked}
   all -->|E8: every problem is listed, and any fails the command| out[Exit 1 with the problems, or exit 0]
+  R -->|E9: a criterion that is not an ID| oE9[A usage error, exit 2]
+  R -->|E10: the key project-spec| oE10[The spec root own criteria, realization in .agents/spec]
 ```
 
 - **E1** (derived) every project criterion the Write was given has a section

@@ -106,6 +106,8 @@ Source: spec-integrity R317 (in the states the project spec holds them), unit 7c
 
 Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+cyber-sdd#473, #451, #452: shared labels, other edge forms, and extension IDs.
+
 ## E18
 
 Source: spec-integrity R364 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E18`.
@@ -153,3 +155,15 @@ cyber-sdd#474: in three versions of the skill text a run removed a requirement t
 cyber-sdd#474, from a cold review of the change: the words of one finding let a statement go while another finding on it waited for the Council, and one letter of a finding was enough.
 
 cyber-sdd#477 O1: asked whether their own word is enough to remove a statement while a finding on it is open, with the decision recorded, the Council answered 2026-12-28: "yes". Options for where the decision is kept: an entry for a removed statement, which no record keeps (E1), or the finding it answers. The finding, since it outlives the statement.
+
+## E27
+
+cyber-sdd#473, #451, #452: removing the line would lose another edge.
+
+## E28
+
+cyber-sdd#473, #451, #452: a removed edge can leave another without its start node.
+
+## E29
+
+cyber-sdd#473, #451, #452: an item of a state list is prose the command cannot rewrite.

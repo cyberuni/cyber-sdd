@@ -27,6 +27,7 @@ import {
 	STANDS,
 } from './findings.js'
 import { heldIn } from './held.js'
+import { readerDue } from './reader.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
 /** What the Council gave a review that stopped (E5): only the last two start a new count. */
@@ -60,6 +61,8 @@ type Rounds = {
 	unchanged: boolean
 	/** The last reading passed, but the spec was edited after it, so that text is not graded (E10). */
 	editedSince: boolean
+	/** The independent reader is called for before this spec can be recorded ready (E22). */
+	readerDue: boolean
 	/** No more rounds may fail, and the last closing read left something for the Council (E5). */
 	stop: boolean
 	/** The next round is refused until a rethink is written down (E4). */
@@ -309,6 +312,7 @@ function standing(target: Target, row: Row | undefined): Standing {
 		grade: findings.length === 0 || row === undefined ? 'all' : gradeOf(target, row),
 		unchanged,
 		editedSince,
+		readerDue: readerDue(target),
 		stop,
 		rethinkDue,
 		...(row?.Left ? { left: row.Left } : {}),
@@ -470,9 +474,12 @@ function councilRow(target: Target, { key, row, state }: Open, entry: Extract<Ro
 			Council: entry.council,
 			...stampOf(repoOf(target)),
 		}
+	// E21: given once no more rounds may fail, before the read that stops the review: that read reads them, and what it
+	// leaves still goes to the Council, so nothing is marked answered.
+	if (state.lastReadDue && !listed(row?.Closing, ',').includes(ANSWERED)) return { ...row, Council: entry.council }
 	if (!state.stop)
 		throw new Error(
-			'the review did not stop, so an answer of the Council needs no entry: write it into the spec, and the next reading reads it; nothing was written',
+			'more rounds may fail, so an answer of the Council needs no entry: write it into the spec, and the next reading reads it; nothing was written',
 		)
 	// The date and the commit stay those of the last reading, which `grade` falls back to (E3).
 	return { ...row, Closing: joined(', ', row?.Closing, ANSWERED), Council: entry.council }

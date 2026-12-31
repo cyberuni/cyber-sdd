@@ -42113,6 +42113,35 @@
 						}
 					]
 				},
+				"E170": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R314",
+							"resolved": [
+								".agents/spec/README.md#R314"
+							]
+						}
+					]
+				},
+				"E171": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R345",
+							"resolved": [
+								".agents/spec/README.md#R345"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R344",
+							"resolved": [
+								".agents/spec/README.md#R344"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -44597,6 +44626,34 @@
 							"item": "E159",
 							"resolved": [
 								"skills/spec-controller/spec-controller.spec.md#E159"
+							]
+						}
+					]
+				},
+				"E188": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R314, R343}",
+							"resolved": [
+								".agents/spec/README.md#R314",
+								".agents/spec/README.md#R343"
+							]
+						}
+					]
+				},
+				"E189": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
 							]
 						}
 					]
@@ -53719,6 +53776,11 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R377"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
 						}
 					]
 				},
@@ -60868,6 +60930,11 @@
 							"resolved": [
 								".agents/spec/README.md#K14"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
 						}
 					]
 				},
@@ -61311,6 +61378,26 @@
 								"skills/spec-controller/spec-controller.spec.md#E171",
 								"skills/spec-controller/spec-controller.spec.md#E169"
 							]
+						}
+					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R345",
+							"resolved": [
+								".agents/spec/README.md#R345"
+							]
+						}
+					]
+				},
+				"E22": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
 						}
 					]
 				},

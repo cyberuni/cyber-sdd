@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Failed, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import type { Finding } from './findings.js'
+import { recordReader } from './reader.js'
 import { acceptance, judgeCell, recordRound, rounds } from './rounds.js'
 
 const FILE = '.agents/spec/archive/verdicts.md'
@@ -202,10 +203,26 @@ describe('the rounds of a spec review', () => {
 	})
 	it('E5: an answer of the Council to a review that did not stop needs no entry, and one with nothing left is refused', () => {
 		run(1)
-		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/did not stop/)
+		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/more rounds may fail/)
 		run(0)
 		for (const as of ['more-rounds', 'direction'] as const)
 			expect(() => recordRound(target(), { council: '#9 Q50', as })).toThrow(/no review/)
+	})
+	it("E21: the Council's answers are taken once no more rounds may fail, before the closing read that stops the review", () => {
+		expect(run(1, 1, 1, 1, 1, 1)).toMatchObject({ failed: 6, stop: false, closing: true })
+		const answered = recordRound(target(), { council: '#9 Q50', as: 'answers' })
+		expect(answered).toMatchObject({ council: '#9 Q50', failed: 6, stop: false, closing: true })
+		expect(text()).not.toContain('answered')
+		edit()
+		// That read is still the one after the last round that may fail, so what it leaves is the Council's.
+		expect(read(...cases(1))).toMatchObject({ stop: true })
+		expect(recordRound(target(), { council: '#9 Q51', as: 'answers' })).toMatchObject({ stop: false, closing: true })
+		expect(text()).toContain('| 1, answered |')
+	})
+	it('E22: readerDue says whether the reader is called for', () => {
+		expect(rounds(target()).readerDue).toBe(true)
+		recordReader(target(), 'haiku')
+		expect(rounds(target()).readerDue).toBe(false)
 	})
 	it('E6: a round that passes ends no count, so a closing read that fails is one more failed round of it', () => {
 		expect(run(2, 0)).toMatchObject({ passed: true, round: 3, next: expect.stringMatching(/passed/) })

@@ -31,8 +31,8 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ## Use cases
 
-- **E46** (derived) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
-  <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
+- **E46** (assumed) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Excluded | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, and Goals, and `Excluded` lists the non-goals the reader was given, each by its ID, or by its words when it has none; `record ready` writes no row unless one of the spec's rows holds the hash of those sections as they now stand and each non-goal it lists is still in the spec, on the Council's acceptance too. A non-goal added, or reworded under its ID, calls for no new run; one taken out does. A row of an earlier version, which hashed the Non-goals into `Intent`, stands while that hash does.
+  <!-- ail from: project-spec#K14, cyber-sdd#492; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
 
 ### **UC1** — Record a code verdict (A1)
 

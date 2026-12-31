@@ -153,3 +153,11 @@ Updated through the command: text.
 cyber-sdd#474, from the paid runs of 2026-12-28 on the released text: one read the first round as a closing read, since `rounds` said only that a closing read was due, and so did not ask about two settled inside statements; one named a waiting question with no recommendation, since `rounds` gave its ID and the run did not open the spec; one gave the Council all that a closing read of its answers left, since the limit was spent. The row and the spec decide each of these, so the script says it.
 
 cyber-sdd#474, from a cold review of the change: `todo` numbered what waits after the answers of the Council from 1 and not by its place in `left`, dropped a finding on a use case, and told the agent to make exact a statement it had removed.
+
+## E21
+
+cyber-sdd#492 F5: R345 gives whatever the Council answers once no more rounds may fail a closing read, and the script refused to record the answers before stop.
+
+## E22
+
+cyber-sdd#492 F8: the script says whether the reader is called for, so no agent judges it.

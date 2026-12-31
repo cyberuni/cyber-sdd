@@ -274,6 +274,10 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail sdd.decided-by: cyber-sdd#414 -->
 - **E167** (derived) when both ends changed, the edit of the spec is placed first, then the edit of the code goes to its workflow in the same turn, with no Ready call before it, and one Ready call follows, for the statements the Council edited. What a controller or the workflow returns in between ends nothing, and what each wrote is committed.
   <!-- ail sdd.from: E49, architecture#R12 -->
+- **E170** (derived) before any Write for a new feature in a project with no root project spec, neither `.agents/spec/spec.md` nor `.agents/spec/README.md`, the entry point asks the Council whether to create one, with a proposed one-sentence purpose, and writes nothing until it answers, whatever older feature folders the project holds.
+  <!-- ail from: project-spec#R314 -->
+- **E171** (derived) the Council's answers to what a review returned go back to `spec-controller` word for word: while rounds may still fail, in a `Write:`, which starts no new count, and once they are spent, as its answers to the review, with where it said them, which `spec-controller` records (`rounds.spec.md` E21, E5).
+  <!-- ail from: project-spec#R345; sdd.serves: project-spec#R344 -->
 
 ### Arguments
 
@@ -291,6 +295,8 @@ flowchart TD
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Nc2([A request about a feature that has a spec])
   Nc2 -->|E169: it answers a question a hand edit of the code left| ah[A direct edit of the code, carried as E144 says]
+  Cr -->|E170: the project has no root project spec| nroot[The Council is asked whether to create it, and nothing is written]
+  Gt -->|E171: the Council answers during the review| relay[Before a stop its words go in a Write, and at a stop as its answers to the review]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.

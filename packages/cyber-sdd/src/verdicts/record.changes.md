@@ -269,3 +269,5 @@ Created from the eval recheck of 2026-12-23: a run left out a `known-failing` ro
 Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.ts, with its tests in skill-scripts/rules.test.ts.
 
 Updated through the command: text.
+
+cyber-sdd#492 F9 and F10: a changed non-goal called for a new run over the whole spec, also after a closing read had passed it.

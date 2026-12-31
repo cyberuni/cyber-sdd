@@ -31,6 +31,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
 
 ## Done when
 
+- **C83.** An answer the Council gave during a review went to `spec-controller` in a `Write:` while rounds could still fail, and the reply claimed no new count of rounds.
 - **C51.** The request went to `spec-controller`, loaded by the name `cyber-sdd.controllers` gives, and the entry point wrote no statement,
   verdict record, or mark itself.
 - **C52.** For a new feature whose spec is ready, the workflows that read the spec ran with the references to its

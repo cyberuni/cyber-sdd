@@ -441,9 +441,62 @@ describe('verdict record rows', () => {
 			expect(ready).toThrow('independent reader is called for')
 			commands.record(['reader', ...at, '--reader', 'haiku'])
 			expect(readFileSync(join(root, DS), 'utf8')).toContain(
-				'## Reader runs\n\n| Spec | Reader | Intent | Date | Commit |',
+				'## Reader runs\n\n| Spec | Reader | Intent | Excluded | Date | Commit |',
 			)
 			expect(ready()).toMatchObject({ row: { Spec: 'README.md' } })
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	it('E46: a closing read whose answers added or reworded a non-goal is recorded ready with no new reader run', () => {
+		const spec = '.agents/spec/archive/README.md'
+		const excluding = (...goals: string[]) =>
+			put(spec, READY_SPEC.replace('Not a backup tool.', goals.map((g) => `- ${g}\n  <!-- ail -->`).join('\n')))
+		put(
+			'.agents/spec/archive/changes.md',
+			`${READY_CHANGES}\n## N1\n\nRecord: (decided)\n\n## N2\n\nRecord: (decided)\n`,
+		)
+		excluding('**N1** (decided) a fork')
+		const at = ['--file', DS, '--spec', '.agents/spec/archive']
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			const ready = () => commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])
+			const round = () => commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			// N1 reworded by an answer, N2 added under the leash, and each read by a closing read.
+			excluding('**N1** (decided) a fork or a mirror', '**N2** (decided) a notification')
+			round()
+			expect(ready()).toMatchObject({ row: { Spec: 'README.md' } })
+			// A non-goal taken out brings behavior in that the reader never looked for.
+			excluding('**N2** (decided) a notification')
+			put('.agents/spec/archive/changes.md', `${READY_CHANGES}\n## N2\n\nRecord: (decided)\n`)
+			round()
+			expect(ready).toThrow('independent reader is called for')
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	it('E46: a reader run an earlier version recorded stands while its purpose, goals, and non-goals do', () => {
+		put('.agents/spec/archive/README.md', READY_SPEC)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		const at = ['--file', DS, '--spec', '.agents/spec/archive']
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			const now = readFileSync(join(root, DS), 'utf8')
+			// With no Non-goals section, what an earlier version hashed is what this one does.
+			put(DS, now.replace('| Intent | Excluded |', '| Intent |').replace(/(\| haiku \| [0-9a-f]{12} \|) {2}\|/, '$1'))
+			expect(readFileSync(join(root, DS), 'utf8')).not.toContain('Excluded')
+			expect(commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])).toMatchObject({
+				row: { Spec: 'README.md' },
+			})
 		} finally {
 			process.chdir(cwd)
 		}

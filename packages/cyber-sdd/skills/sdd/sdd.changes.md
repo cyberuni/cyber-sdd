@@ -651,3 +651,11 @@ skills/sdd/SKILL.md, Roles. In the paid check of 2026-12-27 a change asked of a 
 ## E169
 
 Round 3 on cyber-sdd#468, 2026-12-27: none of three runs of `i3-nobody-needs` took the answer to a question that a hand edit left to the page for hand edits.
+
+## E170
+
+cyber-sdd#492 F6: the first Write of a repository's first feature spec stopped with missing-parent. The project's purpose is the Council's (R314).
+
+## E171
+
+cyber-sdd#492 F3: a coordinator sent every answer as a plain Write and told the Council that answering starts a new count.

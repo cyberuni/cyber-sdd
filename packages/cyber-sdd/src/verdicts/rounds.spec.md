@@ -104,6 +104,8 @@ flowchart TD
   Rn -->|E18: an earlier version wrote the row| ol[The review goes on, with the rounds it recorded]
   Rr -->|E19: a finding of a round| on[It begins with the statement it is on, or none]
   Rn -->|E20: the last reading left findings| td[todo says what each calls for]
+  Rr -->|E21: the Council answers while the last closing read is still due| early[Where it said so is kept, and that read stays the one after the last round that may fail]
+  Rn -->|E22: any call| rdd[readerDue says whether the independent reader is called for]
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
@@ -144,3 +146,7 @@ flowchart TD
   <!-- ail sdd.from: spec-controller#E179, project-spec#R343 -->
 - **E20** (derived) `todo` says what each finding of `left` calls for that neither the row nor the spec shows answered, by its number there and with the statements it is on (E19). It follows the path of a finding in `spec-controller.spec.md` as far as the row and the spec decide it: whether the finding is to answer; whether its reading was a closing read, which leaves an inside or a wording one as it is; whether the Council or the agent answers it; and, of an inside one, whether its statement is settled. A finding that waits for the Council carries the whole question, with its recommendation. What the answer is stays with the skill. A finding whose statements all left the spec calls for nothing more, but a case or a fault on one that a review moved out (E12) does. Whether an edit of the statement answered a finding is not in the row, so `todo` gives it until the next reading. An inside one on no statement, such as on a use case, is taken out of the text it names, since `hold` takes statements only. In a Ready call, which changes no statement, what it says to do to the spec is for Write.
   <!-- ail sdd.from: spec-controller#{E180, E182, E185, E178, E171, E169} -->
+- **E21** (derived) once no more rounds may fail, `--council` with `--as answers` is taken also while the closing read is still due, before `stop` is true: the row keeps where the Council said so and marks no answers, so that read is still the closing read after the last round that may fail, and what it leaves goes to the Council.
+  <!-- ail from: project-spec#R345 -->
+- **E22** (assumed) `readerDue` is true when `record ready` would refuse for want of a reader run (`record.spec.md` E46).
+  <!-- ail from: cyber-sdd#492 -->

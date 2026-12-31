@@ -17,8 +17,8 @@ The statements graded are the ones `Changed: <IDs>` names, with each statement t
 other text is reported and does not hold the change, unless it is a conflict with a settled statement: write it in your
 return, and leave it out of the findings the round records.
 
-1. When `## Reader runs` in the spec's `verdicts.md` holds no run, or the purpose, goals, or non-goals changed since it,
-   or you are unsure, run the independent reader first ([`reader.md`](reader.md)). Then run one round of the spec judge,
+1. Run `rounds` ([Rounds](judge.md#rounds)). When it prints `"readerDue":true`, run the independent reader first
+   ([`reader.md`](reader.md)); when false, run none, also when a non-goal was added or reworded since its run. Then run one round of the spec judge,
    as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Step 2
    there says what happens to each finding, and in which order you write the Council's questions, also when nobody can
    answer now, and record the round. An open question is not a

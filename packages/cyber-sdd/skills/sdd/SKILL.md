@@ -144,7 +144,11 @@ statements (`sdd.spec.md` E7).
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide. The goals the Council's words give are not asked. The
-   leash says who answers a case of a spec's review, and covers no gate otherwise: every other four-try stop still goes to the Council. Name each statement you put to the Council by the ID
+   leash is the rule for what an agent decides without asking. It says who answers a case of a spec's review
+   (the Rounds section of `spec-controller`'s judge reference): `spec-controller` does, and records it `assumed`, unless data
+   can be lost or exposed and neither the Council's words nor a settled statement gives the answer, the answer needs a
+   settled statement changed, or a named sign of low confidence is present. It covers no gate otherwise: every other
+   four-try stop still goes to the Council. Name each statement you put to the Council by the ID
    the controller returned: an ID is unique within its spec file, so a feature's G1 and the project's G1 are two
    statements. For a feature started from its code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
    and goals go on to the workflow, and you ask what the workflow returns (step 8).
@@ -161,9 +165,18 @@ statements (`sdd.spec.md` E7).
    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
    without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings that do not wait for the Council, send them to `spec-controller`'s Write and then `Ready:` again,
    until none is left or it says the review stopped. What it returns for the Council, a case that waits for its
-   answer or, at a stop, all that is left in one message, goes to the Council with its two results and the recommendation, and the answer goes back to `spec-controller`, word for word. When a check fails, give the Council its findings,
+   answer or, at a stop, all that is left in one message, goes to the Council with its two results and the recommendation, and the answer goes back to `spec-controller`, word for word, as below. When a check fails, give the Council its findings,
    run no workflow, and stop (E143). When a feature starts from its code, send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
    a spike: it runs no workflow, and its findings go to `spec-controller`'s Write (E145).
+
+   A review counts its failed rounds, across calls and sessions, up to the `specReviewRounds` setting (six by default);
+   `spec-controller`'s script counts them, and you do not. It rethinks after each second failed round. Once no more may
+   fail and the closing read after the last one still leaves something to answer, the review stops
+   (step 6 of those Rounds), and the Council may answer what is left or keep a
+   finding open, ask for more rounds, change direction, or accept the spec as it is. Relay its answers by where the
+   review is. While rounds may still fail, send them in a `Write:`: answering starts no new count. Once the failed rounds
+   reach the limit, or the review stopped, send them as the Council's answers to the review, with where it said them, and
+   which of those choices it took, so that `spec-controller` records them.
 
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
    still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces is not

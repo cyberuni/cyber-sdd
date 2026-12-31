@@ -781,3 +781,11 @@ cyber-sdd#477 O1: asked whether their own word is enough to remove a statement w
 ## E187
 
 cyber-sdd#474: a run asked to do what the findings of the last round call for took the request as a Write, read only the text of a Write, and reworded two inside statements in place of holding them. The skill named no way to that request.
+
+## E188
+
+cyber-sdd#492 F4: in two rounds a review returned cases with no data at risk to the Council, naming a settled statement as the reason.
+
+## E189
+
+cyber-sdd#492 F8 to F10: each rerun over the whole spec raised new cases, and each non-goal that answered one called for another rerun. A test about a non-goal is no gap, so one more non-goal can only take gaps away.

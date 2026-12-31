@@ -17,7 +17,7 @@ export const columns = {
 	project: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
 	ready: ['Spec', 'Sections', 'Statements', 'Judge', 'Date', 'Commit', 'Inputs'],
-	reader: ['Spec', 'Reader', 'Intent', 'Date', 'Commit'],
+	reader: ['Spec', 'Reader', 'Intent', 'Excluded', 'Date', 'Commit'],
 	review: [
 		'Spec',
 		'Findings',

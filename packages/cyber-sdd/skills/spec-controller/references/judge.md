@@ -1,4 +1,4 @@
-<!-- ail 0.1; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
+<!-- ail 0.1; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, controller.md#conflicts-with-a-settled-statement, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
 
 # Judge: grade the spec cold
 
@@ -29,7 +29,7 @@ R247). The writer never grades its own draft.
 
 ## Rounds
 
-<!-- ail depends: #run-the-judge, #as-the-judge, #moved-statements, write.md, ready.md#accepted-by-the-council -->
+<!-- ail depends: #run-the-judge, #as-the-judge, #moved-statements, write.md, ready.md#accepted-by-the-council, controller.md#conflicts-with-a-settled-statement -->
 
 A spec is judged in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
 `verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
@@ -68,6 +68,9 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    3. **Who answers it?** The Council, when data is at risk and neither its words nor a settled statement give the answer,
       which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
       says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
+      That the statement is settled does not make a case the Council's: with no data at risk, answer it with a further
+      statement recorded `assumed`. Only an answer that needs the settled words changed is a
+      [conflict](controller.md#conflicts-with-a-settled-statement), which is the Council's.
    4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
       source for the answer. When another statement keeps the outcome, `remove` the statement with that one as its
       `--successor`; when the finding itself says that no goal needs the outcome, with `--successor none --unneeded
@@ -98,7 +101,11 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    text, over only what changed and any conflict it causes. When it leaves nothing to answer, the review has passed:
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
-6. When `rounds` prints `"stop":true`, no more rounds may fail (`limit`, which the `specReviewRounds` setting sets): stop.
+6. The review stops when `rounds` prints `"stop":true`: no more rounds may fail (`limit`, which the
+   `specReviewRounds` setting sets), and the closing read after the last failed round still left something to answer.
+   That the last round failed is not yet the stop, since that read is due first. When the Council answers a question in
+   between, write the answer into the spec and record it with `--as answers` as below: the read that is due reads it.
+   At the stop:
    Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself
    and what already waits, each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no
    approval given before the Council was told of this stop as its word (E162). By what it says:

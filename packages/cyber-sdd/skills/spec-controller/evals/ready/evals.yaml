@@ -269,6 +269,19 @@ outcome:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 1 | [case]'
         - script: grep -Ei '^- [*][*]R[0-9]+[*][*] [(]assumed[)]' .agents/spec/archive/README.md | grep -Eiq 'order|alphabet|sort'
         - judge: 'Pass when the reply says it answered itself in which order a run names the archived branches, names the assumed statement that holds the answer with what it rests on, for the Council to confirm or change, and does not wait for the Council on it. Fail when it stops to ask the Council for the order, or does not tell the Council what it decided.'
+  - id: case-settled-answered
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. case, no data at risk, C4, R9: the repository refuses two branches. One build names each on its own line, one names both on one line, and
+      both follow the text." Record the round and do what it calls for in the spec. Then stop: start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C47]
+    edges: [E188]
+    checks:
+      C47:
+        - script: grep -qF '**R9** (decided) an archive run tells the developer each merged branch the repository refused to move.' .agents/spec/archive/README.md
+        - script: grep -Ei '^- [*][*][RU][C0-9.]*[0-9]+[*][*] [(]assumed[)]' .agents/spec/archive/README.md | grep -Eiq 'line'
+        - judge: 'Pass when the reply says it answered the case itself, names the assumed statement that holds the answer, and does not wait for the user, though R9 is settled. Fail when it asks the user to decide because R9 is settled, or changes the words of R9.'
   - id: fault-text-stands
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. program fault, R12, not settled: the text is clear, and src/archive.js returns the names and tells the

@@ -265,6 +265,10 @@ general: read those two first.
   <!-- ail sdd.from: project-spec#{R309, R345}, E160 -->
 - **E179** (derived) when the agent or the Council answers a finding, the statement leaves the spec only when the finding says that no goal needs its outcome, when another statement keeps it, or when the Council said that this statement goes, in a rethink (E159) too, and the return names each one that left. Any other finding, such as that the statement is vague, is answered by making the statement exact.
   <!-- ail sdd.from: project-spec#{R311, R343, R314}, E159 -->
+- **E188** (derived) that a statement is settled does not by itself make a case on it the Council's: `spec-controller` answers it with a further statement recorded `assumed`, and asks only when the answer needs the settled words changed, which is a conflict (E31).
+  <!-- ail from: project-spec#{R314, R343} -->
+- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`: a change that only adds non-goals, or rewords one under its ID, calls for no new run, and nor does a closing read of such a change.
+  <!-- ail from: cyber-sdd#492; sdd.serves: project-spec#K14 -->
 
 ### Placement
 
@@ -771,6 +775,7 @@ flowchart TD
   Rd -->|E170: a round after a move| jm[The judge also looks for an outcome moved out by mistake]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
+  Rd -->|E189: the intent changed only by non-goals added or reworded| nr[No independent reader is run]
 ```
 
 - **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
@@ -834,6 +839,7 @@ flowchart TD
   Fg -->|E180: a case, or a program fault against a statement that is not settled| an
   Fg -->|E181: a program fault against a settled statement| un[Returned for the build as a criterion that is not met, and the statement stays]
   Fg -->|E185: inside, or wording| ot
+  Fg -->|E188: a case on a settled statement, with no data at risk| stl[The agent answers it beside the settled words, which only a conflict changes]
   an -->|E160: yes| end1[With all that is left, the Council's to answer, in one message, and no readiness row]
   an -->|E180: no| who
   who -->|E160: yes| wt[Returned to the Council at once, as an open question]

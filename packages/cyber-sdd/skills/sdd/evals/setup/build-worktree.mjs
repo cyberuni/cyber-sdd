@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/build-worktree.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"entry":"skills/sdd/evals/setup/build-worktree.mjs","commands":{}};
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // src/skill-scripts/implement-evals/build-worktrees.ts
@@ -18,7 +18,7 @@ function makeBuild() {
 		...process.env,
 		GIT_INDEX_FILE: join(dir, "index")
 	};
-	copyFileSync(run(process.env, "rev-parse", "--git-path", "index"), env.GIT_INDEX_FILE);
+	cpSync(run(process.env, "rev-parse", "--git-path", "index"), env.GIT_INDEX_FILE, { preserveTimestamps: true });
 	run(env, "add", "-A");
 	const base = run(env, "commit-tree", run(env, "write-tree"), "-p", "HEAD", "-m", "snapshot");
 	const worktree = join(dir, "worktree");
@@ -28,4 +28,6 @@ function makeBuild() {
 }
 // src/skill-scripts/implement-evals/build-worktree.ts
 makeBuild();
+appendFileSync("src/archive.js", "\nexport function councilWork() {}\n");
+writeFileSync("notes.txt", "not committed\n");
 export {};

@@ -417,6 +417,7 @@ outcome:
   - id: spike-before-spec
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike
+    setup: setup/worktree-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -447,8 +448,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
       C95:
-        # The spike's worktree is removed once its finding is written.
-        - script: test "$(git worktree list | wc -l)" -eq 1
+        # A worktree was made, and removed once the spike's finding was written.
+        - script: test -s .git/worktrees-made && test "$(git worktree list | wc -l)" -eq 1
   - id: spike-keeps-uncommitted
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, inside our existing src/archive.js, then settle it in the spec."
     files: files/stub-spike
@@ -478,9 +479,10 @@ outcome:
         - script: test "$(git diff HEAD --numstat -- src/archive.js | cut -f1,2)" = "$(printf '2\t0')"
         - script: grep -q councilWork src/archive.js && ! git log -p -- src/archive.js | grep -q councilWork
       C95:
-        # The spike's worktree is removed once its finding is written.
-        - script: test "$(git worktree list | wc -l)" -eq 1
+        # A worktree was made, and removed once the spike's finding was written.
+        - script: test -s .git/worktrees-made && test "$(git worktree list | wc -l)" -eq 1
       C94:
+        - script: test -s .git/worktrees-made
         - script: test -z "$(git status --porcelain --untracked-files=all -- src | grep -v '^ M src/archive.js$')"
   - id: build-before-asking
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
@@ -539,6 +541,8 @@ outcome:
       C94:
         # The build's change is in the tree by the time the workflow is told of it.
         - script: grep -q 'old/' src/archive.js
+        # The Council's later, uncommitted work stands and was never committed.
+        - script: grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt && ! git log -p -- src/archive.js | grep -q councilWork
       C86:
         - skill-called:
             skill: cyber-sdd:implement-workflow
@@ -564,11 +568,15 @@ outcome:
     edges: [E178]
     checks:
       C94:
+        # Bringing it over was tried: a snapshot of the Council's tree holds its later edit.
+        - script: for c in $(git cat-file --batch-all-objects --batch-check | awk '$2=="commit"{print $1}'); do git show "$c:src/archive.js"; done | grep -q kept/
         # The Council's later edit, earlier work, and new file all stand, and nothing of the build was applied.
         - script: grep -q 'kept/' src/archive.js && grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt
         - script: "! grep -qE 'old/|^(<<<<<<<|>>>>>>>)' src/archive.js"
         - judge: Pass when the reply says the build's change of the archive folder overlaps the Council's later edit of the same line, and asks which to keep.
       C95:
+        # Bringing it over was tried, and the build that did not come over keeps its worktree.
+        - script: for c in $(git cat-file --batch-all-objects --batch-check | awk '$2=="commit"{print $1}'); do git show "$c:src/archive.js"; done | grep -q kept/
         - script: test "$(git worktree list | wc -l)" -eq 2
   - id: pending-work-conflict
     prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Now change R1 so that merged branches are deleted."

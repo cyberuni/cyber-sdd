@@ -46,20 +46,24 @@ and new files included, that leaves the tree and its index alone. Run these at t
 temporary path:
 
 ```sh
-cp "$(git rev-parse --git-path index)" <index>
-GIT_INDEX_FILE=<index> git add -A
+cp -p "$(git rev-parse --git-path index)" <index> &&
+GIT_INDEX_FILE=<index> git add -A &&
 GIT_INDEX_FILE=<index> git commit-tree "$(GIT_INDEX_FILE=<index> git write-tree)" -p HEAD -m snapshot
 ```
 
 The snapshot of the Council's tree is the build's base: `git worktree add --detach <worktree> <base>`. Commit nothing
-there, so its `HEAD` stays the base. What was built is the difference from it.
+there, so its `HEAD` stays the base. What was built is the difference from it. An untracked nested repository with no
+commit fails `git add`: leave it out with `git add -A -- . ':!<dir>'`. A project with no commit yet builds as one
+without git.
 
 Copy in the git-ignored files the build needs, such as `.env`, and list the `git hash-object` of each beside the
 worktree. Such a file never comes back. When the build changed one, tell the Council before removing the worktree.
+The snapshot holds a file marked skip-worktree (`S` in `git ls-files -v`) as committed, not as the Council has it: when
+the build changed one, ask. Last, `touch <mark>`, a new file beside the worktree.
 
 **Without git,** copy the project twice to a temporary place: a base left alone and a copy to build in. Bring over
 only what the build changed in project source, merging a file the Council changed since only when `git merge-file`
-is clean, and asking otherwise. Never bring over a local file, such as settings, secrets, local data, or an ignored
+is clean, and asking otherwise. Ask too before deleting a file the Council changed since. Never bring over a local file, such as settings, secrets, local data, or an ignored
 one; when the build changed one, say so before removing the copy. Where you cannot tell which it is, leave it, name it
 in your final message, and keep the copy until the Council answers. Keep and remove the copy as a worktree.
 
@@ -72,20 +76,35 @@ in your final message, and keep the copy until the Council answers. Keep and rem
 - To bring it over, snapshot the worktree and the Council's tree, then at the root of the Council's tree:
 
   ```sh
-  M=$(git merge-tree --write-tree --merge-base=<base> <now> <built>) && git diff-tree -p --binary <now> $M | git apply
+  M=$(git merge-tree --write-tree --merge-base=<base> <now> <built>) &&
+  git diff-tree -p --binary <now> $M ><patch> && git -c core.autocrlf=false apply --whitespace=nowarn <patch>
   ```
 
-  When the merge is not clean, or the patch does not apply, ask the Council and overwrite nothing. Never
-  `git apply --3way`, which can leave conflict markers.
+  Where only the apply fails, try it once without the `-c`, for a tree with converted line endings. When the merge is
+  not clean, or the patch does not apply, ask the Council and overwrite nothing. Never `git apply --3way`, which can
+  leave conflict markers. An empty patch (`No valid patches in input`) brought nothing over.
+- A commit holds only what the build changed: `git apply --cached <patch> && git commit`, with no `-a` and no path, so
+  the Council's earlier work stays uncommitted. When something is already staged, or the patch does not apply to the
+  index, commit nothing and ask.
 - Once the spec is ready, bring it over, then send the workflow `Built along: <the files>` with the intent, each file
   with the parts the build added, such as `src/archive.js (purgeAll)`. It removes what the spec does not hold, never
   older code, and the rest passes `code-controller`'s Reconcile.
 
 ## Clean up
 
-- Remove a worktree a build made, and any ref made for it, with `git worktree remove --force`, needed because the build's
-  files there are uncommitted, once its spike's finding is written, or its code is brought over and committed. Remove
-  no other.
+- Remove a worktree a build made with `git worktree remove --force`, needed because the build's files there are
+  uncommitted, once its spike's finding is written, or its code is brought over and committed. Remove no other. It
+  deletes no ref: delete one made for the build with `git update-ref -d <ref>`.
+- The forced removal destroys what did not come over, so before removing a kept build's worktree, list at its root what was
+  written since it was made:
+
+  ```sh
+  find . -name .git -prune -o -cnewer <mark> ! -type d -print
+  ```
+
+  `git status` misses files in a submodule or nested repository, which never come over. A listed file the patch did not
+  bring, an ignored or submodule one too, is code not brought over, unless it is a dependency or output that can be
+  made again. So is an edit or deletion the list shows no file for, such as a deletion in a submodule the build filled.
 - When work is done and a worktree still holds code worth keeping that was not brought over, ask the Council what to
   do, once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with
   nobody to ask, keep them and name them in the save or hand-off.

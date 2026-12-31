@@ -12896,6 +12896,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-27 {Q180, O400}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31 {Q31, O21}",
+							"resolved": []
 						}
 					]
 				},
@@ -13016,7 +13021,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-31 {Q15, O12, P8}",
+							"item": "Council 2026-12-31 {Q15, O12, P8, Q31, O21}",
 							"resolved": []
 						}
 					]

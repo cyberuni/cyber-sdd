@@ -40,7 +40,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346)
 
 ## R234
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its gate (parent R232).). The Council approved D1 on 2026-12-26. The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited. The Council approved the change of R234 on 2026-12-26 ("ok"): for a direct edit of the code the implementation set's check is the project's script (O319). The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). A direct edit of the code triggers its workflow with no run of the project's script before it.
+Decided: the Council, 2026-12-09 (Q226 O346, Q230 O354). The Council approved D1 on 2026-12-26, and D8 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It approved the change of R234 on 2026-12-26 ("ok") and, on 2026-12-27, "yes to all 33 rule texts" (Q180 O400): a direct edit of the code triggers its workflow with no run of the project's script before it. The exception for a conflicting direct edit: the Council, 2026-12-31, "o21" (Q31): the edit stays, and the spec and tests wait for the answer.
 
 ## R237
 
@@ -144,7 +144,7 @@ Accepted: the Council, 2026-12-31, "agree with all your recommendations for buil
 
 ## R583
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3. The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P8: "If a new change conflicts with unfinished work, the agent asks you first and does nothing on the new change until you answer."
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3. The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P8: "If a new change conflicts with unfinished work, the agent asks you first and does nothing on the new change until you answer." P8 did not name hand edits, so the Council was asked: 2026-12-31, "o21", picking "Ask you first (recommended): edit stays in you wrote it, but spec and tests aren't updated match until you answer." The same question said: "Hand edits don't conflict anything still start right away." The statement names a direct edit so that parent K39 lets it hold over K38.
 
 ## R584
 

@@ -3,14 +3,14 @@
 | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
 
-## Review rounds
+## Readiness
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Found | Limit | Closing | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 2, 1, 0, 0 | [data-case] Q8: R583: C7/C5, line 103: after a direct edit of the code that conflicts with unfinished work, one builder triggers the workflow at once (R234, K38, K39), another waits for the Council (R583, P8) | claude-opus-5-6 | Each finding can be closed by adding one more sentence to the statement it names, so the rounds converge. | All four findings of round 2 are on sentences or records that round 1's fixes added or touched, so each new sentence opened a new case; from here a fix narrows or removes a claim, and is checked against the parent's settled statements first. | [case] R236: C6, line 102: cyber-sdd.workflows names a skill that is not installed, the Council is told which name did not resolve, or the default runs or nothing runs silently; [case] R237: settled-record check, line 94: the record entry quotes no words of the Council for D2, so the sentences bind as decided, or are an agent's additions that may change; [data-case] Q2: R234: C5/C6, line 92: one change of a request fails, cannot start, or returns a question, and the other change's workflow runs, or nothing runs; [data-case] Q3: none: C6, line 37: an earlier change is pending or interrupted and a new one touches the same feature, pending work is reconciled once, or lost or applied twice; [wording] none: C6, line 24: that the interpreter writes no statement or code is only assumed prose in What, add a UC12 criterion; [wording] none: C6, line 55: 'nothing is sent until it answers' is only in extension UC12.2, no criterion says it; [data-case] Q5: R237: settled-words check, line 95: the record entry quotes no words for the standing-record check or the failing-check sentence: they bind as decided, or are an agent's additions that may change; [data-case] Q6: R583: C5, line 103: the new change conflicts with pending work: one builder sends it and then asks, another asks first and sends nothing; [data-case] R580: C7, line 97: the Council asks to build along: the interpreter builds, against R580, or builds nothing, against parent R348 and R352; [wording] R582: C5, line 101: 'two features' leaves three or more unsaid; [data-case] Q7: none: C6, line 101: one feature's controller fails or cannot start: one builder tells the Council it was not placed, another triggers nothing and says nothing; [wording] Q4: none: C5, line 120: Q4 words R584 as an unconditional hold, omitting that one controller fails, cannot start, or returns a question; [data-case] Q8: R583: C7/C5, line 103: after a direct edit of the code that conflicts with unfinished work, one builder triggers the workflow at once (R234, K38, K39), another waits for the Council (R583, P8) | 6 (default) |  |  | bea1436bf341 | 2026-12-31 | 72ffef39 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| README.md | all | R234, R236, R237, R580, R581, R582, R583, R584, R585 | claude-opus-5-6 | 2026-12-31 | 0e7b25fe | statements:README.md@a8a48f1ae800 |
 
 ## Reader runs
 
 | Spec | Reader | Intent | Date | Commit |
 | --- | --- | --- | --- | --- |
-| README.md | claude-sonnet-5-6 | Outcome@393ca0ec89d2, What@54cf687fa31b, Goals:G12@8e21929bceb9 | 2026-12-31 | 6659bf0e (text 5b29af88486f) |
+| README.md | claude-sonnet-5-6 | Outcome@393ca0ec89d2, What@54cf687fa31b, Goals:G12@8e21929bceb9 | 2026-12-31 | 0e7b25fe (text c7da5bcb3ae8) |

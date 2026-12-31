@@ -70,6 +70,8 @@ cyber-sdd#445, from the cold judge of the spec: nothing said whether the Council
 
 cyber-sdd#445, from the second round of the cold judge: the statement gave no condition, and the script refuses the entry when nothing is left to answer, since a passed review has no count to start over.
 
+cyber-sdd#492 design (2026-12-30): the new count moved to E23, which takes it in any open review (review D8).
+
 ## E7
 
 From cyber-sdd#280.
@@ -154,10 +156,10 @@ cyber-sdd#474, from the paid runs of 2026-12-28 on the released text: one read t
 
 cyber-sdd#474, from a cold review of the change: `todo` numbered what waits after the answers of the Council from 1 and not by its place in `left`, dropped a finding on a use case, and told the agent to make exact a statement it had removed.
 
-## E21
-
-cyber-sdd#492 F5: R345 gives whatever the Council answers once no more rounds may fail a closing read, and the script refused to record the answers before stop.
-
 ## E22
 
 cyber-sdd#492 F8: the script says whether the reader is called for, so no agent judges it.
+
+## E23
+
+cyber-sdd#492 design (2026-12-30), review D8: the script refused a change of direction after the Council's answers and after a passed review that was then edited, though no settled statement does.

@@ -201,24 +201,45 @@ describe('the rounds of a spec review', () => {
 			expect(recordRound(target(), { council: '#9 Q51', as })).toMatchObject({ failed: 0, rethinkDue: false, limit: 6 })
 		}
 	})
-	it('E5: an answer of the Council to a review that did not stop needs no entry, and one with nothing left is refused', () => {
+	it('E5: an answer of the Council to a review that did not stop needs no entry', () => {
 		run(1)
-		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/more rounds may fail/)
+		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/did not stop/)
 		run(0)
-		for (const as of ['more-rounds', 'direction'] as const)
-			expect(() => recordRound(target(), { council: '#9 Q50', as })).toThrow(/no review/)
+		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/something left to answer/)
 	})
-	it("E21: the Council's answers are taken once no more rounds may fail, before the closing read that stops the review", () => {
+	it("E5: the Council's answers are refused while the closing read after the last failed round is due, and taken at the stop", () => {
 		expect(run(1, 1, 1, 1, 1, 1)).toMatchObject({ failed: 6, stop: false, closing: true })
-		const answered = recordRound(target(), { council: '#9 Q50', as: 'answers' })
-		expect(answered).toMatchObject({ council: '#9 Q50', failed: 6, stop: false, closing: true })
-		expect(text()).not.toContain('answered')
+		expect(() => recordRound(target(), { council: '#9 Q50', as: 'answers' })).toThrow(/did not stop/)
 		edit()
-		// That read is still the one after the last round that may fail, so what it leaves is the Council's.
 		expect(read(...cases(1))).toMatchObject({ stop: true })
-		expect(recordRound(target(), { council: '#9 Q51', as: 'answers' })).toMatchObject({ stop: false, closing: true })
+		expect(recordRound(target(), { council: '#9 Q50', as: 'answers' })).toMatchObject({ stop: false, closing: true })
 		expect(text()).toContain('| 1, answered |')
 	})
+	it.each(['more-rounds', 'direction'] as const)(
+		'E23: %s starts a new count in any open review, and in no other',
+		(as) => {
+			const council = '#9 Q50'
+			const again = () => recordRound(target(), { council, as })
+			const fresh = { findings: [], failed: 0, round: 1, grade: 'all', council }
+			expect(again).toThrow(/no review with a round recorded/)
+			// Passed, with nothing left, and then edited.
+			run(1, 0)
+			edit()
+			expect(again()).toMatchObject(fresh)
+			// Nothing has a round recorded in the count just started.
+			expect(again).toThrow(/no review with a round recorded/)
+			// While rounds may still fail.
+			run(1)
+			expect(again()).toMatchObject(fresh)
+			// While the last closing read is due.
+			run(1, 1, 1, 1, 1, 1)
+			expect(again()).toMatchObject(fresh)
+			// While the closing read of the Council's answers is due.
+			run(1, 1, 1, 1, 1, 1, 1)
+			recordRound(target(), { council, as: 'answers' })
+			expect(again()).toMatchObject(fresh)
+		},
+	)
 	it('E22: readerDue says whether the reader is called for', () => {
 		expect(rounds(target()).readerDue).toBe(true)
 		recordReader(target(), 'haiku')
@@ -347,8 +368,9 @@ describe('the rounds of a spec review', () => {
 		})
 		it('in a new count, which starts with no round and no rethink', () => {
 			spec('one', Q5)
-			read(asked, ...cases(1))
 			for (const as of ['more-rounds', 'direction'] as const) {
+				read(asked, ...cases(1))
+				spec(`fixed for ${as}`, Q5)
 				const again = recordRound(target(), { council: '#9 Q50', as })
 				expect(again).toMatchObject({ findings: [], failed: 0, grade: 'all', ...waits })
 				expect(again.left).toBe('[data-case] Q5: none: C4 R9 a branch never merged')

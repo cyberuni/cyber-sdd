@@ -61381,7 +61381,16 @@
 						}
 					]
 				},
-				"E21": {
+				"E22": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
+				"E23": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -61389,15 +61398,6 @@
 							"resolved": [
 								".agents/spec/README.md#R345"
 							]
-						}
-					]
-				},
-				"E22": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "cyber-sdd#492",
-							"resolved": []
 						}
 					]
 				},
@@ -61454,7 +61454,8 @@
 				}
 			},
 			"retired": [
-				"E11"
+				"E11",
+				"E21"
 			]
 		},
 		"src/verdicts/verdicts.spec.md": {

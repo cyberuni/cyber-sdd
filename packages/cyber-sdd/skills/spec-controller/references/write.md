@@ -6,8 +6,7 @@ Read for the Write mode: writing, backfilling, changing, or splitting a spec, an
 drafts. A Review reads its **Spec versus code spec** part for the placement test.
 
 Put one capability in one folder: `spec.md` holds the spec, its decision graph included. Write these sections of
-`spec.md`, in order; `create-spec` starts a new spec with them, or a feature spec with Use cases, Criteria, and Open
-questions. Write What and References with `write-section`, or by hand. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
+`spec.md`, in order; `create-spec` starts a new spec, a feature spec too, with all of them. Write What and References with `write-section`, or by hand. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
 **Decision graph** below). Keep each section as short as it can be.
 
 1. **Title and outcome.** One sentence naming the single outcome.

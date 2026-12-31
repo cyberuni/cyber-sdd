@@ -72,7 +72,7 @@ import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/ha
 import { holdStatement, releaseHeld, waiting } from '../verdicts/held.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
-import { recordReader, requireReader } from '../verdicts/reader.js'
+import { moveBaseline, recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
 import { COUNCIL_WORDS, judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
@@ -620,10 +620,10 @@ export const commands = {
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
 				requireReader(target)
-				return {
-					readiness: readFrom,
-					...writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell }),
-				}
+				const written = writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell })
+				// record.spec.md E46: the accepted intent is the reader's baseline now.
+				moveBaseline(target)
+				return { readiness: readFrom, ...written }
 			})
 		}
 		const inputs = flags.get('input')?.map(input)

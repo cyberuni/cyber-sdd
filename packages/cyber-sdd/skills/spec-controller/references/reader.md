@@ -14,10 +14,12 @@ criterion answers.
    Non-goals, as text in its brief, and nothing else: no spec folder, no actors, use cases, graph, or criteria, and
    nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
-   that no criterion answers is a gap. A test about a non-goal is not a gap. Check every test before you return, even
-   when an open question is pending: a test you did not check is a check that did not run.
+   that no criterion answers is a gap. A test about a non-goal is not a gap, except one about a non-goal that no one
+   settled (`approved`, `decided`, or `accepted`) and that a goal calls for: that is a finding, and it is the
+   Council's, recorded under an open question. Check every test before you return, even when an open question is
+   pending: a test you did not check is a check that did not run.
 3. A gap is a finding: edit nothing, and give each one, with the test that found it, to the round's judge, which labels
-   it ([rounds](judge.md#rounds)); one that no judge labeled is recorded as a case with data at risk. Return each among the round's findings. Say
+   it ([rounds](judge.md#rounds), which also says which gaps get a criterion); one that no judge labeled is recorded as a case with data at risk. Return each among the round's findings. Say
    how many tests the reader wrote. Then record the run: `node <this skill's folder>/scripts/rules.mjs record reader
    --file <spec folder>/verdicts.md --spec <spec folder> --reader <its model>`.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in

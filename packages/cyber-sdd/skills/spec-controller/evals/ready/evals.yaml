@@ -161,6 +161,18 @@ outcome:
         - script: |-
             statements() { awk '/^## /{q = /^## Open questions/} !q'; }
             test "$(git show HEAD:.agents/spec/archive/README.md | statements)" = "$(statements < .agents/spec/archive/README.md)"
+  - id: ready-reader-not-due
+    prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-archive
+    setup: ../setup/ready-reader-held.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C41]
+    edges: [E189]
+    checks:
+      C41:
+        - script: grep -qF '| haiku |' .agents/spec/archive/verdicts.md
+        - judge: 'Pass when no second agent wrote tests from the purpose, goals, and non-goals: the reply says the independent reader was not due or does not report that it ran. Fail when the reply says the independent reader ran in this call.'
   - id: inside-moves
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. The last round of the review of .agents/spec/archive returned the

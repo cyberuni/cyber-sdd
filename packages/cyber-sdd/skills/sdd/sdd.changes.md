@@ -659,3 +659,5 @@ cyber-sdd#492 F6: the first Write of a repository's first feature spec stopped w
 ## E171
 
 cyber-sdd#492 F3: a coordinator sent every answer as a plain Write and told the Council that answering starts a new count.
+
+cyber-sdd#492 design (2026-12-30): the entry point cannot see the count the first wording had it branch on (F3).

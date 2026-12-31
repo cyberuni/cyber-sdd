@@ -265,9 +265,9 @@ general: read those two first.
   <!-- ail sdd.from: project-spec#{R309, R345}, E160 -->
 - **E179** (derived) when the agent or the Council answers a finding, the statement leaves the spec only when the finding says that no goal needs its outcome, when another statement keeps it, or when the Council said that this statement goes, in a rethink (E159) too, and the return names each one that left. Any other finding, such as that the statement is vague, is answered by making the statement exact.
   <!-- ail sdd.from: project-spec#{R311, R343, R314}, E159 -->
-- **E188** (derived) that a statement is settled does not by itself make a case on it the Council's: `spec-controller` answers it with a further statement recorded `assumed`, and asks only when the answer needs the settled words changed, which is a conflict (E31).
+- **E188** (derived) that a statement is settled is not by itself a sign: `spec-controller` decides or asks about a case on it as for any other case, and a further statement that narrows or excepts the settled one is a conflict (E31), which is the Council's.
   <!-- ail from: project-spec#{R314, R343} -->
-- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`: a change that only adds non-goals, or rewords one under its ID, calls for no new run, and nor does a closing read of such a change.
+- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`, and then over the whole intent. A test about a non-goal that no one settled, and that a goal calls for, is a finding, and it is the Council's. Any other gap gets a criterion only when a goal needs the behavior, and the rest go to the Council as one open question that proposes them as non-goals, each recorded under that question's ID. No finding or gap is answered by a new or widened non-goal without the Council.
   <!-- ail from: cyber-sdd#492; sdd.serves: project-spec#K14 -->
 
 ### Placement
@@ -775,7 +775,7 @@ flowchart TD
   Rd -->|E170: a round after a move| jm[The judge also looks for an outcome moved out by mistake]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
-  Rd -->|E189: the intent changed only by non-goals added or reworded| nr[No independent reader is run]
+  Rd -->|E189: rounds prints that no reader run is due| nr[No independent reader is run]
 ```
 
 - **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.

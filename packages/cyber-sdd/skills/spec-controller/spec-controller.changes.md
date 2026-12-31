@@ -786,6 +786,10 @@ cyber-sdd#474: a run asked to do what the findings of the last round call for to
 
 cyber-sdd#492 F4: in two rounds a review returned cases with no data at risk to the Council, naming a settled statement as the reason.
 
+cyber-sdd#492 design (2026-12-30): F4: every sign of low confidence still applies to a case on a settled statement.
+
 ## E189
 
 cyber-sdd#492 F8 to F10: each rerun over the whole spec raised new cases, and each non-goal that answered one called for another rerun. A test about a non-goal is no gap, so one more non-goal can only take gaps away.
+
+cyber-sdd#492 design (2026-12-30): F10 and review D2, D7: the loop of gap, assumed non-goal, and rerun ends when only the Council adds or widens a non-goal.

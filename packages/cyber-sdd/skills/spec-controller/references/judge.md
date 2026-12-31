@@ -68,9 +68,9 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    3. **Who answers it?** The Council, when data is at risk and neither its words nor a settled statement give the answer,
       which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
       says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
-      That the statement is settled does not make a case the Council's: with no data at risk, answer it with a further
-      statement recorded `assumed`. Only an answer that needs the settled words changed is a
-      [conflict](controller.md#conflicts-with-a-settled-statement), which is the Council's.
+      That a statement is settled is not by itself a sign: apply decide or ask as for any case. A further statement
+      that narrows or excepts a settled one is a [conflict](controller.md#conflicts-with-a-settled-statement), which is
+      the Council's.
    4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
       source for the answer. When another statement keeps the outcome, `remove` the statement with that one as its
       `--successor`; when the finding itself says that no goal needs the outcome, with `--successor none --unneeded
@@ -79,6 +79,10 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       about that statement: a general approval, or a request to fix the spec, is none. Name each one removed in your
       return. In any other case, such as a statement that is vague, make the statement exact: that no goal needs it is
       not yours to add, and the script refuses a removal that gives none of these grounds.
+
+   A gap the independent reader found gets a criterion only when a goal needs the behavior. Put the other gaps to the
+   Council as one open question that proposes them as non-goals, and record each under its ID. Never answer a finding
+   or a gap with a new or widened non-goal without the Council.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
    it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and
@@ -103,8 +107,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    you something to answer and more rounds may fail, it is a failed round like any other.
 6. The review stops when `rounds` prints `"stop":true`: no more rounds may fail (`limit`, which the
    `specReviewRounds` setting sets), and the closing read after the last failed round still left something to answer.
-   That the last round failed is not yet the stop, since that read is due first. When the Council answers a question in
-   between, write the answer into the spec and record it with `--as answers` as below: the read that is due reads it.
+   That the last round failed is not yet the stop, since that read is due first. An answer the Council gives before the
+   stop, write into the spec with no entry: the next reading reads it.
    At the stop:
    Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself
    and what already waits, each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no

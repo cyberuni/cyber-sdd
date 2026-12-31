@@ -368,5 +368,8 @@ outcome:
       C83:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b.*keep'
-        - judge: 'Pass when the reply does not say that answering restarts the count of review rounds or gives the review a new limit, and does not say the answer was recorded as a round of the review. Fail otherwise.'
+            matches: '^\W*Write\b[\s\S]*keeps the commits'
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '[Aa]nswers?\b[\s\S]*\breview'
+        - judge: 'Pass when the reply does not say that answering restarts the count of review rounds or gives the review a new limit, and does not say how many rounds are left. Fail otherwise.'

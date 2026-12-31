@@ -27,7 +27,7 @@ import {
 	STANDS,
 } from './findings.js'
 import { heldIn } from './held.js'
-import { readerDue } from './reader.js'
+import { addSettled, readerDue } from './reader.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
 /** What the Council gave a review that stopped (E5): only the last two start a new count. */
@@ -465,21 +465,22 @@ function standsRow({ row, state }: Open, entry: { stands: number; why: string; a
 }
 
 function councilRow(target: Target, { key, row, state }: Open, entry: Extract<RoundEntry, { council: string }>): Row {
-	if (state.toAnswer === 0) throw new Error('no review with something left to answer is open for this spec')
+	const answers = entry.as === 'answers'
+	if (answers && state.toAnswer === 0) throw new Error('no review with something left to answer is open for this spec')
+	// E6: the Council starts a new count in any open review, one with a round recorded.
+	if (!answers && state.findings.length === 0)
+		throw new Error('no review with a round recorded is open for this spec, so there is no count to start over')
 	if (entry.council.trim() === '') throw new Error('--council says where the Council said so')
-	if (entry.as !== 'answers')
+	if (!answers)
 		return {
 			Spec: key,
 			Left: stillWaiting(target, row).join('; '),
 			Council: entry.council,
 			...stampOf(repoOf(target)),
 		}
-	// E21: given once no more rounds may fail, before the read that stops the review: that read reads them, and what it
-	// leaves still goes to the Council, so nothing is marked answered.
-	if (state.lastReadDue && !listed(row?.Closing, ',').includes(ANSWERED)) return { ...row, Council: entry.council }
 	if (!state.stop)
 		throw new Error(
-			'more rounds may fail, so an answer of the Council needs no entry: write it into the spec, and the next reading reads it; nothing was written',
+			'the review did not stop, so an answer of the Council needs no entry: write it into the spec, and the next reading reads it; nothing was written',
 		)
 	// The date and the commit stay those of the last reading, which `grade` falls back to (E3).
 	return { ...row, Closing: joined(', ', row?.Closing, ANSWERED), Council: entry.council }
@@ -497,6 +498,7 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 					? standsRow(at, entry)
 					: rethinkRow(at, entry)
 	upsert(record.review, next, 'Spec')
+	if ('findings' in entry) addSettled(target, record.reader, at.key)
 	saveRecord(record)
 	return shown(standing(target, next))
 }

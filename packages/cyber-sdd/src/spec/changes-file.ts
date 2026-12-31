@@ -27,11 +27,13 @@ function problem(change: unknown): string | undefined {
 	for (const [field, value] of Object.entries(change)) {
 		const [fits, shape] = (TEXTS as readonly string[]).includes(field)
 			? [typeof value === 'string', 'a text']
-			: (LISTS as readonly string[]).includes(field)
-				? [isStrings(value), 'a list of texts']
-				: field === 'entries'
-					? [isEntries(value), 'a list of objects of `key` and `url`']
-					: [undefined, '']
+			: field === 'removeWhy'
+				? [typeof value === 'boolean', 'true or false']
+				: (LISTS as readonly string[]).includes(field)
+					? [isStrings(value), 'a list of texts']
+					: field === 'entries'
+						? [isEntries(value), 'a list of objects of `key` and `url`']
+						: [undefined, '']
 		if (fits === undefined) return `holds "${field}", which is no field of an update`
 		if (!fits) return `holds a "${field}" that is not ${shape}`
 	}

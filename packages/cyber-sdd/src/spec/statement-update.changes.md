@@ -240,6 +240,8 @@ The new field is the answer E49 asks for.
 
 The fields of a passage (E53, E55) are fields of a change too.
 
+cyber-sdd#433: removeWhy is a field of an update.
+
 ## E46
 
 Created through the command (derived), from spec-integrity#R557.
@@ -253,6 +255,8 @@ the carried label was refused as already carried, which blocked a second change 
 ## E48
 
 A real run reworded such a field by hand, since the command named no statement there (cyber-sdd#443).
+
+cyber-sdd#431: the refusal named no way through. Assumed by the agent: a stateless bullet gets a state through update (E57), and E21 reads what it read.
 
 ## E49
 
@@ -289,3 +293,15 @@ The two passages of project-spec R222 that the Council gave new words on 2026-12
 ## E55
 
 The two passages of project-spec R222 that the Council gave new words on 2026-12-27 stand after a table, where `update` could not reach them, and no statement is changed by hand (R345).
+
+## E56
+
+From cyber-sdd#433.
+
+## E57
+
+From cyber-sdd#431. Assumed by the agent.
+
+From cyber-sdd#431. Assumed by the agent.
+
+From cyber-sdd#431. Assumed by the agent.

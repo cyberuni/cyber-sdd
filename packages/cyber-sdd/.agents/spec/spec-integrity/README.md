@@ -816,6 +816,10 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20.20, project-spec#{K7, R339}; sdd.serves: G18 -->
 - **R564** (derived) when an agent gives a passage of a statement and the words to put in its place, the command replaces the passage where it stands exactly once in the paragraphs past the statement's first one, whatever its line breaks, and leaves the statement's other words as they are. A passage that stands there more than once, or not at all, is refused with the count, and no file is changed. The passage is never looked for in another statement, in an annotation, or in a table. Everything else holds as for a whole new text: the decision a settled statement needs, the question of R563, the record, and the registry.
   <!-- ail sdd.from: UC20, UC20.21; sdd.serves: G18 -->
+- **R565** (derived) when an agent asks the command to remove the reason from a statement, the command takes its `sdd.why` out and leaves the rest of the statement as it was, and it refuses a statement that holds none.
+  <!-- ail from: UC20, statement-update; sdd.serves: G18 -->
+- **R566** (derived) when an agent gives a state to a use case field bullet that has none, the command writes the bullet with that state and an annotation under it, so that it carries references and a reason as any field bullet does; a command that names such a bullet and cannot act on it says that it has no state and how to give it one.
+  <!-- ail from: UC20, R402, statement-update; sdd.serves: G18 -->
 
 ### UC21
 

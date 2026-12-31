@@ -6,7 +6,15 @@ import { basename, resolve } from 'node:path'
 import { type Doc, specFile } from './markdown.js'
 import type { Reading } from './reading.js'
 import { sectionHeading } from './record.js'
-import { indentOf, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, parseAt } from './statement.js'
+import {
+	FIELDS,
+	indentOf,
+	isFieldLine,
+	isHeadingStatement,
+	isStateLine,
+	isStatementLine,
+	parseAt,
+} from './statement.js'
 
 /** The statements of the project, or of one file, that hold an ID: each with its file relative to the project and its line. */
 export function statementsHeld(reading: Reading, id: string, only?: string): { file: string; line: number }[] {
@@ -51,6 +59,55 @@ export type Locate =
 
 /** The statement the agent names (R493, R402), or the refusal that says why none is named. */
 export function locate(reading: Reading, base: string, name: string, cwd: string): Locate {
+	const found = find(reading, base, name, cwd)
+	if (found.ok || found.reason !== 'missing') return found
+	const [plain] = plainFields(reading, name, cwd)
+	if (!plain) return found
+	return { ok: false, reason: 'missing', message: `${noState(plain.address)}; nothing was written` }
+}
+
+/** What a command says of a bullet with no state: the reason, and the call that gives it one (E57). */
+export const noState = (address: string): string =>
+	`${address} is a bullet with no state, so it is no statement: give it one with \`update "${address}" --state <state>\` (a derived one with --add-from <source>), with any why or reference in the same call`
+
+export interface PlainField {
+	abs: string
+	index: number
+	/** The bullet as far as its label, in the form it is written in. */
+	lead: string
+	label: string
+	address: string
+	heading: string
+}
+
+/**
+ * The use case field bullets with no state, `- **Success:** …`, that `<path>#UC1 Success` or `UC1 Success` names: no
+ * statement, and still a line to reword or to give a state (statement-update.spec.md E48, E57).
+ */
+export function plainFields(reading: Reading, name: string, cwd: string): PlainField[] {
+	const m = new RegExp(`^(?:(.+)#)?(UC\\d+) (${FIELDS.join('|')})$`).exec(name.trim())
+	if (!m) return []
+	const [, path, id, label] = m as unknown as [string, string | undefined, string, string]
+	const named = path === undefined ? undefined : specFile(resolve(cwd, path))
+	const files = path === undefined ? reading.files : reading.files.filter((f) => named && f === resolve(named))
+	return files.flatMap((abs) => {
+		const doc = reading.doc(abs)
+		const at = doc.headings.findIndex((h) => new RegExp(`^\\**${id}\\b`).test(h.text))
+		if (at < 0) return []
+		const end = (doc.headings[at + 1]?.line ?? doc.lines.length + 1) - 1
+		for (let k = (doc.headings[at] as { line: number }).line; k < end; k++) {
+			const lead = new RegExp(`^\\s*[-*+]\\s+(?:\\*\\*${label}:\\*\\*|\\*\\*${label}\\*\\*:|${label}:)(?=\\s|$)`).exec(
+				doc.lines[k] as string,
+			)?.[0]
+			if (lead !== undefined && !doc.skip[k])
+				return [{ abs, index: k, lead, label, address: `${reading.shown(abs)}#${id} ${label}`, heading: id }]
+		}
+		return []
+	})
+}
+
+/** The statement a name matches, before what a bullet with no state adds to the answer. */
+function find(reading: Reading, base: string, name: string, cwd: string): Locate {
 	const none = (
 		reason: LocateReason,
 		message: string,
@@ -110,6 +167,11 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 			(l, k) => !doc.skip[k] && isHeadingStatement(doc, k) && new RegExp(`^#{1,6}\\s+\\*{0,2}${id}\\b`).test(l),
 		)
 		if (at >= 0) return { ok: true, at: { abs: only, index: at, id, address: `${shown(only)}#${id}`, heading: id } }
+	}
+	// A field bullet of a use case whose heading is no statement, as in an older spec, is still named by its use case (E57).
+	if (held.length === 0 && field && only !== undefined && reading.files.includes(only)) {
+		const line = reading.doc(only).headings.find((h) => new RegExp(`^\\**${id}\\b`).test(h.text))?.line
+		if (line !== undefined && /^UC\d+$/.test(id)) held.push({ file: shown(only), line })
 	}
 	if (held.length === 0)
 		return none(

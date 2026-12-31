@@ -111,6 +111,8 @@ Every change to a statement, to a reference, or to a spec file or a spec's folde
 | add an extension of a use case | `create --section 'Use cases' --prefix UC1` |
 | read one with what cites it | `read` |
 | change a statement's text, state, or references, or a use case's field | `update` |
+| drop a statement's `sdd.why` that no longer applies | `update --remove-why` |
+| give a state to a use case's field bullet that has none | `update "<spec>#UC<n> <Field>" --state <state>`, with its sources |
 | replace a passage of a statement past its first paragraph, such as one after a table | `update --replace '<the passage>' --with '<the new words>'` |
 | replace a settled statement's record entry with one paragraph | `compact` |
 | remove one, naming its successor or `none` | `remove` |
@@ -123,7 +125,7 @@ Every change to a statement, to a reference, or to a spec file or a spec's folde
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
 | check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |
 
-**Several changes, one call.** When you have more than one `update` to make, write them to a JSON file, outside the project, and run `update --batch <file>`: a list with one object for each change, `{"statement": "<path>#<ID>", "text": …, "replace": …, "with": …, "state": …, "why": …, "record": …, "addFrom": […], "removeFrom": […], "addServes": […], "removeServes": […], "addDecidedBy": […], "removeDecidedBy": […], "stillTrue": […], "entries": [{"key": …, "url": …}]}`, each field left out when the change does not make it. It reads and checks the project once, where each call of its own does so again. All are written or none: a refusal names the change in `at`, or the changes in `changes`, so fix those and send the list again. Only what the changes leave together is checked for references, and each `compact` and `next` comes back on its change's result.
+**Several changes, one call.** When you have more than one `update` to make, write them to a JSON file, outside the project, and run `update --batch <file>`: a list with one object for each change, `{"statement": "<path>#<ID>", "text": …, "replace": …, "with": …, "state": …, "why": …, "removeWhy": true, "record": …, "addFrom": […], "removeFrom": […], "addServes": […], "removeServes": […], "addDecidedBy": […], "removeDecidedBy": […], "stillTrue": […], "entries": [{"key": …, "url": …}]}`, each field left out when the change does not make it. It reads and checks the project once, where each call of its own does so again. All are written or none: a refusal names the change in `at`, or the changes in `changes`, so fix those and send the list again. Only what the changes leave together is checked for references, and each `compact` and `next` comes back on its change's result.
 
 A criterion of one use case (`--from UC1`) goes under the `### UC1` heading of Criteria, which `create` adds when it is missing, or at the end of a Criteria whose criteria stand under no heading. A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
 

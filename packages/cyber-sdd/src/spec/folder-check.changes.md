@@ -48,6 +48,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V5)
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
+cyber-sdd#454: V5 failed the derived statement spec-controller E172 keeps with an open question asking who needs it.
+
 ## E6
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V6)

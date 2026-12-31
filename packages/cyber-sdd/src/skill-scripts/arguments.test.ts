@@ -78,7 +78,7 @@ describe('the arguments of rules.mjs', { timeout: 30_000 }, () => {
 		expect(message('update', 'R1', '--text', '--reason')).toBe('')
 	})
 	it('E1: a flag that takes a value is told from one that does not, in every form of every command', () => {
-		const bare = 'thin marks compared ready none remove keep dry-run labels summary apply user end-tdd'
+		const bare = 'thin marks compared ready none remove keep dry-run labels summary apply user end-tdd remove-why'
 		for (const [cmd, lines] of Object.entries(USAGE))
 			for (const line of lines) {
 				const second = line.split(' ')[1] ?? ''

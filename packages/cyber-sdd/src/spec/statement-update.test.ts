@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
+import { showStatement } from './show.js'
+import { removeStatement } from './statement-remove.js'
 import { type UpdateInput, updateStatement, updateStatements } from './statement-update.js'
 
 let root: string
@@ -533,9 +535,112 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			run({ text: 'in ascending order.', record: 'G2 asks for it.' }, name())
 			expect(get(RECORD)).toMatch(/## UC1\n\nG2 asks for it\.\n$/)
 		})
-		it('E48: refuses a state, a reference, the same text, and a field the use case does not hold', () => {
+		it('E57: a state given for it writes it as a field bullet, with what else the call gives', () => {
 			put(DESIGN, body('- **Success:** listed.'))
-			expect(refused({ text: 'x.', state: 'assumed' }, name()).message).toContain('is a field with no state')
+			const why = refused({ why: 'x' }, name()).message
+			expect(why).toContain('is a field with no state')
+			expect(why).toContain('--state')
+			expect(run({ state: 'derived', addFrom: ['R1'] }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(body('- Success (derived) listed.\n  <!-- ail from: R1 -->'))
+			expect(get(RECORD)).toMatch(/## UC1\n\nUpdated through the command: state derived\.\n$/)
+			expect(checkProject(root).failures).toEqual([])
+			expect(run({ why: 'G2 asks for it.' }, name())).toMatchObject({ updated: true })
+		})
+		it('E57: the bullet is still named by its use case when the heading is no statement', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			run({ state: 'assumed' }, name())
+			expect(run({ text: 'in order.' }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(body('- Success (assumed) in order.\n  <!-- ail -->'))
+		})
+		it('E57: keeps the list under the bullet above its annotation, and replaces one already there', () => {
+			put(DESIGN, body('- **Success:** listed.\n  <!-- ail from: R2 -->'))
+			expect(run({ state: 'assumed' }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(body('- Success (assumed) listed.\n  <!-- ail from: R2 -->'))
+			put(DESIGN, body('- Success:\n  - **UC1.1** (assumed) listed.\n    <!-- ail -->'))
+			expect(run({ state: 'assumed' }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(
+				body('- Success (assumed):\n  - **UC1.1** (assumed) listed.\n    <!-- ail -->\n  <!-- ail -->'),
+			)
+		})
+		it('R565: the reason of a statement is removed and the rest kept, and none to remove is refused', () => {
+			put(DESIGN, spec('', stmt('R1'), stmt('R2', 'from: R1; sdd.why: old reason', 'derived')))
+			expect(run({ removeWhy: true }, 'R2')).toMatchObject({ updated: true })
+			expect(ann('R2')).toBe('<!-- ail from: R1 -->')
+			expect(refused({ removeWhy: true }, 'R2').reason).toBe('not-carried')
+		})
+		it('R566: a bullet with no state is given one with its annotation, and until then is named as having none', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			expect(refused({ why: 'x' }, name()).message).toContain('is a field with no state')
+			expect(run({ state: 'assumed' }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(body('- Success (assumed) listed.\n  <!-- ail -->'))
+		})
+		it('E57: leaves wrapped lines, a table, and a quote as they are', () => {
+			for (const after of ['\n  | a | b |\n  | - | - |', '\n| a |\n| - |', '\n> quoted.']) {
+				put(DESIGN, body(`- **Success:** the columns${after}`))
+				expect(run({ state: 'assumed' }, name())).toMatchObject({ updated: true })
+				for (const line of after.split('\n')) expect(get(DESIGN).split('\n')).toContain(line)
+				expect(get(DESIGN)).toContain('- Success (assumed) the columns\n')
+			}
+			put(DESIGN, body('- **Success:** listed\n  in order.'))
+			run({ state: 'assumed' }, name())
+			expect(get(DESIGN)).toBe(body('- Success (assumed) listed\n  in order.\n  <!-- ail -->'))
+		})
+		it('E57: takes text from the next line, an outdented line, and a line that only opens with a pipe', () => {
+			for (const [was, now] of [
+				['- **Success:**\n  the text.', '- Success (assumed)\n  the text.'],
+				['- **Success:** listed\nin order.', '- Success (assumed) listed\n  in order.'],
+			] as const) {
+				put(DESIGN, body(was))
+				expect(run({ state: 'assumed' }, name())).toMatchObject({ updated: true })
+				expect(get(DESIGN)).toBe(body(`${now}\n  <!-- ail -->`))
+			}
+			put(DESIGN, body('- **Success:** listed with count\n  | size per row.'))
+			expect(run({ state: 'assumed', text: 'new.' }, name())).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toBe(body('- Success (assumed) new.\n  <!-- ail -->'))
+		})
+		it('E57: leaves a table with no closing pipe and a rule, whether or not the text changes', () => {
+			for (const after of ['\n  | a | b\n  |---|---\n  | 1 | 2', '\n---']) {
+				put(DESIGN, body(`- **Success:** the columns${after}`))
+				expect(run({ state: 'assumed', text: 'new.' }, name())).toMatchObject({ updated: true })
+				expect(get(DESIGN)).toContain(after)
+			}
+		})
+		it('E57: takes the annotation already after the text, wherever it is indented', () => {
+			for (const held of [
+				'<!-- ail from: R1 -->',
+				'    <!-- ail from: R1 -->',
+				'  <!-- ail from: R1 -->\n  - nested.',
+			]) {
+				put(DESIGN, body(`- **Success:** listed.\n${held}`))
+				expect(run({ state: 'derived' }, name())).toMatchObject({ updated: true })
+				expect(get(DESIGN).match(/<!-- ail from: R1 -->/g)).toHaveLength(1)
+				expect(get(DESIGN).match(/<!-- ail -->/g)).toHaveLength(2)
+			}
+		})
+		it('E57: checks the state as for any statement', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			expect(refused({ state: 'derived' }, name()).message).toContain('names no source')
+			expect(refused({ state: 'approved' }, name()).reason).toBe('settled')
+			expect(refused({ state: 'nonsense' }, name()).reason).toBe('form')
+		})
+		it('E57: a command that cannot act on the bullet says it has no state and gives the call', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			const r = removeStatement(root, { statement: 'UC1 Success', cwd: root, successor: 'none' })
+			expect((r as { message: string }).message).toContain('bullet with no state')
+			expect((r as { message: string }).message).toContain('--state')
+			const read = showStatement(root, 'UC1 Success', root)
+			expect((read as { message: string }).message).toContain('bullet with no state')
+		})
+		it('E56: a why is removed, and the rest of the annotation kept', () => {
+			put(DESIGN, spec('', stmt('R1'), stmt('R2', 'from: R1; sdd.why: old reason', 'derived')))
+			expect(run({ removeWhy: true }, 'R2')).toMatchObject({ updated: true, changes: ['why'] })
+			expect(ann('R2')).toBe('<!-- ail from: R1 -->')
+			expect(refused({ removeWhy: true }, 'R2').reason).toBe('not-carried')
+			expect(refused({ removeWhy: true, why: 'new' }, 'R2').reason).toBe('usage')
+		})
+		it('E48: refuses a why, a reference, the same text, and a field the use case does not hold', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			expect(refused({ text: 'x.', why: 'y' }, name()).message).toContain('is a field with no state')
 			expect(refused({ text: 'x.', addFrom: ['R1'] }, name()).reason).toBe('form')
 			expect(refused({ text: 'listed.' }, name()).reason).toBe('unchanged')
 			expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Inputs`).reason).toBe('missing')

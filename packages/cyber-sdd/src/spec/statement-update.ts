@@ -11,7 +11,7 @@ import { recordFileOf } from './create.js'
 import { type RecordName, readEntries } from './entries.js'
 import type { Files } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
-import { locate } from './locate.js'
+import { locate, type PlainField, plainFields } from './locate.js'
 import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { replacePassage } from './passage.js'
@@ -22,7 +22,6 @@ import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js
 import { reminder } from './reminder.js'
 import { settledAbove, unread } from './settled-above.js'
 import {
-	FIELDS,
 	indentOf,
 	isFieldLine,
 	isHeadingStatement,
@@ -67,6 +66,8 @@ export interface UpdateInput {
 	stillTrue?: string[]
 	/** The new `sdd.why` of the statement, one line (E30). */
 	why?: string
+	/** Takes the `sdd.why` out of the statement (E56). */
+	removeWhy?: boolean
 	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
 	record?: string
 }
@@ -341,34 +342,53 @@ function changesAt(
 	return [...out].sort((a, b) => a - b)
 }
 
-interface PlainField {
-	abs: string
-	index: number
-	/** The bullet as far as its label, in the form it is written in. */
-	lead: string
-	address: string
-	heading: string
+/** The line index after the text of a bullet with no state, which wraps to the next blank line, list item, heading, or annotation. */
+function plainTextEnd(doc: Doc, i: number): number {
+	let end = i + 1
+	while (
+		end < doc.lines.length &&
+		(doc.lines[end] as string).trim() !== '' &&
+		!doc.skip[end] &&
+		!/^\s*(?:[-*+]|\d+\.)\s|^\s*>|^\s*\|.*\|\s*$|^\s*(?:-{3,}|\*{3,}|_{3,})\s*$|^#{1,6}\s/.test(
+			doc.lines[end] as string,
+		) &&
+		!isAnnotationComment(doc.lines[end] as string) &&
+		// A table need not close its rows with a pipe: its delimiter row under the line says it is one.
+		!(/^\s*\|/.test(doc.lines[end] as string) && /^\s*\|?\s*:?-+:?\s*\|/.test(doc.lines[end + 1] ?? ''))
+	)
+		end++
+	return end
 }
 
-/** A use case's field bullet with no state, `- **Success:** …`, named as `<path>#UC1 Success`: no statement, and still a line to reword (E48). */
-function plainField(name: string, cwd: string, reading: Reading): PlainField | undefined {
-	const m = new RegExp(`^(.+)#(UC\\d+) (${FIELDS.join('|')})$`).exec(name.trim())
-	const file = m ? specFile(resolve(cwd, m[1] as string)) : undefined
-	if (!m || !file || !reading.files.includes(resolve(file))) return undefined
-	const [, , id, label] = m as unknown as [string, string, string, string]
-	const abs = resolve(file)
-	const doc = reading.doc(abs)
-	const at = doc.headings.findIndex((h) => new RegExp(`^\\**${id}\\b`).test(h.text))
-	if (at < 0) return undefined
-	const end = (doc.headings[at + 1]?.line ?? doc.lines.length + 1) - 1
-	for (let k = (doc.headings[at] as { line: number }).line; k < end; k++) {
-		const lead = new RegExp(`^\\s*[-*+]\\s+(?:\\*\\*${label}:\\*\\*|\\*\\*${label}\\*\\*:|${label}:)(?=\\s|$)`).exec(
-			doc.lines[k] as string,
-		)?.[0]
-		if (lead !== undefined && !doc.skip[k])
-			return { abs, index: k, lead, address: `${reading.shown(abs)}#${id} ${label}`, heading: id }
+/**
+ * A bullet with no state as the statement a state makes of it (E57): where its text and its list item end, and what an
+ * annotation already under it holds.
+ */
+function plainStatement(doc: Doc, at: PlainField) {
+	const i = at.index
+	const indent = indentOf(doc.lines[i] as string)
+	const textEnd = plainTextEnd(doc, i)
+	let itemEnd = textEnd
+	for (let k = textEnd; k < doc.lines.length; k++) {
+		if ((doc.lines[k] as string).trim() === '') continue
+		if (indentOf(doc.lines[k] as string) <= indent) break
+		itemEnd = k + 1
 	}
-	return undefined
+	// The bullet's annotation: the line right after its text, however it is indented, or the last line of its list item.
+	const last = itemEnd - 1
+	const oldAt = isAnnotationComment(doc.lines[textEnd] ?? '')
+		? textEnd
+		: last > i && isAnnotationComment(doc.lines[last] as string) && indentOf(doc.lines[last] as string) === indent + 2
+			? last
+			: undefined
+	if (oldAt !== undefined) itemEnd = Math.max(itemEnd, oldAt + 1)
+	const annotation = oldAt === undefined ? writeAnnotation({}) : (doc.lines[oldAt] as string).trim()
+	const text = [(doc.lines[i] as string).slice(at.lead.length), ...doc.lines.slice(i + 1, textEnd)]
+		.map((l) => l.trim())
+		.join(' ')
+		.trim()
+	const read = parseStatement(`- ${at.label} (assumed) ${text || ':'}`, annotation)
+	return { textEnd, itemEnd, oldAt, annotation, text, read }
 }
 
 /**
@@ -378,30 +398,15 @@ function plainField(name: string, cwd: string, reading: Reading): PlainField | u
 function changePlainField(at: PlainField, input: UpdateInput, session: Session, noText: boolean): Changed {
 	const { reading, commit } = session
 	const { abs, index: i, address } = at
-	if (
-		noText ||
-		input.text === undefined ||
-		input.state !== undefined ||
-		input.why !== undefined ||
-		input.entries?.length
-	)
+	if (noText || input.text === undefined || input.why !== undefined || input.removeWhy || input.entries?.length)
 		return failed(
 			'form',
-			`${address} is a field with no state, so it takes a new --text, with a --record when there is something to record, and no state, why, or reference; nothing was written`,
+			`${address} is a field with no state, so it holds no why and no reference: give it a state with --state <state> (a derived one with --add-from <source>), and the why and the references in the same call; a new --text alone needs no state; nothing was written`,
 		)
 	const before = reading.text(abs)
 	const doc = reading.doc(abs)
 	const lines = [...doc.lines]
-	let end = i + 1
-	// The text wraps to the next blank line, list item, heading, or annotation; a list under the bullet is not its text.
-	while (
-		end < lines.length &&
-		(lines[end] as string).trim() !== '' &&
-		!doc.skip[end] &&
-		!/^\s*(?:[-*+]|\d+\.)\s|^#{1,6}\s/.test(lines[end] as string) &&
-		!isAnnotationComment(lines[end] as string)
-	)
-		end++
+	const end = plainTextEnd(doc, i)
 	const text = input.text.trim()
 	if (text === '') return failed('form', `${address}: the new text is empty, so nothing was written`)
 	const wrote = `${at.lead} ${text}`
@@ -470,6 +475,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		input.with === undefined &&
 		input.state === undefined &&
 		input.why === undefined &&
+		!input.removeWhy &&
 		!listChange &&
 		(input.entries ?? []).length === 0
 	if (recordOnly && input.record === undefined)
@@ -479,6 +485,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		)
 	if (recordOnly && input.record?.trim() === '')
 		return failed('usage', 'the record paragraph is empty, so nothing was written')
+	if (input.why !== undefined && input.removeWhy)
+		return failed('usage', '--remove-why takes the why out, so it is not given with --why, so nothing was written')
 	if (input.why !== undefined && (input.why.trim() === '' || /[\r\n]/.test(input.why)))
 		return failed('usage', 'the new why is one line of text, so nothing was written')
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
@@ -492,13 +500,24 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	if (passage && input.text !== undefined)
 		return failed('usage', '--text gives the whole text, so it is not given with --replace, so nothing was written')
 
-	const found = locate(reading, base, input.statement, cwd)
+	let found = locate(reading, base, input.statement, cwd)
+	/** The bullet with no state that the given state makes a statement (E57). */
+	let stateless: PlainField | undefined
 	if (!found.ok) {
-		const plainAt = found.reason === 'missing' ? plainField(input.statement, cwd, reading) : undefined
-		if (plainAt) return changePlainField(plainAt, input, session, recordOnly || listChange)
-		const plain = plainUseCase(input.statement, cwd, fs)
-		if (found.reason === 'missing' && plain !== undefined) return failed('form', plain)
-		return failed(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+		const plainAt =
+			found.reason === 'missing' && input.statement.includes('#')
+				? plainFields(reading, input.statement, cwd)[0]
+				: undefined
+		if (plainAt && input.state === undefined) return changePlainField(plainAt, input, session, recordOnly || listChange)
+		if (plainAt) {
+			stateless = plainAt
+			const { abs, index, label, address, heading } = plainAt
+			found = { ok: true, at: { abs, index, id: undefined, field: label, address, heading } }
+		} else {
+			const plain = plainUseCase(input.statement, cwd, fs)
+			if (found.reason === 'missing' && plain !== undefined) return failed('form', plain)
+			return failed(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+		}
 	}
 	const at = found.at
 	const abs = at.abs
@@ -594,7 +613,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	const normalizedRemoves = { from: [] as string[], serves: [] as string[], 'decided-by': [] as string[] }
 	// An item the list carries as written that no other form reads (a `../` path read from the package root, an old `parent R1`)
 	// is removed as written, when the given text equals it exactly (UC20.2): read on its own from the citing file, it would name another file or none.
-	const own = parseAt(read(before), at.index)
+	const own = stateless ? plainStatement(read(before), stateless).read : parseAt(read(before), at.index)
 	const writtenItems = (list: (typeof LISTS)[number]): string[] =>
 		!own.ok ? [] : list === 'from' ? own.from : list === 'serves' ? own.serves : own.decidedBy
 	const entriesNow = declaredOf(readEntries(read(text).front))
@@ -617,7 +636,9 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	const offset = text.split('\n').length - before.split('\n').length
 	const doc = read(text)
 	const i = at.index + offset
-	let parsed = parseAt(doc, i)
+	const bare = stateless ? plainStatement(doc, { ...stateless, index: i }) : undefined
+	// A bullet with no state is read as holding none, so any state given is a change of it (E57).
+	let parsed = !bare ? parseAt(doc, i) : bare.read.ok ? { ...bare.read, state: '', text: bare.text } : bare.read
 	// A heading with no annotation line is read with an empty one, which the update then writes (E33).
 	if (!parsed.ok && isHeadingStatement(doc, i) && statementSpan(doc, i).annotation === undefined)
 		parsed = parseStatement(statementSpan(doc, i).text, writeAnnotation({}), statementSpan(doc, i).state?.line)
@@ -648,6 +669,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	// A use case's heading with no annotation line is given one under it (E33): the line it is written on stands in for the annotation's.
 	const bareHeading = annotationAt < 0 && isHeadingStatement(doc, i)
 	if (bareHeading) annotationAt = i
+	// A bullet with no state: its annotation goes at the end of its list item, in the place of one already there (E57).
+	if (bare) annotationAt = bare.itemEnd - 1
 	if (annotationAt < 0)
 		return failed('form', `${at.address} has no ail annotation line under it, so nothing was written`)
 
@@ -848,7 +871,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	// The line: the new text and state, or the statement as it is (UC20.3, R313).
 	const lines = [...doc.lines]
 	const indent = (doc.lines[i] as string).match(/^\s*/)?.[0] ?? ''
-	const textEnd = textEndOf(doc, i, annotationAt)
+	const textEnd = bare ? bare.textEnd : textEndOf(doc, i, annotationAt)
 	const newState = input.state ?? parsed.state
 	const wanted = input.text?.trim()
 	// A use case's text follows its state and its dash: the title and the actors, which the given text may begin with it (E31).
@@ -857,7 +880,21 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	const lineChanged = newState !== parsed.state || newText !== parsed.text
 	// A use case's state stands on its own line under its heading (statement.spec.md E24), so a change of it leaves the heading.
 	const stateAt = span.state?.index
-	if (stateAt !== undefined) {
+	if (stateless) {
+		const head = `${indent}- ${stateless.label} (${newState})`
+		// The text as it is keeps its lines as they are, the state going in after the label (E29).
+		replacement =
+			newText === parsed.text
+				? [
+						// A colon opens a list under the label (E27), and stands only where no text follows on a later line.
+						`${head}${(doc.lines[i] as string).slice(stateless.lead.length).trimEnd() || (parsed.text === '' ? ':' : '')}`,
+						// An outdented line of the text is indented, so that the annotation under it stays the bullet's.
+						...replacement.slice(1).map((l) => (indentOf(l) <= indent.length ? `${indent}  ${l.trim()}` : l)),
+					]
+				: [`${head} ${newText}`]
+		changes.push(`state ${newState}`)
+		if (newText !== parsed.text) changes.push('text')
+	} else if (stateAt !== undefined) {
 		if (newState !== parsed.state) {
 			lines[stateAt] = (lines[stateAt] as string).replace(`(${parsed.state})`, `(${newState})`)
 			changes.push(`state ${parsed.state} to ${newState}`)
@@ -888,7 +925,9 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		if (newText !== parsed.text) changes.push('text')
 	}
 	// The paragraphs, tables, and lists between the statement's own text and its annotation (E53).
-	let rest = lines.slice(textEnd, annotationAt)
+	let rest = bare
+		? lines.slice(textEnd, bare.itemEnd).filter((_, k) => textEnd + k !== bare.oldAt)
+		: lines.slice(textEnd, annotationAt)
 	if (passage) {
 		const replaced = replacePassage(
 			doc,
@@ -900,9 +939,15 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		if (replaced.lines.join('\n') !== rest.join('\n')) changes.push('text')
 		rest = replaced.lines
 	}
-	const annotationNow = bareHeading ? writeAnnotation({}) : (doc.lines[annotationAt] as string).trim()
+	const annotationNow = bare
+		? bare.annotation
+		: bareHeading
+			? writeAnnotation({})
+			: (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
-	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
+	if (input.removeWhy && parsed.why === undefined)
+		return failed('not-carried', `${at.address} holds no sdd.why, so nothing was written`)
+	const newWhy = input.removeWhy ? undefined : input.why === undefined ? parsed.why : input.why.trim()
 	const whyChanged = newWhy !== parsed.why
 	if (whyChanged) changes.push('why')
 	let annotation = annotationNow
@@ -935,7 +980,9 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		...replacement,
 		...rest,
 		...(bareHeading ? [''] : []),
-		`${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
+		bare
+			? `${indent}  ${annotation}`
+			: `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)
 	const after = lines.join('\n')
 

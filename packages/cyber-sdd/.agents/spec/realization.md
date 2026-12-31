@@ -958,5 +958,4 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R369
 - R370
 - R371
-- R372
 - R373

@@ -2312,7 +2312,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 
 ## R313
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On who answers a case with no data at risk the Council said on 2026-12-27 "q212 o452.", the option that the agent answers it, marks it `assumed`, and tells the Council afterwards. It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On who answers a case with no data at risk the Council said on 2026-12-27 "q212 o452.", the option that the agent answers it, marks it `assumed`, and tells the Council afterwards. It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), to which the Council answered a bare "yes" on 2026-12-24. The words "and no build showed it happening" are Q29: the Council, 2026-12-31, answered "ok" to "Do you agree with Q29 and Q30?", recommended yes to both, so that the data-at-risk sign follows O17.
 
 ## R314
 
@@ -2649,10 +2649,6 @@ Assumed. The rethink's build tests an assumption no earlier build was aimed at. 
 ## R371
 
 The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. O17: "**O17. Yes, if the build showed it happening (recommended):** it runs `archive` on a copy, sees the file overwritten, and records that with the evidence. You're still asked what `archive` *should* do. If the build didn't reach that case, you're asked as today."
-
-## R372
-
-Assumed. R313 names the sign for a wrong guess and is unchanged. O17 was chosen for exactly this case.
 
 ## R373
 

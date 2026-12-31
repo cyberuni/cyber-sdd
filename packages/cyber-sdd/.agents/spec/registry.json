@@ -8113,6 +8113,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#445 {Q210, O456, Q212, O452}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31 Q29",
+							"resolved": []
 						}
 					]
 				},
@@ -9256,34 +9261,6 @@
 						}
 					]
 				},
-				"R372": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "UC*",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
-							"item": "cyber-sdd#400",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
-							"item": "R313",
-							"resolved": [
-								".agents/spec/README.md#R313"
-							]
-						},
-						{
-							"list": "sdd.serves",
-							"item": "G7",
-							"resolved": [
-								".agents/spec/README.md#G7"
-							]
-						}
-					]
-				},
 				"R373": {
 					"references": [
 						{
@@ -9859,6 +9836,7 @@
 				"R356",
 				"R357",
 				"R358",
+				"R372",
 				"UC14.1",
 				"UC15.3",
 				"UC15.4"
@@ -12963,6 +12941,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31 Q30",
 							"resolved": []
 						}
 					]

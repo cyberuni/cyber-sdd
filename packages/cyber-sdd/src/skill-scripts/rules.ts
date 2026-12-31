@@ -798,7 +798,7 @@ export const commands = {
 		return result
 	},
 	update: (args: Args): unknown => {
-		const { flags, rest } = parse(args)
+		const { flags, rest } = parse(args, ['remove-why'])
 		if (flags.has('batch')) return updateBatch(flags, rest)
 		const [name] = rest
 		if (name === undefined || rest.length !== 1)
@@ -821,6 +821,7 @@ export const commands = {
 				with: optional('with'),
 				state: optional('state'),
 				why: optional('why'),
+				removeWhy: flags.has('remove-why'),
 				addFrom: flags.get('add-from'),
 				removeFrom: flags.get('remove-from'),
 				addServes: flags.get('add-serves'),

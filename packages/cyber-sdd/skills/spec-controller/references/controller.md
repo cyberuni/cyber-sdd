@@ -111,6 +111,8 @@ Every change to a statement, to a reference, or to a spec file or a spec's folde
 | add an extension of a use case | `create --section 'Use cases' --prefix UC1` |
 | read one with what cites it | `read` |
 | change a statement's text, state, or references, or a use case's field | `update` |
+| drop a statement's `sdd.why` that no longer applies | `update --remove-why` |
+| give a state to a use case's field bullet that has none | `update "<spec>#UC<n> <Field>" --state <state>`, with its sources |
 | replace a passage of a statement past its first paragraph, such as one after a table | `update --replace '<the passage>' --with '<the new words>'` |
 | replace a settled statement's record entry with one paragraph | `compact` |
 | remove one, naming its successor or `none` | `remove` |

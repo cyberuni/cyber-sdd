@@ -56065,6 +56065,29 @@
 						}
 					]
 				},
+				"E56": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R313",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R313"
+							]
+						}
+					]
+				},
+				"E57": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R313, R402}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R313",
+								".agents/spec/spec-integrity/README.md#R402"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

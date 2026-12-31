@@ -810,6 +810,20 @@ describe('validating the order and items of a spec', () => {
 		// An edge of another spec's graph is no edge of this one.
 		expect(messages(cite('sdd.from: UC1, notes#E1'), 'V5')?.[0]).toContain('is reached by no edge a criterion cites')
 	})
+	it('E5: a derived criterion that names no use case is kept while an open question names its ID', () => {
+		const held = (state: string, question: string) =>
+			spec((s) =>
+				s
+					.replace('- **R1** (decided) When', `- **R1** (${state}) When`)
+					.replace('it is restored (UC1, E1).\n  <!-- ail -->', 'it is restored.\n  <!-- ail sdd.from: G1, E1 -->')
+					.replace('## Open questions\n', `## Open questions\n\n${question}\n`),
+			)
+		const asks = '- **Q1** Who needs R1? Recommend: keep it. Unsure: no goal pays for it.'
+		expect(messages(held('derived', asks), 'V5')).toEqual([])
+		for (const question of ['', asks.replace('R1', 'R10'), asks.replace('R1', 'R1.1'), asks.replace('R1', 'a#R1')])
+			expect(messages(held('derived', question), 'V5'), question).toEqual(['R1 cites no use case'])
+		expect(messages(held('decided', asks), 'V5')).toEqual(['R1 cites no use case'])
+	})
 	it('E41: text in backticks cites nothing, and a citation outside them still counts', () => {
 		const text = (to: string) =>
 			messages(

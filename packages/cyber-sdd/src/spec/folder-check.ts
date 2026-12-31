@@ -541,6 +541,10 @@ function annotationCites(doc: Doc, line: number): { useCase: boolean; edges: str
 	}
 }
 
+/** Whether a text names an ID of its own spec: not one of another file (`a#R1`), and not a longer ID. */
+const namedIn = (text: string, id: string): boolean =>
+	new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(text)
+
 function v5(s: Spec): Check {
 	// A spec with children is a parent, whether or not it is also a child (R413); one without is a child, or standalone.
 	const kids = children(s)
@@ -566,12 +570,22 @@ function v5(s: Spec): Check {
 		}
 		return undefined
 	}
+	// E5: a derived criterion that no use case asks for is kept while an open question of the spec names it.
+	const questions = openQuestions(s.doc)
+		.map((q) => q.text)
+		.join('\n')
+	const asked = (it: { line: number; text: string }): boolean => {
+		if (!isStatementLine(s.doc.lines[it.line - 1] as string)) return false
+		const p = parseAt(s.doc, it.line - 1)
+		const id = leadingId(it.text) as string
+		return p.ok && p.state === 'derived' && namedIn(questions, id)
+	}
 	for (const it of items(s.doc, crit)) {
 		if (!leadingId(it.text)) continue
 		const c = citesOf(it.text)
 		const inherited = headingCite(it.line)
 		if (inherited && !c.uc.includes(inherited)) c.uc.push(inherited)
-		if (c.uc.length === 0 && !annotationCites(s.doc, it.line).useCase)
+		if (c.uc.length === 0 && !annotationCites(s.doc, it.line).useCase && !asked(it))
 			f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
 		for (const u of c.uc) {
 			if (u === 'UC*') {
@@ -670,8 +684,7 @@ function v16(s: Spec): Check {
 	const head = git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? ''
 	const held = squeeze(head)
 	const heldStates = entries(head).byId
-	const covers = (id: string): boolean =>
-		new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(covering)
+	const covers = (id: string): boolean => namedIn(covering, id)
 	const f: Finding[] = []
 	let useCase: string | undefined
 	s.doc.lines.forEach((line, i) => {

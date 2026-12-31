@@ -12387,6 +12387,13 @@
 				"R237": {
 					"references": [
 						{
+							"list": "sdd.from",
+							"item": "project-spec#R232",
+							"resolved": [
+								".agents/spec/README.md#R232"
+							]
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q227, O353}",
 							"resolved": []
@@ -12395,6 +12402,35 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
 							"resolved": []
+						}
+					]
+				},
+				"R580": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC12",
+							"resolved": [
+								".agents/spec/sdd/README.md#UC12"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R221",
+							"resolved": [
+								".agents/spec/README.md#R221"
+							]
+						}
+					]
+				},
+				"R581": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC12",
+							"resolved": [
+								".agents/spec/sdd/README.md#UC12"
+							]
 						}
 					]
 				},
@@ -12458,7 +12494,9 @@
 					]
 				}
 			},
-			"retired": []
+			"retired": [
+				"R238"
+			]
 		},
 		".agents/spec/sdd/realization.md": {
 			"statements": {
@@ -12566,6 +12604,10 @@
 				"R237-E2",
 				"R237-E3"
 			]
+		},
+		".agents/spec/sdd/verdicts.md": {
+			"statements": {},
+			"retired": []
 		},
 		".agents/spec/session/README.md": {
 			"statements": {

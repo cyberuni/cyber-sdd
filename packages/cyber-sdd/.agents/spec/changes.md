@@ -402,6 +402,8 @@ Record before 2026-12-18: (induced, from R259)
 
 Record before 2026-12-18: (assumed)
 
+Updated through the command: text.
+
 ## UC15.7
 
 Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
@@ -973,6 +975,8 @@ Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference 
 ## R260
 
 Record before 2026-12-18: (assumed, from UC15.6, G14)
+
+A review of the sdd spec (2026-12-31) found that no statement said what happens when `cyber-sdd.workflows` names a skill that is not installed (R236). An agent extends this one to it, on the pattern of the controllers: no source says it. It says nothing of the other workflows of the same request.
 
 ## R261
 

@@ -49,3 +49,8 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+
+## Untraced
+
+- R580
+- R581

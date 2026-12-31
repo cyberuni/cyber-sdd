@@ -517,7 +517,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
   - **UC15.5** (derived) a layer of a reference cannot be read, such as the repository's copy of `cyber-sdd.controllers` or of a builder reference: it is passed over, as a bad layer is in UC15.7, and the next layer that loads answers, the bundled default last (R259).
     <!-- ail sdd.from: R259 -->
-  - **UC15.6** (assumed) `cyber-sdd.controllers` names a skill that is not installed: the workflow calls none of its controllers and records no verdict, and the Council is told which name did not resolve (R260).
+  - **UC15.6** (assumed) `cyber-sdd.controllers` or `cyber-sdd.workflows` names a skill that is not installed: for a controller, the workflow calls none of its controllers and records no verdict; for a workflow, that workflow does not run and no other runs in its place. The Council is told which name did not resolve (R260).
     <!-- ail -->
   - **UC15.7** (derived) a `flakyReruns` value is outside R172's bound, or a `specReviewRounds` value is outside R344's: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers (R261).
     <!-- ail sdd.from: config#{UC1, UC2.1}, R344 -->
@@ -1119,7 +1119,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G2, G3; sdd.decided-by: Council 2026-11-30 {Q77, P26}, Council 2026-12-13 {O8, P2}, cyber-sdd#304 {Q31, O77} -->
 - **R259** (derived) a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled default. A loaded `cyber-sdd.controllers` that names a skill not installed is R260's.
   <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-skill, sdd-skill, code-controller -->
-- **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve.
+- **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve. When `cyber-sdd.workflows` names one, that workflow does not run and no other skill runs in its place, and the Council is told which name did not resolve.
   <!-- ail sdd.from: UC15.6, G14 -->
 - **R261** (derived) a `flakyReruns` value outside R172's bound, or a `specReviewRounds` value outside R344's, is never used: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers.
   <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1}, R344 -->
@@ -1358,6 +1358,7 @@ implementation set.
 
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - Q216: Does a script refuse a finding of a spec's review that has no label, or a case that does not say whether data is at risk (R337)? Recommended: yes. It is assumed.
+- Q217: Does a `cyber-sdd.workflows` name that does not resolve leave that workflow unrun, with no default in its place, and tell the Council (R260, UC15.6)? Recommended: yes, as for the controllers. It is assumed.
 - None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):

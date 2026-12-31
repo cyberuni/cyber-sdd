@@ -44,9 +44,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised 
 
 ## R237
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.)
-
-The Council approved D2 on 2026-12-26.
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.) The Council approved D2 on 2026-12-26: "o296 agree. d1..d6 agree." It answered a table whose D2 row names R221, R232, R237, and E147: today "`sdd` has the intent placed in the spec, then looks for a workflow"; after "`sdd` finds the workflow that owns the code and hands it the intent. Starting from code works the same way". The row does not say that a feature started from its code is made ready before building; that restates parent R232, on whose wording the Council said on 2026-12-27: "yes to all 33 rule texts" (Q180 O400). Those words were said of R232, not of this statement.
 
 ## R235
 
@@ -55,6 +53,8 @@ Record before 2026-12-18: (assumed, from Q226 O346, G12)
 ## R236
 
 Record before 2026-12-18: (assumed, Q226 O346)
+
+A review (2026-12-31) found the case of a name that is not installed unstated; parent R260 now covers it, and this statement points to it.
 
 ## Section: SDD: the interpreter
 
@@ -127,3 +127,11 @@ Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
 ## R237.3
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
+
+## R580
+
+A review (2026-12-31) found that only the assumed prose in What said this, and no criterion. Taken from it, and from the code spec `skills/sdd/sdd.spec.md`, which states it as assumed.
+
+## R581
+
+A review (2026-12-31) found that only the assumed extension UC12.2 said this, and no criterion. Taken from it.

@@ -40,104 +40,57 @@ may run at any time, before the spec is ready too. Read it also to bring a build
 
 ## Where it builds
 
-A build that changes no project file needs only a temporary folder. One that does runs in its own git worktree,
-outside the project, never in the Council's tree. A **snapshot** of a tree is a commit of it as it stands, uncommitted
-and new files included, that leaves the tree and its index alone. Run these at the tree's root, `<index>` an absolute
-temporary path:
+A build that changes no project file needs only a temporary folder. One that does runs apart from the Council's tree,
+in the folder that `start` names, never in the Council's tree. Every step on it is a command of
+`node <this skill's folder>/scripts/build.mjs`, never git or file commands of your own. Run it in the project; each
+prints JSON.
 
-```sh
-cp -p "$(git rev-parse --git-path index)" <index> &&
-GIT_INDEX_FILE=<index> git add -A &&
-GIT_INDEX_FILE=<index> git commit-tree "$(GIT_INDEX_FILE=<index> git write-tree)" -p HEAD -m snapshot
-```
+| Command | What it does |
+| --- | --- |
+| `start [--copy <path>]...` | Makes the build's `tree` (a git worktree, or a copy without git) from the project as it stands, uncommitted work included. `--copy` adds a git-ignored file the build needs, such as `.env`. |
+| `list` | The project's builds that still stand, and what each holds that did not come over. |
+| `check --build <dir>` | What `bring` would do, changing nothing in the Council's tree. |
+| `bring --build <dir>` | Brings the build's own changes into the Council's tree, all of them or none. |
+| `commit --build <dir> --message <text>` | Commits only what was brought over, never the Council's uncommitted work. |
+| `clean --build <dir>` | Removes a build. |
 
-The snapshot of the Council's tree is the build's base: `git worktree add --detach <worktree> <base>`. Commit nothing
-there, so its `HEAD` stays the base. What was built is the difference from it. An untracked nested repository with no
-commit fails `git add`: leave it out with `git add -A -- . ':!<dir>'`. A project with no commit yet builds as one
-without git.
-
-Copy in the git-ignored files the build needs, such as `.env`, and list the `git hash-object` of each beside the
-worktree. Such a file never comes back. When the build changed one, tell the Council before removing the worktree.
-The snapshot holds a file marked skip-worktree (`S` in `git ls-files -v`) as committed, not as the Council has it: when
-the build changed one, ask. Last, `touch <mark>`, a new file beside the worktree.
-
-**Without git,** copy the project twice to a temporary place: a base left alone and a copy to build in. Bring over
-only what the build changed in project source, merging a file the Council changed since only when `git merge-file`
-is clean, and asking otherwise. Ask too before deleting a file the Council changed since. Without git nothing is
-committed, so before bringing anything over run `diff -r <base> <copy>`: each `<` line and each `Only in <base>` file is
-work bringing it over would delete or rewrite. Ask once, naming all of it in project source, and bring nothing over
-until answered; a build that only adds asks nothing. Never bring over a local file, such as settings, secrets, local data, or an ignored
-one; when the build changed one, say so before removing the copy. Where you cannot tell which it is, leave it, name it
-in your final message, and keep the copy until the Council answers. Keep and remove the copy as a worktree.
+A command that refuses has changed nothing and says why. Its flags name what was decided; give one only for what it
+names. Commit nothing in the build's tree yourself.
 
 ## Keep or drop
 
 - While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built.
-- Code built only to answer one unknown is a spike: once its finding is written, remove its worktree.
-- Code worth keeping waits in its worktree until the spec is ready, or until the Council asks for the spec to follow
+- Code built only to answer one unknown is a spike: once its finding is written, `clean --build <dir> --spike`.
+- Code worth keeping waits in its build until the spec is ready, or until the Council asks for the spec to follow
   it, which brings it over at once as a direct edit.
-- To bring it over, snapshot the worktree and the Council's tree, then at the root of the Council's tree:
-
-  ```sh
-  M=$(git merge-tree --write-tree --merge-base=<base> <now> <built>) &&
-  git diff-tree -p --binary <now> $M ><patch>
-  ```
-
-- **Ask before removing uncommitted work,** also when the Council asked for the spec to follow the build. In the same
-  shell, this prints each file whose uncommitted work the patch would delete or rewrite, a rename counting as a
-  deletion:
-
-  ```sh
-  git -c core.quotePath=false diff-tree -r --no-renames --diff-filter=a --numstat <now> $M |
-  while IFS="$(printf '\t')" read -r _ removed f; do
-    git diff --quiet HEAD <now> -- "$f" && continue
-    if git cat-file -e "$M:$f" 2>/dev/null && [ "$removed" != - ]; then
-      git diff -U0 <now> $M -- "$f" |
-        sed -n 's/^@@ -\([0-9]*\),\{0,1\}\([0-9]*\) .*/\1 \2/p' |
-        while read -r a n; do
-          [ "$n" = 0 ] || git blame -s -L "$a,+${n:-1}" HEAD..<now> -- "$f"
-        done | grep -q '^[^^]' || continue
-    fi
-    printf '%s\n' "$f"
-  done
-  ```
-
-  When it prints a file, ask the Council once, naming every file printed and what the patch deletes or rewrites in it.
-  Until it answers, apply nothing and keep the worktree. When it prints none, as for a build that only adds beside
-  uncommitted work, do not ask. Then apply:
-
-  ```sh
-  git -c core.autocrlf=false apply --whitespace=nowarn <patch>
-  ```
-
-  Where only the apply fails, try it once without the `-c`, for a tree with converted line endings. When the merge is
-  not clean, or the patch does not apply, ask the Council and overwrite nothing. Never `git apply --3way`, which can
-  leave conflict markers. An empty patch (`No valid patches in input`) brought nothing over.
-- A commit holds only what the build changed: `git apply --cached <patch> && git commit`, with no `-a` and no path, so
-  the Council's earlier work stays uncommitted. When something is already staged, or the patch does not apply to the
-  index, commit nothing and ask.
+- **To bring it over,** run `check`, then `bring`, then `commit`.
+- **Ask before removing uncommitted work,** also when the Council asked for the spec to follow the build.
+  `needsApproval` lists what the build would delete or rewrite of work not committed (without git, of any file), and
+  `overlaps` the files where a later edit of the Council's and the build conflict. Ask the Council once, naming all of
+  both. Until it answers, keep the build. Then run `bring` with its answer per file: `--approve <file>` to take the
+  change that removes work, `--overwrite <file>` to take the build's file over the later edit, `--leave <file>` to
+  keep the Council's; `--as-of <token>` takes the `token` of the `check` you asked from. A build that only adds beside
+  uncommitted work asks nothing.
+- **Without git,** first read what `check` lists in `brings`. Only project source comes back: `--leave` a local file,
+  such as settings, secrets, or local data. The command already leaves ignored and `.env` files; `--take` one only when
+  it is project source. Where you cannot tell, leave it, name it in your final message, and keep the build until the
+  Council answers.
+- Tell the Council, before removing the build, of each file in `changedCopies` or `left` that the build changed.
+- When `bring` or `commit` refuses for another reason, ask the Council; overwrite nothing. An interrupted `bring` is
+  finished by running it again, or undone with `--undo`.
 - Once the spec is ready, bring it over, then send the workflow `Built along: <the files>` with the intent, each file
   with the parts the build added, such as `src/archive.js (purgeAll)`. It removes what the spec does not hold, never
   older code, and the rest passes `code-controller`'s Reconcile.
 
 ## Clean up
 
-- Remove a worktree a build made with `git worktree remove --force`, needed because the build's files there are
-  uncommitted, once its spike's finding is written, or its code is brought over and committed. Remove no other. It
-  deletes no ref: delete one made for the build with `git update-ref -d <ref>`.
-- The forced removal destroys what did not come over, so before removing a kept build's worktree, list at its root what was
-  written since it was made:
-
-  ```sh
-  find . -name .git -prune -o -cnewer <mark> ! -type d -print
-  ```
-
-  `git status` misses files in a submodule or nested repository, which never come over. A listed file the patch did not
-  bring, an ignored or submodule one too, is code not brought over, unless it is a dependency or output that can be
-  made again. So is an edit or deletion the list shows no file for, such as a deletion in a submodule the build filled.
-- When work is done and a worktree still holds code worth keeping that was not brought over, ask the Council what to
-  do, once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with
-  nobody to ask, keep them and name them in the save or hand-off.
+- `clean` a build once its spike's finding is written, or its code is brought over and committed. It removes no other
+  worktree, and refuses while the build holds what did not come over (`wouldLose`). That is code not brought over,
+  unless it is a dependency or output that can be made again: name those with `--drop <path>`. Add `--without-commit`
+  only when the Council keeps what was brought over uncommitted.
+- When work is done and a build still holds code worth keeping that was not brought over, ask the Council what to do,
+  once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with nobody
+  to ask, keep them and name them in the save or hand-off.
 - A waiting build stays on its machine. Work resumed on another builds again from the findings in the spec, which does
   not count toward the once per question.
 

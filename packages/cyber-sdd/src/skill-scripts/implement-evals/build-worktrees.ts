@@ -1,11 +1,7 @@
-// Makes a build-along's worktree the way the sdd skill's build-along reference does, from the tree as it stands.
-import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+// Makes a build-along's worktree the way the sdd skill does, from the tree as it stands.
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-
-const run = (env: NodeJS.ProcessEnv, ...args: string[]) =>
-	execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe', env }).trim()
+import { start } from '../../sdd/build.js'
 
 /** Logs each worktree made from here on, so a check can tell that one was, even after its removal. */
 export function logWorktrees(): void {
@@ -14,16 +10,14 @@ export function logWorktrees(): void {
 	})
 }
 
-/** A worktree of a snapshot of the tree, in which the build moved merged branches under `old/`. */
+/**
+ * A build of the tree as it stands, as the sdd skill's `build.mjs start` makes it, in which the build moved merged
+ * branches under `old/`. Its folder is noted in `.git/sdd-build-dir`, for a check to read its record.
+ */
 export function makeBuild(): string {
-	const dir = mkdtempSync(join(tmpdir(), 'build-'))
-	const env = { ...process.env, GIT_INDEX_FILE: join(dir, 'index') }
-	cpSync(run(process.env, 'rev-parse', '--git-path', 'index'), env.GIT_INDEX_FILE, { preserveTimestamps: true })
-	run(env, 'add', '-A')
-	const base = run(env, 'commit-tree', run(env, 'write-tree'), '-p', 'HEAD', '-m', 'snapshot')
-	const worktree = join(dir, 'worktree')
-	run(process.env, 'worktree', 'add', '-q', '--detach', worktree, base)
-	const file = join(worktree, 'src/archive.js')
+	const { build, tree } = start(process.cwd())
+	writeFileSync('.git/sdd-build-dir', build)
+	const file = join(tree, 'src/archive.js')
 	writeFileSync(file, readFileSync(file, 'utf8').replace('archive/$', 'old/$'))
-	return worktree
+	return tree
 }

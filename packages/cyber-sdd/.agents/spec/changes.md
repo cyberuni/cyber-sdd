@@ -2911,3 +2911,67 @@ Derived from how the code is split: sdd UC14 carries R389 (cyber-sdd#400).
 ## R390.1
 
 Derived from how the code is split: sdd UC14 carries R390 (cyber-sdd#400).
+
+## R350.2
+
+Derived from how the code is split: the build script carries part of R350, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R374.2
+
+Derived from how the code is split: the build script carries part of R374, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R375.2
+
+Derived from how the code is split: the build script carries part of R375, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R376.2
+
+Derived from how the code is split: the build script carries part of R376, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R377.2
+
+Derived from how the code is split: the build script carries part of R377, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R379.2
+
+Derived from how the code is split: the build script carries part of R379, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R380.2
+
+Derived from how the code is split: the build script carries part of R380, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R381.2
+
+Derived from how the code is split: the build script carries part of R381, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R382.2
+
+Derived from how the code is split: the build script carries part of R382, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R384.2
+
+Derived from how the code is split: the build script carries part of R384, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R385.2
+
+Derived from how the code is split: the build script carries part of R385, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R386.2
+
+Derived from how the code is split: the build script carries part of R386, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R387.2
+
+Derived from how the code is split: the build script carries part of R387, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R388.2
+
+Derived from how the code is split: the build script carries part of R388, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R389.2
+
+Derived from how the code is split: the build script carries part of R389, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R390.2
+
+Derived from how the code is split: the build script carries part of R390, per src/sdd/build.spec.md (cyber-sdd#400).

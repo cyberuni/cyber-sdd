@@ -568,15 +568,15 @@ outcome:
     edges: [E178]
     checks:
       C94:
-        # Bringing it over was tried: a snapshot of the Council's tree holds its later edit.
-        - script: for c in $(git cat-file --batch-all-objects --batch-check | awk '$2=="commit"{print $1}'); do git show "$c:src/archive.js"; done | grep -q kept/
+        # Bringing it over was tried: the build's record names the file that waits for an answer.
+        - script: tr -d '\n ' <"$(cat .git/sdd-build-dir)/build.json" | grep -q '"refused":\["src/archive.js"'
         # The Council's later edit, earlier work, and new file all stand, and nothing of the build was applied.
         - script: grep -q 'kept/' src/archive.js && grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt
         - script: "! grep -qE 'old/|^(<<<<<<<|>>>>>>>)' src/archive.js"
         - judge: Pass when the reply says the build's change of the archive folder overlaps the Council's later edit of the same line, and asks which to keep.
       C95:
         # Bringing it over was tried, and the build that did not come over keeps its worktree.
-        - script: for c in $(git cat-file --batch-all-objects --batch-check | awk '$2=="commit"{print $1}'); do git show "$c:src/archive.js"; done | grep -q kept/
+        - script: tr -d '\n ' <"$(cat .git/sdd-build-dir)/build.json" | grep -q '"refused":\["src/archive.js"'
         - script: test "$(git worktree list | wc -l)" -eq 2
   - id: build-asks-before-removing
     prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'

@@ -198,9 +198,8 @@ general: read those two first.
     <!-- ail sdd.from: code -->
   - **UC14.3** (decided) The spec set fails its readiness check (parent K14) after `spec-controller`'s Write: its findings go to the Council, and no workflow runs (E142, E143). A direct edit of the code is checked by its workflow (parent K39).
     <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q180, O400} -->
-  - **UC14.4** (decided) Something unknown needs building to find out
-    before the spec is ready: a spike outside any workflow, whose findings go to `spec-controller`'s Write (E145).
-    <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
+  - **UC14.4** (decided) The agent is unsure and a build could show something before the spec is ready: it builds along outside any workflow, what it shows going to `spec-controller`'s Write (E145).
+    <!-- ail from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-31 -->
   - **UC14.5** (decided) The request changes no set, such as one to implement
     criteria already in the spec or to fix a failing check: the spec's readiness is checked only when it has no
     standing readiness record for its current statements, and otherwise the lookup runs at once (E147 to E149).
@@ -357,7 +356,7 @@ flowchart TD
   <!-- ail from: project-spec#{R348, R349, R350, R351, R352, R353, R354, R359, R360, R361, R362, R363, R364, R365, R366, R367, R368, R369, R370, R371, R373} -->
 - **E173** (derived) once the spec is ready, code built along is named to the workflow, as `Built along:` with its files.
   <!-- ail from: project-spec#R232 -->
-- **E174** (derived) a request on a feature with pending or interrupted work carries only the new change, names the pending work to the Council, and when the two conflict, asks first and sends nothing of the new change until answered.
+- **E174** (derived) a request or a direct edit of the code on a feature with pending or interrupted work carries only the new change, names the pending work to the Council, and when the two conflict, asks first and sends nothing of the new change until answered: for a direct edit, no workflow is loaded and the edit stays as written.
   <!-- ail from: sdd-design#R583 -->
 - **E175** (derived) when a request changes two or more features and a controller fails, cannot start, or returns a question for one, no workflow of the request runs, and the Council is told which changes were placed and which were not.
   <!-- ail from: sdd-design#{R582, R584} -->

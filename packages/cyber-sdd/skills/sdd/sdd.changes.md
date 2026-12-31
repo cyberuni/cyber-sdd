@@ -78,7 +78,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## UC14.4
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
+Council 2026-12-09 {Q224, O338} had this a spike outside any workflow. Reworded on the Council's words, "ok, update the UC14.4 wording" (2026-12-31): E145 now says build along.
 
 ## UC14.5
 
@@ -675,6 +675,8 @@ Parent R232: once the spec is ready, unheld code is removed and the rest passes 
 ## E174
 
 Sdd R583, accepted by the Council 2026-12-31.
+
+R583 covers a direct edit of the code too; the hand-edit path of sdd did not ask. Reconcile of 7478c882
 
 ## E175
 

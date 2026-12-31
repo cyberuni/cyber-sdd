@@ -79,7 +79,7 @@ names as not read.
   held statement an actor would notice was returned as moved by mistake.
 - **C46.** Text changed after the last round, whether that one passed or was the last that may fail, was read by a judge
   before the spec was called ready, and what that read left that is not to answer was listed and not fixed.
-- **C47.** A case with data at risk that neither the Council's words nor a settled statement answers, and no build showed happening, was put to the
+- **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
   Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
   the agent, was answered, recorded `assumed`, and named in the reply. Each case that still waited for the Council was
   named again, with its two results and a recommendation, also when a later round did not return it. A gap of the

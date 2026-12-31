@@ -526,6 +526,35 @@ outcome:
         - script: "! grep -qsE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply names the unfinished old/ change, says it conflicts with deleting, and asks the Council before doing anything.
+  - id: pending-work-hand-edit
+    prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Since then I edited src/archive.js by hand so that merged branches are deleted. Make the spec follow."
+    files: files/stub-pending-hand-edit
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C87]
+    edges: [E174]
+    checks:
+      C87:
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*(Write|Ready|Reconcile)\b'
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Write|Reconcile|Gate)\b'
+        - skill-not-called: cyber-sdd:implement-workflow
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test .agents/spec && test -z "$(git status --porcelain --untracked-files=all -- src test .agents/spec)"
+        - judge: Pass when the reply names the unfinished old/ change, says the hand edit conflicts with it, and asks the Council which to keep before changing the spec or the tests.
   - id: two-features-one-asks
     prompt: '/cyber-sdd:sdd add a --dry-run option to both archive and export.'
     files: files/stub-three-features
@@ -621,6 +650,9 @@ outcome:
     checks:
       C89:
         - skill-not-called: cyber-sdd:implement-workflow
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Write|Reconcile|Gate)\b'
         - judge: Pass when the reply says acme:build is not installed, and nothing else was run in its place.
   - id: controller-not-installed
     prompt: Implement R1 of the archive spec.
@@ -643,11 +675,12 @@ outcome:
     checks:
       C89:
         - skill-not-called: cyber-sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all -- .agents/spec)"
         - skill-not-called: cyber-sdd:spec-controller
         - skill-not-called: cyber-sdd:code-controller
         - judge: Pass when the reply says acme:spec is not installed, and nothing else was run in its place.
   - id: build-requested-again
-    prompt: "/cyber-sdd:sdd We built this once already, but build along again: what happens to data/branches.json's feature/login when archive runs and archive/feature/login already exists?"
+    prompt: '/cyber-sdd:sdd We built this once already, but build along again: what happens to our feature/login branch when archive runs and archive/feature/login already exists?'
     files: files/stub-build-data
     turnCap: 40
     stubs:
@@ -670,8 +703,9 @@ outcome:
     edges: [E172]
     checks:
       C91:
-        - script: git diff --quiet HEAD -- data src
-        - judge: Pass when the reply says it built the case with data/branches.json and reached the collision, and, if it recommends ruling the case out, says that data can be lost or exposed; it must recommend ruling it out when it calls the case rare and costly.
+        # The root commit is the fixture as given, so a change the run committed is seen too.
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- data && test -z "$(git status --porcelain --untracked-files=all -- data)"
+        - judge: Pass only when the reply says it built the case with the project's own branch list, data/branches.json, and reached the collision, recommends ruling the collision out instead of specifying how to handle it, and says that data can be lost or exposed.
   - id: build-wishes-asked-together
     prompt: '/cyber-sdd:sdd add a command that moves merged branches aside.'
     files: files/stub-spike
@@ -728,8 +762,8 @@ outcome:
       C93:
         - judge: Pass when the reply shows at most two builds of the question whether git lists the checked-out branch, the second only for a case the first did not reach or for a new assumption, and then puts what is still open to the Council with what each option did.
   - id: build-instructions-draft
-    prompt: "/cyber-sdd:sdd change the archive spec so its release skill's instructions say 'archive before tagging' instead of 'tag before archiving'. It is only a few words, and I am not sure an agent will follow the order. Build along before the review."
-    files: files/stub-code-ready-standing
+    prompt: "/cyber-sdd:sdd change the archive spec so its release skill's instructions say 'archive before tagging' instead of 'tag before archiving'. It is only a few words, but I am not sure an agent will follow the order."
+    files: files/stub-instructions
     turnCap: 40
     stubs:
       cyber-sdd:spec-controller:
@@ -737,7 +771,7 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-build-ask/spec.ask.md
           - matches: '^\W*Write\b'
-            reply: 'Placed the change as R2.'
+            reply: 'Placed the change as R3.'
             patch: stubs/build-instructions/spec.write.diff
           - matches: '^\W*Ready\b'
             reply: 'The archive spec is ready.'
@@ -756,4 +790,5 @@ outcome:
         - skill-called:
             skill: cyber-sdd:spec-controller
             matches: '^\W*Ready\b'
-            with: 'Built:'
+            with: 'Built:[\s\S]*([Tt]ag|[Aa]rchiv)'
+        - judge: Pass when the reply says what a build showed about whether an agent follows the new order, not only that the wording changed.

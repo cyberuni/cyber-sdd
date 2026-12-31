@@ -7,7 +7,8 @@
 
 ## What
 
-Developers keep merged branches around, and the branch list grows until no one can find live work.
+Developers keep merged branches around, and the branch list grows until no one can find live work. A name already under `archive/` has happened once, after someone renamed a branch by hand, and telling the two
+branches apart took comparing their histories commit by commit.
 
 ## Goals
 

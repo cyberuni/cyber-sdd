@@ -29,7 +29,8 @@ do that work yourself, in this session, the statements, the code, and the tests 
 - the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the
   criteria to implement, the feature to start from its code, the failing check, or the spec to derive tests from;
 - for a feature started from its code: the statements `code-controller`'s Reconcile returned;
-- the answers the Council gave to what this workflow returned on an earlier call.
+- the answers the Council gave to what this workflow returned on an earlier call;
+- `Built along: <files>`, the files a build-along built before the spec was ready.
 
 ## What goes back to the caller
 
@@ -123,7 +124,8 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    spec folder the change touches that is still there; it prints each statement held for a code spec, and fails while one waits
    (`src/verdicts/held.spec.md` E8, E11). Send what it prints to `code-controller`'s Write with the references, and as a Write
    of its own when nothing else needs one, as for a conservative change. A deprecated feature's stays held. Send the references to `code-controller`'s Write. It plans the split, updates the code
-   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
+   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. With a `Built along: <files>` line, whichever path the request
+   takes, send the line with the Write, which removes what the spec does not hold, and Reconcile those files too. A project-spec
    change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
    `serves:`. When a change began in the code, such as a feature started from its code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
@@ -216,5 +218,7 @@ Before reporting done, check each of these against the result. Report any that f
   criterion left `unevaluated` only when the collaboration was revised, the Oracle no longer found it thin, and `spec-controller`
   removed the row.
 - **C65.** The Oracle was a fresh subagent that did not write the work, never the session that wrote it.
+
+- **C91.** Files named as `Built along:` went with the Write and were reconciled, on whichever path.
 
 Each path's own criteria are at the end of its file, in the table above.

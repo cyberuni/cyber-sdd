@@ -51,6 +51,10 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 For a `<prompt>` about a feature that has a spec, first run `node <this skill's folder>/scripts/rules.mjs questions
 <feature>`. It lists the open questions, and gives an `edit` for each one that a hand edit of the code left.
 
+When the edit conflicts with pending or interrupted work on the feature, an unfinished change the Council asked for or a
+saved checkpoint of one, ask the Council first: load no workflow and change no file, the edit left as written, until it
+answers. Once it has answered, or with no conflict, carry the edit as below, and name the pending work in your reply.
+
 When the request answers a question that has an `edit`, though it says nothing of an edit, or says that the code of a
 feature with a spec was edited by hand, or asks for that spec to follow code already built, run `node <this skill's
 folder>/scripts/rules.mjs workflows code`. In this session at once, load what its `run` names, `cyber-sdd:<workflow>` or
@@ -122,8 +126,8 @@ statements (`sdd.spec.md` E7).
    feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
    folder nor an implementation: tell the Council, call nothing, and stop (E125). Spec work, such as `review the
    spec`, that needs a feature, folder, or source and names none: ask the Council which, call nothing, and stop (E121).
-   Only these three stops come before the
-   Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
+   Of the stops for a request that cannot
+   be worked out, only these three come before the Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council. A request to build the change with TDD, such as `add token
    refresh, TDD` or "test-drive it", sets the mode: end the intent step 7 sends the workflow with `TDD`. A request about
    TDD, such as `document our TDD practice`, does not. The project's `mode` setting is the workflow's to read.
@@ -163,7 +167,7 @@ statements (`sdd.spec.md` E7).
    the non-goals, a purpose or goal derived from code, a settled statement, an `approved`, `known-issue`, or `declined` mark, publishing or pushing, a
    choice of scope, and accepting a review's findings. For a case of a spec's review, `spec-controller` answers it and
    records it `assumed` (the Rounds section of its judge reference), unless it is a protected matter, data can be lost
-   or exposed, neither the Council's words nor a settled statement gives the answer, and no build showed it happening, the answer changes, narrows, or
+   or exposed, neither the Council's words nor a settled statement gives the answer (what should happen stays the Council's when a build showed it), the answer changes, narrows, or
    excepts a settled statement, or a named sign of low confidence is present, such as a test from the independent
    reader that could be filled only by adding behavior no goal needs. The leash covers no gate otherwise: every
    other four-try stop still goes to the Council. Name each statement you put to the Council by the ID
@@ -243,13 +247,14 @@ Before reporting done, check each of these against the result. Report any that f
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
   `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
 - **C61.** Each controller was called by the name `cyber-sdd.controllers` gives, and this skill wrote no statement, verdict
-  record, mark, code, or test itself.
+  record, mark, code, or test itself, but what a build-along built.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
   each loaded by the name `cyber-sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
 - **C66.** While the spec was not ready, no workflow, `Reconcile:`, or gate ran on code built along, what it showed went
   to `spec-controller`'s Write, and a spike was deleted once its finding was written.
-- **C87.** A change that conflicted with pending or interrupted work was asked about, and nothing of it was sent.
+- **C87.** A change, a hand edit of the code included, that conflicted with pending or interrupted work was asked about,
+  and nothing of it was sent.
 - **C88.** When a controller failed or returned a question for one of several features, no workflow ran, and the reply
   said which changes were placed and which were not; a change that could not be written was named.
 - **C89.** A skill name a setting gave that did not resolve was told to the Council, and no other skill ran in its place.

@@ -67,7 +67,7 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
 
 ## R583
 
-- **R583.1** (derived) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `pending-work-conflict`.
+- **R583.1** (derived) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `pending-work-conflict`, `pending-work-hand-edit`.
   <!-- ail sdd.from: sdd -->
 
 ## R584

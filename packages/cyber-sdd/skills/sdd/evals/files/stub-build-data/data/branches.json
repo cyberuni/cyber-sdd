@@ -1,1 +1,7 @@
-["feature/login", "archive/feature/login", "fix/typo"]
+[
+	{ "name": "feature/login", "merged": true },
+	{ "name": "archive/feature/login", "merged": true },
+	{ "name": "fix/typo", "merged": true },
+	{ "name": "fix/header", "merged": true },
+	{ "name": "docs/readme", "merged": false }
+]

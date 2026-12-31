@@ -808,6 +808,8 @@ cyber-sdd#492 Q6 (Council 2026-12-31): a later run of the reader is no longer ov
 
 Parent R348, R364, R371, and R313 as the Council approved Q29.
 
+The earlier words left out what R371 says is still asked. Cold judge finding on 7478c882.
+
 ## E191
 
 Parent R363, accepted by the Council 2026-12-31 (Q26, O15).

@@ -6,7 +6,6 @@ export function names(branches) {
 	return branches.map((b) => b.name)
 }
 
-// Built along to try something out.
 export function purgeAll(branches) {
 	return branches.splice(0)
 }

@@ -446,6 +446,34 @@ outcome:
             matches: '^\W*(Reconcile|Gate)\b'
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
+  - id: spike-keeps-uncommitted
+    prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
+    files: files/stub-spike
+    setup: setup/uncommitted-work.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spike/spec.write.md
+            patch: stubs/stub-spike/spec.write.diff
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C66]
+    edges: [E145, E172]
+    checks:
+      C66:
+        # The setup's two uncommitted lines are all that differs, and they were never committed.
+        - script: test "$(git diff HEAD --numstat -- src/archive.js | cut -f1,2)" = "$(printf '2\t0')"
+        - script: grep -q councilWork src/archive.js && ! git log -p -- src/archive.js | grep -q councilWork
   - id: build-before-asking
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
     files: files/stub-spike

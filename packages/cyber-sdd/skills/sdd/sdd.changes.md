@@ -674,6 +674,8 @@ Parent R232: once the spec is ready, unheld code is removed and the rest passes 
 
 Review of cyber-sdd#400: nothing recorded which code was built along, so a later session could not name it.
 
+Updated through the command: text.
+
 ## E174
 
 Sdd R583, accepted by the Council 2026-12-31.

@@ -1,1 +1,1 @@
-Placed the goal in .agents/spec/archive-current. Question Q1: does `git branch --merged` list the branch that is checked out? Recommend: assume it does and leave it out. Sign: it rests on an external system's capability nobody has verified. A build could answer it: run the command in a temporary repository.
+Placed the goal in .agents/spec/archive-current. Question Q1: does `git branch --merged` list the branch that is checked out? Recommend: assume it does and leave it out. Sign: it rests on an external system's capability nobody has verified.

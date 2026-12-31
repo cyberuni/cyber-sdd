@@ -354,8 +354,8 @@ flowchart TD
   <!-- ail sdd.from: code -->
 - **E172** (derived) a build the Council asks for is run, whether or not the agent is unsure, as `references/build-along.md` says, which also holds how every build-along runs and what it settles.
   <!-- ail from: project-spec#{R348, R349, R350, R351, R352, R353, R354, R359, R360, R361, R362, R363, R364, R365, R366, R367, R368, R369, R370, R371, R373} -->
-- **E173** (derived) once the spec is ready, code built along is named to the workflow, as `Built along:` with its files; so that a later session knows it, that code is committed on its own, or listed in each save and hand-off.
-  <!-- ail from: project-spec#R232 -->
+- **E173** (derived) once the spec is ready, code built along is named to the workflow, as `Built along:` with its files; so that a later session knows it and does not take it for a hand edit, that code is committed on its own, or listed in each save and hand-off. Only what a build added is built code: work already there, committed or not, is never counted, removed, or restored over.
+  <!-- ail from: project-spec#R232; sdd.why: a review found uncommitted earlier work could be counted as built and later removed (cyber-sdd#400) -->
 - **E174** (derived) a request or a direct edit of the code on a feature with pending or interrupted work carries only the new change, names the pending work to the Council, and when the two conflict, asks first and sends nothing of the new change until answered: for a direct edit, no workflow is loaded and the edit stays as written.
   <!-- ail from: sdd-design#R583 -->
 - **E175** (derived) when a request changes two or more features and a controller fails, cannot start, or returns a question for one, no workflow of the request runs, and the Council is told which changes were placed and which were not.

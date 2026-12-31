@@ -5,7 +5,7 @@ tags: [sdd, explore]
 
 # Explore method: build along, then build to the spec
 
-Write the spec first. Build while writing it in two cases only:
+Write the spec first. Build while writing it when the Council asks for a build, and otherwise in two cases only:
 
 1. **Something is unknown that building would show,** such as whether a platform allows it, a design choice that
    reading cannot settle, or a conflict in the spec that only trying both sides resolves. Build along, outside any

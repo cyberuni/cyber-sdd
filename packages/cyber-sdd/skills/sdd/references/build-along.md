@@ -34,16 +34,22 @@ may run at any time, before the spec is ready too.
 - A case the build shows to be rare and costly to handle: recommend ruling it out, and say so when it can lose or
   expose data.
 - A question still open stops only the work that depends on it. Send the Council its questions together, once no other
-  work is left; a conflict a hand edit leaves is asked as its workflow says.
+  work is left; a conflict a hand edit leaves is asked as its workflow says. A controller's question on one of several
+  features still holds every workflow (`SKILL.md` step 4).
 - Readiness is unchanged: an open question on a changed statement still holds the spec not ready.
 
 ## The code
 
+- Built code is only what the build added. Work already there when it started, committed or not, is never counted as
+  built: note what is uncommitted before you build.
 - Commit the built code on its own, or list its files and parts in each save and hand-off, so a later session knows
-  what was built.
+  what was built. A commit never takes work that was there before; list the parts instead.
 - While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built. Code built only to answer one
   unknown is a spike: delete it once its finding is written.
-- Once the spec is ready, send the workflow `Built along: <the files>` with the intent, and the commit or parts. It
+- To delete a spike or other built code, take out only what the build added. Never restore or delete (`git checkout`,
+  `restore`, `clean`, `rm`) a file that held earlier work.
+- Once the spec is ready, send the workflow `Built along: <the files>` with the intent, each file with the parts the
+  build added or the commit that added them, such as `src/archive.js (purgeAll)`. It
   removes what was built that the spec does not hold, never older code, and the rest passes `code-controller`'s
   Reconcile.
 

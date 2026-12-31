@@ -18,7 +18,8 @@ implementation; for any other topic every point is skipped. `<rules>` is `node <
 3. **Offer the tracker update.** When the spec names a tracker item, offer to update it with the next step and the
    state of the work. Offer nothing when it names none.
 4. Return, with the next step first: each settled statement with its state (under `## Settled decisions`), each
-   answered question with its answer, each open question (under `## Open questions`), and each file still uncommitted,
+   answered question with its answer, each open question (under `## Open questions`), the code built along with its
+   files and parts (under `## Built along`), and each file still uncommitted,
    a declined offer's change included, under `## Not in git` as `git status --short` prints it (`nothing` when `count`
    is 0). Write the checkpoint whether the Council accepted or declined each offer.
 
@@ -34,7 +35,7 @@ Run `<rules> save-facts <feature> --branch <the saved branch>`. When `checkedOut
 ## reload
 
 1. Take each statement the checkpoint records as settled as settled, and each question it records as answered as
-   answered; ask the Council none of them again.
+   answered; ask the Council none of them again. Code under `## Built along` is no hand edit of the code.
 2. Return the skill `cyber-sdd:sdd` and its resume steps (`/cyber-sdd:sdd resume <feature>`) to carry the next step. When the
    session is already in them, return nothing more: they reconcile the changes since the save and list the known
    issues before the next step.

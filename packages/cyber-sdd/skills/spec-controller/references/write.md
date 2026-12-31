@@ -191,6 +191,8 @@ one of these signs is present:
 | a result | the same failure twice, or two failed rounds of a review, and the rethink ([rounds](judge.md#rounds)) finds no new approach |
 | a result | a check could not run, such as no subagent for the judge |
 
+A build ends the first sign only for what the system does: what should happen where data is at risk is still asked.
+
 Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
 
 **A settled state covers only what the words say.** Write `decided` or `accepted` for what the Council's words say.

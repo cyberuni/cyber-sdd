@@ -179,7 +179,8 @@ statements (`sdd.spec.md` E7).
    decided, its words copied unchanged or not; approved is only for text the Council wrote or edited in the spec itself,
    or wording it approved. Where the Council only said ok to a proposal, it is accepted. What `code-controller` derived is
    not yours to place: the workflow has it placed (E155).
-6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
+6. **Check each set first.** When the Council asks for a build, or you are unsure of a draft, follow
+   [build-along](references/build-along.md) first, before any `Ready:`. Find no workflow until every set the change touched has passed its check (E142). The
    spec set's check is its readiness, which only a `Ready:` call of `spec-controller` gives; a Write or a Reconcile
    checks nothing and returns the sections it changed and the statements it added or reworded. When the draft of a spec the run changed is complete, its
    questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, with `Changed: <IDs>` naming those statements, before you give

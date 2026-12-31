@@ -86,7 +86,8 @@
 				"skills/sdd/evals/setup/save-declined.mjs": "src/skill-scripts/implement-evals/save-declined.ts",
 				"skills/sdd/evals/setup/save-no-tracker.mjs": "src/skill-scripts/implement-evals/save-no-tracker.ts",
 				"skills/sdd/evals/setup/save-offers.mjs": "src/skill-scripts/implement-evals/save-offers.ts",
-				"skills/sdd/evals/setup/save-uncommitted.mjs": "src/skill-scripts/implement-evals/save-uncommitted.ts"
+				"skills/sdd/evals/setup/save-uncommitted.mjs": "src/skill-scripts/implement-evals/save-uncommitted.ts",
+				"skills/sdd/evals/setup/uncommitted-work.mjs": "src/skill-scripts/implement-evals/uncommitted-work.ts"
 			}
 		}
 	}

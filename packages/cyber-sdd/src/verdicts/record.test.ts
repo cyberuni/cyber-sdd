@@ -540,21 +540,25 @@ describe('verdict record rows', () => {
 			process.chdir(cwd)
 		}
 	})
-	it('E46: a run an earlier version recorded stands while its hash of the intent does, and gets its items at a round', () => {
-		ran(fork)
-		const items = rows(DS).reader[0]?.Intent as string
-		// The released hash of this intent: the outcome, What, Goals, and Non-goals, states and comments left out.
-		const released = createHash('sha256')
+	/** The hash an earlier version kept: of the outcome, What, Goals, and Non-goals, states and comments left out. */
+	const releasedHash = () => {
+		// Each comment of the fixture opens once and closes once.
+		const [head = '', ...rest] = (read(SPEC_README).split('## Actors')[0] as string).split('<!--')
+		const text = [head, ...rest.map((part) => part.slice(part.indexOf('-->') + 3))].join('')
+		return createHash('sha256')
 			.update(
-				read(SPEC_README)
-					.split('## Actors')[0]
-					?.replace(/<!--[\s\S]*?-->/g, '')
-					.replace(/\((decided|assumed)\)/g, '')
+				text
+					.replace(/\((approved|decided|assumed)\)/g, '')
 					.replace(/\s+/g, ' ')
-					.trim() as string,
+					.trim(),
 			)
 			.digest('hex')
 			.slice(0, 12)
+	}
+	it('E46: a run an earlier version recorded stands while its hash of the intent does, and gets its items at a round', () => {
+		ran(fork)
+		const items = rows(DS).reader[0]?.Intent as string
+		const released = releasedHash()
 		put(DS, read(DS).replace(items, released))
 		expect(readerDue(reader())).toBe(false)
 		excluding(fork, '- **N2** (decided) a mirror')
@@ -577,19 +581,6 @@ describe('verdict record rows', () => {
 			SPEC_README,
 			READY_SPEC.replace('Not a backup tool.', nonGoals).replace('\n## Non-goals', `\n${more}\n\n## Non-goals`),
 		)
-	/** The hash an earlier version kept: of the outcome, What, Goals, and Non-goals, states and comments left out. */
-	const releasedHash = () =>
-		createHash('sha256')
-			.update(
-				read(SPEC_README)
-					.split('## Actors')[0]
-					?.replace(/<!--[\s\S]*?-->/g, '')
-					.replace(/\((approved|decided|assumed)\)/g, '')
-					.replace(/\s+/g, ' ')
-					.trim() as string,
-			)
-			.digest('hex')
-			.slice(0, 12)
 	/** Runs `body` in the project, where the commands are run. */
 	const inRoot = (body: (at: string[]) => void) => {
 		put('.agents/spec/archive/changes.md', `${READY_CHANGES}\n## N1\n\nRecord: (decided)\n`)

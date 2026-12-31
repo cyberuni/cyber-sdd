@@ -656,6 +656,8 @@ Round 3 on cyber-sdd#468, 2026-12-27: none of three runs of `i3-nobody-needs` to
 
 cyber-sdd#492 F6: the first Write of a repository's first feature spec stopped with missing-parent. The project's purpose is the Council's (R314).
 
+Updated through the command: text.
+
 ## E171
 
 cyber-sdd#492 F3: a coordinator sent every answer as a plain Write and told the Council that answering starts a new count.

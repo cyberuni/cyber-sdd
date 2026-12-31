@@ -461,6 +461,53 @@ describe('verdict record rows', () => {
 		recordReader(reader(), 'haiku')
 	}
 
+	it.each([
+		['derived', '- **N2** (derived) a mirror'],
+		['with no state', '- **N2** a mirror'],
+	])('E46: a new non-goal %s calls for a run, and a round does not add it', (_, nonGoal) => {
+		ran(fork)
+		const held = rows(DS).reader[0]?.Intent
+		excluding(fork, nonGoal)
+		expect(readerDue(reader())).toBe(true)
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(rows(DS).reader[0]?.Intent).toBe(held)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it.each([
+		['a parenthesis that is no state', (s: string) => s.replace('a fork', 'a fork (nor a mirror)')],
+		['the second paragraph of the What', (s: string) => s.replace('They must get them back.', 'They want them back.')],
+		['a goal taken out', (s: string) => s.replace(/- \*\*G1\*\*.*\n.*\n/, '')],
+	])('E46: after a run, %s edited calls for one', (_, change) => {
+		put(
+			SPEC_README,
+			READY_SPEC.replace('Not a backup tool.', fork).replace('keeps them.', 'keeps them.\n\nThey must get them back.'),
+		)
+		recordReader(reader(), 'haiku')
+		const held = read(SPEC_README)
+		expect(change(held)).not.toBe(held)
+		put(SPEC_README, change(held))
+		expect(readerDue(reader())).toBe(true)
+	})
+	it("E37: a child spec's round and readiness leave the parent's review and readiness rows as they were", () => {
+		const child = '.agents/spec/archive/child/README.md'
+		const parent = reader()
+		const at = { root, file: DS, spec: join(root, child) }
+		put(child, READY_SPEC)
+		writeRow({ root, file: DS, kind: 'ready', spec: SPEC_README, judge: 'haiku' })
+		recordRound(parent, { findings: [{ text: 'none: C1', label: 'case' }], judge: 'haiku' })
+		const own = () => ({
+			ready: rows(DS).ready.find((r) => r.Spec === 'README.md'),
+			review: rows(DS).review.find((r) => r.Spec === 'README.md'),
+		})
+		const held = own()
+		expect(held.ready).toBeDefined()
+		expect(held.review).toBeDefined()
+		recordRound(at, { findings: [], judge: 'haiku' })
+		expect(own()).toEqual(held)
+		writeRow({ root, file: DS, kind: 'ready', spec: child, judge: 'haiku' })
+		expect(own()).toEqual(held)
+		expect(rows(DS).review.map((r) => r.Spec)).toEqual(['README.md'])
+	})
 	it('E46: a run keeps one item of the intent with its hash, and leaves out an empty section', () => {
 		excluding(fork, 'Not a mirror,\nnor a sync.')
 		recordReader(reader(), 'haiku')
@@ -595,6 +642,40 @@ describe('verdict record rows', () => {
 		}
 	}
 
+	it.each([
+		['a question the spec does not have', 'Q9'],
+		['a question still open', 'Q2'],
+	])('E8: record ready refuses --left with %s, and writes nothing', (_, left) => {
+		excluding(fork)
+		put(
+			SPEC_README,
+			read(SPEC_README).replace(
+				'- None open.',
+				"- Q1: (kept open by the Council's choice) Warn?\n- Q2: Is it so? It is assumed.",
+			),
+		)
+		inRoot((at) => {
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			commands.record(['round', ...at, '--case', 'none: C4 line 3', '--judge', 'haiku'])
+			const ready = (q: string) =>
+				commands.record([
+					'ready',
+					...at,
+					'--judge',
+					'haiku',
+					'--kind',
+					'standalone',
+					'--accepted-by',
+					'#9 Q50',
+					'--left',
+					q,
+				])
+			expect(() => ready(left)).toThrow(new RegExp(`not kept open in the spec: ${left}`))
+			expect(rows(DS).ready).toEqual([])
+			// The one the Council keeps open is taken.
+			expect(ready('Q1')).toMatchObject({ row: { Spec: 'README.md' } })
+		})
+	})
 	it('E46: an acceptance while a run is called for writes no row', () => {
 		excluding(fork)
 		put(SPEC_README, read(SPEC_README).replace('- None open.', "- Q1: (kept open by the Council's choice) Warn?"))

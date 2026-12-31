@@ -274,7 +274,7 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail sdd.decided-by: cyber-sdd#414 -->
 - **E167** (derived) when both ends changed, the edit of the spec is placed first, then the edit of the code goes to its workflow in the same turn, with no Ready call before it, and one Ready call follows, for the statements the Council edited. What a controller or the workflow returns in between ends nothing, and what each wrote is committed.
   <!-- ail sdd.from: E49, architecture#R12 -->
-- **E170** (derived) before any Write for a new feature in a project with no root project spec, neither `.agents/spec/spec.md` nor `.agents/spec/README.md`, the entry point asks the Council whether to create one, with a proposed one-sentence purpose, and writes nothing until it answers, whatever older feature folders the project holds.
+- **E170** (derived) before any Write for a new feature in a project with no root project spec, neither `.agents/spec/spec.md` nor `.agents/spec/README.md`, the entry point asks the Council whether to create one, with a proposed one-sentence purpose, and writes nothing until it answers, nor on a no, when it tells the Council that the feature spec needs one, whatever older feature folders the project holds.
   <!-- ail from: project-spec#R314 -->
 - **E171** (derived) the Council's answers to what a review returned go back to `spec-controller` word for word, with where it said them, saying that they answer the review. `spec-controller` decides how to record them, and the entry point counts no rounds.
   <!-- ail from: project-spec#R345; sdd.serves: project-spec#R344 -->

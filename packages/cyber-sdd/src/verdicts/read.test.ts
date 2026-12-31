@@ -407,6 +407,17 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).not.toHaveProperty('accepted')
 	})
+	it('E18: a row the Council accepted is stale once a statement is edited, as any other row', () => {
+		putReady()
+		put(
+			'.agents/spec/archive/verdicts.md',
+			record(homeInputs(), 'haiku; findings left: Q5; accepted by the Council: #9 Q50'),
+		)
+		putReady(ready.replace('it is restored', 'it is returned'))
+		const found = stale()
+		expect(found).toMatchObject({ stale: true, changed: ['statements:README.md'] })
+		expect(found.next).not.toMatch(/the spec is ready/)
+	})
 	it("E18: a row accepted with nothing left stands on the Council's word, and lists no question", () => {
 		putReady()
 		const judge = 'haiku; intent the reader has not read: Goals:G1; accepted by the Council: #9 Q50'

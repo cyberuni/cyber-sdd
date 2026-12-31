@@ -140,6 +140,8 @@ cyber-sdd#445: that read leaves the agent its own findings, so it may answer one
 
 cyber-sdd#492 Q5: at the last failure those reads may have, all that is left is the Council's (parent R345), so the agent rules on none of it.
 
+Updated through the command: text.
+
 ## E16
 
 From cyber-sdd#445.
@@ -149,6 +151,8 @@ cyber-sdd#445, from the cold judge of the spec: parent R345 narrows the reads af
 cyber-sdd#445: drawing the path of a finding showed that a read of the Council's answers which left both a case of the agent's and one of the Council's gave all of it to the Council, though parent R345 has it answered as R343 says.
 
 cyber-sdd#492 Q4 and Q5 (parent R345, Council 2026-12-31): no closing read after a count that ends, and the reads of the answers are bounded.
+
+Updated through the command: text.
 
 ## E17
 

@@ -15,7 +15,8 @@ criterion answers.
    nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first. `rounds` prints in
    `readerItems` what the run covers. For `all`, say that the run covers everything. For a list, which a later run gets,
    still give the whole intent, and add under `Changed:` each item of the list as printed: its name, whether it was
-   added, reworded, or removed, and its words. When a removed one has no words, take them from the spec's git history.
+   added, reworded, or removed, and its words. When a removed one is printed without words, name it to the reader by its key, and report in the reply that its words are not
+   recorded.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
    that no criterion answers is a gap. A test about a non-goal is not a gap, except one about a non-goal that no one
    settled (`approved`, `decided`, or `accepted`) and that a goal calls for: that is a finding, and it is the

@@ -109,8 +109,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
    A reading that passed, called for no edit, and left nothing waiting for the Council ends its count, also after a
-   stop. The next change to the text outside Open questions is then no fix of it: `rounds` prints round 1, no failed
-   round, and a `grade` that reads only that change. The script decides this from the record, so start no count yourself.
+   stop. An open question that names a statement a finding of the count is on waits too, and `waiting` lists it. The next change to the text outside Open questions is then no fix of it: `rounds` prints round 1, no failed
+   round, the failed rounds of the ended counts in `closed`, and a `grade` that reads only that change. The script decides this from the record, so start no count yourself.
 6. The review stops when `rounds` prints `"stop":true`: no more rounds may fail (`limit`, which the
    `specReviewRounds` setting sets), and the closing read after the last failed round still left something to answer.
    That the last round failed is not yet the stop, since that read is due first. An answer the Council gives before the

@@ -284,7 +284,12 @@ describe('the rounds of a spec review', () => {
 		expect(rounds(target()).readerItems).toBeUndefined()
 		spec('keep all of it', '- **N2** (assumed) a mirror')
 		expect(rounds(target()).readerItems).toEqual([
-			{ item: 'Goals:G1', change: 'reworded', words: '**G1** (decided) keep all of it' },
+			{
+				item: 'Goals:G1',
+				change: 'reworded',
+				words: '**G1** (decided) keep all of it',
+				was: '**G1** (decided) keep it',
+			},
 			{ item: 'Non-goals:N2', change: 'added', words: '**N2** (assumed) a mirror' },
 			{ item: 'Non-goals:N1', change: 'removed', words: '**N1** (decided) a fork' },
 		])
@@ -295,6 +300,64 @@ describe('the rounds of a spec review', () => {
 		// The one hash of an earlier version tells no item apart.
 		writeFileSync(join(root, FILE), text().replace(/\| Outcome@[^|]*\|/, '| 0a1b2c3d4e5f |'))
 		expect(rounds(target()).readerItems).toBe('all')
+	})
+	/** A spec with one goal and these non-goals. */
+	const intent = (goal: string, ...nonGoals: string[]) =>
+		writeFileSync(
+			join(root, SPEC),
+			`# Archive\n\nOne.\n\n## Goals\n\n- **G1** (decided) ${goal}\n\n## Non-goals\n\n${nonGoals.join('\n')}\n`,
+		)
+	it('E22: a reworded item is given with the words the run read, though no commit holds them', () => {
+		intent('keep it', '- **N3** (decided) Archiving remote branches or tags', '- **N4** (decided) a fork, or a mirror')
+		recordReader(target(), 'haiku')
+		intent('keep it', '- **N3** (decided) Archiving tags', '- **N4** (decided) a fork', '- **N5** (assumed) a mirror')
+		expect(rounds(target()).readerItems).toEqual([
+			{
+				item: 'Non-goals:N3',
+				change: 'reworded',
+				words: '**N3** (decided) Archiving tags',
+				was: '**N3** (decided) Archiving remote branches or tags',
+			},
+			{
+				item: 'Non-goals:N4',
+				change: 'reworded',
+				words: '**N4** (decided) a fork',
+				was: '**N4** (decided) a fork, or a mirror',
+			},
+			{ item: 'Non-goals:N5', change: 'added', words: '**N5** (assumed) a mirror' },
+		])
+		// Neither the kept text nor a commit has the words, so the item is given without them, and the run is not whole.
+		writeFileSync(join(root, FILE), text().replace(/\(text [0-9a-f]+\)/, '(text 000000000000)'))
+		expect(rounds(target()).readerItems).toContainEqual({
+			item: 'Non-goals:N3',
+			change: 'reworded',
+			words: '**N3** (decided) Archiving tags',
+		})
+	})
+	it('E22: a settled non-goal a round added, then taken out, is given with its words, and so is what the run read', () => {
+		intent('keep it', '- **N3** (decided) a fork')
+		recordReader(target(), 'haiku')
+		intent('keep it', '- **N3** (decided) a fork', '- **N4** (decided) a mirror')
+		read()
+		intent('keep it all')
+		expect(rounds(target()).readerItems).toEqual([
+			{ item: 'Goals:G1', change: 'reworded', words: '**G1** (decided) keep it all', was: '**G1** (decided) keep it' },
+			{ item: 'Non-goals:N3', change: 'removed', words: '**N3** (decided) a fork' },
+			{ item: 'Non-goals:N4', change: 'removed', words: '**N4** (decided) a mirror' },
+		])
+	})
+	it('E22: where the kept text is gone, the words come from a commit made after the run', () => {
+		intent('keep it', '- **N3** (decided) a fork')
+		recordReader(target(), 'haiku')
+		git('add', '-A')
+		git('commit', '-qm', 'the text the run read')
+		intent('keep it', '- **N3** (decided) a mirror')
+		git('commit', '-qam', 'a later text')
+		writeFileSync(join(root, FILE), text().replace(/\(text [0-9a-f]+\)/, '(text 000000000000)'))
+		intent('keep it')
+		expect(rounds(target()).readerItems).toEqual([
+			{ item: 'Non-goals:N3', change: 'removed', words: '**N3** (decided) a fork' },
+		])
 	})
 	it('E22: after a stop, answers that reworded a non-goal call for a run', () => {
 		const spec = (nonGoal: string) =>
@@ -457,6 +520,125 @@ describe('the rounds of a spec review', () => {
 		writeFileSync(join(root, SPEC), spec.replace('Refuse it, or warn?', 'Warn, or refuse it?'))
 		expect(rounds(target())).toMatchObject({ findings: [1, 0], round: 3, closing: true })
 		expect(read(...cases(1))).toMatchObject({ findings: [1, 0, 1], failed: 2 })
+	})
+	it.each([
+		['a wording', wording],
+		['an inside', { text: 'none: C7 a', label: 'inside' }],
+	] as [string, Finding][])(
+		'E6: another round over the text that passed with %s finding ends no count, since the edit is still called for',
+		(_, finding) => {
+			run(1)
+			edit()
+			read(finding)
+			expect(read()).toMatchObject({ findings: [1, 0], passed: true, left: expect.stringContaining(finding.text) })
+			// The same finding again is kept once, and this is no closing read, which would leave it.
+			expect(read(finding).left?.split('; ')).toHaveLength(1)
+			edit()
+			expect(rounds(target())).toMatchObject({ round: 3, closing: true })
+			expect(read(...cases(1))).toMatchObject({ findings: [1, 0, 1], failed: 2 })
+		},
+	)
+	it('E6: another round over the text that passed clean leaves its count to end with the next edit', () => {
+		run(1, 0)
+		expect(read()).toMatchObject({ passed: true, failed: 1 })
+		edit()
+		expect(rounds(target())).toMatchObject({ findings: [], round: 1 })
+	})
+	it('E6: a count does not end while a question asked on a finding of it waits for the Council', () => {
+		const spec = (body: string, question: string) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\n${body}\n\n## Criteria\n\n- **R1** (approved) it is kept in a file\n- **R12** (approved) it is so\n\n## Open questions\n\n- ${question}\n`,
+			)
+		const inside: Finding = { text: 'R1: C7 the file is no outcome', label: 'inside' }
+		const Q7 = 'Q7: May R1 move to the code spec? Recommend: yes.'
+		spec('one', 'None open.')
+		expect(read(...cases(1), inside)).toMatchObject({ failed: 1 })
+		spec('two', Q7)
+		expect(read()).toMatchObject({
+			passed: true,
+			waiting: ['Q7'],
+			next: expect.stringMatching(/not ready.*waits for the Council on Q7/),
+		})
+		spec('three', Q7)
+		expect(rounds(target())).toMatchObject({ findings: [1, 0], round: 3, closing: true })
+		// The answer takes the question out, which ends nothing by itself.
+		spec('three', 'None open.')
+		expect(rounds(target())).toMatchObject({ findings: [1, 0], round: 3, closing: true })
+		expect(rounds(target()).waiting).toBeUndefined()
+		expect(read()).toMatchObject({ findings: [1, 0, 0] })
+		spec('four', 'None open.')
+		expect(rounds(target())).toMatchObject({ findings: [], round: 1 })
+	})
+	it('E6, E20: a settled inside finding stays while its question waits, over a text changed only there, and goes with the answer', () => {
+		const spec = (question: string) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\none\n\n## Criteria\n\n- **R1** (approved) it is kept in a file\n  <!-- ail -->\n\n## Open questions\n\n- ${question}\n`,
+			)
+		spec('None open.')
+		expect(read({ text: 'R1: C7 the file is no outcome', label: 'inside' })).toMatchObject({
+			todo: [{ finding: 1, on: ['R1'], do: expect.stringMatching(/^ask the Council/) }],
+		})
+		spec('Q7: May R1 move to the code spec?')
+		expect(read()).toMatchObject({
+			findings: [0],
+			waiting: ['Q7'],
+			todo: [
+				{
+					finding: 1,
+					on: ['R1'],
+					do: expect.stringMatching(/^it waits/),
+					question: 'Q7: May R1 move to the code spec?',
+				},
+			],
+		})
+		// A new count, before the question is answered, does not lose it.
+		expect(recordRound(target(), { council: '#9 Q50', as: 'direction' })).toMatchObject({ waiting: ['Q7'] })
+		expect(read()).toMatchObject({ passed: true, waiting: ['Q7'] })
+		edit()
+		expect(rounds(target())).toMatchObject({ findings: [0], round: 2, closing: true })
+		spec('None open.')
+		const last = read()
+		expect(last).toMatchObject({ findings: [0, 0], passed: true })
+		expect(last.waiting).toBeUndefined()
+		expect(last.todo).toBeUndefined()
+	})
+	it('E6: another round over the text that passed, which fails, is a failed round and keeps what was called for', () => {
+		run(1)
+		edit()
+		read(wording)
+		expect(read(...cases(1))).toMatchObject({
+			findings: [1, 1],
+			failed: 2,
+			left: '[wording] none: C4 R4 says it twice; [case] none: C1 line 3',
+		})
+	})
+	it('E6: an open question on no finding of the count keeps no count open', () => {
+		writeFileSync(
+			join(root, SPEC),
+			'# A\n\n- **R1** (approved) a\n- **R12** (approved) b\n\n## Open questions\n\n- Q7: May R12 go?\n',
+		)
+		read({ text: 'R1: V7 a', label: 'unmet' })
+		edit()
+		expect(rounds(target())).toMatchObject({ findings: [], round: 1 })
+	})
+	it('E6: closed gives the failed rounds of the counts that ended, in this review', () => {
+		run(1, 1, 0)
+		expect(rounds(target()).closed).toBeUndefined()
+		edit()
+		expect(rounds(target())).toMatchObject({ failed: 0, closed: 2 })
+		run(1, 1)
+		expect(rounds(target())).toMatchObject({
+			failed: 2,
+			closed: 2,
+			found: '[case] none: C1 line 3; [case] none: C1 line 3',
+		})
+		run(0, 1)
+		expect(rounds(target())).toMatchObject({ failed: 1, closed: 4 })
+		expect(recordRound(target(), { council: '#9 Q50', as: 'more-rounds' })).toMatchObject({ failed: 0, closed: 5 })
+		// The cell an earlier version keeps through its rounds, and in columns it knows.
+		expect(text()).toContain('| closed counts: 5 failed |')
 	})
 	it('E6: a count that stopped ends the same way', () => {
 		stopped(2)
@@ -691,7 +873,7 @@ describe('the rounds of a spec review', () => {
 		expect(() => judgeCell(target(), cell, [])).toThrow(/--accepted-by/)
 		// The end of the count waits for a round, and text no judge has read is not accepted.
 		edit()
-		expect(() => accept()).toThrow(/edited outside its open questions/)
+		expect(() => accept()).toThrow(/no judge has read all of it/)
 		expect(read()).toMatchObject({ findings: [0] })
 		expect(() => accept()).toThrow(/left none/)
 	})
@@ -766,18 +948,68 @@ describe('the rounds of a spec review', () => {
 		body('one', 'Q5: kept open')
 		expect(judgeCell(target(), 'haiku', ['Q5'], accept)).toContain('findings left: Q5')
 		body('two', 'Q5: kept open')
-		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/edited outside its open questions/)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/no judge has read all of it/)
 		// A section after the open questions is read too.
 		body('one', 'Q5: kept open')
 		writeFileSync(join(root, SPEC), readFileSync(join(root, SPEC), 'utf8').replace('\nr\n', '\ns\n'))
-		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/edited outside its open questions/)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/no judge has read all of it/)
 		// Neither the graded text nor the commit is there, so nothing says what the judge read.
 		body('one', 'Q5: kept open')
 		writeFileSync(
 			join(root, FILE),
 			text().replace(/\| [0-9a-f]{12} \| (\S+) \| [0-9a-f]+ \|/, '| 000000000000 | $1 | 0000000 |'),
 		)
-		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/edited outside its open questions/)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], accept)).toThrow(/no judge has read all of it/)
+	})
+	it('E8: an acceptance takes no text under Open questions that no judge read, but the questions it names', () => {
+		const body = (...lines: string[]) =>
+			writeFileSync(join(root, SPEC), `# Archive\n\none\n\n## Open questions\n\n${lines.join('\n')}\n`)
+		const accept = (...left: string[]) => judgeCell(target(), 'haiku', left, { by: council, left })
+		const unread = /no judge has read all of it/
+		set(1)
+		body('None open.')
+		read(...cases(1))
+		body('None open.', '')
+		read(...cases(1))
+		body("- Q5: (kept open by the Council's choice) Warn?", '  Or refuse?')
+		expect(accept('Q5')).toContain('findings left: Q5')
+		body("- Q5: (kept open by the Council's choice) Warn?", '', 'Each branch is deleted.')
+		expect(() => accept('Q5')).toThrow(unread)
+		body("- Q5: (kept open by the Council's choice) Warn?", '- Q6: Each branch is deleted.')
+		expect(() => accept('Q5')).toThrow(unread)
+		answer()
+		body('None open.')
+		read()
+		expect(accept()).toContain('accepted by the Council')
+		body('Each branch is deleted.')
+		expect(() => accept()).toThrow(unread)
+		// Its read is one more of the same count, after which the acceptance is taken.
+		expect(() => accept()).toThrow(/have a judge make the closing read/)
+		read()
+		expect(accept()).toContain('accepted by the Council')
+	})
+	it('E8: an acceptance refused for an edit names a way that works, by where the review stands', () => {
+		const accept = (...left: string[]) => judgeCell(target(), 'haiku', left, { by: council, left })
+		stopped(1)
+		const stop = readFileSync(join(root, SPEC), 'utf8')
+		edit()
+		// No round may run at a stop.
+		expect(() => accept('Q5')).toThrow(/take the edit out.*--as answers/)
+		writeFileSync(join(root, SPEC), stop)
+		expect(accept('Q5')).toContain('accepted')
+		// The way it names: the Council's answers, their closing read, then the acceptance.
+		edit()
+		answer()
+		read()
+		expect(accept()).toContain('accepted')
+		const passed = readFileSync(join(root, SPEC), 'utf8')
+		edit()
+		expect(() => accept()).toThrow(/take the edit out.*starts a new count.*without --accepted-by/)
+		writeFileSync(join(root, SPEC), passed)
+		expect(accept()).toContain('accepted')
+		edit()
+		read()
+		expect(ready()).toBe('haiku')
 	})
 	it('E9: a round is refused while the spec reads as the last one graded it, unless that one left nothing', () => {
 		run(2)

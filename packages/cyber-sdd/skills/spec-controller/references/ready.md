@@ -57,8 +57,11 @@ finding in `left` that is to answer as an open question of its own, marked `kept
 the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. When the last reading
 left nothing to answer, leave `--left` out: the script takes that only once the review has stopped since its count began.
 After such a stop it also needs no reader run, though `rounds` prints `"readerDue":true`, so run none, and the row names
-each intent item the reader has not read. It refuses the row while an edit outside `## Open questions` waits for a judge
-to read it, so have that read first. The spec is then ready on the
+each intent item the reader has not read. It refuses the row while the spec holds an edit no judge has read, beyond the
+questions `--left` names, under Open questions too; then do what the refusal says. You can always take the edit out. To
+keep it: at a stop, record the Council's answers, then have their closing read made; after a pass that ended its count, a
+read of the edit starts a new count, so when it leaves nothing run step 2 without `--accepted-by`, on the judge's pass; in
+any other case, have the edit read, then accept. The spec is then ready on the
 Council's word, not by the judge's pass (parent R310): say so in the return, with the questions and the items the row
 names as not read.
 

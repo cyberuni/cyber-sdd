@@ -68,8 +68,11 @@ function blocksOf(lines: string[]): string[] {
 /** One item of the intent as the `Intent` cell holds it, its words, and whether it is a non-goal the Council settled. */
 type Item = { key: string; entry: string; words: string; settled: boolean }
 
-/** An item a later run reads (E46), with its words; those of a removed one only where git still has the text. */
-export type ReaderItem = { item: string; change: 'added' | 'reworded' | 'removed'; words?: string }
+/**
+ * An item a later run reads (E46), with its words, and in `was` those a reworded one had. The words of a removed one, and
+ * `was`, are there only where git still has the text.
+ */
+export type ReaderItem = { item: string; change: 'added' | 'reworded' | 'removed'; words?: string; was?: string }
 
 /** The outcome sentence and the What, each as one item, and each block of the Goals and the Non-goals. */
 function itemsOf(lines: string[]): Item[] {
@@ -110,19 +113,60 @@ function intentIn(text: string): { intent: string; items: Item[] } {
 	return { intent: hashOf(lines), items: itemsOf(lines) }
 }
 
-/** The items of the spec at the commit of a run, or none where git does not have it. */
-function itemsAt(target: Target, commit: string | undefined): Item[] {
+/** The folder git runs in for a spec, and the spec's name there. */
+function repoOf(target: Target): { cwd: string; name: string } {
 	const spec = resolve(target.root, target.spec)
+	return { cwd: dirname(spec), name: basename(spec) }
+}
+
+/** What git prints, or nothing when it fails, as for a text or a commit this clone does not have. */
+function gitOf(target: Target, ...args: string[]): string {
 	try {
-		const text = execFileSync('git', ['show', `${commit}:./${basename(spec)}`], {
-			cwd: dirname(spec),
+		return execFileSync('git', args, {
+			cwd: repoOf(target).cwd,
 			encoding: 'utf8',
 			stdio: ['ignore', 'pipe', 'ignore'],
+			maxBuffer: 64 * 1024 * 1024,
 		})
-		return intentIn(text).items
 	} catch {
-		return []
+		return ''
 	}
+}
+
+/** What the `Commit` cell holds: the commit of the run, and the git blob of each text the baseline took items from. */
+const TEXTS = /^(\S*) \(text ([0-9a-f, ]+)\)$/
+
+function textsOf(row: Row | undefined): { commit: string; blobs: string[] } {
+	const m = TEXTS.exec(row?.Commit ?? '')
+	return m ? { commit: m[1] as string, blobs: (m[2] as string).split(', ') } : { commit: row?.Commit ?? '', blobs: [] }
+}
+
+/** The `Commit` cell once the baseline took items from the spec as it is now, a text git keeps though it is not committed. */
+function withText(target: Target, commit: string, blobs: string[] = []): string {
+	const now = gitOf(target, 'hash-object', '-w', '--', repoOf(target).name).trim().slice(0, 12)
+	const all = [...new Set([...blobs, ...(now ? [now] : [])])]
+	return all.length > 0 ? `${commit} (text ${all.join(', ')})` : commit
+}
+
+/**
+ * The words of these entries of the baseline, each from a text that holds it as the entry's hash says: those kept, then
+ * the run's commit, then each later commit of the spec, since a run is often made before its text is committed.
+ */
+function wordsOf(target: Target, row: Row | undefined, entries: string[]): Map<string, string> {
+	const words = new Map<string, string>()
+	const missing = new Set(entries)
+	const take = (source: string): void => {
+		for (const { entry, words: held } of intentIn(gitOf(target, 'cat-file', 'blob', source)).items)
+			if (missing.delete(entry)) words.set(entry, held)
+	}
+	const { commit, blobs } = textsOf(row)
+	const { name } = repoOf(target)
+	const sources = [...blobs, ...(commit ? [`${commit}:./${name}`] : [])]
+	for (const source of sources) if (missing.size > 0) take(source)
+	if (missing.size === 0 || !commit) return words
+	for (const later of gitOf(target, 'log', '--reverse', '--format=%H', `${commit}..HEAD`, '--', name).split('\n'))
+		if (later && missing.size > 0) take(`${later}:./${name}`)
+	return words
 }
 
 /**
@@ -149,7 +193,8 @@ export function recordReader(target: Target, model: string): { recorded: true; s
 	const reader = model.trim()
 	if (!namesJudge(reader)) throw new Error("--reader is the model of the independent reader's subagent")
 	const { record, key, ...now } = open(target)
-	const row = { Spec: key, Reader: reader, Intent: cellOf(now), ...stampOf(target.root) }
+	const stamp = stampOf(target.root)
+	const row = { Spec: key, Reader: reader, Intent: cellOf(now), ...stamp, Commit: withText(target, stamp.Commit) }
 	upsert(record.reader, row, 'Spec')
 	saveRecord(record)
 	return { recorded: true, spec: key, reader }
@@ -182,16 +227,22 @@ export function readerItems(target: Target): 'all' | ReaderItem[] {
 	const entries = row && heldBy(row)
 	if (entries === undefined) return 'all'
 	const held = new Set(entries)
-	const heldKeys = new Set(entries.map(keyOf))
 	const keys = new Set(items.map((item) => item.key))
 	const gone = entries.filter((entry) => !keys.has(keyOf(entry)))
-	const before = gone.length > 0 ? itemsAt(target, row?.Commit) : []
+	const entryAt = new Map(entries.map((entry) => [keyOf(entry), entry]))
+	const changed = items.filter((item) => !held.has(item.entry))
+	const before = wordsOf(target, row, [
+		...gone,
+		...changed.flatMap((item) => (entryAt.has(item.key) ? [entryAt.get(item.key) as string] : [])),
+	])
 	return [
-		...items
-			.filter((item) => !held.has(item.entry))
-			.map(({ key: item, words }): ReaderItem => ({ item, change: heldKeys.has(item) ? 'reworded' : 'added', words })),
+		...changed.map(({ key: item, words }): ReaderItem => {
+			if (!entryAt.has(item)) return { item, change: 'added', words }
+			const was = before.get(entryAt.get(item) as string)
+			return { item, change: 'reworded', words, ...(was ? { was } : {}) }
+		}),
 		...gone.map((entry): ReaderItem => {
-			const words = before.find((item) => item.entry === entry)?.words
+			const words = before.get(entry)
 			return { item: keyOf(entry), change: 'removed', ...(words ? { words } : {}) }
 		}),
 	]
@@ -233,12 +284,17 @@ export function addSettled(target: Target, rows: Row[], key: string): void {
 	const now = intentOf(target)
 	const held = heldBy(row)
 	if (held === undefined) {
-		if (row.Intent === now.intent) row.Intent = cellOf(now)
+		if (row.Intent !== now.intent) return
+		row.Intent = cellOf(now)
+		row.Commit = withText(target, row.Commit ?? '')
 		return
 	}
 	const keys = new Set(held.map(keyOf))
 	const added = now.items.filter((item) => item.settled && !keys.has(item.key))
+	if (added.length === 0) return
 	row.Intent = [...held, ...added.map((item) => item.entry)].join(', ')
+	const { commit, blobs } = textsOf(row)
+	row.Commit = withText(target, commit, blobs)
 }
 
 /** E46: once a spec is recorded ready, the intent it was accepted with is the baseline. */
@@ -247,5 +303,6 @@ export function moveBaseline(target: Target): void {
 	const row = record.reader.find((r) => r.Spec === key)
 	if (row === undefined) return
 	row.Intent = cellOf(now)
+	row.Commit = withText(target, stampOf(target.root).Commit)
 	saveRecord(record)
 }

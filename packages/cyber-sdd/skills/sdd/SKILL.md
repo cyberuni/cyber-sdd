@@ -183,7 +183,7 @@ statements (`sdd.spec.md` E7).
    finding open, ask for more rounds, change direction, or accept the spec as it is. The reads that follow its answers
    are limited too, to four failed ones or the setting when that is smaller, and then the review stops again. Once a review has stopped, the
    Council may accept the spec also when the last reading left nothing or the independent reader is called for. A
-   review that passed and called for no edit counts against no later change. The Council may ask for more rounds or a
+   review that passed and called for no edit, with nothing waiting for the Council, counts against no later change. The Council may ask for more rounds or a
    change of direction at any point of an open review, not only at a stop. Send the Council's answers, and such an ask,
    back to `spec-controller` word for word, with where it said them, saying that they answer the review;
    `spec-controller` decides how to record them: it records such an ask in the review's rounds at any point, records

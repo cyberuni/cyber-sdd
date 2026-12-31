@@ -10,7 +10,7 @@ A spec review now settles, and the `sdd` skill states the rules it uses ([#492](
 - A test about a non-goal nobody settled, where a goal calls for the behavior, is put to you. Gaps no goal needs come to you as one question that proposes non-goals.
 - A case on a settled statement is answered or asked as any other. A statement that narrows or excepts a settled one is asked.
 - A new feature spec starts with every section, and `sdd` asks before creating a project's first root spec.
-- Failed rounds of a review that passed no longer count against the next change. When the last reading called for no edit and nothing waits for you, the next change to the spec starts a new count at zero, and its judge reads only that change.
+- Failed rounds of a review that passed no longer count against the next change. When the last reading called for no edit and nothing waits for you, the next change to the spec starts a new count at zero, and its judge reads only that change. `rounds` prints the failed rounds of the counts that ended as `closed`.
 - After you answer a stopped review, the reads that check your answers are limited: a rethink after the second that fails, and back to you at the fourth, or at `specReviewRounds` when that is smaller.
-- When the independent reader is called for again, it writes tests only for the parts of the intent that changed. `rounds` lists them in `readerItems`.
+- When the independent reader is called for again, it writes tests only for the parts of the intent that changed. `rounds` lists them in `readerItems`, a reworded or removed one with the words it had.
 - Once a review has stopped, you can accept the spec also when nothing is left to answer or the reader has not run again: `record ready --accepted-by` then takes no `--left`, and the readiness row names each part of the intent the reader has not read. Text no judge has read is still refused.

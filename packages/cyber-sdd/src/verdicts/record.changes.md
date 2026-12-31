@@ -283,3 +283,5 @@ Updated through the command: text.
 cyber-sdd#492 Q6 and Q9 (Council 2026-12-31): a later run reads only the changed items, and an acceptance after a stop needs no run. cyber-sdd#492 Q9 (Council 2026-12-31): acceptance after a stop writes the row while a run is called for.
 
 cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.
+
+cyber-sdd#492, from the final review: the baseline moved with a round and a readiness row, but where its words are did not, so what was later removed had none. In another clone, or once git drops the blob, a later commit has them. Also: where the words are moves with the baseline.

@@ -897,7 +897,9 @@ describe('verdict record rows', () => {
 		const two = (n: number) => String(n).padStart(2, '0')
 		expect(rows(DS).reader[0]).toMatchObject({
 			Date: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`,
-			Commit: git('rev-parse', '--short', 'HEAD'),
+			Commit: expect.stringMatching(
+				new RegExp(`^${git('rev-parse', '--short', 'HEAD').trim()} \\(text [0-9a-f]{12}\\)$`),
+			),
 		})
 	})
 	it('E46: a row written now parses under the released columns, and reads there as a hash that does not match', () => {

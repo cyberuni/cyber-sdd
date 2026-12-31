@@ -50,6 +50,8 @@ cyber-sdd#445: see E13.
 
 cyber-sdd#492 Q5: the rethinks after the Council's answers are counted apart from those before, and the row has no other place that tells them apart.
 
+cyber-sdd#492, from the final review: the failed rounds of the counts that ended were shown nowhere. A released version refuses a column it does not know, so the total is in a cell it keeps; the `Limit` and `Findings` cells it would misread.
+
 ## E3
 
 From cyber-sdd#280.
@@ -80,6 +82,8 @@ cyber-sdd#492 Q4 (parent R345, Council 2026-12-31): a passed count that called f
 
 cyber-sdd#492 Q4: before any such change the next reading is still one of the same count.
 
+cyber-sdd#492, from the final review: another round over unchanged text, or the pass after an inside finding became an open question, ended a count while an edit or the Council's answer was still due. Also: the failures of closed counts vanished, though the Council was told that their total still shows.
+
 ## E7
 
 From cyber-sdd#280.
@@ -97,6 +101,8 @@ cyber-sdd#445, from the cold judge of the spec: an acceptance after a failed rou
 cyber-sdd#492 Q9 (parent R310, Council 2026-12-31): an acceptance after a stop needs nothing left and no reader run.
 
 cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.
+
+cyber-sdd#492, from the final review: text put under Open questions that no judge read could be accepted. Also: the refusal sent the agent to a read that started a new count, in which the acceptance was then refused.
 
 ## E9
 
@@ -181,6 +187,8 @@ cyber-sdd#474, from a cold review of the change: `todo` numbered what waits afte
 cyber-sdd#492 F8: the script says whether the reader is called for, so no agent judges it.
 
 cyber-sdd#492 Q6 (Council 2026-12-31): the reply says what a run reads, so a later run can be kept to the changed items.
+
+cyber-sdd#492, from the final review: a reader told only the new words of a narrowed non-goal is not pointed at what the old ones excluded.
 
 ## E23
 

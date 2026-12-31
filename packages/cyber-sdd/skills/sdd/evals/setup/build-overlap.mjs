@@ -2,7 +2,7 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/build-overlap.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"entry":"skills/sdd/evals/setup/build-overlap.mjs","commands":{}};
 import { appendFileSync, chmodSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, rmdirSync, symlinkSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 // src/sdd/build.ts
@@ -153,11 +153,64 @@ function copy(from, to, path) {
 	drop(to, path, true);
 	write(to, path, entry, "copy");
 }
-/** The links of the build that lead out of it, where a write would change files that are not the build's. */
-const linksOut = (tree) => walk(tree).filter((path) => {
-	const full = join(tree, path);
-	if (!lstatSync(full).isSymbolicLink()) return false;
-	return !resolve(dirname(full), readlinkSync(full)).startsWith(tree + sep);
+/** Where `path` leads with each link followed, `..` taken after the link before it; null for a loop of links. */
+function destination(path) {
+	const rest = path.split(sep).filter((p) => p !== "");
+	let at = parse(path).root;
+	for (let links = 0; rest.length > 0;) {
+		const part = rest.shift();
+		if (part === ".") continue;
+		if (part === "..") {
+			at = dirname(at);
+			continue;
+		}
+		const next = join(at, part);
+		if (!stats(next)?.isSymbolicLink()) {
+			at = next;
+			continue;
+		}
+		if (++links > 40) return null;
+		const to = readlinkSync(next);
+		if (isAbsolute(to)) at = parse(to).root;
+		rest.unshift(...to.slice(isAbsolute(to) ? parse(to).root.length : 0).split(sep));
+	}
+	return at;
+}
+/**
+* E40: no link of the build may lead a write out of it. One that leads into the project, as the project has it, is
+* pointed at the build's own copy; one that leads elsewhere is removed, unless named to keep.
+*/
+function confine(root, tree, keep) {
+	const found = walk(tree).filter((path) => lstatSync(join(tree, path)).isSymbolicLink()).map((path) => {
+		return {
+			path,
+			to: destination(stats(join(root, path))?.isSymbolicLink() ? join(root, path) : join(tree, path))
+		};
+	});
+	const dropped = [];
+	for (const { path, to } of found) {
+		const inProject = to !== null && (to === root || to.startsWith(root + sep));
+		const inTree = to !== null && (to === tree || to.startsWith(tree + sep));
+		const inner = inProject ? relative(root, to) : inTree ? relative(tree, to) : null;
+		if (inner === null || inner.split(sep).some((p) => p.toLowerCase() === ".git")) {
+			if (under(path, keep)) continue;
+			drop(tree, path);
+			dropped.push(path);
+			continue;
+		}
+		const full = join(tree, path);
+		const want = relative(dirname(full), join(tree, inner)) || ".";
+		if (readlinkSync(full) !== want) write(tree, path, {
+			kind: "link",
+			exec: false,
+			data: Buffer.from(want)
+		}, "link");
+	}
+	return dropped.sort();
+}
+const under = (path, names) => names.some((n) => {
+	const name = n.replace(/\/+$/, "");
+	return path === name || path.startsWith(`${name}/`);
 });
 const save = (build, state) => write(build, STATE, {
 	kind: "file",
@@ -179,7 +232,7 @@ const projectOf = (cwd) => {
 	};
 };
 /** E1..E6: a place to build, apart from the Council's tree, holding the project as it stands. */
-function start(cwd, copies = []) {
+function start(cwd, copies = [], keepLinks = []) {
 	const project = projectOf(cwd);
 	const { root } = project;
 	const temp = realpathSync(tmpdir());
@@ -188,12 +241,12 @@ function start(cwd, copies = []) {
 	for (const given of copies) if (!resolve(root, given).startsWith(root + sep) || fromRoot(given).split("/").includes(".git") || !read(root, fromRoot(given))) return refuse(`--copy ${given}: no such file in the project, or its path goes through a symbolic link; nothing was made`);
 	const all = project.git && project.head ? zList(git(root, "ls-files", "-z", "-co", "--exclude-standard")) : walk(root);
 	if (all.some((p) => p.includes("�"))) return refuse("a file name in the project is not UTF-8, which this command cannot build on; nothing was made");
-	const branches = project.git ? zList(git(root, "for-each-ref", "--format=%(refname)%00", "refs/heads")) : [];
 	const build = mkdtempSync(join(temp, PREFIX));
 	const tree = join(build, "tree");
 	const mode = project.git && project.head ? "worktree" : "copy";
 	const notCopied = [];
 	const local = [];
+	let linksDropped = [];
 	try {
 		if (mode === "worktree") {
 			git(root, "worktree", "add", "-q", "--detach", tree, "HEAD");
@@ -221,19 +274,17 @@ function start(cwd, copies = []) {
 			mkdirSync(tree);
 			for (const path of all) copy(root, tree, path);
 		}
+		linksDropped = confine(root, tree, keepLinks);
 		mkdirSync(join(build, "base"));
 		for (const path of walk(tree)) copy(tree, join(build, "base"), path);
-		const state = {
+		save(build, {
 			tool: "cyber-sdd build",
 			root,
 			mode,
 			local,
 			brought: {},
-			pending: null,
-			committed: false,
-			branches: branches.map((b) => b.trim()).filter((b) => b !== "")
-		};
-		save(build, state);
+			pending: null
+		});
 	} catch (e) {
 		if (mode === "worktree") gitTry(root, "worktree", "remove", "--force", tree);
 		rmSync(build, {
@@ -248,7 +299,7 @@ function start(cwd, copies = []) {
 		mode,
 		copied: local,
 		notCopied,
-		linksOut: linksOut(tree)
+		linksDropped
 	};
 }
 // src/skill-scripts/implement-evals/build-worktrees.ts

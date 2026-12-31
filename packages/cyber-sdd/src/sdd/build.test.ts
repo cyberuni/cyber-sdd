@@ -7,9 +7,11 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
+	readlinkSync,
 	realpathSync,
 	renameSync,
 	rmSync,
+	statSync,
 	symlinkSync,
 	writeFileSync,
 } from 'node:fs'
@@ -17,7 +19,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
-import { bring, check, clean, commit, list, Refused, start } from './build.js'
+import { bring, check, clean, list, Refused, start } from './build.js'
 
 // Every build and project is made under one folder of this file, removed once its tests are done.
 const home = realpathSync(mkdtempSync(join(tmpdir(), 'build-test-')))
@@ -250,8 +252,6 @@ describe('bring', () => {
 		bring(b.build)
 		expect(get(root, 'a.txt')).toContain('mine\r\n')
 		expect(get(root, 'a.txt')).toContain('built  \r\n')
-		commit(b.build, 'built')
-		expect(git(root, 'show', 'HEAD:a.txt')).toBe(swap(lines, 'ten', 'built  '))
 	})
 	it('E15: a clean CRLF file is not taken for uncommitted work', () => {
 		const root = project({ 'a.txt': lines.replaceAll('\n', '\r\n') })
@@ -352,89 +352,27 @@ describe('bring', () => {
 		chmodSync(join(b.tree, 'a.txt'), 0o755)
 		symlinkSync('a.txt', join(b.tree, 'link'))
 		bring(b.build)
-		commit(b.build, 'built')
-		expect(git(root, 'ls-files', '-s')).toMatch(/^100755 .*a\.txt$/m)
-		expect(git(root, 'ls-files', '-s')).toMatch(/^120000 .*link$/m)
+		expect(statSync(join(root, 'a.txt')).mode & 0o111).toBe(0o111)
+		expect(readlinkSync(join(root, 'link'))).toBe('a.txt')
 	})
 })
 
-describe('commit', () => {
-	it('E20: commits only what the build changed; uncommitted and untracked work stays', () => {
-		const root = project({ 'a.txt': lines, 'notes.txt': 'notes\n', 'src/s.txt': 's\n' })
-		edit(root, 'a.txt', 'one', 'mine')
-		put(root, 'notes.txt', 'edited\n')
-		put(root, 'new.txt', 'untracked\n')
-		const b = start(join(root, 'src'))
+describe('git', () => {
+	it('E41: bring and clean leave HEAD, the index, and the branches as they were', () => {
+		const root = project()
+		put(root, 'notes.txt', 'staged\n')
+		git(root, 'add', 'notes.txt')
+		const state = () => [git(root, 'rev-parse', 'HEAD'), git(root, 'ls-files', '-s'), git(root, 'branch', '--list')]
+		const before = state()
+		const b = start(root)
 		edit(b.tree, 'a.txt', 'ten', 'built')
 		put(b.tree, 'made.txt', 'm\n')
-		rmSync(join(b.tree, 'src/s.txt'))
-		bring(b.build)
-		expect(commit(b.build, 'built')).toMatchObject({ paths: ['a.txt', 'made.txt', 'src/s.txt'] })
-		expect(git(root, 'show', 'HEAD:a.txt')).toBe(swap(lines, 'ten', 'built'))
-		expect(git(root, 'status', '--porcelain')).toBe(' M a.txt\n M notes.txt\n?? new.txt\n')
+		expect(bring(b.build)).toMatchObject({ verified: true })
+		expect(state()).toEqual(before)
+		expect(git(root, 'status', '--porcelain')).toBe(' M a.txt\nM  notes.txt\n?? made.txt\n')
 		clean(b.build)
+		expect(state()).toEqual(before)
 		expect(git(root, 'worktree', 'list').trim().split('\n')).toHaveLength(1)
-	})
-	it('E21: something staged, or a change that rests on uncommitted work, commits nothing', () => {
-		const root = project()
-		put(root, 'new.txt', 'untracked\n')
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'ten', 'built')
-		put(b.tree, 'new.txt', 'untracked\nmore\n')
-		bring(b.build)
-		const head = git(root, 'rev-parse', 'HEAD')
-		expect(refused(() => commit(b.build, 'm')).cannot).toEqual([{ path: 'new.txt', why: expect.any(String) }])
-		git(root, 'add', 'notes.txt', 'new.txt')
-		expect(refused(() => commit(b.build, 'm')).refused).toMatch(/staged/)
-		expect(git(root, 'rev-parse', 'HEAD')).toBe(head)
-		git(root, 'reset', '-q')
-		commit(b.build, 'm', ['new.txt'])
-		expect(git(root, 'show', 'HEAD:new.txt')).toBe('untracked\nmore\n')
-	})
-	it('E22: a file changed since it was brought is not committed', () => {
-		const root = project()
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'ten', 'built')
-		bring(b.build)
-		edit(root, 'a.txt', 'one', 'later')
-		expect(refused(() => commit(b.build, 'm')).cannot).toHaveLength(1)
-	})
-	it('E22: an edit made between two brings stays uncommitted', () => {
-		const root = project()
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'ten', 'built')
-		bring(b.build)
-		edit(root, 'a.txt', 'one', 'mine')
-		edit(b.tree, 'a.txt', 'five', 'more')
-		bring(b.build)
-		commit(b.build, 'm')
-		expect(git(root, 'show', 'HEAD:a.txt')).toBe(swap(swap(lines, 'ten', 'built'), 'five', 'more'))
-		expect(get(root, 'a.txt')).toContain('mine')
-		expect(commit(b.build, 'm')).toMatchObject({ committed: null })
-	})
-	it('E23: a hook that fails leaves the index as it was', () => {
-		const root = project()
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'ten', 'built')
-		bring(b.build)
-		put(root, '.git/hooks/pre-commit', '#!/bin/sh\nexit 1\n')
-		chmodSync(join(root, '.git/hooks/pre-commit'), 0o755)
-		expect(refused(() => commit(b.build, 'm')).refused).toMatch(/could not commit/)
-		expect(git(root, 'diff', '--cached', '--name-only')).toBe('')
-	})
-	it('E24: an approved rewrite commits apart from the uncommitted work only when it can', () => {
-		const root = project()
-		edit(root, 'a.txt', 'two', 'mine')
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'mine', 'built')
-		const asked = check(b.build) as { token: string }
-		bring(b.build, { approve: ['a.txt'], asOf: asked.token })
-		expect(refused(() => commit(b.build, 'm')).cannot).toHaveLength(1)
-		expect(git(root, 'show', 'HEAD:a.txt')).toBe(lines)
-	})
-	it('E25: without git nothing is committed', () => {
-		const root = project({ 'a.txt': 'a\n' }, false)
-		expect(refused(() => commit(start(root).build, 'm')).refused).toMatch(/no commit/)
 	})
 })
 
@@ -452,21 +390,23 @@ describe('clean and list', () => {
 		expect(existsSync(b.build)).toBe(false)
 		expect(git(root, 'worktree', 'list').trim().split('\n')).toHaveLength(1)
 	})
-	it('E27: brought but not committed keeps the build unless --without-commit', () => {
-		const root = project()
-		const b = start(root)
-		edit(b.tree, 'a.txt', 'ten', 'built')
-		bring(b.build)
-		expect(refused(() => clean(b.build)).uncommitted).toEqual(['a.txt'])
-		clean(b.build, { withoutCommit: true })
-		expect(existsSync(b.build)).toBe(false)
-	})
-	it('E28: a branch the build made is removed with its worktree', () => {
-		const root = project()
-		const b = start(root)
-		git(b.tree, 'checkout', '-qb', 'trial')
-		expect(clean(b.build)).toMatchObject({ removedRef: 'refs/heads/trial' })
-		expect(git(root, 'branch', '--list', 'trial')).toBe('')
+	it('E27: a build whose brought change is no longer in the Council files is kept until named', () => {
+		for (const repo of [true, false]) {
+			const root = project({ 'a.txt': lines }, repo)
+			const b = start(root)
+			edit(b.tree, 'a.txt', 'ten', 'built')
+			put(b.tree, 'made.txt', 'm\n')
+			const asked = check(b.build) as { token: string }
+			bring(b.build, repo ? {} : { approve: ['a.txt'], asOf: asked.token })
+			edit(root, 'a.txt', 'one', 'later')
+			rmSync(join(root, 'made.txt'))
+			expect(refused(() => clean(b.build)).missing).toEqual(['made.txt'])
+			put(root, 'made.txt', 'm\n')
+			put(root, 'a.txt', lines)
+			expect(refused(() => clean(b.build)).missing).toEqual(['a.txt'])
+			clean(b.build, { drop: ['a.txt'] })
+			expect(existsSync(b.build)).toBe(false)
+		}
 	})
 	it('E29: only a build this command made is removed', () => {
 		const root = project()
@@ -505,8 +445,9 @@ describe('nothing is written or removed through a symbolic link', () => {
 			symlinkSync(target, join(root, 'd'))
 			const b = start(root)
 			expect(readFileSync(join(target, 'f'), 'utf8')).toBe('uncommitted\n')
-			expect(lstatSync(join(b.tree, 'd')).isSymbolicLink()).toBe(true)
-			expect(b.linksOut).toEqual(['d'])
+			expect(b.linksDropped).toEqual(inside ? [] : ['d'])
+			expect(existsSync(join(b.tree, 'd'))).toBe(inside)
+			if (inside) expect(realpathSync(join(b.tree, 'd'))).toBe(join(b.tree, 'newd'))
 		}
 	})
 	it('E33: --copy through a linked folder is refused and removes nothing', () => {
@@ -527,7 +468,7 @@ describe('nothing is written or removed through a symbolic link', () => {
 		bring(b.build)
 		expect(lstatSync(join(root, 'd')).isSymbolicLink()).toBe(true)
 		expect(get(o, 'f')).toBe('theirs\n')
-		clean(b.build, { withoutCommit: true })
+		clean(b.build)
 		expect(get(o, 'f')).toBe('theirs\n')
 	})
 })
@@ -566,28 +507,7 @@ describe('a judge broke these', () => {
 			expect(get(root, 'a.txt')).toBe(mine)
 		}
 	})
-	it('E36: a hook that adds uncommitted work to the commit gets the commit undone, and nothing is lost', () => {
-		for (const hook of ['pre-commit', 'post-commit']) {
-			const root = project()
-			put(root, 'notes.txt', 'private\n')
-			const b = start(root)
-			edit(b.tree, 'a.txt', 'ten', 'built')
-			bring(b.build)
-			const body =
-				hook === 'pre-commit'
-					? 'git add -u'
-					: 'if [ ! -f .git/once ]; then touch .git/once; git add -u; git commit --amend --no-edit; fi'
-			put(root, `.git/hooks/${hook}`, `#!/bin/sh\n${body}\n`)
-			chmodSync(join(root, '.git/hooks', hook), 0o755)
-			const head = git(root, 'rev-parse', 'HEAD')
-			expect(refused(() => commit(b.build, 'm')).refused).toMatch(/hook/)
-			expect(git(root, 'rev-parse', 'HEAD')).toBe(head)
-			expect(git(root, 'diff', '--cached', '--name-only')).toBe('')
-			expect(get(root, 'notes.txt')).toBe('private\n')
-			expect(get(root, 'a.txt')).toContain('built')
-		}
-	})
-	it('E37: a file that became a folder, or a folder a file, is brought over and committed', () => {
+	it('E37: a file that became a folder, or a folder a file, is brought over', () => {
 		const root = project({ f: 'f\n', 'd/x': 'x\n' })
 		const b = start(root)
 		rmSync(join(b.tree, 'f'))
@@ -597,8 +517,6 @@ describe('a judge broke these', () => {
 		bring(b.build)
 		expect(get(root, 'f/y')).toBe('y\n')
 		expect(get(root, 'd')).toBe('now a file\n')
-		commit(b.build, 'm')
-		expect(git(root, 'status', '--porcelain')).toBe('')
 	})
 	it('E37: a folder holding a file of the Council stays in the way', () => {
 		const root = project({ 'd/x': 'x\n' })
@@ -621,13 +539,36 @@ describe('a judge broke these', () => {
 			expect(existsSync(b.build)).toBe(false)
 		}
 	})
-	it('E39: clean removes only a branch made after the build started', () => {
+	it('E40: a link leading into the project is repointed to the build copy, so writing through it stays there', () => {
+		for (const repo of [true, false]) {
+			const root = project({ 'a.txt': 'a\n' }, repo)
+			put(root, 'data/f', 'mine\n')
+			symlinkSync(join(root, 'data'), join(root, 'cfg'))
+			symlinkSync('cfg', join(root, 'again'))
+			if (repo) {
+				git(root, 'add', 'cfg', 'again')
+				git(root, 'commit', '-qm', 'links')
+			}
+			const b = start(root)
+			writeFileSync(join(b.tree, 'cfg/f'), 'built\n')
+			writeFileSync(join(b.tree, 'again/f'), 'again\n')
+			expect(get(root, 'data/f')).toBe('mine\n')
+			expect(get(b.tree, 'data/f')).toBe('again\n')
+			// data/f was never committed, so the build rewriting it asks
+			expect(check(b.build)).toMatchObject({ needsApproval: [{ path: 'data/f' }] })
+		}
+	})
+	it('E40: a link leading outside, also through a chain, is dropped unless it is named to keep', () => {
+		const o = mkdtempSync(join(home, 'o-'))
+		put(o, 'f', 'theirs\n')
 		const root = project()
-		git(root, 'branch', 'keep')
+		symlinkSync(o, join(root, 'b'))
+		symlinkSync('b', join(root, 'a'))
 		const b = start(root)
-		git(b.tree, 'checkout', '-q', 'keep')
-		clean(b.build)
-		expect(git(root, 'branch', '--list', 'keep')).toContain('keep')
+		expect(b.linksDropped).toEqual(['a', 'b'])
+		expect(existsSync(join(b.tree, 'a'))).toBe(false)
+		expect(check(b.build)).toMatchObject({ brings: [] })
+		expect(start(root, [], ['b']).linksDropped).toEqual(['a'])
 	})
 	it('E35: an uncommitted turn of a file into a link, or removal of a blank line, is not undone unasked', () => {
 		const root = project({ 'a.txt': lines, 't.txt': 'x', 'b.txt': 'one\n\ntwo\n' })

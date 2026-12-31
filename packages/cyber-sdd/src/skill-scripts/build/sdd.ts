@@ -1,38 +1,30 @@
 // The `sdd` skill's build.mjs: the commands a build-along runs (src/sdd/build.spec.md).
-import { bring, check, clean, commit, list, Refused, start } from '../../sdd/build.js'
+import { bring, check, clean, list, Refused, start } from '../../sdd/build.js'
 import { Failed, main, one, parse, UsageError } from '../cli.js'
 
-const USAGE = `build.mjs start [--copy <path>]...
+const USAGE = `build.mjs start [--copy <path>]... [--keep-link <path>]...
 build.mjs list
 build.mjs check --build <dir> [--leave <path>]... [--take <path>]... [--approve <path>]... [--overwrite <path>]...
 build.mjs bring --build <dir> [the flags of check] [--as-of <token>] [--undo]
-build.mjs commit --build <dir> --message <text> [--whole <path>]...
-build.mjs clean --build <dir> [--drop <path>]... [--spike] [--without-commit]`
+build.mjs clean --build <dir> [--drop <path>]... [--spike]`
 
 const TAKES: Record<string, string[]> = {
-	start: ['copy'],
+	start: ['copy', 'keep-link'],
 	list: [],
 	check: ['build', 'leave', 'take', 'approve', 'overwrite'],
 	bring: ['build', 'leave', 'take', 'approve', 'overwrite', 'as-of', 'undo'],
-	commit: ['build', 'message', 'whole'],
-	clean: ['build', 'drop', 'spike', 'without-commit'],
+	clean: ['build', 'drop', 'spike'],
 }
 
 function run([command = '', ...args]: string[]): unknown {
 	const takes = TAKES[command]
-	const { flags, rest } = parse(args, ['undo', 'spike', 'without-commit'])
+	const { flags, rest } = parse(args, ['undo', 'spike'])
 	if (!takes || rest.length > 0 || [...flags.keys()].some((f) => !takes.includes(f))) throw new UsageError(USAGE)
 	const many = (name: string) => flags.get(name) ?? []
-	if (command === 'start') return start(process.cwd(), many('copy'))
+	if (command === 'start') return start(process.cwd(), many('copy'), many('keep-link'))
 	if (command === 'list') return list(process.cwd())
 	const build = one(flags, 'build')
-	if (command === 'commit') return commit(build, one(flags, 'message'), many('whole'))
-	if (command === 'clean')
-		return clean(build, {
-			drop: many('drop'),
-			spike: flags.has('spike'),
-			withoutCommit: flags.has('without-commit'),
-		})
+	if (command === 'clean') return clean(build, { drop: many('drop'), spike: flags.has('spike') })
 	const given = {
 		leave: many('leave'),
 		take: many('take'),

@@ -2,9 +2,9 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.15.1","entry":"skills/sdd/scripts/build.mjs","commands":{}};
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, rmdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, rmdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { devNull, tmpdir } from "node:os";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, parse as parse$1, relative, resolve, sep } from "node:path";
 // src/sdd/build.ts
 /** A result that changed nothing: the caller prints it and fails. */
 var Refused = class extends Error {
@@ -175,12 +175,61 @@ function copy(from, to, path) {
 	drop(to, path, true);
 	write(to, path, entry, "copy");
 }
-/** The links of the build that lead out of it, where a write would change files that are not the build's. */
-const linksOut = (tree) => walk(tree).filter((path) => {
-	const full = join(tree, path);
-	if (!lstatSync(full).isSymbolicLink()) return false;
-	return !resolve(dirname(full), readlinkSync(full)).startsWith(tree + sep);
-});
+/** Where `path` leads with each link followed, `..` taken after the link before it; null for a loop of links. */
+function destination(path) {
+	const rest = path.split(sep).filter((p) => p !== "");
+	let at = parse$1(path).root;
+	for (let links = 0; rest.length > 0;) {
+		const part = rest.shift();
+		if (part === ".") continue;
+		if (part === "..") {
+			at = dirname(at);
+			continue;
+		}
+		const next = join(at, part);
+		if (!stats(next)?.isSymbolicLink()) {
+			at = next;
+			continue;
+		}
+		if (++links > 40) return null;
+		const to = readlinkSync(next);
+		if (isAbsolute(to)) at = parse$1(to).root;
+		rest.unshift(...to.slice(isAbsolute(to) ? parse$1(to).root.length : 0).split(sep));
+	}
+	return at;
+}
+/**
+* E40: no link of the build may lead a write out of it. One that leads into the project, as the project has it, is
+* pointed at the build's own copy; one that leads elsewhere is removed, unless named to keep.
+*/
+function confine(root, tree, keep) {
+	const found = walk(tree).filter((path) => lstatSync(join(tree, path)).isSymbolicLink()).map((path) => {
+		return {
+			path,
+			to: destination(stats(join(root, path))?.isSymbolicLink() ? join(root, path) : join(tree, path))
+		};
+	});
+	const dropped = [];
+	for (const { path, to } of found) {
+		const inProject = to !== null && (to === root || to.startsWith(root + sep));
+		const inTree = to !== null && (to === tree || to.startsWith(tree + sep));
+		const inner = inProject ? relative(root, to) : inTree ? relative(tree, to) : null;
+		if (inner === null || inner.split(sep).some((p) => p.toLowerCase() === ".git")) {
+			if (under(path, keep)) continue;
+			drop(tree, path);
+			dropped.push(path);
+			continue;
+		}
+		const full = join(tree, path);
+		const want = relative(dirname(full), join(tree, inner)) || ".";
+		if (readlinkSync(full) !== want) write(tree, path, {
+			kind: "link",
+			exec: false,
+			data: Buffer.from(want)
+		}, "link");
+	}
+	return dropped.sort();
+}
 const under = (path, names) => names.some((n) => {
 	const name = n.replace(/\/+$/, "");
 	return path === name || path.startsWith(`${name}/`);
@@ -237,7 +286,7 @@ const projectOf = (cwd) => {
 	};
 };
 /** E1..E6: a place to build, apart from the Council's tree, holding the project as it stands. */
-function start(cwd, copies = []) {
+function start(cwd, copies = [], keepLinks = []) {
 	const project = projectOf(cwd);
 	const { root } = project;
 	const temp = realpathSync(tmpdir());
@@ -246,12 +295,12 @@ function start(cwd, copies = []) {
 	for (const given of copies) if (!resolve(root, given).startsWith(root + sep) || fromRoot(given).split("/").includes(".git") || !read(root, fromRoot(given))) return refuse(`--copy ${given}: no such file in the project, or its path goes through a symbolic link; nothing was made`);
 	const all = project.git && project.head ? zList(git(root, "ls-files", "-z", "-co", "--exclude-standard")) : walk(root);
 	if (all.some((p) => p.includes("�"))) return refuse("a file name in the project is not UTF-8, which this command cannot build on; nothing was made");
-	const branches = project.git ? zList(git(root, "for-each-ref", "--format=%(refname)%00", "refs/heads")) : [];
 	const build = mkdtempSync(join(temp, PREFIX));
 	const tree = join(build, "tree");
 	const mode = project.git && project.head ? "worktree" : "copy";
 	const notCopied = [];
 	const local = [];
+	let linksDropped = [];
 	try {
 		if (mode === "worktree") {
 			git(root, "worktree", "add", "-q", "--detach", tree, "HEAD");
@@ -279,19 +328,17 @@ function start(cwd, copies = []) {
 			mkdirSync(tree);
 			for (const path of all) copy(root, tree, path);
 		}
+		linksDropped = confine(root, tree, keepLinks);
 		mkdirSync(join(build, "base"));
 		for (const path of walk(tree)) copy(tree, join(build, "base"), path);
-		const state = {
+		save(build, {
 			tool: "cyber-sdd build",
 			root,
 			mode,
 			local,
 			brought: {},
-			pending: null,
-			committed: false,
-			branches: branches.map((b) => b.trim()).filter((b) => b !== "")
-		};
-		save(build, state);
+			pending: null
+		});
 	} catch (e) {
 		if (mode === "worktree") gitTry(root, "worktree", "remove", "--force", tree);
 		rmSync(build, {
@@ -306,7 +353,7 @@ function start(cwd, copies = []) {
 		mode,
 		copied: local,
 		notCopied,
-		linksOut: linksOut(tree)
+		linksDropped
 	};
 }
 const isText = (e) => e.kind === "file" && !e.data.includes(0);
@@ -662,6 +709,8 @@ function apply(build, state, changes, hooks) {
 			write(state.root, c.path, kept(build, c.after), basename(build));
 			hooks.written?.(c.path);
 		}
+		const lost = changes.find((c) => !same(readFile(state.root, c.path), kept(build, c.after)));
+		if (lost) throw new Error(`${lost.path} changed while the build was brought over, so nothing was brought over`);
 	} catch (e) {
 		for (const c of done.reverse()) write(state.root, c.path, kept(build, c.before), basename(build));
 		state.pending = null;
@@ -673,31 +722,11 @@ function apply(build, state, changes, hooks) {
 	settle(build, state, changes);
 }
 function settle(build, state, changes) {
-	const scratch = mkdtempSync(join(build, "scratch-"));
-	try {
-		for (const c of changes) {
-			const first = state.brought[c.path];
-			let before = first ? first.before : c.before;
-			let mixed = first?.mixed;
-			if (first && !same(first.after, c.before)) {
-				const under = same(first.before, first.after) ? kept(build, c.before) : merge(scratch, kept(build, first.before), kept(build, first.after), kept(build, c.before));
-				if (under === void 0) mixed = true;
-				else before = keep(build, under);
-			}
-			state.brought[c.path] = {
-				before,
-				after: c.after,
-				built: c.built,
-				...mixed ? { mixed } : {}
-			};
-			if (!same(c.before, c.after)) state.committed = false;
-		}
-	} finally {
-		rmSync(scratch, {
-			recursive: true,
-			force: true
-		});
-	}
+	for (const c of changes) state.brought[c.path] = {
+		before: c.before,
+		after: c.after,
+		built: c.built
+	};
 	state.pending = null;
 	save(build, state);
 }
@@ -744,167 +773,11 @@ function bring(build, flags = {}, hooks = {}) {
 		built: keep(dir, w.built)
 	})), hooks);
 	return {
+		verified: true,
 		brought: shown.brings,
 		left: shown.left,
 		notBrought: shown.notBrought,
 		changedCopies: shown.changedCopies
-	};
-}
-/** E20..E25: commits what the build changed and nothing else; uncommitted work stays uncommitted. */
-function commit(build, message, whole = []) {
-	const { dir, state } = load(build);
-	const { root } = state;
-	if (state.mode === "copy") return refuse("this project has no commit to build on, so nothing is committed");
-	if (state.pending) return refuse("a bring was interrupted; finish or undo it first", interrupted(state));
-	const paths = Object.keys(state.brought);
-	if (paths.length === 0) return refuse("nothing was brought over, so there is nothing to commit");
-	if (gitTry(root, "rev-parse", "-q", "--verify", "MERGE_HEAD") !== void 0) return refuse("a merge is in progress; nothing was committed");
-	const unfinished = state.committing;
-	if (unfinished) {
-		if (git(root, "rev-parse", "HEAD").trim() !== unfinished.from) return committedAs(dir, state);
-		if (git(root, "write-tree").trim() === unfinished.tree) git(root, "reset", "-q", "HEAD", "--", ...unfinished.paths.map((p) => `:(literal)${p}`));
-	}
-	const staged = zList(git(root, "diff-index", "--cached", "--no-renames", "--name-only", "-z", "HEAD"));
-	if (staged.length > 0) return refuse("something is already staged; nothing was committed", { staged });
-	const head = headOf(root);
-	const scratch = mkdtempSync(join(dir, "scratch-"));
-	const index = [];
-	const cannot = [];
-	try {
-		for (const path of paths) {
-			const brought = state.brought[path];
-			const before = kept(dir, brought.before);
-			const after = kept(dir, brought.after);
-			const now = readFile(root, path);
-			const then = head(path);
-			let entry;
-			if (under(path, whole)) entry = now;
-			else if (brought.mixed) {
-				cannot.push({
-					path,
-					why: "edited between two brings, so your change cannot be told from the build"
-				});
-				continue;
-			} else if (same(before, after)) continue;
-			else if (!same(now, after)) {
-				cannot.push({
-					path,
-					why: "changed since it was brought over"
-				});
-				continue;
-			} else if (before === null || committed(root, path, before, then)) entry = after;
-			else if (then === null) {
-				cannot.push({
-					path,
-					why: "the whole file is uncommitted work of yours"
-				});
-				continue;
-			} else if (after === null) entry = null;
-			else {
-				const merged = merge(scratch, then.entry, before, after);
-				if (!merged) {
-					cannot.push({
-						path,
-						why: "the build's change does not apply apart from your uncommitted work"
-					});
-					continue;
-				}
-				entry = merged;
-			}
-			if (entry === null) {
-				if (then) index.push({
-					path,
-					mode: null,
-					object: ""
-				});
-				continue;
-			}
-			const object = gitRaw(root, [
-				"hash-object",
-				"-w",
-				...entry.kind === "link" ? ["--no-filters"] : [`--path=${path}`],
-				"--stdin"
-			], entry.data).toString().trim();
-			const exec = fileModes(root) ? entry.exec : then?.entry.exec;
-			const mode = entry.kind === "link" ? "120000" : exec ? "100755" : "100644";
-			const headMode = then && (then.entry.kind === "link" ? "120000" : then.entry.exec ? "100755" : "100644");
-			if (object !== then?.object || mode !== headMode) index.push({
-				path,
-				mode,
-				object
-			});
-		}
-	} finally {
-		rmSync(scratch, {
-			recursive: true,
-			force: true
-		});
-	}
-	if (cannot.length > 0) return refuse("not every change can be committed apart from your work, so nothing was committed", { cannot });
-	if (index.length === 0) {
-		state.committed = true;
-		save(dir, state);
-		return {
-			committed: null,
-			why: "HEAD already holds what was brought over"
-		};
-	}
-	const skipped = zList(git(root, "ls-files", "-v", "-z")).filter((l) => l.startsWith("S ")).map((l) => l.slice(2)).filter((p) => index.some((i) => i.path === p));
-	const backup = join(dir, "index.backup");
-	copyFileSync(indexOf(root), backup);
-	const from = git(root, "rev-parse", "HEAD").trim();
-	const release = holdSignals();
-	try {
-		try {
-			for (const i of [...index].sort((x, y) => Number(x.mode !== null) - Number(y.mode !== null))) if (i.mode === null) git(root, "update-index", "--force-remove", "--", i.path);
-			else git(root, "update-index", "--add", "--cacheinfo", `${i.mode},${i.object},${i.path}`);
-			state.committing = {
-				paths: index.map((i) => i.path),
-				from,
-				tree: git(root, "write-tree").trim()
-			};
-			save(dir, state);
-			git(root, "commit", "-q", "-m", message);
-		} catch (e) {
-			if (git(root, "rev-parse", "HEAD").trim() === from) {
-				copyFileSync(backup, indexOf(root));
-				state.committing = void 0;
-				save(dir, state);
-				const stderr = e.stderr?.toString() ?? String(e);
-				return refuse(`git could not commit, and the index is as it was: ${stderr.trim()}`);
-			}
-		}
-		const done = committedAs(dir, state);
-		for (const path of skipped) git(root, "update-index", "--skip-worktree", "--", path);
-		return done;
-	} finally {
-		release();
-	}
-}
-const indexOf = (root) => resolve(root, git(root, "rev-parse", "--git-path", "index").replace(/\n$/, ""));
-/**
-* E36: keeps the commit that was made only when it holds what was staged and nothing else, as a hook may add to it.
-* Otherwise HEAD and the index go back, and no file of the tree is written.
-*/
-function committedAs(build, state) {
-	const { root } = state;
-	const { from, tree, paths } = state.committing;
-	const at = git(root, "rev-parse", "HEAD").trim();
-	if (!(git(root, "rev-list", "--parents", "-n", "1", at).trim() === `${at} ${from}` && git(root, "rev-parse", `${at}^{tree}`).trim() === tree)) {
-		if (gitTry(root, "merge-base", "--is-ancestor", from, at) === void 0) return refuse(`a hook moved HEAD away from ${from}, so check the commit ${at}; it could not be undone`);
-		git(root, "update-ref", "-m", "cyber-sdd build: undo", "HEAD", from, at);
-		copyFileSync(join(build, "index.backup"), indexOf(root));
-		state.committing = void 0;
-		save(build, state);
-		return refuse(`a commit hook changed what was committed, so the commit was undone and no file was touched; it was ${at}. Commit what was brought over by hand`);
-	}
-	state.committing = void 0;
-	state.committed = true;
-	for (const b of Object.values(state.brought)) b.before = b.after;
-	save(build, state);
-	return {
-		committed: at,
-		paths
 	};
 }
 /** What the build's tree holds that did not come over: a new folder is named once, with a closing slash. */
@@ -932,6 +805,25 @@ function changedLocals(build, state, named) {
 	const skip = state.mode === "copy" ? ignored(build, state.root, paths) : /* @__PURE__ */ new Set();
 	return paths.filter((path) => (state.local.includes(path) || state.mode === "copy" && (skip.has(path) || basename(path).startsWith(".env"))) && !under(path, named) && !same(readFile(base, path), readFile(join(build, "tree"), path)));
 }
+/** E27: the brought files whose change the Council's file no longer holds. */
+function notInPlace(build, state, named) {
+	const scratch = mkdtempSync(join(build, "scratch-"));
+	try {
+		return Object.entries(state.brought).filter(([path, b]) => {
+			if (under(path, named) || same(b.before, b.after)) return false;
+			const now = readFile(state.root, path);
+			const after = kept(build, b.after);
+			if (same(now, after)) return false;
+			const again = merge(scratch, now, kept(build, b.before), after);
+			return again === void 0 || !same(again, now);
+		}).map(([path]) => path);
+	} finally {
+		rmSync(scratch, {
+			recursive: true,
+			force: true
+		});
+	}
+}
 /** E26..E30: removes a build's worktree or copy, unless it holds what would be lost. */
 function clean(build, flags = {}) {
 	const { dir, state } = load(build);
@@ -943,27 +835,15 @@ function clean(build, flags = {}) {
 	} else {
 		const wouldLose = existsSync(tree) ? notBroughtOver(dir, state, flags.drop ?? []) : [];
 		if (wouldLose.length > 0) return refuse("removing this build would destroy what was not brought over, so it was kept", { wouldLose });
-		if (state.mode === "worktree" && !state.committed && !flags.withoutCommit) {
-			const head = headOf(state.root);
-			const uncommitted = Object.entries(state.brought).filter(([path, b]) => !same(b.before, b.after) && !committed(state.root, path, kept(dir, b.after), head(path))).map(([path]) => path);
-			if (uncommitted.length > 0) return refuse("what was brought over is not committed yet, so the build was kept", { uncommitted });
-		}
+		const missing = notInPlace(dir, state, flags.drop ?? []);
+		if (missing.length > 0) return refuse("what was brought over is no longer all in your files, so the build was kept", { missing });
 	}
-	let ref;
-	if (state.mode === "worktree" && existsSync(tree)) {
-		ref = gitTry(tree, "symbolic-ref", "-q", "HEAD")?.trim();
-		git(state.root, "worktree", "remove", "--force", tree);
-		if (ref && state.branches.includes(ref)) ref = void 0;
-		if (ref) git(state.root, "update-ref", "-d", ref);
-	}
+	if (state.mode === "worktree" && existsSync(tree)) git(state.root, "worktree", "remove", "--force", tree);
 	rmSync(dir, {
 		recursive: true,
 		force: true
 	});
-	return {
-		removed: dir,
-		...ref ? { removedRef: ref } : {}
-	};
+	return { removed: dir };
 }
 /** E31: the builds of this project that still stand. */
 function list(cwd) {
@@ -1055,14 +935,13 @@ function main(run) {
 	}
 }
 // src/skill-scripts/build/sdd.ts
-const USAGE = `build.mjs start [--copy <path>]...
+const USAGE = `build.mjs start [--copy <path>]... [--keep-link <path>]...
 build.mjs list
 build.mjs check --build <dir> [--leave <path>]... [--take <path>]... [--approve <path>]... [--overwrite <path>]...
 build.mjs bring --build <dir> [the flags of check] [--as-of <token>] [--undo]
-build.mjs commit --build <dir> --message <text> [--whole <path>]...
-build.mjs clean --build <dir> [--drop <path>]... [--spike] [--without-commit]`;
+build.mjs clean --build <dir> [--drop <path>]... [--spike]`;
 const TAKES = {
-	start: ["copy"],
+	start: ["copy", "keep-link"],
 	list: [],
 	check: [
 		"build",
@@ -1080,35 +959,23 @@ const TAKES = {
 		"as-of",
 		"undo"
 	],
-	commit: [
-		"build",
-		"message",
-		"whole"
-	],
 	clean: [
 		"build",
 		"drop",
-		"spike",
-		"without-commit"
+		"spike"
 	]
 };
 function run([command = "", ...args]) {
 	const takes = TAKES[command];
-	const { flags, rest } = parse(args, [
-		"undo",
-		"spike",
-		"without-commit"
-	]);
+	const { flags, rest } = parse(args, ["undo", "spike"]);
 	if (!takes || rest.length > 0 || [...flags.keys()].some((f) => !takes.includes(f))) throw new UsageError(USAGE);
 	const many = (name) => flags.get(name) ?? [];
-	if (command === "start") return start(process.cwd(), many("copy"));
+	if (command === "start") return start(process.cwd(), many("copy"), many("keep-link"));
 	if (command === "list") return list(process.cwd());
 	const build = one(flags, "build");
-	if (command === "commit") return commit(build, one(flags, "message"), many("whole"));
 	if (command === "clean") return clean(build, {
 		drop: many("drop"),
-		spike: flags.has("spike"),
-		withoutCommit: flags.has("without-commit")
+		spike: flags.has("spike")
 	});
 	const given = {
 		leave: many("leave"),

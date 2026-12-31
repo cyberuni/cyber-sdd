@@ -49122,72 +49122,6 @@
 						}
 					]
 				},
-				"E20": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R376",
-							"resolved": [
-								".agents/spec/README.md#R376"
-							]
-						}
-					]
-				},
-				"E21": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R376",
-							"resolved": [
-								".agents/spec/README.md#R376"
-							]
-						}
-					]
-				},
-				"E22": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R376",
-							"resolved": [
-								".agents/spec/README.md#R376"
-							]
-						}
-					]
-				},
-				"E23": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R376",
-							"resolved": [
-								".agents/spec/README.md#R376"
-							]
-						}
-					]
-				},
-				"E24": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R389",
-							"resolved": [
-								".agents/spec/README.md#R389"
-							]
-						}
-					]
-				},
-				"E25": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R375",
-							"resolved": [
-								".agents/spec/README.md#R375"
-							]
-						}
-					]
-				},
 				"E26": {
 					"references": [
 						{
@@ -49200,17 +49134,6 @@
 					]
 				},
 				"E27": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R380",
-							"resolved": [
-								".agents/spec/README.md#R380"
-							]
-						}
-					]
-				},
-				"E28": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -49298,17 +49221,6 @@
 						}
 					]
 				},
-				"E36": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R376",
-							"resolved": [
-								".agents/spec/README.md#R376"
-							]
-						}
-					]
-				},
 				"E37": {
 					"references": [
 						{
@@ -49331,19 +49243,40 @@
 						}
 					]
 				},
-				"E39": {
+				"E40": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "project-spec#R382",
+							"item": "project-spec#R374",
 							"resolved": [
-								".agents/spec/README.md#R382"
+								".agents/spec/README.md#R374"
+							]
+						}
+					]
+				},
+				"E41": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R376",
+							"resolved": [
+								".agents/spec/README.md#R376"
 							]
 						}
 					]
 				}
 			},
-			"retired": []
+			"retired": [
+				"E20",
+				"E21",
+				"E22",
+				"E23",
+				"E24",
+				"E25",
+				"E28",
+				"E36",
+				"E39"
+			]
 		},
 		"src/sdd/changes.spec.md": {
 			"statements": {

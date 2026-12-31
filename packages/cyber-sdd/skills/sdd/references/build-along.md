@@ -47,16 +47,17 @@ prints JSON.
 
 | Command | What it does |
 | --- | --- |
-| `start [--copy <path>]...` | Makes the build's `tree` (a git worktree, or a copy without git) from the project as it stands, uncommitted work included. `--copy` adds a git-ignored file the build needs, such as `.env`. |
+| `start [--copy <path>]... [--keep-link <path>]...` | Makes the build's `tree` (a git worktree, or a copy without git) from the project as it stands, uncommitted work included. `--copy` adds a git-ignored file the build needs, such as `.env`. |
 | `list` | The project's builds that still stand, and what each holds that did not come over. |
 | `check --build <dir>` | What `bring` would do, changing nothing in the Council's tree. |
 | `bring --build <dir>` | Brings the build's own changes into the Council's tree, all of them or none. |
-| `commit --build <dir> --message <text>` | Commits only what was brought over, never the Council's uncommitted work. |
 | `clean --build <dir>` | Removes a build. |
 
-Never write through a link that `start` lists in `linksOut`: it leads out of the build.
+In the `tree`, a link that leads into the project points to the tree's own copy, and one that leads outside is left
+out and listed in `linksDropped`; `--keep-link` keeps it only when the Council approves writing where it leads.
 A command that refuses has changed nothing and says why. Its flags name what was decided; give one only for what it
-names. Commit nothing in the build's tree yourself.
+names. No command commits, stages, or touches a branch; make no
+branch in the build's tree.
 
 ## Keep or drop
 
@@ -65,7 +66,8 @@ names. Commit nothing in the build's tree yourself.
   still refuses while the build changed a local file: tell the Council, then name it with `--drop`.
 - Code worth keeping waits in its build until the spec is ready, or until the Council asks for the spec to follow
   it, which brings it over at once as a direct edit.
-- **To bring it over,** run `check`, then `bring`, then `commit`.
+- **To bring it over,** run `check`, then `bring`. What comes over is uncommitted edits, committed later as any other
+  change is.
 - **Ask before removing uncommitted work,** also when the Council asked for the spec to follow the build.
   `needsApproval` lists what the build would delete or rewrite of work not committed (without git, of any file), and
   `overlaps` the files where a later edit of the Council's and the build conflict. Ask the Council once, naming all of
@@ -78,7 +80,7 @@ names. Commit nothing in the build's tree yourself.
   it is project source. Where you cannot tell, leave it, name it in your final message, and keep the build until the
   Council answers.
 - Tell the Council, before removing the build, of each file in `changedCopies` or `left` that the build changed.
-- When `bring` or `commit` refuses for another reason, ask the Council; overwrite nothing. An interrupted `bring` is
+- When `bring` refuses for another reason, ask the Council; overwrite nothing. An interrupted `bring` is
   finished by running it again, or undone with `--undo`.
 - Once the spec is ready, bring it over, then send the workflow `Built along: <the files>` with the intent, each file
   with the parts the build added, such as `src/archive.js (purgeAll)`. It removes what the spec does not hold, never
@@ -86,10 +88,10 @@ names. Commit nothing in the build's tree yourself.
 
 ## Clean up
 
-- `clean` a build once its spike's finding is written, or its code is brought over and committed. It removes no other
-  worktree, and refuses while the build holds what did not come over (`wouldLose`). That is code not brought over,
-  unless it is a dependency or output that can be made again: name those with `--drop <path>`. Add `--without-commit`
-  only when the Council keeps what was brought over uncommitted.
+- `clean` a build once its spike's finding is written, or its code is brought over. It removes no other worktree, and
+  refuses while the build holds what did not come over (`wouldLose`) or your files no longer hold what was brought
+  (`missing`). A `wouldLose` file is code not brought over, unless it is a dependency or output that can be made again.
+  Name with `--drop <path>` only that, or a change the Council or a workflow took out after it was brought.
 - When work is done and a build still holds code worth keeping that was not brought over, ask the Council what to do,
   once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with nobody
   to ask, keep them and name them in the save or hand-off.

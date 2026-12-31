@@ -46,5 +46,5 @@ each workflow runs as, `cyber-sdd:implement-workflow` by default.
 
 `scripts/rules.mjs` serves `workflows`, `known-issues`, `changes`, `save-facts`, `stale`, `sdd-check`, and `sdd-status`, compiled from the
 package's `src/` by the plugin build.
-`scripts/build.mjs` runs a build-along's files (`start`, `list`, `check`, `bring`, `commit`, `clean`), so
+`scripts/build.mjs` runs a build-along's files (`start`, `list`, `check`, `bring`, `clean`), so
 `build-along.md` keeps only the judgment.

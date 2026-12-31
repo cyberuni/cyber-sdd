@@ -8,7 +8,7 @@ import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import { readerDue, recordReader } from './reader.js'
 import { cells, columns, parseRecord, recordName, writeRow } from './record.js'
-import { recordRound } from './rounds.js'
+import { judgeCell, recordRound } from './rounds.js'
 import { recordRow } from './settle.js'
 
 let root: string
@@ -761,6 +761,31 @@ describe('verdict record rows', () => {
 			commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])
 			expect(childRow()).toEqual(held)
 		})
+	})
+	/** A review stopped, answered by the Council with this edit of the non-goals, then passed by its closing read. */
+	const answeredAndRead = (...nonGoals: string[]) => {
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 1 }')
+		ran(fork)
+		const fails = { findings: [{ text: 'none: C1', label: 'case' as const }], judge: 'haiku' }
+		recordRound(reader(), fails)
+		excluding(fork, '')
+		expect(recordRound(reader(), fails)).toMatchObject({ stop: true })
+		recordRound(reader(), { council: '#9 Q50', as: 'answers' })
+		excluding(...nonGoals)
+		expect(recordRound(reader(), { findings: [], judge: 'haiku' })).toMatchObject({ passed: true, stop: false })
+	}
+	const ready = (...accepted: { by: string; left: string[] }[]) => judgeCell(reader(), 'haiku', [], accepted[0])
+	const acceptedBy = { by: '#9 Q31', left: ['Q31'] }
+	it('E8: after a passed closing read of answers that reworded a non-goal, neither way records readiness', () => {
+		answeredAndRead('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		expect(() => ready(acceptedBy)).toThrow(/the last reading left none/)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it('E46: answers that only add a settled non-goal call for no run after their closing read', () => {
+		answeredAndRead(fork, '- **N2** (decided) a mirror')
+		expect(() => ready(acceptedBy)).toThrow(/the last reading left none/)
+		expect(readerDue(reader())).toBe(false)
+		expect(ready()).toBe('haiku')
 	})
 	it('E46: a reader row carries the date and the commit of its run', () => {
 		git('add', '-A')

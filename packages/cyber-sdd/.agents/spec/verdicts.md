@@ -12,6 +12,12 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | README.md | all | R260, UC15.6, R313, R348, R349, R350, R351, R352, R353, R354, R359, R360, R361, R362, R363, R364, R365, R366, R367, R368, R369, R370, R371, R373 | claude-opus-5-6 | 2026-12-31 | 72ffef39 | statements:README.md@176c4a8da215 |
 
+## Review rounds
+
+| Spec | Findings | Left | Judge | Assumption | Showed | Found | Limit | Closing | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| README.md | 2, 0 | [case] Q234: R376: K38: the Council asks the spec to follow built code before ready: one brings it over at once, another waits; [data-case] Q232: R379: R381: kept code not brought over at the end of the request: one agent reports and removes the worktree, another keeps it; [data-case] Q233: R375: R380: without git, one agent applies the worktree rules and base to the copy, another brings the whole copy over later edits or deletes it with kept code; [data-case] Q236: R384: R374: a build edits a copied ignored file: one brings it over as built, another never counts it and loses it | claude-opus-5-6 |  |  | [case] Q234: R376: K38: the Council asks the spec to follow built code before ready: one brings it over at once, another waits; [case] R378: rebuild on resume: one rebuilds, another refuses by R351's once per question; [case] R374: git-ignored files a build needs: one copies them, another copies only tracked and untracked changes; [data-case] Q232: R379: R381: kept code not brought over at the end of the request: one agent reports and removes the worktree, another keeps it; [data-case] Q233: R375: R380: without git, one agent applies the worktree rules and base to the copy, another brings the whole copy over later edits or deletes it with kept code; [data-case] Q236: R384: R374: a build edits a copied ignored file: one brings it over as built, another never counts it and loses it | 6 (default) |  |  | a9a95f034b8d | 2026-12-31 | cadd4387 |
+
 ## Reader runs
 
 | Spec | Reader | Intent | Date | Commit |

@@ -1059,3 +1059,14 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R340
 - R341
 - R342
+- R374
+- R375
+- R376
+- R377
+- R378
+- R379
+- R380
+- R381
+- R382
+- R383
+- R384

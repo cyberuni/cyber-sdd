@@ -2576,7 +2576,7 @@ Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your
 
 ## R350
 
-Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter. The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P11: "A build may use temporary folders and package caches. \"Nothing outside the workspace\" is there to stop pushing, publishing, and changes to outside services."
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter. The Council, 2026-12-31, "ok", accepting P11: "A build may use temporary folders and package caches. \"Nothing outside the workspace\" is there to stop pushing, publishing, and changes to outside services." O23 then added the build's worktree: the Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?", one detail being "the no-change-outside-workspace rule also allows the build's worktree".
 
 ## R351
 
@@ -2761,3 +2761,49 @@ Derived from how the code is split: spec UC1 carries R371 (cyber-sdd#400).
 ## R373.1
 
 Derived from how the code is split: sdd UC14 carries R373 (cyber-sdd#400).
+
+## R374
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "a build that changes project files runs in a separate git worktree, never the Council's working tree, starting from the current commit plus a copy of the uncommitted changes (new untracked files included), recorded as the base so what was built is exactly the diff from it."
+
+## R375
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A build changing no project file needs only a temporary folder; a project without git builds in a copy."
+
+## R376
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A spike is dropped by removing the worktree. Code worth keeping stays there until the spec is ready, then only the build's own changes are brought over and go through the normal checks." The checks are R232's and are not repeated here.
+
+## R377
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23's details: "if later edits overlap the build's, ask, never overwrite".
+
+## R378
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23's details: "a waiting build stays on one machine, and a resume elsewhere builds again from the findings in the spec".
+
+## R379
+
+Decided: the Council added this to O23. The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" Its words: "The other thing is when the work is done, those worktree should be cleaned up and removed."
+
+## R380
+
+Assumed: what "the work is done" covers. Options: remove when the request ends; or when each build's result is safe elsewhere. Chosen the second: the finding or the commit holds what was built, so removing loses nothing.
+
+## R381
+
+Assumed. Options: remove every worktree when the work ends; or keep and name one that holds code found nowhere else. Chosen the second: removing it cannot be undone.
+
+## R382
+
+Assumed. Options: clean up any leftover worktree; or only the build's own. Chosen the second: another worktree may hold someone's work.
+
+## R383
+
+Assumed. Options: the rebuild counts, so the question is asked without it; or it does not. Chosen the second: the Council's words say a resume elsewhere builds again.
+
+## R384
+
+Assumed. Options: copy only what the base holds; or also the ignored files the build needs. Chosen the second: without them a build may not reach the case, and R373 lets it copy real files. Whether an edit to such a file counts as built is asked in Q236.
+
+Updated through the command: text.

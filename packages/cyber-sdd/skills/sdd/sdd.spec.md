@@ -295,8 +295,6 @@ flowchart TD
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Nc2([A request about a feature that has a spec])
   Nc2 -->|E169: it answers a question a hand edit of the code left| ah[A direct edit of the code, carried as E144 says]
-  Cr -->|E170: the project has no root project spec| nroot[The Council is asked whether to create it, and nothing is written]
-  Gt -->|E171: the Council answers during the review| relay[Its words go back with where it said them, as answers to the review]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -447,6 +445,7 @@ flowchart TD
   Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as a settled statement]
   Qc -->|E16: a purpose or goal code derived| goal[To the Council for approval before the spec's readiness check]
   Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
+  Qc -->|E171: the Council answers during the review| relay[Its words go back with where it said them, as answers to the review]
 ```
 
 - **E11** (accepted) a conflict with a settled statement that a controller returns goes to the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer back as a settled statement: approved, decided, or accepted, as the answer gives it (K3, K4, K32). The workflow resolves no conflict itself.
@@ -484,6 +483,7 @@ flowchart TD
   Cr -->|E36: the intent conflicts with a settled statement of another spec| cf[The Council is asked which holds; the conflict is held as an open question, and no statement is written]
   Cr -->|E37: the intent states no single purpose| np[The Council is asked to narrow it or split it, and nothing is written]
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
+  Cr -->|E170: the project has no root project spec| nroot[The Council is asked whether to create it, and nothing is written]
 ```
 
 - **E35** (derived) before any Write for a new feature, the intent goes to

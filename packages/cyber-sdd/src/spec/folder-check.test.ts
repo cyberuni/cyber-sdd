@@ -1193,6 +1193,12 @@ describe('the decision graph of a code spec (spec-integrity#R568)', () => {
 		expect(graphFindings(table)).toEqual([])
 	})
 
+	it('E46: a chart in a code spec with no decision graph section is not read', () => {
+		const flow =
+			'---\nmetadata:\n  ail: "0.1"\n---\n\n# F\n\n## Flow\n\n```mermaid\nflowchart TD\n  A --> b\n```\n\n## Requirements\n\n- **E1** (derived) x.\n'
+		expect(graphFindings(flow)).toEqual([])
+	})
+
 	it('E46: each node of an & group is a start node or a reached one', () => {
 		expect(code('  F --> a & b\n  b -->|E1: x| o1\n')).toEqual([])
 		expect(code('  F & D -->|E1: x| o1\n')).toEqual([

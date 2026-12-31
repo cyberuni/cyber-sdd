@@ -390,11 +390,12 @@ export interface GraphFinding {
 
 /**
  * What a check of a code spec reports of its graph: an edge whose first node its own chart neither declares nor
- * reaches, and an `E` statement whose ID no edge label defines. A graph written with no chart, as a table, is not read.
+ * reaches, and an `E` statement whose ID no edge label defines. A graph written with no chart, as a table, is not read,
+ * and a spec with no `## Decision graph` section is not covered (R573).
  */
 export function graphFindings(text: string): GraphFinding[] {
 	const charts = chartsOf(text)
-	if (charts.length === 0) return []
+	if (graphKind(text) !== 'chart') return []
 	const findings: GraphFinding[] = []
 	for (const f of failingEdges(text))
 		findings.push({

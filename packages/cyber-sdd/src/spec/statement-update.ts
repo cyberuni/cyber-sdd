@@ -349,8 +349,12 @@ function plainTextEnd(doc: Doc, i: number): number {
 		end < doc.lines.length &&
 		(doc.lines[end] as string).trim() !== '' &&
 		!doc.skip[end] &&
-		!/^\s*(?:[-*+]|\d+\.)\s|^#{1,6}\s/.test(doc.lines[end] as string) &&
-		!isAnnotationComment(doc.lines[end] as string)
+		!/^\s*(?:[-*+]|\d+\.)\s|^\s*>|^\s*\|.*\|\s*$|^\s*(?:-{3,}|\*{3,}|_{3,})\s*$|^#{1,6}\s/.test(
+			doc.lines[end] as string,
+		) &&
+		!isAnnotationComment(doc.lines[end] as string) &&
+		// A table need not close its rows with a pipe: its delimiter row under the line says it is one.
+		!(/^\s*\|/.test(doc.lines[end] as string) && /^\s*\|?\s*:?-+:?\s*\|/.test(doc.lines[end + 1] ?? ''))
 	)
 		end++
 	return end
@@ -370,19 +374,21 @@ function plainStatement(doc: Doc, at: PlainField) {
 		if (indentOf(doc.lines[k] as string) <= indent) break
 		itemEnd = k + 1
 	}
-	const last = (doc.lines[itemEnd - 1] as string).trim()
-	const own = itemEnd > i + 1 && isAnnotationComment(last) && indentOf(doc.lines[itemEnd - 1] as string) === indent + 2
-	const annotationAt = own ? itemEnd - 1 : undefined
-	const annotation = own ? last : writeAnnotation({})
-	const text = [
-		(doc.lines[i] as string).slice(at.lead.length),
-		...doc.lines.slice(i + 1, Math.min(textEnd, annotationAt ?? textEnd)),
-	]
+	// The bullet's annotation: the line right after its text, however it is indented, or the last line of its list item.
+	const last = itemEnd - 1
+	const oldAt = isAnnotationComment(doc.lines[textEnd] ?? '')
+		? textEnd
+		: last > i && isAnnotationComment(doc.lines[last] as string) && indentOf(doc.lines[last] as string) === indent + 2
+			? last
+			: undefined
+	if (oldAt !== undefined) itemEnd = Math.max(itemEnd, oldAt + 1)
+	const annotation = oldAt === undefined ? writeAnnotation({}) : (doc.lines[oldAt] as string).trim()
+	const text = [(doc.lines[i] as string).slice(at.lead.length), ...doc.lines.slice(i + 1, textEnd)]
 		.map((l) => l.trim())
 		.join(' ')
 		.trim()
 	const read = parseStatement(`- ${at.label} (assumed) ${text || ':'}`, annotation)
-	return { textEnd: Math.min(textEnd, annotationAt ?? textEnd), itemEnd, annotationAt, annotation, text, read }
+	return { textEnd, itemEnd, oldAt, annotation, text, read }
 }
 
 /**
@@ -663,8 +669,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	// A use case's heading with no annotation line is given one under it (E33): the line it is written on stands in for the annotation's.
 	const bareHeading = annotationAt < 0 && isHeadingStatement(doc, i)
 	if (bareHeading) annotationAt = i
-	// A bullet with no state: its annotation goes at the end of its list item, over one already there (E57).
-	if (bare) annotationAt = bare.annotationAt ?? bare.itemEnd - 1
+	// A bullet with no state: its annotation goes at the end of its list item, in the place of one already there (E57).
+	if (bare) annotationAt = bare.itemEnd - 1
 	if (annotationAt < 0)
 		return failed('form', `${at.address} has no ail annotation line under it, so nothing was written`)
 
@@ -875,7 +881,17 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 	// A use case's state stands on its own line under its heading (statement.spec.md E24), so a change of it leaves the heading.
 	const stateAt = span.state?.index
 	if (stateless) {
-		replacement = [`${indent}- ${stateless.label} (${newState})${newText === '' ? ':' : ` ${newText}`}`]
+		const head = `${indent}- ${stateless.label} (${newState})`
+		// The text as it is keeps its lines as they are, the state going in after the label (E29).
+		replacement =
+			newText === parsed.text
+				? [
+						// A colon opens a list under the label (E27), and stands only where no text follows on a later line.
+						`${head}${(doc.lines[i] as string).slice(stateless.lead.length).trimEnd() || (parsed.text === '' ? ':' : '')}`,
+						// An outdented line of the text is indented, so that the annotation under it stays the bullet's.
+						...replacement.slice(1).map((l) => (indentOf(l) <= indent.length ? `${indent}  ${l.trim()}` : l)),
+					]
+				: [`${head} ${newText}`]
 		changes.push(`state ${newState}`)
 		if (newText !== parsed.text) changes.push('text')
 	} else if (stateAt !== undefined) {
@@ -909,7 +925,9 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		if (newText !== parsed.text) changes.push('text')
 	}
 	// The paragraphs, tables, and lists between the statement's own text and its annotation (E53).
-	let rest = lines.slice(textEnd, bare && bare.annotationAt === undefined ? annotationAt + 1 : annotationAt)
+	let rest = bare
+		? lines.slice(textEnd, bare.itemEnd).filter((_, k) => textEnd + k !== bare.oldAt)
+		: lines.slice(textEnd, annotationAt)
 	if (passage) {
 		const replaced = replacePassage(
 			doc,
@@ -962,7 +980,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		...replacement,
 		...rest,
 		...(bareHeading ? [''] : []),
-		bare && bare.annotationAt === undefined
+		bare
 			? `${indent}  ${annotation}`
 			: `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)

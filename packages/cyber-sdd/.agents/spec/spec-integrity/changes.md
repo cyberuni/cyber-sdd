@@ -5212,3 +5212,11 @@ The two passages of project-spec R222 that the Council gave new words on 2026-12
 ## R564.1
 
 Created through the command (derived), from R564, statement-update.
+
+## R565
+
+src/spec/statement-update.ts, `removeWhy`, commit a2a04561. G18 asks for every update of a statement to go through the command line.
+
+## R566
+
+src/spec/statement-update.ts and src/spec/locate.ts, commit a2a04561. G18 asks for every change of a statement to go through the command line.

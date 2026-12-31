@@ -63,12 +63,12 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 	if (found.ok || found.reason !== 'missing') return found
 	const [plain] = plainFields(reading, name, cwd)
 	if (!plain) return found
-	return {
-		ok: false,
-		reason: 'missing',
-		message: `${plain.address} is a bullet with no state, so it is no statement: give it one with \`update "${plain.address}" --state <state>\` (a derived one with --add-from <source>), with any why or reference in the same call; nothing was written`,
-	}
+	return { ok: false, reason: 'missing', message: `${noState(plain.address)}; nothing was written` }
 }
+
+/** What a command says of a bullet with no state: the reason, and the call that gives it one (E57). */
+export const noState = (address: string): string =>
+	`${address} is a bullet with no state, so it is no statement: give it one with \`update "${address}" --state <state>\` (a derived one with --add-from <source>), with any why or reference in the same call`
 
 export interface PlainField {
 	abs: string

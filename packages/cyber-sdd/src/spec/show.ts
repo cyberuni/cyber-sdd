@@ -4,7 +4,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { recordCiteNames, recordCitesOf, testCitesOf } from './citers.js'
-import { keyNameMessage, lineAddress, locate, statementsHeld } from './locate.js'
+import { keyNameMessage, lineAddress, locate, noState, plainFields, statementsHeld } from './locate.js'
 import { projectSpecFileIn } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { parseAt } from './statement.js'
@@ -91,6 +91,8 @@ export function showStatement(root: string, name: string, cwd: string = process.
 		if (!existsSync(file)) return none(`${path} is no file, so ${name} names no statement`)
 		only = resolve(file)
 	}
+	const [plain] = plainFields(reading, name, cwd)
+	if (plain) return none(noState(plain.address))
 	const held = statementsHeld(reading, id, only)
 	if (held.length === 0)
 		return none(`${id} names no statement${only !== undefined ? ` of ${reading.shown(only)}` : ' of the project'}`)

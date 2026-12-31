@@ -1678,3 +1678,5 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R345
 - R442
 - R562
+- R565
+- R566

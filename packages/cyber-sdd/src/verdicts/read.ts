@@ -85,7 +85,7 @@ export type ReadinessStaleness = Staleness & {
 	recorded: boolean
 	/** Whether the row records a spec judge's pass, by the judge's model (E16). */
 	judged?: boolean
-	/** The findings left and where the Council accepted them, when the row is ready on its word (E18). */
+	/** The questions that hold any findings left, and where the Council accepted the spec, when the row is ready on its word (E18). */
 	accepted?: { left: string[]; by: string }
 	/** The Judge cell of the row, as recorded. */
 	judge?: string
@@ -155,7 +155,8 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 	if (reasons.length > 0)
 		return { ...base, stale: true, reasons, next: 'the readiness script no longer passes: check readiness' }
 	if (accepted) {
-		return { ...base, next: `the spec is ready on the Council's word, with findings left: ${accepted.left.join(', ')}` }
+		const left = accepted.left.length > 0 ? `, with findings left: ${accepted.left.join(', ')}` : ''
+		return { ...base, next: `the spec is ready on the Council's word${left}` }
 	}
 	return { ...base, next: 'the spec is ready' }
 }

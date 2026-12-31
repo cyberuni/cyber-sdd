@@ -18,7 +18,8 @@ other text is reported and does not hold the change, unless it is a conflict wit
 return, and leave it out of the findings the round records.
 
 1. Run `rounds` ([Rounds](judge.md#rounds)). When it prints `"readerDue":true`, run the independent reader first
-   ([`reader.md`](reader.md)), over the whole intent; when false, run none. Then run one round of the spec judge,
+   ([`reader.md`](reader.md)), over what `readerItems` names: `all` of the intent at first, later only the items that
+   changed; when false, run none. Then run one round of the spec judge,
    as [`judge.md`](judge.md#rounds) says, with the reader's gaps in its brief, so the judge labels them too. Step 2
    there says what happens to each finding, and in which order you write the Council's questions, also when nobody can
    answer now, and record the round. An open question is not a
@@ -50,19 +51,25 @@ statements it added or reworded.
 
 ## Accepted by the Council
 
-Only on the Council's own words, brought by the caller, that it accepts the spec with the findings left, given after it was told of them (E162). Write each
+Only on the Council's own words, brought by the caller, that it accepts the spec, given after it was told
+what is left, and of the stop when the review stopped (E162). Write each
 finding in `left` that is to answer as an open question of its own, marked `kept open by the Council's choice`, then run step 2's command with
-the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. It refuses the row while
-an edit outside `## Open questions` waits for a judge to read it, so have that read first. The spec is then ready on the
-Council's word, not by the judge's pass (parent R310): say so in the return, with the questions.
+the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. When the last reading
+left nothing to answer, leave `--left` out: the script takes that only once the review has stopped since its count began.
+After such a stop it also needs no reader run, though `rounds` prints `"readerDue":true`, so run none, and the row names
+each intent item the reader has not read. It refuses the row while an edit outside `## Open questions` waits for a judge
+to read it, so have that read first. The spec is then ready on the
+Council's word, not by the judge's pass (parent R310): say so in the return, with the questions and the items the row
+names as not read.
 
 ## Done when
 
-- **C36.** When no more rounds may fail and the closing read left something to answer, no further round ran and no
+- **C36.** When no more rounds, or no more closing reads of the Council's answers, may fail and the last one left something to answer, no further round ran and no
   readiness row was written, and the reply gave the Council, in one message, each finding to answer with its two results
   and a recommendation, and what the rethinks found, to answer, keep open, ask for more rounds, or change direction.
 - **C37.** A spec the Council accepted with findings left holds each one that is to answer as an open question kept open,
-  and its readiness row names them and the Council's words; no spec was accepted without those words.
+  and its readiness row names them and the Council's words; one accepted with nothing left had stopped before, and the
+  reply named each intent item its row says the reader has not read; no spec was accepted without those words.
 - **C45.** Each finding was recorded with the label the judge gave it; the statement of each inside finding left the spec
   through `rules.mjs hold`, none by hand, a settled one only on the Council's approval given when asked, and no other
   statement was moved; no outcome left the spec on a finding but one that says no goal needs it, or when another statement keeps it, and the return named it; a Ready call returned them instead of moving them; and the judge was given what was held, and each

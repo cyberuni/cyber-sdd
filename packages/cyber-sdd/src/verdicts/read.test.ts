@@ -407,6 +407,16 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).not.toHaveProperty('accepted')
 	})
+	it("E18: a row accepted with nothing left stands on the Council's word, and lists no question", () => {
+		putReady()
+		const judge = 'haiku; intent the reader has not read: Goals:G1; accepted by the Council: #9 Q50'
+		put('.agents/spec/archive/verdicts.md', record(homeInputs(), judge))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			stale: false,
+			accepted: { left: [], by: '#9 Q50' },
+			next: "the spec is ready on the Council's word",
+		})
+	})
 	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
 		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))

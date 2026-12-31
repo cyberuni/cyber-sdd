@@ -112,6 +112,8 @@ Record before 2026-12-21: the bullet `- **serves:** sdd#R237`, whose items moved
 
 From R310: the acceptance must not read as the judge's pass.
 
+cyber-sdd#492 Q9 (Council 2026-12-31): an acceptance may have nothing left.
+
 ## E19
 
 Follows record.spec.md E38: rows an older version wrote with the path are still read.

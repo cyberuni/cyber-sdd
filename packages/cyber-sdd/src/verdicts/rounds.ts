@@ -15,6 +15,7 @@ import { isSettled } from '../spec/statement.js'
 import { type Source, specReviewRounds } from './config.js'
 import {
 	ANSWERED,
+	asksForEdit,
 	type Finding,
 	isAgents,
 	isCouncils,
@@ -24,14 +25,18 @@ import {
 	keptOf,
 	listed,
 	questionsIn,
+	RETHOUGHT,
 	STANDS,
 } from './findings.js'
 import { heldIn } from './held.js'
-import { addSettled, readerDue } from './reader.js'
+import { addSettled, type ReaderItem, readerDue, readerItems, unreadItems } from './reader.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
 /** What the Council gave a review that stopped (E5): only the last two start a new count. */
 export const COUNCIL_WORDS = ['answers', 'more-rounds', 'direction'] as const
+
+/** How many closing reads may fail after the Council's answers, unless the limit is smaller (E16). */
+const READS_AFTER_ANSWERS = 4
 
 type Rounds = {
 	file: string
@@ -63,6 +68,8 @@ type Rounds = {
 	editedSince: boolean
 	/** The independent reader is called for before this spec can be recorded ready (E22). */
 	readerDue: boolean
+	/** What that run reads: the items of the intent that changed since the last one, or all of them (E22). */
+	readerItems?: 'all' | ReaderItem[]
 	/** No more rounds may fail, and the last closing read left something for the Council (E5). */
 	stop: boolean
 	/** The next round is refused until a rethink is written down (E4). */
@@ -96,6 +103,14 @@ const NEXT_UNCHANGED =
 	'refused: the spec has not changed since the last reading left something to answer; answer it in the spec first, or write it there under Open questions when the Council has to answer it; when the text stands, record that with record round --stands <its number in left> --why "<reason>"'
 const NEXT_STOP =
 	'stop: no more rounds may fail. Give the Council in one message each finding in left that is to answer, with its two results and a recommendation, and what the rethinks found. Record what it says with record round --council "<where it said so>" --as answers, more-rounds, or direction; when it accepts the spec with them left, use record ready --accepted-by'
+/** E16: the last read that may fail after the Council's answers leaves it everything. */
+const NEXT_STOP_SPENT = NEXT_STOP.replace(
+	'no more rounds may fail',
+	"no more closing reads of the Council's answers may fail",
+)
+/** E6: the count that passed ended, and this edit begins the next one. */
+const NEXT_NEW_COUNT =
+	'round 1 may start: the last review passed and called for no edit, so what changed since is counted from zero; the judge grades only what grade prints, and the spec is not ready until it did'
 /** E16: the closing read of the Council's answers stops the review for the Council's findings only. */
 const NEXT_STOP_AGAIN =
 	'stop: the closing read of the Council\'s answers left it something. Give it in one message each finding in left that is its to answer, with its two results and a recommendation, and answer the others yourself. Record what it says with record round --council "<where it said so>" --as answers, more-rounds, or direction; when it accepts the spec with them left, use record ready --accepted-by'
@@ -176,9 +191,14 @@ const ANSWER =
 
 /**
  * E20: the path of each finding of the last reading (spec-controller.spec.md, A finding of a review), as far as the row
- * and the spec decide it. `leaves` says that the reading was a closing read whose other findings are left as they are.
+ * and the spec decide it. `allCouncils` says that the review stopped with all that is left the Council's; `leaves`, that
+ * the reading was a closing read whose other findings are left as they are.
  */
-function todoOf(target: Target, row: Row | undefined, at: { stop: boolean; again: boolean; leaves: boolean }): Todo[] {
+function todoOf(
+	target: Target,
+	row: Row | undefined,
+	at: { allCouncils: boolean; again: boolean; leaves: boolean },
+): Todo[] {
 	const doc = read(readFileSync(target.spec, 'utf8'))
 	const known = new Set(definedIds(doc.lines, doc.skip))
 	const moved = new Set(movedOut(target))
@@ -202,7 +222,7 @@ function todoOf(target: Target, row: Row | undefined, at: { stop: boolean; again
 		// Every statement it is on left the spec; what is to answer on one that `hold` keeps is still to answer.
 		const gone = !!f.on?.length && here.length === 0 && !(isToAnswer(f) && f.on.some((id) => moved.has(id)))
 		if (isToAnswer(f)) {
-			if (at.stop && !at.again)
+			if (at.allCouncils)
 				return {
 					do: 'the Council answers it: give it in the one message, with its two results and your recommendation',
 				}
@@ -249,6 +269,12 @@ type Standing = Rounds & {
 	/** The rounds are spent, and what followed the last of them, or the Council's answers, is not read yet. */
 	lastReadDue: boolean
 	spent: boolean
+	/** The Council answered a stop of this count, so it stopped before. */
+	again: boolean
+	/** The review stopped with all that is left the Council's to answer (E5, E16). */
+	allCouncils: boolean
+	/** The last reading passed, called for no edit, and left nothing waiting, so its count ends with the next edit (E6). */
+	ends: boolean
 }
 
 function standing(target: Target, row: Row | undefined): Standing {
@@ -264,26 +290,39 @@ function standing(target: Target, row: Row | undefined): Standing {
 	// Before the last round that may fail, the count is the row's, since an earlier version labeled no finding (E18).
 	const agents = reads.length > 0 ? left.filter(isAgents).length : (findings.at(-1) ?? 0)
 	const toAnswer = agents + councils
-	const stop = spent && !lastReadDue && toAnswer > 0 && (!reads.includes(ANSWERED) || councils > 0)
+	const again = reads.includes(ANSWERED)
+	// E16: the reads since the last answers. One of them that left the Council a case was the last before its answers, so
+	// but for the newest each number is the agent's.
+	const since = again ? reads.slice(reads.lastIndexOf(ANSWERED) + 1) : []
+	const numbers = since.filter((r) => r !== RETHOUGHT).map(Number)
+	const failedReads = numbers.slice(0, -1).filter((n) => n > 0).length + (numbers.length > 0 && agents > 0 ? 1 : 0)
+	const lastFailed = failedReads >= Math.min(READS_AFTER_ANSWERS, limit)
+	const stop = spent && !lastReadDue && toAnswer > 0 && (!again || councils > 0 || lastFailed)
+	const allCouncils = stop && (!again || lastFailed)
 	const showed = listed(row?.Showed, NEXT_LINE)
 	const rethinks = listed(row?.Assumption, NEXT_LINE).map((assumption, i) => ({ assumption, showed: showed[i] ?? '' }))
-	const rethinkDue = !spent && Math.floor(failed / RETHINK_AFTER) > rethinks.length
+	const rethinkDue = spent
+		? !stop && Math.floor(failedReads / RETHINK_AFTER) > since.length - numbers.length
+		: Math.floor(failed / RETHINK_AFTER) > rethinks.length
 	const same = row?.Graded === blobOf(target)
 	const unchanged = same && agents > 0 && !stop
 	const passed = findings.length > 0 && agents === 0 && !lastReadDue && !stop
 	const editedSince = passed && !same
 	const closing = !stop && (spent ? !passed || editedSince : editedSince)
-	const round = findings.length + reads.filter((r) => r !== ANSWERED).length + 1
+	const round = findings.length + reads.filter((r) => /^\d+$/.test(r)).length + 1
 	const moved = heldIn(dirname(target.spec))
-	const again = reads.includes(ANSWERED)
 	// E20: a reading was a closing read when it came after the last round that may fail, or after a round that passed.
 	const wasClosing = reads.length > 0 || findings.at(-2) === 0
-	const leaves = wasClosing && ((reads.length > 0 && !again) || agents === 0)
-	const todo = todoOf(target, row, { stop, again, leaves })
+	const leaves = wasClosing && (allCouncils || agents === 0)
+	const todo = todoOf(target, row, { allCouncils, again, leaves })
+	// E6: by the row alone, since the edit a finding called for takes the sign of it out of the spec.
+	const ends = passed && !left.some((f) => asksForEdit(f, wasClosing))
 	const step = stop
-		? again
-			? NEXT_STOP_AGAIN
-			: NEXT_STOP
+		? allCouncils
+			? again
+				? NEXT_STOP_SPENT
+				: NEXT_STOP
+			: NEXT_STOP_AGAIN
 		: rethinkDue
 			? NEXT_RETHINK
 			: unchanged
@@ -309,10 +348,11 @@ function standing(target: Target, row: Row | undefined): Standing {
 		round,
 		passed,
 		closing,
-		grade: findings.length === 0 || row === undefined ? 'all' : gradeOf(target, row),
+		// A count that a passed one gave way to has no findings yet, and grades the change since its text (E6).
+		grade: row === undefined || (findings.length === 0 && !row.Graded) ? 'all' : gradeOf(target, row),
 		unchanged,
 		editedSince,
-		readerDue: readerDue(target),
+		...readerOf(target),
 		stop,
 		rethinkDue,
 		...(row?.Left ? { left: row.Left } : {}),
@@ -327,10 +367,40 @@ function standing(target: Target, row: Row | undefined): Standing {
 		toAnswer,
 		lastReadDue,
 		spent,
+		again,
+		allCouncils,
+		ends,
 	}
 }
 
-const shown = ({ toAnswer: _a, lastReadDue: _d, spent: _s, ...state }: Standing): Rounds => state
+/** E22: whether the reader is called for, and what that run reads. */
+function readerOf(target: Target): Pick<Rounds, 'readerDue' | 'readerItems'> {
+	return readerDue(target) ? { readerDue: true, readerItems: readerItems(target) } : { readerDue: false }
+}
+
+/**
+ * E6: the row and the state the next round starts from. They are the review's own, unless its count ended and the text
+ * changed outside the open questions: then they are those of a new count, which keeps only the text to compare with.
+ */
+function comingFrom(target: Target, row: Row | undefined, state: Standing): { row: Row | undefined; state: Standing } {
+	if (row === undefined || !state.ends || !state.editedSince || readAsItIs(target, row)) return { row, state }
+	const kept = ['Spec', 'Graded', 'Date', 'Commit']
+	const next: Row = Object.fromEntries(kept.map((column) => [column, row[column] ?? '']))
+	return {
+		row: next,
+		state: { ...standing(target, next), passed: true, editedSince: true, next: NEXT_NEW_COUNT },
+	}
+}
+
+const shown = ({
+	toAnswer: _a,
+	lastReadDue: _d,
+	spent: _s,
+	again: _g,
+	allCouncils: _c,
+	ends: _e,
+	...state
+}: Standing): Rounds => state
 
 function open(target: Target) {
 	const record = loadRecord(target.root, target.file, 'project', 'review')
@@ -341,7 +411,8 @@ function open(target: Target) {
 
 /** UC1: where the spec's review stands, and whether its next round may start. */
 export function rounds(target: Target): Rounds {
-	return shown(open(target).state)
+	const { row, state } = open(target)
+	return shown(comingFrom(target, row, state).state)
 }
 
 /** What one call writes: the findings of a round, a rethink, an answer that the text stands, or the Council's word. */
@@ -386,7 +457,9 @@ function requireStatement(target: Target, findings: Kept[]): void {
 
 type Open = { key: string; row: Row | undefined; state: Standing }
 
-function roundRow(target: Target, { key, row, state }: Open, entry: { findings: Finding[]; judge: string }): Row {
+function roundRow(target: Target, at: Open, entry: { findings: Finding[]; judge: string }): Row {
+	const { key } = at
+	const { row, state } = comingFrom(target, at.row, at.state)
 	if (entry.findings.some((f) => f.text.trim() === '')) throw new Error('a finding says what the judge found')
 	if (!namesJudge(entry.judge.trim())) throw new Error("--judge is the model of the round's judge")
 	// E4, E5, E9: refused here too, for a round that ran without asking first.
@@ -432,12 +505,14 @@ function rethinkRow({ row, state }: Open, entry: Rethink): Row {
 		...row,
 		Assumption: joined(NEXT_LINE, row?.Assumption, line(entry.assumption)),
 		Showed: joined(NEXT_LINE, row?.Showed, line(entry.showed)),
+		// E16: the rethinks after the Council's answers are counted apart from those before them.
+		...(state.again ? { Closing: joined(', ', row?.Closing, RETHOUGHT) } : {}),
 	}
 }
 
 /** E15: the finding is not to answer any more, so the reading that left it counts one less. */
 function standsRow({ row, state }: Open, entry: { stands: number; why: string; approvedBy?: string }): Row {
-	if (state.stop && !listed(row?.Closing, ',').includes(ANSWERED))
+	if (state.allCouncils)
 		throw new Error(
 			'the review stopped, so what is left is the Council\'s to answer: record its word with --council "<where it said so>" --as answers',
 		)
@@ -456,7 +531,9 @@ function standsRow({ row, state }: Open, entry: { stands: number; why: string; a
 	items[entry.stands - 1] = `[${finding.label ?? 'case'}${STANDS}${why}] ${finding.text}`
 	const less = (cell: string | undefined): string => {
 		const counts = listed(cell, ',')
-		return [...counts.slice(0, -1), Number(counts.at(-1)) - 1].join(', ')
+		// The last reading's number, which a rethink may follow (E16).
+		const at = counts.findLastIndex((c) => /^\d+$/.test(c))
+		return counts.map((c, i) => (i === at ? String(Number(c) - 1) : c)).join(', ')
 	}
 	const next: Row = { ...row, Left: items.join('; ') }
 	if (row?.Closing) next.Closing = less(row.Closing)
@@ -500,21 +577,28 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 	upsert(record.review, next, 'Spec')
 	if ('findings' in entry) addSettled(target, record.reader, at.key)
 	saveRecord(record)
-	return shown(standing(target, next))
+	return shown(comingFrom(target, next, standing(target, next)).state)
 }
 
-/** The Council's acceptance of a spec with findings left, as a readiness row's Judge cell says it (E8). */
-const ACCEPTED = /; findings left: (.+?); accepted by the Council: (.+)$/
+/** The Council's acceptance of a spec, as a readiness row's Judge cell says it, with any findings left (E8). */
+const ACCEPTED =
+	/(?:; findings left: ([^;]+))?(?:; intent the reader has not read: [^;]+)?; accepted by the Council: (.+)$/
 
 /** E8, read.spec.md E18: the findings left and the decision, when a Judge cell records an acceptance. */
 export function acceptance(judge: string): { left: string[]; by: string } | undefined {
 	const m = ACCEPTED.exec(judge)
-	return m ? { left: (m[1] as string).split(', '), by: m[2] as string } : undefined
+	return m ? { left: listed(m[1], ','), by: m[2] as string } : undefined
 }
+
+const stoppedOnce = (state: Standing): boolean => state.stop || state.again
+
+/** E8: whether the spec's review stopped since its count began, when the Council's acceptance needs no reader run. */
+export const hasStopped = (target: Target): boolean => stoppedOnce(open(target).state)
 
 /**
  * UC3: the Judge cell of the readiness row the review allows. Its last reading left nothing to answer (E7), or the
- * Council accepted what is left, each finding an open question it keeps open (E8). Anything else is refused.
+ * Council accepted the spec (E8): each finding left is an open question it keeps open, and with none left the review
+ * stopped before. Anything else is refused.
  */
 export function judgeCell(
 	target: Target,
@@ -542,8 +626,13 @@ export function judgeCell(
 			`the last reading of the spec judge left ${left} finding(s) to answer; answer them and have the judge read again, or, only when the Council accepted them, give --accepted-by and --left; nothing was written`,
 		)
 	}
-	if (left === 0)
-		throw new Error('--accepted-by is for a spec with something left to answer, and the last reading left none')
+	const stopped = stoppedOnce(state)
+	if (left === 0 && (!stopped || accept.left.length > 0))
+		throw new Error(
+			stopped
+				? '--left names findings left to answer, and the last reading left none: give --accepted-by alone; nothing was written'
+				: '--accepted-by is for a spec with something left to answer, or whose review stopped, and the last reading left none; nothing was written',
+		)
 	if (accept.by.trim() === '') throw new Error('--accepted-by says where the Council accepted the spec')
 	if (!readAsItIs(target, row))
 		throw new Error(
@@ -555,5 +644,11 @@ export function judgeCell(
 		throw new Error(
 			`--left names one open question the Council keeps open for each of the ${left} finding(s) left to answer${missing.length > 0 ? `; not kept open in the spec: ${missing.join(', ')}` : ''}; nothing was written`,
 		)
-	return `${judge}; findings left: ${ids.join(', ')}; accepted by the Council: ${accept.by}`
+	const unread = stopped ? unreadItems(target) : []
+	return [
+		judge,
+		...(ids.length > 0 ? [`findings left: ${ids.join(', ')}`] : []),
+		...(unread.length > 0 ? [`intent the reader has not read: ${unread.join(', ')}`] : []),
+		`accepted by the Council: ${accept.by}`,
+	].join('; ')
 }

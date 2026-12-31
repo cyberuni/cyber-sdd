@@ -28,6 +28,8 @@ cyber-sdd#445: the labels are the judge's, and the sort is gone.
 
 From `record ready`.
 
+cyber-sdd#492 Q9 (Council 2026-12-31): an acceptance may have no findings left.
+
 ## E1
 
 From cyber-sdd#280.
@@ -46,6 +48,8 @@ cyber-sdd#445: each finding has a label, a rethink can be the second, and a clos
 
 cyber-sdd#445: see E13.
 
+cyber-sdd#492 Q5: the rethinks after the Council's answers are counted apart from those before, and the row has no other place that tells them apart.
+
 ## E3
 
 From cyber-sdd#280.
@@ -56,7 +60,7 @@ The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "
 
 ## E5
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." It replaces the stop after four rounds, from cyber-sdd#280.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On the number of rounds the Council said on 2026-12-27 "Changed my mind. q211 go with 6 rounds. with 2 rethinks in between", and before that "Also allow user to override it through customization." It replaces the stop after four rounds, from cyber-sdd#280. On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q5 proposed that after the Council answers a stopped review, failing closing reads get a rethink after every second failure, and go back to the Council at four, or at the specReviewRounds setting when smaller.
 
 ## E6
 
@@ -72,6 +76,10 @@ cyber-sdd#445, from the second round of the cold judge: the statement gave no co
 
 cyber-sdd#492 design (2026-12-30): the new count moved to E23, which takes it in any open review (review D8).
 
+cyber-sdd#492 Q4 (parent R345, Council 2026-12-31): a passed count that called for no edit ends at the first round over changed text.
+
+cyber-sdd#492 Q4: before any such change the next reading is still one of the same count.
+
 ## E7
 
 From cyber-sdd#280.
@@ -85,6 +93,10 @@ From cyber-sdd#280.
 cyber-sdd#445: an acceptance no longer lets through a last fix that nobody read (parent R345).
 
 cyber-sdd#445, from the cold judge of the spec: an acceptance after a failed round let a rewrite through that no judge had read (parent R345). The questions an acceptance names are written after the last reading, so an edit there is let through.
+
+cyber-sdd#492 Q9 (parent R310, Council 2026-12-31): an acceptance after a stop needs nothing left and no reader run.
+
+cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.
 
 ## E9
 
@@ -126,6 +138,8 @@ cyber-sdd#445, from the cold judge of the tests: a test covered the refusal afte
 
 cyber-sdd#445: that read leaves the agent its own findings, so it may answer one of them this way.
 
+cyber-sdd#492 Q5: at the last failure those reads may have, all that is left is the Council's (parent R345), so the agent rules on none of it.
+
 ## E16
 
 From cyber-sdd#445.
@@ -133,6 +147,8 @@ From cyber-sdd#445.
 cyber-sdd#445, from the cold judge of the spec: parent R345 narrows the reads after the first one of the answers, and this statement did not.
 
 cyber-sdd#445: drawing the path of a finding showed that a read of the Council's answers which left both a case of the agent's and one of the Council's gave all of it to the Council, though parent R345 has it answered as R343 says.
+
+cyber-sdd#492 Q4 and Q5 (parent R345, Council 2026-12-31): no closing read after a count that ends, and the reads of the answers are bounded.
 
 ## E17
 
@@ -159,6 +175,8 @@ cyber-sdd#474, from a cold review of the change: `todo` numbered what waits afte
 ## E22
 
 cyber-sdd#492 F8: the script says whether the reader is called for, so no agent judges it.
+
+cyber-sdd#492 Q6 (Council 2026-12-31): the reply says what a run reads, so a later run can be kept to the changed items.
 
 ## E23
 

@@ -279,3 +279,7 @@ cyber-sdd#492 design (2026-12-30): per-item baseline in place of the non-goal ID
 cyber-sdd#492 (2026-12-30): a released version refuses a record with a column it does not name, so the items go in the Intent cell, which it reads as a hash that does not match.
 
 Updated through the command: text.
+
+cyber-sdd#492 Q6 and Q9 (Council 2026-12-31): a later run reads only the changed items, and an acceptance after a stop needs no run. cyber-sdd#492 Q9 (Council 2026-12-31): acceptance after a stop writes the row while a run is called for.
+
+cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.

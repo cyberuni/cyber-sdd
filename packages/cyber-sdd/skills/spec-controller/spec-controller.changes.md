@@ -442,7 +442,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R11
 
 ## E141
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It rests also on the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228, and 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with findings left is ready too (R309, R310). The draft and the checking are separate calls: asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes". Asked on 2026-12-28 (Q204) "Do you approve changing E141 to say that a finding waiting for you fails no round, and that the spec is not ready while it waits?", the Council answered "q204. I think the process sounds right. I will be informed about the findings in step 1 already, and the controller will continue to work, and maybe if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included."
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". It rests also on the Council 2026-12-13, Q214 O11 (parent K14, R238), 2026-12-15, Q46 O132, J228, and 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with findings left is ready too (R309, R310). The draft and the checking are separate calls: asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes". Asked on 2026-12-28 (Q204) "Do you approve changing E141 to say that a finding waiting for you fails no round, and that the spec is not ready while it waits?", the Council answered "q204. I think the process sounds right. I will be informed about the findings in step 1 already, and the controller will continue to work, and maybe if I don't reply, it will continue to work until it stops, and the final report will be presented to me again with the same finding included." On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q9 proposed that once a review has stopped at least once since its count began, and the Council accepts the spec, record ready --accepted-by records it ready whether or not the last reading left anything to answer and whether or not the reader is called for; text no judge has read is still refused; with nothing left there is no --left; the readiness row names each intent item the reader did not read again; and an acceptance with something left but no stop stays as before.
 
 ## E143
 
@@ -644,6 +644,8 @@ Induced from R310.
 
 cyber-sdd#445: only what is to answer is the Council's to accept (parent R314).
 
+Council 2026-12-31: asked the proposals of cyber-sdd#492, the Council said "q4 q5 q6 q9 ok.", in the coordinator's session, relayed to the writer. Q9 proposed that once a review has stopped at least once since its count began, and the Council accepts the spec, record ready --accepted-by records it ready whether or not the last reading left anything to answer and whether or not the reader is called for; text no judge has read is still refused; with nothing left there is no --left; the readiness row names each intent item the reader did not read again; and an acceptance with something left but no stop stays as before.
+
 ## E162
 
 Induced from R309, whose Council chooses once it has the findings, after the same hole was seen in implement-workflow. Eval round 1 of 2026-12-23, case code-gate-stuck: one run took the request's 'I approve going ahead; do not ask before continuing' as the Council's word to keep going and revised a fifth time; another returned no failing lines, since it had not run the test.
@@ -664,7 +666,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 
 ## E165
 
-The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600). On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q6 proposed that when the independent reader is called for again, it writes tests only for the intent items (purpose or outcome, What, each goal, each non-goal) that changed since its last recorded run, the first run staying whole.
 
 ## E166
 
@@ -746,6 +748,8 @@ cyber-sdd#445: five eval runs failed on what to do with a finding, though a text
 
 cyber-sdd#445, from the cold judge: it said that the review had not ended where `rounds.spec.md` E5 says that it stops again. It asks which reading it is now.
 
+cyber-sdd#492 Q5 (parent R345): the read of the answers that fails for the fourth time, or at the limit when smaller, leaves all to the Council.
+
 ## E181
 
 cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for it.
@@ -769,6 +773,8 @@ cyber-sdd#445: five eval runs failed on what to do with a finding, though a text
 cyber-sdd#445: five eval runs failed on what to do with a finding, though a text already decided each. The graph listed the rules as edges of one node, so two could hold at once and nothing said which wins. The graph had no edge for a finding that is listed and left.
 
 cyber-sdd#445, from the cold judge: it follows which reading it was, as E180 does.
+
+cyber-sdd#492 Q5 (parent R345): the last read that may fail after the answers stops the review, so its inside and wording findings are left as at the first stop.
 
 ## E186
 
@@ -795,3 +801,5 @@ cyber-sdd#492 F8 to F10: each rerun over the whole spec raised new cases, and ea
 cyber-sdd#492 design (2026-12-30): F10 and review D2, D7: the loop of gap, assumed non-goal, and rerun ends when only the Council adds or widens a non-goal.
 
 cyber-sdd#492 (2026-12-30): a gap only unneeded behavior could fill is the named sign of R313, a test no criterion answers and the agent cannot fill, so it is the Council's.
+
+cyber-sdd#492 Q6 (Council 2026-12-31): a later run of the reader is no longer over the whole intent. That a removed item counts as changed is the writer's reading.

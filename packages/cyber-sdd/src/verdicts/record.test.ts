@@ -775,17 +775,38 @@ describe('verdict record rows', () => {
 		expect(recordRound(reader(), { findings: [], judge: 'haiku' })).toMatchObject({ passed: true, stop: false })
 	}
 	const ready = (...accepted: { by: string; left: string[] }[]) => judgeCell(reader(), 'haiku', [], accepted[0])
-	const acceptedBy = { by: '#9 Q31', left: ['Q31'] }
-	it('E8: after a passed closing read of answers that reworded a non-goal, neither way records readiness', () => {
+	const acceptedBy = { by: '#9 Q31', left: [] }
+	it('E46: after a stop, answers that reworded a non-goal call for a run, which the acceptance does without', () => {
 		answeredAndRead('- **N1** (decided) a fork of it\n  <!-- ail -->')
-		expect(() => ready(acceptedBy)).toThrow(/the last reading left none/)
 		expect(readerDue(reader())).toBe(true)
+		expect(ready(acceptedBy)).toBe(
+			'haiku; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31',
+		)
 	})
 	it('E46: answers that only add a settled non-goal call for no run after their closing read', () => {
 		answeredAndRead(fork, '- **N2** (decided) a mirror')
-		expect(() => ready(acceptedBy)).toThrow(/the last reading left none/)
 		expect(readerDue(reader())).toBe(false)
 		expect(ready()).toBe('haiku')
+		expect(ready(acceptedBy)).toBe('haiku; accepted by the Council: #9 Q31')
+	})
+	it('E46: record ready writes the accepted row of a review that stopped while a run is called for, and moves the baseline', () => {
+		answeredAndRead('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		inRoot((at) => {
+			const record = (...more: string[]) =>
+				commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone', ...more])
+			expect(() => record()).toThrow('independent reader is called for')
+			expect(() => record('--left', 'Q1')).toThrow(/--left goes with --accepted-by/)
+			expect(record('--accepted-by', '#9 Q31')).toMatchObject({
+				row: { Judge: 'haiku; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31' },
+			})
+			expect(rows(DS).review).toEqual([])
+			expect(readerDue(reader())).toBe(false)
+		})
+	})
+	it('E46: the accepted row of a spec no reader ever read names every item of its intent', () => {
+		answeredAndRead(fork)
+		put(DS, read(DS).replace(/\n## Reader runs[\s\S]*/, ''))
+		expect(ready(acceptedBy)).toContain('not read: Outcome, What, Goals:G1, Non-goals:N1; accepted')
 	})
 	it('E46: a reader row carries the date and the commit of its run', () => {
 		git('add', '-A')

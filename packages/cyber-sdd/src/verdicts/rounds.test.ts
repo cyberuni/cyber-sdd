@@ -263,6 +263,33 @@ describe('the rounds of a spec review', () => {
 		expect(rounds(target()).readerDue).toBe(true)
 		expect(read().readerDue).toBe(true)
 	})
+	it('E22: the reply says what a run reads: all of the intent at first, then only the items that changed', () => {
+		const spec = (goal: string, ...nonGoals: string[]) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\nOne.\n\n## What\n\nWhy.\n\n## Goals\n\n- **G1** (decided) ${goal}\n- **G2** (decided) be quick\n\n## Non-goals\n\n${nonGoals.join('\n')}\n`,
+			)
+		const fork = '- **N1** (decided) a fork'
+		spec('keep it', fork)
+		expect(rounds(target())).toMatchObject({ readerDue: true, readerItems: 'all' })
+		git('add', '-A')
+		git('commit', '-qm', 'read')
+		recordReader(target(), 'haiku')
+		expect(rounds(target()).readerItems).toBeUndefined()
+		spec('keep all of it', '- **N2** (assumed) a mirror')
+		expect(rounds(target()).readerItems).toEqual([
+			{ item: 'Goals:G1', change: 'reworded', words: '**G1** (decided) keep all of it' },
+			{ item: 'Non-goals:N2', change: 'added', words: '**N2** (assumed) a mirror' },
+			{ item: 'Non-goals:N1', change: 'removed', words: '**N1** (decided) a fork' },
+		])
+		expect(read().readerItems).toHaveLength(3)
+		// The text the run read is in no commit, so what went is named by its item alone.
+		writeFileSync(join(root, FILE), text().replace(/(N1@)[0-9a-f]{12}/, '$1000000000000'))
+		expect(rounds(target()).readerItems).toContainEqual({ item: 'Non-goals:N1', change: 'removed' })
+		// The one hash of an earlier version tells no item apart.
+		writeFileSync(join(root, FILE), text().replace(/\| Outcome@[^|]*\|/, '| 0a1b2c3d4e5f |'))
+		expect(rounds(target()).readerItems).toBe('all')
+	})
 	it('E23: a review that passed starts a new count before any edit, and only with where the Council said so', () => {
 		run(0)
 		expect(() => recordRound(target(), { council: ' ', as: 'more-rounds' })).toThrow(/--council/)
@@ -297,11 +324,104 @@ describe('the rounds of a spec review', () => {
 			process.chdir(cwd)
 		}
 	})
-	it('E6: a round that passes ends no count, so a closing read that fails is one more failed round of it', () => {
-		expect(run(2, 0)).toMatchObject({ passed: true, round: 3, next: expect.stringMatching(/passed/) })
+	/** Reaches the first stop of a review whose limit is `limit`. */
+	const stopped = (limit: number) => {
+		set(limit)
+		expect(run(...Array.from({ length: limit + 1 }, () => 1))).toMatchObject({ failed: limit, stop: true })
+	}
+	const council = '#9 Q50'
+	const answer = () => recordRound(target(), { council, as: 'answers' })
+	it('E6: a pass that called for an edit ends no count, so a closing read that fails is one more failed round of it', () => {
+		run(2)
+		edit()
+		expect(read(wording)).toMatchObject({ passed: true, round: 3 })
 		edit()
 		expect(rounds(target())).toMatchObject({ closing: true, round: 3, grade: expect.stringMatching(/^git diff/) })
 		expect(read(...cases(1))).toMatchObject({ findings: [2, 0, 1], failed: 2, passed: false, rethinkDue: true })
+	})
+	it('E6: a pass that called for no edit ends the count, and the first round over changed text starts one at zero', () => {
+		expect(run(2, 1)).toMatchObject({ rethinkDue: true })
+		expect(run(0)).toMatchObject({
+			findings: [2, 1, 0],
+			failed: 2,
+			passed: true,
+			next: expect.stringMatching(/passed/),
+		})
+		const held = text()
+		set(4)
+		edit()
+		const next = rounds(target())
+		expect(next).toMatchObject({
+			findings: [],
+			failed: 0,
+			round: 1,
+			limit: 4,
+			closing: false,
+			editedSince: true,
+			grade: expect.stringMatching(/^git diff/),
+			next: expect.stringMatching(/^round 1 may start/),
+		})
+		expect(next.rethinks).toBeUndefined()
+		expect(execFileSync('sh', ['-c', next.grade], { cwd: root, encoding: 'utf8' })).toContain(`+edit ${edits - 1}`)
+		// Asking closed nothing, and the text no judge has read is still not ready.
+		expect(text()).toBe(held)
+		expect(ready).toThrow(/edited after/)
+		const first = read(...cases(1))
+		expect(first).toMatchObject({ findings: [1], failed: 1, round: 2, limit: 4, rethinkDue: false })
+		expect(first.rethinks).toBeUndefined()
+		expect(text()).not.toContain('C2 line 3')
+	})
+	it.each([
+		['one that stands', [{ text: 'none: V7 a', label: 'fault' }], true],
+		['one for the build', [{ text: 'none: V7 a', label: 'unmet' }], true],
+		['a wording one', [wording], false],
+		['an inside one', [{ text: 'none: C7 a', label: 'inside' }], false],
+		['one that waits for the Council', [asked], false],
+	] as [string, Finding[], boolean][])(
+		'E6: after a first round that left %s, an edit starts a new count only when it called for none',
+		(name, left, ends) => {
+			run(1)
+			edit()
+			read(...left)
+			if (name === 'one that stands') recordRound(target(), { stands: 1, why: 'it is right' })
+			edit()
+			expect(rounds(target())).toMatchObject(ends ? { round: 1, closing: false } : { round: 3, closing: true })
+		},
+	)
+	it('E6: the wording a closing read left asks for no edit, so that count ends', () => {
+		edit()
+		read(wording)
+		edit()
+		expect(read(wording)).toMatchObject({ findings: [0, 0], passed: true })
+		edit()
+		expect(rounds(target())).toMatchObject({ findings: [], round: 1, closing: false })
+	})
+	it('E6: whether an edit was called for is read from the row, so an answer written into the spec ends no count', () => {
+		run(1)
+		edit()
+		expect(read(asked)).toMatchObject({ findings: [1, 0], waiting: ['Q5'] })
+		// The Council's answer goes in and its question out, so the spec shows nothing waiting.
+		writeFileSync(join(root, SPEC), '# Archive\n\nIt is refused.\n\n## Open questions\n\n- None open.\n')
+		expect(rounds(target())).toMatchObject({ closing: true, round: 3 })
+		expect(read(...cases(1))).toMatchObject({ findings: [1, 0, 1], failed: 2 })
+	})
+	it('E6: an edit of the open questions alone closes no count, and its read is one more of the same count', () => {
+		run(1, 0)
+		const spec = readFileSync(join(root, SPEC), 'utf8')
+		writeFileSync(join(root, SPEC), spec.replace('Refuse it, or warn?', 'Warn, or refuse it?'))
+		expect(rounds(target())).toMatchObject({ findings: [1, 0], round: 3, closing: true })
+		expect(read(...cases(1))).toMatchObject({ findings: [1, 0, 1], failed: 2 })
+	})
+	it('E6: a count that stopped ends the same way', () => {
+		stopped(2)
+		answer()
+		edit()
+		expect(read()).toMatchObject({ passed: true, failed: 2 })
+		edit()
+		expect(rounds(target())).toMatchObject({ findings: [], round: 1, stop: false, closing: false })
+		expect(rounds(target()).council).toBeUndefined()
+		expect(read(...cases(1))).toMatchObject({ findings: [1], failed: 1, stop: false, closing: false })
+		expect(text()).not.toContain('answered')
 	})
 	it('E7: a readiness row needs a last reading that left nothing to answer', () => {
 		expect(ready).toThrow(/no round/)
@@ -509,6 +629,52 @@ describe('the rounds of a spec review', () => {
 		run(0)
 		expect(() => judgeCell(target(), 'haiku', ['Q5'], { by, left: ['Q5'] })).toThrow(/left none/)
 	})
+	it('E8: once the review stopped, the Council accepts a spec with nothing left, with no question', () => {
+		const accept = (...left: string[]) => judgeCell(target(), 'haiku', ['Q5'], { by: council, left })
+		stopped(1)
+		answer()
+		expect(() => accept()).toThrow(/closing read is due/)
+		edit()
+		expect(read()).toMatchObject({ passed: true, stop: false })
+		expect(() => accept('Q5')).toThrow(/left none/)
+		expect(() => judgeCell(target(), 'haiku', [], { by: ' ', left: [] })).toThrow(/where the Council/)
+		recordReader(target(), 'haiku')
+		const cell = accept()
+		expect(cell).toBe('haiku; accepted by the Council: #9 Q50')
+		expect(acceptance(cell)).toEqual({ left: [], by: council })
+		expect(() => judgeCell(target(), cell, [])).toThrow(/--accepted-by/)
+		// The end of the count waits for a round, and text no judge has read is not accepted.
+		edit()
+		expect(() => accept()).toThrow(/edited outside its open questions/)
+		expect(read()).toMatchObject({ findings: [0] })
+		expect(() => accept()).toThrow(/left none/)
+	})
+	it('E8: with something left, an acceptance needs its questions, also once the review stopped', () => {
+		stopped(1)
+		expect(() => judgeCell(target(), 'haiku', ['Q5'], { by: council, left: [] })).toThrow(/each of the 1/)
+	})
+	it('E8: an accepted row of a review that stopped names each intent item the reader has not read as it stands', () => {
+		const spec = (goal: string, ...nonGoals: string[]) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\nOne.\n\n## What\n\nWhy.\n\n## Goals\n\n- **G1** (decided) ${goal}\n\n## Non-goals\n\n${nonGoals.join('\n\n')}\n`,
+			)
+		const accept = () => judgeCell(target(), 'haiku', [], { by: council, left: [] })
+		set(1)
+		spec('keep it', '- **N1** (decided) a fork')
+		recordReader(target(), 'haiku')
+		read(...cases(1))
+		spec('keep it.', '- **N1** (decided) a fork')
+		read(...cases(1))
+		answer()
+		spec('keep all of it', 'Not a mirror; nor, ever, a sync of one.')
+		read()
+		const cell = accept()
+		expect(cell).toBe(
+			'haiku; intent the reader has not read: Goals:G1, Non-goals "Not a mirror nor ever a sync", Non-goals:N1 (removed); accepted by the Council: #9 Q50',
+		)
+		expect(acceptance(cell)).toEqual({ left: [], by: council })
+	})
 	it('E8: a last fix that no judge has read is not accepted', () => {
 		run(1, 1, 1, 1, 1, 1)
 		const accept = { by: '#9 Q50', left: ['Q5'] }
@@ -575,7 +741,7 @@ describe('the rounds of a spec review', () => {
 		expect(() => stands(1, '#9 Q50')).toThrow(/not to answer/)
 		expect(stands(2, '#9 Q51')).toMatchObject({ findings: [0], passed: true })
 	})
-	it("E16: in the closing read of the Council's answers, a case for the agent does not stop the review, and one for the Council does", () => {
+	it("E16: in the closing read of the Council's answers, a case for the agent does not stop the review", () => {
 		run(1, 1, 1, 1, 1, 1, 1)
 		recordRound(target(), { council: '#9 Q50', as: 'answers' })
 		edit()
@@ -585,11 +751,106 @@ describe('the rounds of a spec review', () => {
 		expect(rounds(target())).toMatchObject({ closing: true, failed: 6 })
 		expect(read({ text: 'none: R5', label: 'fault' })).toMatchObject({ stop: false })
 		expect(recordRound(target(), { stands: 1, why: 'the program is wrong' })).toMatchObject({ passed: true })
+	})
+	it('E16: a case for the Council in the closing read of its answers stops the review again', () => {
+		run(1, 1, 1, 1, 1, 1, 1)
+		recordRound(target(), { council: '#9 Q50', as: 'answers' })
 		edit()
 		expect(read(asked)).toMatchObject({ stop: true, waiting: ['Q5'] })
 		writeFileSync(join(root, SPEC), '# Archive\n\nA branch never merged is refused.\n')
 		recordRound(target(), { council: '#9 Q51', as: 'answers' })
 		expect(read()).toMatchObject({ passed: true })
+	})
+	it('E16: after the answers a rethink is due at the second failed read, and the fourth stops the review', () => {
+		stopped(6)
+		answer()
+		expect(run(1)).toMatchObject({ stop: false, rethinkDue: false })
+		const second = run(1)
+		expect(second).toMatchObject({ stop: false, rethinkDue: true, next: expect.stringMatching(/^refused/) })
+		expect(second?.found).toContain('C1 line 3')
+		edit()
+		const before = text()
+		expect(() => read()).toThrow(/^refused/)
+		expect(text()).toBe(before)
+		const rethought = recordRound(target(), rethink)
+		expect(rethought).toMatchObject({ rethinkDue: false, closing: true, failed: 6 })
+		expect(rethought.rethinks).toHaveLength(3)
+		expect(() => recordRound(target(), rethink)).toThrow(/follows each second/)
+		expect(run(1)).toMatchObject({ stop: false, rethinkDue: false })
+		const fourth = run(1)
+		expect(fourth).toMatchObject({
+			stop: true,
+			rethinkDue: false,
+			todo: [{ do: expect.stringMatching(/^the Council answers it/) }],
+			next: expect.stringMatching(/^stop/),
+		})
+		expect(fourth?.next).not.toMatch(/answer the others yourself/)
+		edit()
+		expect(() => read()).toThrow(/^stop/)
+	})
+	it.each([
+		[1, 1, []],
+		[2, 2, []],
+		[3, 3, [2]],
+		[4, 4, [2]],
+		[10, 4, [2]],
+	])(
+		'E16: with specReviewRounds at %i, the reads of the answers stop at failure %i, with rethinks due after %j',
+		(limit, stops, due) => {
+			stopped(limit)
+			answer()
+			const after: number[] = []
+			for (let n = 1; n <= stops; n++) {
+				const state = run(1)
+				expect(state?.stop).toBe(n === stops)
+				if (state?.rethinkDue) after.push(n)
+			}
+			expect(after).toEqual(due)
+		},
+	)
+	it('E16: each answer of the Council starts the count of failed reads, and of their rethinks, again', () => {
+		stopped(6)
+		for (let cycle = 0; cycle < 2; cycle++) {
+			answer()
+			expect(run(1, 1)).toMatchObject({ rethinkDue: true })
+			expect(run(1, 1)).toMatchObject({ stop: true })
+		}
+		answer()
+		// A stop for the Council's case after one failure, then again a full count.
+		expect(run(1)).toMatchObject({ stop: false })
+		edit()
+		expect(read(asked)).toMatchObject({ stop: true })
+		const refused = (more: string) => {
+			writeFileSync(join(root, SPEC), `# Archive\n\nIt is refused${more}.\n`)
+			return read(...cases(1))
+		}
+		answer()
+		expect(refused('')).toMatchObject({ stop: false, rethinkDue: false })
+		expect(refused(' always')).toMatchObject({ stop: false, rethinkDue: true })
+	})
+	it('E16: a failed read whose finding stands is no failure, also once its rethink is recorded', () => {
+		stopped(6)
+		answer()
+		run(1)
+		edit()
+		expect(read({ text: 'none: R5', label: 'fault' })).toMatchObject({ rethinkDue: true })
+		recordRound(target(), rethink)
+		expect(recordRound(target(), { stands: 1, why: 'it is right' })).toMatchObject({ passed: true, rethinkDue: false })
+		expect(text()).toContain('| 1, answered, 1, 0, rethought |')
+	})
+	it("E15: at the last failed read of the answers all is the Council's, so the agent rules on nothing", () => {
+		stopped(1)
+		answer()
+		edit()
+		expect(read({ text: 'none: R5', label: 'fault' })).toMatchObject({ stop: true })
+		expect(() => recordRound(target(), { stands: 1, why: 'it is right' })).toThrow(/the review stopped/)
+		expect(answer()).toMatchObject({ stop: false, closing: true })
+	})
+	it('E20: an inside or wording finding of the last failed read of the answers is left as it is', () => {
+		stopped(1)
+		answer()
+		edit()
+		expect(read(...cases(1), wording).todo?.[1]?.do).toMatch(/leave the statement as it is/)
 	})
 	it.each([
 		[1, []],
@@ -676,7 +937,7 @@ describe('the rounds of a spec review', () => {
 				todo: [{ do: expect.stringMatching(/leave the statement as it is/) }],
 			})
 			body('swift')
-			// A closing read that leaves the agent something is a failed round, so the change goes on.
+			// That count ended, so this is a first round, whose inside findings are acted on.
 			expect(read(inside, says('case', 'R1: C4 a')).todo?.[0]?.do).toMatch(/hold/)
 		})
 		it('E20: a finding of an earlier version, which names no statement, goes by the ones its text names', () => {
@@ -722,8 +983,10 @@ describe('the rounds of a spec review', () => {
 			expect(recordRound(target(), { council: '#9', as: 'answers' }).todo).toMatchObject([{ finding: 2, on: ['R3'] }])
 		})
 		it("E20: all that is left at the stop is the Council's, and after its answers only what waits is", () => {
-			set(1)
+			set(2)
 			body()
+			read(says('case', 'R1: C4 a'))
+			body('swift')
 			read(says('case', 'R1: C4 a'))
 			body('quick')
 			expect(read(says('case', 'R1: C4 a'), inside)).toMatchObject({

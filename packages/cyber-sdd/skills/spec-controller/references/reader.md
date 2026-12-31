@@ -12,7 +12,10 @@ criterion answers.
 
 1. Start a subagent that did not write the spec. Give it the purpose (the outcome and the What), the Goals, and the
    Non-goals, as text in its brief, and nothing else: no spec folder, no actors, use cases, graph, or criteria, and
-   nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first.
+   nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first. `rounds` prints in
+   `readerItems` what the run covers. For `all`, say that the run covers everything. For a list, which a later run gets,
+   still give the whole intent, and add under `Changed:` each item of the list as printed: its name, whether it was
+   added, reworded, or removed, and its words. When a removed one has no words, take them from the spec's git history.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
    that no criterion answers is a gap. A test about a non-goal is not a gap, except one about a non-goal that no one
    settled (`approved`, `decided`, or `accepted`) and that a goal calls for: that is a finding, and it is the
@@ -35,4 +38,7 @@ one, and edit none. From the purpose, the goals, and the non-goals you were give
 expect the capability to pass: for each, what is given, what is done, and what is observed. Cover every actor the outcome
 affects, including people who never invoke it, and every way an attempt can miss a goal, whether the cause lies in what
 is acted on, in who acts, or in the state of things around them at that moment. Also write each test a goal calls for
-that a non-goal seems to exclude, and name that non-goal. Return the list; give no verdict.
+that a non-goal seems to exclude, and name that non-goal. When the brief has a `Changed:` list, write tests only for the
+items on it, and use the rest of the intent to understand them: for an added or reworded item, what it now asks or
+excludes; for a removed goal, nothing it alone asked for; for a removed non-goal, what it kept out and a goal now calls
+for. Name the item each test is for. Return the list; give no verdict.

@@ -167,8 +167,8 @@ flowchart TD
 - **E17** (assumed) the spec named by `--spec` and the row's paths are read from the record's folder, so the
   row is found, and its hashes compared, from whatever folder the command runs in.
   <!-- ail sdd.from: E13 -->
-- **E18** (derived) a readiness row the Council accepted with findings left (`rounds.spec.md` E8) stands as any other does (E13), and the reply gives under `accepted` the open questions that hold those findings and where the Council accepted them, and says in `next` that the spec is ready on the Council's word.
-  <!-- ail sdd.from: project-spec#R310 -->
+- **E18** (derived) a readiness row the Council accepted (`rounds.spec.md` E8) stands as any other does (E13), and the reply gives under `accepted` where the Council accepted it and the open questions that hold the findings left, none when nothing was left, and says in `next` that the spec is ready on the Council's word.
+  <!-- ail from: project-spec#R310, cyber-sdd#492 -->
 - **E19** (derived) a criterion named with the path of the spec the record sits beside, in a row or in the call, is read as its bare ID (`record.spec.md` E38), so a row in either form is found by either name and is listed under the ID.
   <!-- ail sdd.from: E1 -->
 - **E20** (derived) for a spec with no standing record (E14), the reply also says that when the request asks to create something and the Ask named a feature it overlaps, the Council is asked first whether to update that feature or create a new one, since such a request does not count as one that changed no set.

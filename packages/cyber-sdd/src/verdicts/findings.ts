@@ -20,6 +20,8 @@ const TO_ANSWER: readonly (Label | undefined)[] = ['case', 'data-case', 'fault']
 export const STANDS = ', stands: '
 /** What the `Closing` cell holds where the Council's answers came (E5). */
 export const ANSWERED = 'answered'
+/** What the `Closing` cell holds where a rethink came after the Council's answers (E16). */
+export const RETHOUGHT = 'rethought'
 
 /** One finding of the `Left` cell; an earlier version wrote some with no label, with one of its own, or with no statement (E18). */
 export type Kept = {
@@ -52,6 +54,13 @@ export function keptOf(item: string): Kept {
 export const isToAnswer = (f: Kept): boolean => !f.stands && (f.label === undefined || TO_ANSWER.includes(f.label))
 export const isAgents = (f: Kept): boolean => isToAnswer(f) && f.question === undefined
 export const isCouncils = (f: Kept): boolean => isToAnswer(f) && f.question !== undefined
+
+/**
+ * Whether the finding asks for a change of the spec (E6), as its label says: not one that stands or is for the build,
+ * nor an inside or wording one of a closing read, which is left as it is.
+ */
+export const asksForEdit = (f: Kept, ofClosingRead: boolean): boolean =>
+	isToAnswer(f) || (!f.stands && f.label !== 'unmet' && !ofClosingRead)
 
 /** Parts a list cell. */
 export const listed = (cell: string | undefined, by: string): string[] =>

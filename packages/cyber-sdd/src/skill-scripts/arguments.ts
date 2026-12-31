@@ -63,7 +63,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'record round --file <record> --spec <spec> --stands <number in left> --why <text> [--approved-by <where the Council said so>]',
 		'record round --file <record> --spec <spec> --council <where it said so> --as <answers|more-rounds|direction>',
 		'record reader --file <record> --spec <spec> --reader <model>',
-		'record ready --file <record> --spec <spec> [--sections <title>,...] [--statements <ID>,...] [--kind child|standalone] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
+		'record ready --file <record> --spec <spec> [--sections <title>,...] [--statements <ID>,...] [--kind child|standalone] --judge <model> [--accepted-by <where it said so> [--left <Q>,...]]',
 		'record code --file <record> --criterion <ID> --case <test or eval case> --verdict <verdict> [--judge <model>] [--unsettled <text>] [--reason <text>] [--recheck <what you found>] --input <path>...',
 		'record project --file <record> --criterion <ID> --verdict <verdict> --judged <what> [--reason <text>] --input <path>...',
 		'record thin --file <record> --criterion <ID> --found <text> --input <path>...',

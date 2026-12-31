@@ -56,17 +56,7 @@ Updated through the command: text.
 
 ## K14
 
-Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
-
-Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
-
-Updated through the command: text.
-
-The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
-
-Council 2026-12-26 {Q15}, "ok" to: only the statements the change added or reworded, and any they conflict with, count for readiness; an older problem is reported and does not hold the change, unless it is a conflict with a settled statement; the readiness record says which statements were graded.
-
-dropped the example of a spec with no readiness record from the sentence on no change to carry: the Council accepted that a never-reviewed spec may be recorded ready with older text unread
+Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411). The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes". On 2026-12-25 it decided the command name ("yes, rename it to check in all seven rules", cyber-sdd#390). It approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other. On 2026-12-26 (Q15) it said "ok" to: only the statements the change added or reworded, and any they conflict with, count for readiness; an older problem is reported and does not hold the change, unless it is a conflict with a settled statement; the readiness record says which statements were graded. The example of a spec with no readiness record was dropped, since the Council accepted that a never-reviewed spec may be recorded ready with older text unread. On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q9 proposed that once a review has stopped at least once since its count began, and the Council accepts the spec, record ready --accepted-by records it ready whether or not the last reading left anything to answer and whether or not the reader is called for; text no judge has read is still refused; with nothing left there is no --left; the readiness row names each intent item the reader did not read again; and an acceptance with something left but no stop stays as before.
 
 ## K15
 
@@ -2214,7 +2204,7 @@ The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "
 
 ## R310
 
-Induced from R309's choice to accept as is and K14, by which a question the Council keeps open does not count. It keeps the findings visible and needs no change to K14.
+First induced from R309's choice to accept as is and K14, by which a question the Council keeps open does not count; it keeps the findings visible. On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q9 proposed that once a review has stopped at least once since its count began, and the Council accepts the spec, record ready --accepted-by records it ready whether or not the last reading left anything to answer and whether or not the reader is called for; text no judge has read is still refused; with nothing left there is no --left; the readiness row names each intent item the reader did not read again; and an acceptance with something left but no stop stays as before.
 
 ## R308.1
 
@@ -2516,7 +2506,7 @@ The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "
 
 ## R345
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". The option it took is one closing read after the last failed round.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". The option it took is one closing read after the last failed round. On 2026-12-31 the Council said "q4 q5 q6 q9 ok." to the proposals of cyber-sdd#492, in the coordinator's session, relayed to the writer. Q4 proposed that a passed review's failed rounds stop counting against the next change: a passing reading that called for no edit, with nothing waiting for the Council, ends the count, which closes when the first round over changed text outside Open questions is recorded, not at the pass, so the stop and the acceptance stay available until then; the next count starts at zero and grades the diff, not everything; a count that stopped is not exempt; and whether a reading called for no edit is read from the review row, not the current spec. Q5 proposed that after the Council answers a stopped review, failing closing reads get a rethink after every second failure, and go back to the Council at four, or at the specReviewRounds setting when smaller. Q9 proposed that once a review has stopped at least once since its count began, and the Council accepts the spec, record ready --accepted-by records it ready whether or not the last reading left anything to answer and whether or not the reader is called for; text no judge has read is still refused; with nothing left there is no --left; the readiness row names each intent item the reader did not read again; and an acceptance with something left but no stop stays as before.
 
 ## R343.1
 
@@ -2549,3 +2539,21 @@ Placed for cyber-sdd#405, the add step of cyber-sdd#441: the maintainer's direct
 ## R346.1
 
 Placed with R346 for cyber-sdd#405.
+
+## R347
+
+Added for cyber-sdd#492 after the 2026-12-31 review: the project spec used a review stopping and a count ending without saying when. Derived from R345 and R309, and from src/verdicts/rounds.spec.md E5, E6, and E23.
+
+cyber-sdd#492 review of 2026-12-31: the count of the later reads starts again with each answer, as src/verdicts/rounds.spec.md E16 says.
+
+## R347.1
+
+cyber-sdd#492: the script says when a review stops and when its count of rounds ends.
+
+## R347.2
+
+cyber-sdd#492: a new count the Council asks for ends the one before.
+
+## R310.4
+
+cyber-sdd#492 Q9: the readiness row of an acceptance after a stop is written while a reader run is called for, and names what the reader has not read.

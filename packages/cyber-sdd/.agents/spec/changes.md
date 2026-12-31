@@ -2572,19 +2572,19 @@ Decided: the Council's firm words, 2026-12-31: "build-along is something that ag
 
 ## R349
 
-Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q12: "**New:** when the agent is unsure and a build could help, it builds before asking you." Q23: "**New:** a build can settle facts, and the agent records the evidence. What you want, rules you've settled, and scope still come to you, along with what each option did when built." The mark `assumed` is not in these words and is stated apart, in R364.
 
 ## R350
 
-Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter.
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter. The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P11: "A build may use temporary folders and package caches. \"Nothing outside the workspace\" is there to stop pushing, publishing, and changes to outside services."
 
 ## R351
 
-Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q24: "It runs once per question. I'd allow a second try only if the first never reached the doubtful case." Q22, P7: "Work that doesn't depend on a question continues, and questions arrive together." Q14: "if one request changes two features and one gets stuck, hold both (O10, recommended) or build the ready one (O11)?" Q14 is about two features, so P7 speaks of work within one change.
 
 ## R352
 
-Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q25: "**Can you still ask for it directly?** Yes: \"add archive, build it as we go\" works even when the agent is sure."
 
 ## R353
 
@@ -2592,26 +2592,68 @@ Assumed. Options: a build lifts every sign, or only the sign its evidence answer
 
 A review (2026-12-31) found two readings of whether a build clears the data-at-risk sign. R313 (approved) names it as open until the Council's words or a settled statement answer, which a build gives neither of.
 
+The sentence that kept the data-at-risk sign after a build is removed: the Council chose O17 for Q27, stated in R371.
+
 ## R354
 
 Assumed. Options: an open question holds only dependent statements out of readiness, or readiness stays as K14 has it. Took the second: the Council did not speak of readiness, and K14 is settled.
 
 ## R359
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P4, a lesson of cyber-sdd#459: "Aim the build at the doubtful case, and report whether it was actually reached."
 
 ## R360
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P5, a lesson of cyber-sdd#459: "Use the project's real inputs where they exist."
 
 ## R361
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P6, a lesson of cyber-sdd#459: "When a build shows a case is rare and costly, suggest ruling it out instead of specifying it." It answers the row "Very rare cases took the most effort.", so costly means costly to handle.
 
 ## R362
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P7, a lesson of cyber-sdd#459: "Work that doesn't depend on a question continues, and questions arrive together." R339 (decided) covers one narrow case, a code change that contradicts a settled statement, and stands there.
 
 ## R363
 
-Accepted: the Council, 2026-12-31, "o15 for now", answering Q26 with its option O15, which this statement words. It refines R308, whose words are unchanged.
+Accepted: the Council, 2026-12-31, "o15 for now", answering Q26 with its option O15, which this statement words. It refines R308, whose words are unchanged. The Council, 2026-12-31, "o15 for now", answering Q26. Its shared wording: "The agent tries the doubtful part in code and corrects the text. The judge then reads the draft along with what the build showed.", "After every second failed review, the rethink includes a build if one could test the assumption.", "A wording-only change is judged without a build." Its option: "**O15. Only when the agent is unsure (recommended):** this uses the same signs of doubt you just agreed to for build-along. A draft it's sure of goes straight to the judge." It refines R308, whose words are unchanged; the signs are those of R313.
+
+## R364
+
+Assumed. The Council said the agent records the evidence, and named no state. An answer the agent gives itself is recorded `assumed`; a heavier state would claim words the Council did not say.
+
+## R365
+
+Assumed. Q25 honors a request even when the agent is sure, and Q24's limit was put under what limits apply to the agent's build. Refusing a repeat would refuse a request.
+
+## R366
+
+Assumed. Q12 has the agent build first "when the agent is unsure and a build could help"; a build that cannot help only delays the question.
+
+## R367
+
+Assumed. The Council accepted suggesting that rare and costly cases be ruled out and said nothing on data. Ruling out a destructive case unsaid could lose data.
+
+## R368
+
+Assumed. P7 says independent work continues and "questions arrive together", and names no moment. Sending earlier would split them.
+
+## R369
+
+Assumed. The Council was told "A wording-only change is judged without a build." Instructions set behavior, so changing them changes behavior.
+
+## R370
+
+Assumed. The rethink's build tests an assumption no earlier build was aimed at. Blocking it would leave the accepted rethink build unused.
+
+## R371
+
+The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. O17: "**O17. Yes, if the build showed it happening (recommended):** it runs `archive` on a copy, sees the file overwritten, and records that with the evidence. You're still asked what `archive` *should* do. If the build didn't reach that case, you're asked as today."
+
+## R372
+
+Assumed. R313 names the sign for a wrong guess and is unchanged. O17 was chosen for exactly this case.
+
+## R373
+
+The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P10: "A build may read or copy your real files and data, but never changes them or sends them anywhere."

@@ -100,10 +100,12 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   <!-- ail from: UC12 -->
 - **R582** (accepted) when one request changes two features, and one feature's controller fails, cannot start, or returns a question, the interpreter holds every workflow of the request, and tells the Council which changes were placed and which were not.
   <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q14, O10} -->
-- **R583** (accepted) when a new request or edit touches a feature with pending or interrupted work, the interpreter carries only the new change from the sets as they stand, names the pending work to the Council, and asks when the two conflict.
-  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q15, O12} -->
+- **R583** (accepted) when a new request or edit touches a feature with pending or interrupted work, the interpreter carries only the new change from the sets as they stand, names the pending work to the Council, and, when the two conflict, asks first and sends nothing of the new change until the Council answers.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q15, O12, P8} -->
 - **R584** (assumed) when one request changes more than two features, and one feature's controller fails, cannot start, or returns a question, the interpreter holds every workflow of the request, and tells the Council which changes were placed and which were not.
   <!-- ail from: UC12 -->
+- **R585** (accepted) when a change could not be written to the spec, the interpreter tells the Council, also when the request changes only one feature.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 P9 -->
 
 ### UC13
 
@@ -118,9 +120,7 @@ Each criterion's collaboration graph is in [realization.md](realization.md).
 ## Open questions
 
 - Q4: Do these say what the interpreter should do: a workflow name that is not installed is handled by parent R260 (R236), the interpreter writes no statement, and no code outside a build-along (R580), it holds every workflow also when more than two features change and one feature's controller fails, cannot start, or returns a question (R584), and it sends nothing until the Council answers (R581)? Recommended: yes. It is assumed.
-- Q5: R237 is recorded `decided` from Q227 O353, but its record entry holds none of your words for two parts: readiness is checked only when no standing record exists, and fixing a failing check is a code change inside `implement-workflow`. Do both stand as decided (they bind as written), or are they an agent's additions (they may be changed without you)? Recommend: they stand as decided. Unsure: data at risk, since the words that would settle it are not recorded.
-- Q6: when a new change conflicts with pending or interrupted work (R583), does the interpreter first send the new change and then ask, or ask first and send nothing of it until you answer? Recommend: ask first, and send nothing of the new change for that feature until you answer. Unsure: data at risk, since sending first can overwrite the pending work, and neither your words nor a settled statement says the order.
-- Q7: when a request changes one feature and its controller fails or cannot start, is the Council told that the change was not placed, or can the request end with no word of it? Recommend: told, and no workflow is triggered. Unsure: data at risk, since the Council may think the change was recorded, and neither your words nor a settled statement answers it for one feature.
+- Q5: R237 says fixing a failing check is a code change inside `implement-workflow`, covered by `code-controller`'s gate. Your "o353" answered an option on the readiness check; this part stood only in the explanation above the options. Does it stand as decided (it binds as written), or is it an agent's addition (it may be changed without you)? Recommend: it stands as decided. Unsure: data at risk, since the words that would settle it are not recorded.
 
 ## References
 

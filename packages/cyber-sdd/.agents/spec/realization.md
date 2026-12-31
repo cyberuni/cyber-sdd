@@ -950,3 +950,13 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R361
 - R362
 - R363
+- R364
+- R365
+- R366
+- R367
+- R368
+- R369
+- R370
+- R371
+- R372
+- R373

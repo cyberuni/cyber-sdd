@@ -747,15 +747,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: R317; sdd.why: In an eval run of cyber-sdd#347 the reply listed its assumed statements and the spec held no open question for them. -->
 - **R348** (decided) An agent that determines there are things it is not sure about does not stop right away to ask the Council: it first invokes build-along (R232), to see whether an actual implementation can help it clarify the uncertainty or establish a better recommendation before it asks.
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31; sdd.serves: G7 -->
-- **R349** (accepted) Before it asks, an agent builds where a build could answer the question or sharpen its recommendation. A question of fact that the build settles is decided and recorded `assumed`, with the evidence. A question of what the Council wants, a settled statement, or scope still goes to the Council, with what each option did when built.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q23; sdd.serves: G7 -->
-- **R350** (accepted) A build-along changes nothing outside the workspace: no push, publish, or change to an outside service.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q24; sdd.serves: G7 -->
-- **R351** (accepted) A build-along runs once per question, and once more only when the first build did not reach the doubtful case. A question still open stops only the work that depends on it.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q24; sdd.serves: G7 -->
+- **R349** (accepted) Before it asks, an agent builds where a build could answer the question or sharpen its recommendation. A question of fact that the build settles is decided, and the evidence is recorded. A question of what the Council wants, a settled statement, or scope still goes to the Council, with what each option did when built.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q23, Q12}; sdd.serves: G7 -->
+- **R350** (accepted) A build-along changes nothing outside the workspace, save temporary folders and package caches: no push, publish, or change to an outside service.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q24, P11}; sdd.serves: G7 -->
+- **R351** (accepted) A build-along runs once per question, and once more only when the first build did not reach the doubtful case. A question still open stops only the work that depends on it, save that a request that changes two features is held as sdd R582 says.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q24, Q14, Q22}; sdd.serves: G7 -->
 - **R352** (accepted) A request to build along is honored, whether or not the agent is unsure.
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q25; sdd.serves: G7 -->
-- **R353** (assumed) A build-along removes no protected matter (R314): a question on one still goes to the Council. A question of fact under a sign of R313 is no longer under it once the build gives the evidence the sign lacked, and stays under it otherwise. A build gives neither the Council's words nor a settled statement, so the sign that a wrong guess can lose or expose data stays after it.
+- **R353** (assumed) A build-along removes no protected matter (R314): a question on one still goes to the Council. A question of fact under a sign of R313 is no longer under it once the build gives the evidence the sign lacked, and stays under it otherwise.
   <!-- ail from: cyber-sdd#400, UC*, R313; sdd.serves: G7 -->
 - **R354** (assumed) Build-along changes nothing about readiness: an open question on a changed statement still holds the spec not ready (K14), and the work R348 to R352 let go on is work outside the workflows that need a ready spec.
   <!-- ail from: cyber-sdd#400, UC*, K14; sdd.serves: G7 -->
@@ -763,12 +763,32 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
 - **R360** (accepted) A build-along uses the project's real inputs where they exist.
   <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
-- **R361** (accepted) When a build-along shows that a case is rare and costly, the agent recommends ruling it out instead of specifying it.
-  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
-- **R362** (accepted) Questions for the Council reach it together.
-  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
-- **R363** (accepted) Where the agent is unsure about a draft, by the same signs that make it build along, and a build could show something about it, the draft is built along first and the judge then reads the text with what the build showed; a draft the agent is sure of goes straight to the judge. The rethink after each second failed review round includes a build when a build could test the assumption; otherwise it is as before. A change to prose only is judged without a build.
+- **R361** (accepted) When a build-along shows that a case is rare and costly to handle, the agent recommends ruling it out instead of specifying it.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P6}; sdd.serves: G7 -->
+- **R362** (accepted) Questions for the Council reach it together, save a conflict that R339 covers, which is asked as R339 says.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P7}; sdd.serves: G7 -->
+- **R363** (accepted) Where the agent is unsure about a draft, by the signs of low confidence (R313) that also make it build along, and a build could show something about it, the draft is built along first and the judge then reads the text with what the build showed; a draft the agent is sure of goes straight to the judge. The rethink after each second failed review round (R308) includes a build when a build could test the assumption; otherwise it is as R308 says. A wording-only change is judged without a build.
   <!-- ail from: UC*; sdd.decided-by: Council 2026-12-31 {Q26, O15}; sdd.serves: G7 -->
+- **R364** (assumed) A question of fact that a build-along settles is recorded `assumed`.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R365** (assumed) A build-along the Council requests is aimed at what the request names, and is honored again for a question already built: the once-per-question limit of R351 is on builds the agent starts.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R366** (assumed) Where no build could answer a question or sharpen its recommendation, the agent asks at once.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R367** (assumed) A recommendation to rule out a case that can lose or expose data says so.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R368** (assumed) Questions for the Council are sent once no work is left that does not depend on them.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R369** (assumed) A change to a skill's or an agent's instructions is not a wording-only change.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R370** (assumed) A new assumption is a new question, so the once-per-question limit of R351 does not block a build that tests it.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R371** (accepted) A build-along may settle a question of fact where a wrong guess can lose or expose data only when the build showed it happening, and records that with the evidence. What should happen is still asked of the Council, and when the build did not reach the case, the question is asked as without a build.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q27, O17}; sdd.serves: G7 -->
+- **R372** (assumed) A fact that a build-along showed happening is no guess, so the data-at-risk sign of R313 does not hold for it.
+  <!-- ail from: UC*, cyber-sdd#400, R313; sdd.serves: G7 -->
+- **R373** (accepted) A build-along may read or copy the Council's real files and data, and never changes them or sends them anywhere.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 P10; sdd.serves: G7 -->
 
 #### Verdicts and the gate
 
@@ -1383,19 +1403,9 @@ implementation set.
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - Q216: Does a script refuse a finding of a spec's review that has no label, or a case that does not say whether data is at risk (R337)? Recommended: yes. It is assumed.
 - Q217: Does a `cyber-sdd.workflows` name that does not resolve leave that workflow unrun, with no default in its place and the request's other workflows running, and tell the Council (R260, UC15.6)? Recommended: yes, as for the controllers. It is assumed.
-- Q218: Do the protected matters and the signs of low confidence still send a question to the Council after a build-along, unless the build's evidence answers the sign, which it never does for data at risk (R353), and does readiness stay as K14 has it while a question is open (R354)? Recommended: yes to both. It is assumed.
-- Q219: may a build-along write to a real input it uses, such as an uncommitted file or a local database in the workspace, or send one to an outside service (R350, R360)? Recommend: inputs are read or copied, never changed, and never sent outside the workspace. Unsure: data at risk, since a build can overwrite or expose them, and no settled statement forbids it.
-- Q220: does "rare and costly" mean costly to specify and handle, or costly when it happens (R361)? Recommend: costly to handle, and a case that can lose or expose data is never recommended for ruling out without saying so. Unsure: data at risk, since the second reading leaves a destructive case unspecified.
-- Q221: do R349, R351, R352, and R359 to R362 say what you accepted? Their record entries quote your "agree with all your recommendations for build-along", and not the text of the proposals Q22 to Q25. Recommend: confirm them, or have the proposals' text quoted in each entry. Unsure: data at risk, since a statement that says more than you accepted still binds.
-- Q222: R350 says a build-along changes nothing outside the workspace, while Q24 named only push, publish, and outside services. Is a temporary folder or a package cache forbidden too? Recommend: no; forbid push, publish, and changing an outside service, and leave local scratch writes allowed. Unsure: the statement is settled and says more than the proposal.
-- Q223: R362 sends questions together, while R339 asks one settled conflict and the next only after your answer. Which holds, and when are the questions sent? Recommend: R339 stands for a question that depends on an earlier answer; the rest are sent together once no work is left that does not depend on them. Unsure: two settled statements disagree.
-- Q224: when one request changes two features and one returns a question, does the other's workflow go on (R351) or is every workflow held (sdd R582)? Recommend: held, as R582 says; R351 speaks of work within one change. Unsure: two settled statements disagree.
-- Q225: for a preference that no build could inform, does an agent still build first (R348), or ask at once (R349)? Recommend: ask at once. Unsure: two settled statements can be read differently.
-- Q226: when you request a build-along and nothing is in doubt, is the whole request built, or is a doubtful case looked for first to aim at (R359), and may you request it again for the same question (R351, R352)? Recommend: aimed at what you name; your request is always honored, and R351 limits only the builds an agent starts itself. Unsure: two settled statements disagree on a repeat.
-- Q227: a build-along settles a question of fact where a wrong guess can lose or expose data, such as whether a command overwrites a file. Is it decided and recorded `assumed` (R349), or still asked, since the data-at-risk sign of R313 stays (R353)? Recommend: still asked, and if you agree, R349 gets that exception. Unsure: data at risk, and two statements disagree.
-- Q228: R363 judges a change to prose only without a build. Is a change to a skill's instructions "prose only"? Recommend: no, instructions change behavior, so they are built along when you or the agent is unsure; and a build you request is always honored (R352). Unsure: one reading skips the build and the other builds first.
-- Q229: R363 has the rethink include a build, while R351 allows no second build for a question already built. Which holds? Recommend: an earlier build's result serves, and only a new assumption is built. Unsure: two settled statements disagree.
-- None open of the parent's own besides Q215 to Q229, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
+- Q218: Do the protected matters and the signs of low confidence still send a question to the Council after a build-along, unless the build's evidence answers the sign (R353), and does readiness stay as K14 has it while a question is open (R354)? Recommended: yes to both. It is assumed.
+- Q230: Do these stand as the agent wrote them: a fact a build-along settles is recorded `assumed` (R364); a requested build-along is aimed at what you name and may repeat (R365); the agent asks at once where no build could help (R366); ruling out a destructive case says so (R367); questions are sent once no independent work is left (R368); a change to instructions is not wording-only (R369); a new assumption may be built (R370); and a fact a build showed is no guess under R313 (R372)? Recommend: yes. It is assumed.
+- None open of the parent's own besides Q215 to Q218 and Q230, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 

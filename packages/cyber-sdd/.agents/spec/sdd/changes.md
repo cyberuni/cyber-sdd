@@ -44,7 +44,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised 
 
 ## R237
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.) The Council approved D2 on 2026-12-26: "o296 agree. d1..d6 agree." It answered a table whose D2 row names R221, R232, R237, and E147: today "`sdd` has the intent placed in the spec, then looks for a workflow"; after "`sdd` finds the workflow that owns the code and hands it the intent. Starting from code works the same way". The row does not say that a feature started from its code is made ready before building; that restates parent R232, on whose wording the Council said on 2026-12-27: "yes to all 33 rule texts" (Q180 O400). Those words were said of R232, not of this statement.
+The Council, 2026-12-09, "o353", to "**O353 (recommended):** run the spec gate only when the spec has no passing gate record for its current statements. That's a cheap staleness check, like the ones verdict records already use. If a passing record stands, go straight to the lookup. R237 also drops \"starting code\" as an example." The part on fixing a failing check stood in the explanation above the options, "**Fixing a failing check** is a direct code change inside `implement`. `code`'s gate covers it there.", and not in O353; sdd Q5 asks it. The wording is the statement's since 2026-12-09, K14 naming the check readiness. The Council approved D2 on 2026-12-26: "o296 agree. d1..d6 agree." It answered a table whose D2 row names R221, R232, R237, and E147: today "`sdd` has the intent placed in the spec, then looks for a workflow"; after "`sdd` finds the workflow that owns the code and hands it the intent. Starting from code works the same way". The row does not say that a feature started from its code is made ready before building; that restates parent R232, on whose wording the Council said on 2026-12-27: "yes to all 33 rule texts" (Q180 O400). Those words were said of R232, not of this statement.
 
 ## R235
 
@@ -144,8 +144,12 @@ Accepted: the Council, 2026-12-31, "agree with all your recommendations for buil
 
 ## R583
 
-Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3.
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3. The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P8: "If a new change conflicts with unfinished work, the agent asks you first and does nothing on the new change until you answer."
 
 ## R584
 
 A review (2026-12-31) found that R582, accepted for two features, leaves three or more unsaid. The options were the same rule or another; the same taken, since holding loses nothing.
+
+## R585
+
+The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P9: "If a change couldn't be written to the spec, you're always told, even when the request covers only one feature."

@@ -132,6 +132,8 @@ Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
 
 A review (2026-12-31) found that only the assumed prose in What said this, and no criterion. Taken from it, and from the code spec `skills/sdd/sdd.spec.md`, which states it as assumed.
 
+A review (2026-12-31) found that 'no code' read against parent R348 and R352, which require a build when asked or unsure. Narrowed to except a build-along; who else may write build-along code is not stated.
+
 ## R581
 
 A review (2026-12-31) found that only the assumed extension UC12.2 said this, and no criterion. Taken from it.
@@ -143,3 +145,7 @@ Accepted: the Council, 2026-12-31, "agree with all your recommendations for buil
 ## R583
 
 Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3.
+
+## R584
+
+A review (2026-12-31) found that R582, accepted for two features, leaves three or more unsaid. The options were the same rule or another; the same taken, since holding loses nothing.

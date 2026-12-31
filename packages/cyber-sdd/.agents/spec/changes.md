@@ -404,6 +404,8 @@ Record before 2026-12-18: (assumed)
 
 Updated through the command: text.
 
+A review (2026-12-31): follows R260 on the request's other workflows.
+
 ## UC15.7
 
 Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
@@ -977,6 +979,8 @@ Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference 
 Record before 2026-12-18: (assumed, from UC15.6, G14)
 
 A review of the sdd spec (2026-12-31) found that no statement said what happens when `cyber-sdd.workflows` names a skill that is not installed (R236). An agent extends this one to it, on the pattern of the controllers: no source says it. It says nothing of the other workflows of the same request.
+
+A review (2026-12-31) found it unsaid whether a request's other workflows run when one workflow's name does not resolve. The options were run them or hold them all; run them taken, since each runs a skill that resolved.
 
 ## R261
 
@@ -2586,6 +2590,8 @@ Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your
 
 Assumed. Options: a build lifts every sign, or only the sign its evidence answers. Took the second: Q23 decides only a question of fact the build settles, and keeps settled statements and scope with the Council. Confident because R313 and R314 are approved and this changes neither.
 
+A review (2026-12-31) found two readings of whether a build clears the data-at-risk sign. R313 (approved) names it as open until the Council's words or a settled statement answer, which a build gives neither of.
+
 ## R354
 
 Assumed. Options: an open question holds only dependent statements out of readiness, or readiness stays as K14 has it. Took the second: the Council did not speak of readiness, and K14 is settled.
@@ -2605,3 +2611,7 @@ Accepted: the Council, 2026-12-31, "agree with all your recommendations for buil
 ## R362
 
 Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+
+## R363
+
+Accepted: the Council, 2026-12-31, "o15 for now", answering Q26 with its option O15, which this statement words. It refines R308, whose words are unchanged.

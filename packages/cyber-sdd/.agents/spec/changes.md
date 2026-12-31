@@ -2816,8 +2816,20 @@ Recorded in the base so the agent can tell whether the build changed one (R385).
 
 ## R385
 
-Accepted: Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok", answering P13: "Ignored files copied in for a build, such as `.env`, never come back as part of the build. If the build changed one, you're told before the worktree is removed." P13 names only the worktree; what a copy in a project without git does is asked in Q237.
+Accepted: the Council, 2026-12-31, answering P13 "p13 ok": "Ignored files copied in for a build, such as `.env`, never come back as part of the build. If the build changed one, you're told before the worktree is removed." The copy in a project without git is R388.
 
 ## R386
 
 Assumed. Options: delete the copy when the work ends; or treat it as a worktree. Chosen second: kept code would otherwise be deleted unasked, and the Council's P12 answer asks first.
+
+## R387
+
+Assumed. Options: bring it over with the build's changes; or leave it and name it. Chosen the second: a wrong guess can overwrite settings or secrets, and what was left can still be brought over.
+
+Assumed. Options: remove the copy after naming the file; or keep it until answered. Chosen the second, as R381 does: removing cannot be undone.
+
+Updated through the command: text.
+
+## R388
+
+Assumed, carrying the Council's Q34 O23 (a copy without git) and P13 (ignored files never come back) to the copy. Options: bring such a change over; or leave it and tell. Chosen the second: R373 says a build-along never changes the Council's real data.

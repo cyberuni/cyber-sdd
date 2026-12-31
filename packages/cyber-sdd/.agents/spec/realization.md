@@ -1072,3 +1072,5 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R384
 - R385
 - R386
+- R387
+- R388

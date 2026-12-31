@@ -813,6 +813,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 P13; sdd.serves: G7 -->
 - **R386** (assumed) In a project without git, the copy's starting state is recorded as its base, and the copy is kept and removed as a worktree is (R379, R381, R382).
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R387** (assumed) In a project without git, where the agent cannot tell whether a file the build changed is project source (R388), it does not bring it over silently: it leaves it, names it in the final message, and keeps the copy until the Council answers.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R388** (assumed) In a project without git, a change to a local file in the copy that is not project source, such as a settings, secrets, or local data file, or a file an ignore list names, is not one of the build's own changes that R375 brings over; when the build changed one, the Council is told before the copy is removed.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
 
 #### Verdicts and the gate
 
@@ -1431,8 +1435,8 @@ implementation set.
 - Q230: Do these stand as the agent wrote them: a fact a build-along settles is recorded `assumed` (R364); a requested build-along is aimed at what you name and may repeat (R365); the agent asks at once where no build could help (R366); ruling out a destructive case says so (R367); questions are sent once no independent work is left (R368); a change to instructions is not wording-only (R369); and a new assumption may be built (R370)? Recommend: yes. It is assumed.
 - Q231: Do these stand as the agent wrote them: a spike's worktree goes once its finding is written and a kept build's once its changes are brought over and committed, with any branch or ref made for it (R380); the agent asks about kept worktrees once, for all together, and keeps each until answered, or names it in the save or hand-off when nobody can be asked (R381); and only a worktree a build made is ever removed (R382)? Recommend: yes. It is assumed.
 - Q235: Do these stand as the agent wrote them: building again on a resume elsewhere does not count toward the once-per-question limit (R383); git-ignored files a build needs are copied into its worktree and recorded in its base (R384); and a copy in a project without git has a base and is kept and removed as a worktree is (R386)? Recommend: yes. It is assumed.
-- Q237: In a project without git, when a build changes a local settings or secrets file in its copy, such as `.env`, is that change brought over with the build's changes (R375), or left behind with you told, as for a worktree (R385)? Recommend: left behind, and you are told before the copy is removed. Unsure: your words on ignored files speak of a worktree, and a wrong guess can overwrite your settings or secrets.
-- None open of the parent's own besides Q215 to Q218, Q230, Q231, Q235, and Q237, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
+- Q238: In a project without git, is a changed local file that is not project source left in the copy, with you told before the copy is removed (R388), and where the agent cannot tell, named and the copy kept until you answer (R387)? Recommend: yes, since a wrong guess can overwrite your settings or data. It is assumed.
+- None open of the parent's own besides Q215 to Q218, Q230, Q231, Q235, and Q238, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 

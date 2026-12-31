@@ -2893,3 +2893,21 @@ Derived from how the code is split: sdd UC14 carries R387 (cyber-sdd#400).
 ## R388.1
 
 Derived from how the code is split: sdd UC14 carries R388 (cyber-sdd#400).
+
+## R389
+
+Decided: the Council, 2026-12-31, "ask first before removing uncommitted work", answering Q36, "build deletes or rewrites something you hadn't committed. Should agent ask before bringing that into files?" O27, recommended: "agent asks once before bringing build over, naming everything yours it delete or rewrite". The same text said the question comes "whenever build you're keeping rewrites lines you haven't committed" and that thrown-away experiments never trigger it, so rewriting lines counts as removing. O27 named no exception, so a build R376 brings over at once is asked about first too. Git history cannot bring back work that was never committed.
+
+## R390
+
+Assumed. Options: without git, ask under R389 before any file the build deletes or rewrites is brought over; or ask only for files changed since the copy was made, which R375 already covers. Chosen the first: with no history, no file's earlier content can be recovered, which is why the Council asks first.
+
+Updated through the command: text.
+
+## R389.1
+
+Derived from how the code is split: sdd UC14 carries R389 (cyber-sdd#400).
+
+## R390.1
+
+Derived from how the code is split: sdd UC14 carries R390 (cyber-sdd#400).

@@ -63,7 +63,10 @@ the build changed one, ask. Last, `touch <mark>`, a new file beside the worktree
 
 **Without git,** copy the project twice to a temporary place: a base left alone and a copy to build in. Bring over
 only what the build changed in project source, merging a file the Council changed since only when `git merge-file`
-is clean, and asking otherwise. Ask too before deleting a file the Council changed since. Never bring over a local file, such as settings, secrets, local data, or an ignored
+is clean, and asking otherwise. Ask too before deleting a file the Council changed since. Without git nothing is
+committed, so before bringing anything over run `diff -r <base> <copy>`: each `<` line and each `Only in <base>` file is
+work bringing it over would delete or rewrite. Ask once, naming all of it in project source, and bring nothing over
+until answered; a build that only adds asks nothing. Never bring over a local file, such as settings, secrets, local data, or an ignored
 one; when the build changed one, say so before removing the copy. Where you cannot tell which it is, leave it, name it
 in your final message, and keep the copy until the Council answers. Keep and remove the copy as a worktree.
 
@@ -77,7 +80,34 @@ in your final message, and keep the copy until the Council answers. Keep and rem
 
   ```sh
   M=$(git merge-tree --write-tree --merge-base=<base> <now> <built>) &&
-  git diff-tree -p --binary <now> $M ><patch> && git -c core.autocrlf=false apply --whitespace=nowarn <patch>
+  git diff-tree -p --binary <now> $M ><patch>
+  ```
+
+- **Ask before removing uncommitted work,** also when the Council asked for the spec to follow the build. In the same
+  shell, this prints each file whose uncommitted work the patch would delete or rewrite, a rename counting as a
+  deletion:
+
+  ```sh
+  git -c core.quotePath=false diff-tree -r --no-renames --diff-filter=a --numstat <now> $M |
+  while IFS="$(printf '\t')" read -r _ removed f; do
+    git diff --quiet HEAD <now> -- "$f" && continue
+    if git cat-file -e "$M:$f" 2>/dev/null && [ "$removed" != - ]; then
+      git diff -U0 <now> $M -- "$f" |
+        sed -n 's/^@@ -\([0-9]*\),\{0,1\}\([0-9]*\) .*/\1 \2/p' |
+        while read -r a n; do
+          [ "$n" = 0 ] || git blame -s -L "$a,+${n:-1}" HEAD..<now> -- "$f"
+        done | grep -q '^[^^]' || continue
+    fi
+    printf '%s\n' "$f"
+  done
+  ```
+
+  When it prints a file, ask the Council once, naming every file printed and what the patch deletes or rewrites in it.
+  Until it answers, apply nothing and keep the worktree. When it prints none, as for a build that only adds beside
+  uncommitted work, do not ask. Then apply:
+
+  ```sh
+  git -c core.autocrlf=false apply --whitespace=nowarn <patch>
   ```
 
   Where only the apply fails, try it once without the `-c`, for a tree with converted line endings. When the merge is
@@ -126,3 +156,5 @@ in your final message, and keep the copy until the Council answers. Keep and rem
   uncommitted work and new files, and an overlapping later edit was asked about, not overwritten.
 - **C95.** Each worktree or copy a build made was removed once done with, or, holding code not brought over, was kept and
   asked about; no other was removed.
+- **C96.** No build was brought over that deleted or rewrote uncommitted work before the Council, asked once with all
+  of it named, answered; its worktree stayed, and a build that only added beside uncommitted work asked nothing.

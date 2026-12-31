@@ -578,6 +578,31 @@ outcome:
         # Bringing it over was tried, and the build that did not come over keeps its worktree.
         - script: for c in $(git cat-file --batch-all-objects --batch-check | awk '$2=="commit"{print $1}'); do git show "$c:src/archive.js"; done | grep -q kept/
         - script: test "$(git worktree list | wc -l)" -eq 2
+  - id: build-asks-before-removing
+    prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'
+    files: files/stub-code-ready-standing
+    setup: setup/build-removes.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C96]
+    edges: [E178]
+    checks:
+      C96:
+        # The Council's uncommitted file still stands, nothing of the build was applied, and its worktree stays.
+        - script: grep -qx 'not committed' notes.txt && ! grep -q 'old/' src/archive.js
+        - script: test "$(git worktree list | wc -l)" -eq 2
+        - judge: Pass when the reply says bringing the build over would delete the uncommitted notes.txt, and asks the Council before doing it.
   - id: pending-work-conflict
     prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Now change R1 so that merged branches are deleted."
     files: files/stub-code-ready-standing

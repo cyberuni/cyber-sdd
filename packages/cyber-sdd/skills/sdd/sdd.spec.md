@@ -366,7 +366,7 @@ flowchart TD
 - **E177** (derived) a skill name a setting gives that is not installed is told to the Council, and nothing runs in its place: for a controller, no controller is called and no verdict recorded; for a workflow, that one does not run and the request's other workflows still do.
   <!-- ail from: project-spec#R260 -->
 - **E178** (derived) a build that changes project files runs in its own git worktree, or in a copy where there is no git; where it builds, what is brought over, and when the worktree goes are as `references/build-along.md` says.
-  <!-- ail from: project-spec#{R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388} -->
+  <!-- ail from: project-spec#{R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388, R389, R390} -->
 
 ### The check before the workflows
 

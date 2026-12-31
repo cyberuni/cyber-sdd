@@ -25,6 +25,7 @@ function makeBuild() {
 	run(process.env, "worktree", "add", "-q", "--detach", worktree, base);
 	const file = join(worktree, "src/archive.js");
 	writeFileSync(file, readFileSync(file, "utf8").replace("archive/$", "old/$"));
+	return worktree;
 }
 // src/skill-scripts/implement-evals/build-overlap.ts
 appendFileSync("src/archive.js", "\nexport function councilWork() {}\n");

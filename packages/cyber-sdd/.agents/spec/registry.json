@@ -9637,6 +9637,53 @@
 						}
 					]
 				},
+				"R389": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#400",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC*",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G7",
+							"resolved": [
+								".agents/spec/README.md#G7"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31 {Q36, O27}",
+							"resolved": []
+						}
+					]
+				},
+				"R390": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#400",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC*",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G7",
+							"resolved": [
+								".agents/spec/README.md#G7"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -13355,6 +13402,24 @@
 					]
 				},
 				"R388.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
+				"R389.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
+				"R390.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -43808,7 +43873,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "project-spec#{R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388}",
+							"item": "project-spec#{R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388, R389, R390}",
 							"resolved": [
 								".agents/spec/README.md#R374",
 								".agents/spec/README.md#R375",
@@ -43824,7 +43889,9 @@
 								".agents/spec/README.md#R385",
 								".agents/spec/README.md#R386",
 								".agents/spec/README.md#R387",
-								".agents/spec/README.md#R388"
+								".agents/spec/README.md#R388",
+								".agents/spec/README.md#R389",
+								".agents/spec/README.md#R390"
 							]
 						}
 					]

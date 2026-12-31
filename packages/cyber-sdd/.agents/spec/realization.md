@@ -997,6 +997,16 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R388.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
   <!-- ail sdd.from: sdd -->
 
+## R389
+
+- **R389.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-asks-before-removing`.
+  <!-- ail sdd.from: sdd -->
+
+## R390
+
+- **R390.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
 ## Untraced
 
 - R1

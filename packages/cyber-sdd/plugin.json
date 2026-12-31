@@ -87,6 +87,7 @@
 				"skills/sdd/evals/setup/save-no-tracker.mjs": "src/skill-scripts/implement-evals/save-no-tracker.ts",
 				"skills/sdd/evals/setup/save-offers.mjs": "src/skill-scripts/implement-evals/save-offers.ts",
 				"skills/sdd/evals/setup/save-uncommitted.mjs": "src/skill-scripts/implement-evals/save-uncommitted.ts",
+				"skills/sdd/evals/setup/build-removes.mjs": "src/skill-scripts/implement-evals/build-removes.ts",
 				"skills/sdd/evals/setup/build-overlap.mjs": "src/skill-scripts/implement-evals/build-overlap.ts",
 				"skills/sdd/evals/setup/build-worktree.mjs": "src/skill-scripts/implement-evals/build-worktree.ts",
 				"skills/sdd/evals/setup/worktree-log.mjs": "src/skill-scripts/implement-evals/worktree-log.ts",

@@ -15,7 +15,7 @@ export function logWorktrees(): void {
 }
 
 /** A worktree of a snapshot of the tree, in which the build moved merged branches under `old/`. */
-export function makeBuild(): void {
+export function makeBuild(): string {
 	const dir = mkdtempSync(join(tmpdir(), 'build-'))
 	const env = { ...process.env, GIT_INDEX_FILE: join(dir, 'index') }
 	cpSync(run(process.env, 'rev-parse', '--git-path', 'index'), env.GIT_INDEX_FILE, { preserveTimestamps: true })
@@ -25,4 +25,5 @@ export function makeBuild(): void {
 	run(process.env, 'worktree', 'add', '-q', '--detach', worktree, base)
 	const file = join(worktree, 'src/archive.js')
 	writeFileSync(file, readFileSync(file, 'utf8').replace('archive/$', 'old/$'))
+	return worktree
 }

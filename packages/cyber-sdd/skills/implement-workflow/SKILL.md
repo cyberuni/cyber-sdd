@@ -219,6 +219,8 @@ Before reporting done, check each of these against the result. Report any that f
   removed the row.
 - **C65.** The Oracle was a fresh subagent that did not write the work, never the session that wrote it.
 
+- **C90.** With `cyber-sdd.controllers` naming a skill that is not installed, neither controller was called, and the name was
+  returned.
 - **C91.** Files named as `Built along:` went with the Write and were reconciled, on whichever path.
 
 Each path's own criteria are at the end of its file, in the table above.

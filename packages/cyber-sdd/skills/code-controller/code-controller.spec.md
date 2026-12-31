@@ -219,7 +219,7 @@ flowchart TD
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
   <!-- ail sdd.from: code-controller, implement-workflow#E3 -->
-- **E160** (derived) a Write told that files were built along removes from them what no spec statement holds.
+- **E160** (derived) a Write told that files were built along removes from them the code built along that no spec statement holds; code that was there before stays.
   <!-- ail from: project-spec#R232 -->
 
 ### Split

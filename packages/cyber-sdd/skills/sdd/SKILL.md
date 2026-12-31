@@ -151,8 +151,8 @@ statements (`sdd.spec.md` E7).
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
 4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
    change when confident of their answer and their result, and record it `assumed`; put each question they return to the
-   Council with its recommendation and the sign that fired. Before you put one to the Council, follow
-   [build-along](references/build-along.md). When a request changes more than one feature, and a controller fails, cannot
+   Council with its recommendation and the sign that fired. Before you put any question to the Council, one from
+   `Ready:` (step 6) or a workflow (step 8) too, follow [build-along](references/build-along.md). When a request changes more than one feature, and a controller fails, cannot
    start, or returns a question for one, run no workflow for any of them, and tell the Council which changes were placed
    and which were not. Tell it too, with one feature, when a change could not be written to the spec. Ask an open question as the spec holds it: read it from the
    spec's Open questions and give the question with its `Recommend:` and `Unsure:`, not the return's summary of it
@@ -215,7 +215,8 @@ statements (`sdd.spec.md` E7).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
-   returned (E136, E146). For a feature started from its code, run the workflow that owns `code`
+   returned (E136, E146), and `Built along:` with what was built along
+   ([build-along](references/build-along.md)). For a feature started from its code, run the workflow that owns `code`
    with what the Reconcile returned, as it returned it. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a

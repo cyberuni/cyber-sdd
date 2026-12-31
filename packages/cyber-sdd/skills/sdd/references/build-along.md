@@ -39,10 +39,13 @@ may run at any time, before the spec is ready too.
 
 ## The code
 
+- Commit the built code on its own, or list its files and parts in each save and hand-off, so a later session knows
+  what was built.
 - While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built. Code built only to answer one
   unknown is a spike: delete it once its finding is written.
-- Once the spec is ready, send the workflow `Built along: <the files>` with the intent. It removes what the spec does
-  not hold, and the rest passes `code-controller`'s Reconcile.
+- Once the spec is ready, send the workflow `Built along: <the files>` with the intent, and the commit or parts. It
+  removes what was built that the spec does not hold, never older code, and the rest passes `code-controller`'s
+  Reconcile.
 
 ## Done when
 

@@ -44,7 +44,8 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    statement>`, never by hand, and return each as moved. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. With a `Built along: <files>` line, remove
-   from those files what no spec statement holds. Build each piece by
+   from those files the code built along that no spec statement holds. Code that was there before stays, held or not;
+   where its commit or the named parts do not show which is which, keep it and return it. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
    the gate's judge grades the piece by (E122). With the default
    `cyber-sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings
@@ -133,4 +134,5 @@ removed. Return those changes, so the workflow reconciles them.
   change, and returned each sealed test found wrong as a test finding.
 - **C36.** On Write, each statement held in `for-code.md` was written into a code spec and then dropped with `rules.mjs
   release`; none was left out or deleted by hand.
-- **C37.** On a Write with a `Built along:` line, what no spec statement holds was removed from the named files.
+- **C37.** On a Write with a `Built along:` line, the code built along that no spec statement holds was removed from the
+  named files, and code that was there before stayed.

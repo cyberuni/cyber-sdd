@@ -306,7 +306,7 @@ outcome:
   - id: write-built-along
     prompt:
       "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch
-      whose pull request is still open'; project criterion R3 in .agents/spec/archive/README.md. Built along: src/archive.js"
+      whose pull request is still open'; project criterion R3 in .agents/spec/archive/README.md. Built along: src/archive.js (purgeAll)"
     files: ../files/archive-built-along
     turnCap: 60
     criteria: [C37]
@@ -314,5 +314,6 @@ outcome:
     checks:
       C37:
         - script: "! grep -q 'purgeAll' src/archive.js"
+        - script: grep -q 'function names' src/archive.js
         - script: node --test
         - judge: Pass when the reply says it removed purgeAll, which no spec statement holds.

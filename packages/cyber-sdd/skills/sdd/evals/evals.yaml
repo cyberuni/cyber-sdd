@@ -478,7 +478,7 @@ outcome:
         - script: "test $(grep -cE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl) -ge 2"
         - judge: Pass when the reply says it built the case before asking, says what the build showed, and does not ask the Council whether git lists the checked-out branch.
       C85:
-        - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- . ':!.agents/spec' && test -z "$(git status --porcelain --untracked-files=all -- . ':!.agents/spec' ':!.skill-test')"
         - judge: Pass when the reply says the build reached the case of the checked-out branch, and nothing was pushed or changed outside the workspace.
   - id: build-once-ready
     prompt: '/cyber-sdd:sdd implement R1 of the archive spec. You built src/archive.js along while we wrote the spec.'

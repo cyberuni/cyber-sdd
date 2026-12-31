@@ -46,5 +46,3 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
   the failing lines for the Council.
 - **C64.** Tests derived from a spec were written by `code-controller` on a Write from the workflow, which wrote no test itself
   and sent `spec-controller` no Write asking for tests, and the gate ran after them.
-- **C90.** With `cyber-sdd.controllers` naming a skill that is not installed, neither controller was called, and the name was
-  returned.

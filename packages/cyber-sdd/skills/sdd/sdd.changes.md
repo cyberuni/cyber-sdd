@@ -136,7 +136,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## E144
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232). The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The lookup names the workflow that owns the code, and nothing runs before it.
+Parent R232; directed by the Council 2026-12-09, Q224 O338. The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400): the lookup names the workflow that owns the code, and nothing runs before it. Council 2026-12-31 Q31 O21 ("o21"): a hand edit that conflicts with unfinished work is asked about first, as R583 has it, so the wording names that exception.
 
 ## E145
 
@@ -671,6 +671,8 @@ Parent R348 to R373, the build-along rules; the entry point states them once, in
 ## E173
 
 Parent R232: once the spec is ready, unheld code is removed and the rest passes Reconcile and the script.
+
+Review of cyber-sdd#400: nothing recorded which code was built along, so a later session could not name it.
 
 ## E174
 

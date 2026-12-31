@@ -54,3 +54,5 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
 
 - R580
 - R581
+- R582
+- R583

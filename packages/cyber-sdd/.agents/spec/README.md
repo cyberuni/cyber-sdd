@@ -745,6 +745,28 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: R317; sdd.why: In eval runs of cyber-sdd#347 the spec held each question with its reason and the summary returned dropped it. -->
 - **R321** (derived) a new or reworded `assumed` statement that no open question ending `It is assumed.` covers fails the check `spec-controller` runs before returning.
   <!-- ail sdd.from: R317; sdd.why: In an eval run of cyber-sdd#347 the reply listed its assumed statements and the spec held no open question for them. -->
+- **R348** (decided) An agent that determines there are things it is not sure about does not stop right away to ask the Council: it first invokes build-along (R232), to see whether an actual implementation can help it clarify the uncertainty or establish a better recommendation before it asks.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31; sdd.serves: G7 -->
+- **R349** (accepted) Before it asks, an agent builds where a build could answer the question or sharpen its recommendation. A question of fact that the build settles is decided and recorded `assumed`, with the evidence. A question of what the Council wants, a settled statement, or scope still goes to the Council, with what each option did when built.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q23; sdd.serves: G7 -->
+- **R350** (accepted) A build-along changes nothing outside the workspace: no push, publish, or change to an outside service.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q24; sdd.serves: G7 -->
+- **R351** (accepted) A build-along runs once per question, and once more only when the first build did not reach the doubtful case. A question still open stops only the work that depends on it.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q24; sdd.serves: G7 -->
+- **R352** (accepted) A request to build along is honored, whether or not the agent is unsure.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q25; sdd.serves: G7 -->
+- **R353** (assumed) A build-along removes no protected matter (R314): a question on one still goes to the Council. A question of fact under a sign of R313 is no longer under it once the build gives the evidence the sign lacked, and stays under it otherwise.
+  <!-- ail from: cyber-sdd#400, UC*, R313; sdd.serves: G7 -->
+- **R354** (assumed) Build-along changes nothing about readiness: an open question on a changed statement still holds the spec not ready (K14), and the work R348 to R352 let go on is work outside the workflows that need a ready spec.
+  <!-- ail from: cyber-sdd#400, UC*, K14; sdd.serves: G7 -->
+- **R359** (accepted) A build-along is aimed at the doubtful case, and its report says whether the build reached it.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
+- **R360** (accepted) A build-along uses the project's real inputs where they exist.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
+- **R361** (accepted) When a build-along shows that a case is rare and costly, the agent recommends ruling it out instead of specifying it.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
+- **R362** (accepted) Questions for the Council reach it together.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
 
 #### Verdicts and the gate
 
@@ -1359,7 +1381,8 @@ implementation set.
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - Q216: Does a script refuse a finding of a spec's review that has no label, or a case that does not say whether data is at risk (R337)? Recommended: yes. It is assumed.
 - Q217: Does a `cyber-sdd.workflows` name that does not resolve leave that workflow unrun, with no default in its place, and tell the Council (R260, UC15.6)? Recommended: yes, as for the controllers. It is assumed.
-- None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
+- Q218: Do the protected matters and the signs of low confidence still send a question to the Council after a build-along, unless the build's evidence answers the sign (R353), and does readiness stay as K14 has it while a question is open (R354)? Recommended: yes to both. It is assumed.
+- None open of the parent's own besides Q215 and Q218; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 

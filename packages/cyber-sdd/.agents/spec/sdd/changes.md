@@ -135,3 +135,11 @@ A review (2026-12-31) found that only the assumed prose in What said this, and n
 ## R581
 
 A review (2026-12-31) found that only the assumed extension UC12.2 said this, and no criterion. Taken from it.
+
+## R582
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q14 (option O10) recommended this answer to open question Q2.
+
+## R583
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q15 (option O12) recommended this answer to open question Q3.

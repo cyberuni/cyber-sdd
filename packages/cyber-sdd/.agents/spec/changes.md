@@ -2561,3 +2561,47 @@ cyber-sdd#492: a new count the Council asks for ends the one before.
 ## R310.4
 
 cyber-sdd#492 Q9: the readiness row of an acceptance after a stop is written while a reader run is called for, and names what the reader has not read.
+
+## R348
+
+Decided: the Council's firm words, 2026-12-31: "build-along is something that agent would do when it determines there are things it is not sure about. Instead of stop right away and ask the user about it, it would invoke build along to see if the actual implementation can help it to clarify the uncertainty or establish a better recommendation before asking the user."
+
+## R349
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+
+## R350
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter.
+
+## R351
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+
+## R352
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along".
+
+## R353
+
+Assumed. Options: a build lifts every sign, or only the sign its evidence answers. Took the second: Q23 decides only a question of fact the build settles, and keeps settled statements and scope with the Council. Confident because R313 and R314 are approved and this changes neither.
+
+## R354
+
+Assumed. Options: an open question holds only dependent statements out of readiness, or readiness stays as K14 has it. Took the second: the Council did not speak of readiness, and K14 is settled.
+
+## R359
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+
+## R360
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+
+## R361
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.
+
+## R362
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459.

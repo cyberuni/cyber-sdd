@@ -3,6 +3,7 @@ metadata:
   ail: "0.1"
   ail.imports.sdd: ../../../skills/sdd/sdd.spec.md
   ail.imports.project-spec: ../README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # SDD: the interpreter
@@ -97,6 +98,10 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   <!-- ail from: UC12, project-spec#R221 -->
 - **R581** (assumed) when the words leave a choice only the Council may make, the interpreter asks the Council and sends nothing until it answers.
   <!-- ail from: UC12 -->
+- **R582** (accepted) when one request changes two features, and one feature's controller fails, cannot start, or returns a question, the interpreter holds every workflow of the request, and tells the Council which changes were placed and which were not.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q14, O10} -->
+- **R583** (accepted) when a new request or edit touches a feature with pending or interrupted work, the interpreter carries only the new change from the sets as they stand, names the pending work to the Council, and asks when the two conflict.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q15, O12} -->
 
 ### UC13
 
@@ -110,8 +115,6 @@ Each criterion's collaboration graph is in [realization.md](realization.md).
 
 ## Open questions
 
-- Q2: one request changes two features, and one feature's controller fails, cannot start, or returns a question (R234): are the workflows of the other feature held, or do they run? One reading runs them, the other runs none. Recommend: hold every workflow of the request, and tell the Council which changes were placed and which were not. Unsure: data at risk, since a half-carried request can leave the two features out of step, and neither the Council's words nor a settled statement says which.
-- Q3: an earlier change to a feature is pending or was interrupted, and a new request or edit touches the same feature (UC12): what happens to the pending work? One reading picks it up and carries both once, the other runs the new change over it. Recommend: the interpreter carries the new change from the sets as they stand, names the pending work to the Council, and asks when the two conflict. Unsure: data at risk, since the pending work can be lost or applied twice, and neither the Council's words nor a settled statement answers it.
 - Q4: Do these say what the interpreter should do: a workflow name that is not installed is handled by parent R260 (R236), the interpreter writes no statement and no code (R580), and it sends nothing until the Council answers (R581)? Recommended: yes. It is assumed.
 
 ## References

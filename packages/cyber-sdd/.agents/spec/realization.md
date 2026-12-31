@@ -938,3 +938,14 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R340
 - R341
 - R342
+- R348
+- R349
+- R350
+- R351
+- R352
+- R353
+- R354
+- R359
+- R360
+- R361
+- R362

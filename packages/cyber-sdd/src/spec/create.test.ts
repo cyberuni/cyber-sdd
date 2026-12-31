@@ -703,6 +703,43 @@ describe('an edge of a code spec (spec-integrity R578, R579)', () => {
 		expect(get(FN)).toContain(`  ${e.replace('{id}', 'E2')}\n`)
 	})
 
+	it.each(['s.1', 's/1', "s'1"])(
+		'E36: an edge from the node %s goes into the chart that declares it (spec-integrity#R571)',
+		(node) => {
+			put(FN, two.replace('F([A change])', `${node}([A change])`))
+			expect(make(edge(`${node} -->|{id}: x| b`), FN).created).toBe(true)
+			expect(graphFailures()).toEqual([])
+		},
+	)
+
+	it.each([
+		'a o-- {id}: x --o b',
+		'a x-- {id}: x --x b',
+		'a o-. {id}: x .-o b',
+		'a o== {id}: x ==o b',
+		'A -- {id}: x | y --> b',
+		'direction -->|{id}: x| b',
+	])('E35: the edge %s, which Mermaid reads, is taken (spec-integrity#R578)', (e) => {
+		const node = e.split(' ')[0] as string
+		put(FN, two.replace('F([A change])', `${node}([A change])`))
+		expect(make(edge(e), FN).created).toBe(true)
+		expect(graphFailures()).toEqual([])
+	})
+
+	it.each([
+		'L -->|"{id}: x| b',
+		'L -->|{id}: say "x"| b',
+		'class -->|{id}: x| b',
+		'style -->|{id}: x| b',
+		'click -->|{id}: x| b',
+		'end -->|{id}: x| b',
+		'A -->|{id}: x| end',
+		'A -->|{id}: x| class.1',
+		'graph -->|{id}: x| b',
+	])('E35: the edge %s, which Mermaid does not read, is refused (spec-integrity#R578)', (e) => {
+		expect(refused(edge(e), FN).reason).toBe('form')
+	})
+
 	it.each(['A -->|{id}, E1: a case| b', 'A -->|E9: a case| b'])(
 		'E35: the edge %s does not open with the ID alone, so it is refused',
 		(e) => {

@@ -540,7 +540,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E17: the decision-graph edge label that defines an E ID of a code spec goes with it', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		done({ successor: 'none' }, `${FN}#E2`)
 		expect(get(FN)).toContain('U -->|E1: one| o1[One]')

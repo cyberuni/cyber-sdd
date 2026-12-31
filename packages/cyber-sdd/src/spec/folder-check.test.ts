@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { graphFindings } from './edge-graph.js'
+import { definingEdges, graphFindings, relabel } from './edge-graph.js'
 import { checkFolder, type Options } from './folder-check.js'
 
 let root: string
@@ -1186,6 +1186,40 @@ describe('the decision graph of a code spec (spec-integrity#R568)', () => {
 		const labeled = ['F --o|E1: x| b', 'F -- E2: y --ob', 'F == E3: z ==xc', 'F -. E4: w .-od']
 		expect(code(labeled.map((e) => `  ${e}\n`).join(''), ['E1', 'E2', 'E3', 'E4'])).toEqual([])
 		expect(code('  F --ob\n  b -->|E1: x| c\n', ['E1'])).toEqual([])
+	})
+
+	it.each(['L -- E1: x | y --> b', 'L -. "E1: x | y" -.-> b', 'L == E1: x | y ==> b', 'L -. E1: x | y .-> b'])(
+		'E47: the inline label of %s holds a bar, and is read, renumbered, and removed (spec-integrity#R571)',
+		(line) => {
+			const text = `# T\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  L([a])\n  ${line}\n\`\`\`\n\n- **E1** (derived) x.\n`
+			expect(graphFindings(text)).toEqual([])
+			expect(definingEdges(text, 'E1')).toHaveLength(1)
+			expect(relabel(line, 'E1', 'E2')).toBe(line.replace('E1', 'E2'))
+		},
+	)
+
+	it.each(['s.1', 's/1', "s'1", 's.', 'a:b'])(
+		'E46: the node %s is known by its whole name (spec-integrity#R571)',
+		(node) => {
+			expect(code(`  ${node}([S]) -->|E1: x| b\n`)).toEqual([])
+		},
+	)
+
+	it('E46: a node is not declared by another whose name starts as its own does (spec-integrity#R571)', () => {
+		expect(code('  s.1([S])\n  s.2 -->|E1: x| b\n')).toEqual([expect.stringContaining('the edge starts at s.2')])
+	})
+
+	it.each(['a([S]) --> b; c -->|E1: x| d', 'style F fill:#f00; c -->|E1: x| d', 'F --> b;c -->|E1: x| d;'])(
+		'E46: each statement of the line %s has its own start node checked (spec-integrity#R571)',
+		(line) => {
+			expect(code(`  ${line}\n`)).toEqual([expect.stringContaining('the edge starts at c')])
+		},
+	)
+
+	it('E46: direction is a node before a link, and a directive before a direction, as Mermaid reads it', () => {
+		expect(code('  direction LR\n  direction -->|E1: x| b\n')).toEqual([
+			expect.stringContaining('the edge starts at direction'),
+		])
 	})
 
 	it('E46: a graph with no chart has no edge of it reported', () => {

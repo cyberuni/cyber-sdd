@@ -31,9 +31,18 @@ export interface Chart {
 	edges: EdgeLine[]
 }
 
-const DIRECTIVE = /^(?:%%|(?:flowchart|graph|subgraph|end|classDef|class|style|linkStyle|click|direction)(?=\s|;|$))/
+/** A statement that is no node or link: `direction` is one only before a direction, else it names a node. */
+const DIRECTIVE =
+	/^(?:%%|(?:flowchart|graph|subgraph|end|classDef|class|style|linkStyle|click)(?=\s|;|$)|direction\s+(?:TB|TD|BT|RL|LR))/
 /** A directive that refers to nodes by name, its list of them. */
-const REFERRING = /^(?:style|class|click|subgraph)\s+([\p{L}\p{N}_-]+(?:,[\p{L}\p{N}_-]+)*)/u
+const REFERRING = /^(?:style|class|click|subgraph)\s+([^\s;§]+)/
+/** A name Mermaid reads as no node, so that no edge given names it. */
+const RESERVED =
+	/^(?:(?:end|class|style|click|classDef|linkStyle|graph|flowchart|subgraph|interpolate)(?![\p{L}\p{N}_])|(?:href|call)$)/u
+/** A character of a node's name, as Mermaid reads it: a `-` or `.` of it starts no link, and `:::` starts a class. */
+const CHAR = String.raw`(?:[^\s\[\](){}|;&<>=~@^"§\uE000:.\-]|:(?!::)|-(?![-.>])|\.(?!-+>))`
+const NAME = `${CHAR}+`
+const STARTING_NAME = new RegExp(String.raw`^\s*(${NAME})\s*(§)?`, 'u')
 /** The head of a link: an arrow, or a circle or cross, which takes the `o` or `x` a node follows too, as `--ob`. */
 const HEAD = String.raw`(?:>|[xo])`
 /** The head a link may start with, as `<-->`, and `o--o` after a space: `x-->` starts at a node named `x`. */
@@ -42,12 +51,13 @@ const LINK = String.raw`${TAIL}(?:-{2,}${HEAD}|-{3,}|-\.+-${HEAD}?|\.+->|={2,}${
 const ARROW = new RegExp(String.raw`\s*${LINK}\s*`)
 /** An edge label, in either form: `-->|E1: x|` or `-- E1: x -->`, the latter in a plain, dotted, or thick link. */
 const PIPED = new RegExp(String.raw`(${LINK})\s*\|(\s*"[^"]*"\s*|[^|]*)\|`, 'g')
+// The head an inline label's link starts with, as `o-- text --o`.
 const inline = (open: string, close: string): RegExp =>
-	new RegExp(String.raw`(?<![-.=])${TAIL}${open}\s*("[^"]*"|[^|]*?)\s*(?:${close})`, 'g')
+	new RegExp(String.raw`(?<![-.=])(?:<|(?<=\s)[xo])?${open}\s*("[^"]*"|.*?)\s*(?:${close})`, 'g')
 // A head after `--` or `==` ends the link there, so it opens no label; `-.o` is no link.
 const INLINE = [
 	inline('--(?![-.=>xo])', String.raw`-{2,}${HEAD}|-{3,}`),
-	inline(String.raw`-\.(?![-.=>])`, String.raw`\.+-${HEAD}?`),
+	inline(String.raw`-\.(?![-.=>])`, String.raw`-?\.+-${HEAD}?`),
 	inline('==(?![-.=>xo])', String.raw`={2,}${HEAD}|={3,}`),
 ]
 const LEADING_IDS = /^[\s"`]*(E\d+(?:\.\d+)*(?:\s*,\s*E\d+(?:\.\d+)*)*)/
@@ -74,6 +84,10 @@ function shapeEnd(line: string, i: number): number {
 	return -1
 }
 
+const AFTER_LINK = new RegExp(String.raw`${LINK}\s*$`)
+/** A character a name may end in before its shape: a `-` is left out, since `->` ends a link. */
+const ENDS_NAME = /[^\s[\](){}|;&<>=~@^"-]/
+
 /**
  * The line with each node's words set aside as a mark, so that no arrow, bar, or ID in them is read (R571), and what
  * puts them back. A shape follows its node's name with no space: `a[x]`, `a(x)`, `a{x}`, `a>x]`, `a@{ … }`.
@@ -84,7 +98,7 @@ function setAside(line: string): { text: string; restore: (s: string) => string 
 	for (let i = 0; i < line.length; i++) {
 		const c = line[i] as string
 		// A label between bars or quotes is kept: it is what is read.
-		if (c === '|' || c === '"') {
+		if ((c === '|' && AFTER_LINK.test(text)) || c === '"') {
 			const from = c === '|' && /^\s*"/.test(line.slice(i + 1)) ? line.indexOf('"', line.indexOf('"', i + 1) + 1) : i
 			const end = line.indexOf(c, from + 1)
 			if (end > i) {
@@ -93,7 +107,7 @@ function setAside(line: string): { text: string; restore: (s: string) => string 
 				continue
 			}
 		}
-		const named = /[\p{L}\p{N}_]/u.test(line[i - 1] ?? '')
+		const named = ENDS_NAME.test(line[i - 1] ?? '')
 		const at = c === '@' && line[i + 1] === '{' ? i + 1 : i
 		if (named && ((line[at] as string) in CLOSERS || c === '>')) {
 			const end = shapeEnd(line, at)
@@ -113,16 +127,24 @@ function setAside(line: string): { text: string; restore: (s: string) => string 
 const masked = (text: string): string => text.replace(/"[^"]*"/g, '').replace(/\[\uE000\d+\]/g, '§')
 
 interface Line {
-	groups: string[][]
+	/** The nodes the line's links start from, and those they end in. */
+	from: string[]
+	to: string[]
+	/** Each node the line names, as often as it does. */
+	nodes: string[]
+	/** The nodes a statement of the line names alone. */
+	alone: string[]
 	shaped: string[]
 	ids: string[]
 	/** The labels of its links, as written. */
 	labels: string[]
+	/** The statements of the line that are directives. */
+	directives: string[]
 	/** The line without its labels, each node's words one mark. */
 	bare: string
 }
 
-/** One line of a chart: the nodes of each end of its links, those it gives a shape, and its labels and their IDs. */
+/** One line of a chart, statement by statement: the nodes of each end of its links, and its labels and their IDs. */
 function parseLine(line: string): Line {
 	const labels: string[] = []
 	const { text, restore } = setAside(line.trim())
@@ -138,26 +160,50 @@ function parseLine(line: string): Line {
 			labels.push(restore(label))
 			return '-->'
 		})
-	const shaped: string[] = []
 	const bare = masked(unlabeled).trim()
-	const groups = bare
-		.split(ARROW)
-		.map((part) =>
-			part.split('&').flatMap((one) => {
-				const m = /^\s*([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)\s*(§)?/u.exec(one)
-				if (!m) return []
-				if (m[2]) shaped.push(m[1] as string)
-				return [m[1] as string]
-			}),
-		)
-		.filter((group) => group.length > 0)
-	return { groups, shaped, ids: labels.flatMap(idsOf), labels, bare }
+	const out: Line = {
+		from: [],
+		to: [],
+		nodes: [],
+		alone: [],
+		shaped: [],
+		ids: labels.flatMap(idsOf),
+		labels,
+		directives: [],
+		bare,
+	}
+	// A comment runs to the end of its line, whatever it holds.
+	for (const statement of bare.startsWith('%%') ? [bare] : bare.split(';').map((s) => s.trim())) {
+		if (DIRECTIVE.test(statement)) {
+			out.directives.push(statement)
+			continue
+		}
+		const groups = statement
+			.split(ARROW)
+			.map((part) =>
+				part.split('&').flatMap((one) => {
+					const m = STARTING_NAME.exec(one)
+					if (!m) return []
+					if (m[2]) out.shaped.push(m[1] as string)
+					return [m[1] as string]
+				}),
+			)
+			.filter((group) => group.length > 0)
+		const nodes = groups.flat()
+		out.nodes.push(...nodes)
+		if (nodes.length === 1) out.alone.push(nodes[0] as string)
+		if (groups.length > 1) {
+			out.from.push(...(groups[0] as string[]))
+			out.to.push(...groups.slice(1).flat())
+		}
+	}
+	return out
 }
 
-/** The lines the `## Decision graph` section holds, or the whole file when it has none. */
+/** The lines the `## Decision graph` section holds, none when the file has no such section (R573). */
 function graphRange(lines: string[], skip: boolean[]): { from: number; to: number; section: boolean } {
 	const from = lines.findIndex((l, i) => !skip[i] && /^##\s+Decision graph\s*$/i.test(l))
-	if (from < 0) return { from: 0, to: lines.length, section: false }
+	if (from < 0) return { from: lines.length, to: lines.length, section: false }
 	const to = lines.findIndex((l, i) => i > from && !skip[i] && /^##\s/.test(l))
 	return { from, to: to < 0 ? lines.length : to, section: true }
 }
@@ -185,24 +231,14 @@ export function chartsOf(text: string): Chart[] {
 		}
 		const edges: EdgeLine[] = []
 		for (let k = i + 1; k < close; k++) {
-			const body = (doc.lines[k] as string).trim()
-			const referred = REFERRING.exec(body)?.[1]
-			if (referred !== undefined) name(referred.split(','))
-			if (body === '' || DIRECTIVE.test(body)) continue
-			const p = parseLine(body)
-			const nodes = p.groups.flat()
-			name(nodes)
-			for (const n of p.shaped) known.add(n)
-			for (const n of p.groups.slice(1).flat()) known.add(n)
-			if (nodes.length === 1) known.add(nodes[0] as string)
-			else if (p.groups.length > 1)
-				edges.push({
-					index: k,
-					from: p.groups[0] as string[],
-					to: p.groups.slice(1).flat(),
-					ids: p.ids,
-					nodes: nodes.length,
-				})
+			const p = parseLine((doc.lines[k] as string).trim())
+			for (const d of p.directives) {
+				const referred = REFERRING.exec(d)?.[1]
+				if (referred !== undefined) name(referred.split(','))
+			}
+			name(p.nodes)
+			for (const n of [...p.shaped, ...p.to, ...p.alone]) known.add(n)
+			if (p.from.length > 0) edges.push({ index: k, from: p.from, to: p.to, ids: p.ids, nodes: p.nodes.length })
 		}
 		charts.push({ open: i, close, section, known, names, edges })
 		i = close
@@ -227,7 +263,7 @@ export function graphLines(text: string): number[] {
 	return Array.from({ length: to - from }, (_, i) => from + i).filter((i) => !doc.skip[i])
 }
 
-const NODE = String.raw`[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*§?(?::::[\w-]+)?`
+const NODE = String.raw`${NAME}§?(?::::[\w-]+)?`
 const ONE_EDGE = new RegExp(String.raw`^${NODE}\s*${LINK}\s*${NODE}\s*;?$`, 'u')
 const escaped = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -238,6 +274,10 @@ export function edgeFormProblem(edge: string, id: string): string | undefined {
 	return !/[\r\n]/.test(edge) &&
 		p.labels.length === 1 &&
 		p.ids.length === 1 &&
+		// Mermaid takes a quote in a label only around it.
+		/^\s*(?:"[^"]*"|[^"]*)\s*$/.test(p.labels[0] as string) &&
+		p.directives.length === 0 &&
+		!p.nodes.some((n) => RESERVED.test(n)) &&
 		condition.test(p.labels[0] as string) &&
 		ONE_EDGE.test(p.bare)
 		? undefined
@@ -254,9 +294,7 @@ const shapedNodes = (line: string): ReadonlySet<string> => new Set(parseLine(lin
 export function takes(chart: Chart, charts: readonly Chart[], edge: string, replaced = ''): boolean {
 	const p = parseLine(edge.trim())
 	const kept = shapedNodes(replaced)
-	return (p.groups[0] ?? []).every(
-		(n) => chart.known.has(n) || (p.shaped.includes(n) && (charts.length === 1 || kept.has(n))),
-	)
+	return p.from.every((n) => chart.known.has(n) || (p.shaped.includes(n) && (charts.length === 1 || kept.has(n))))
 }
 
 export type Placed = { ok: true; chart: Chart } | { ok: false; message: string }
@@ -267,7 +305,7 @@ export function chartFor(text: string, edge: string): Placed {
 	if (charts.length === 0) return { ok: false, message: 'holds no chart in its decision graph for the edge' }
 	const holds = charts.filter((c) => takes(c, charts, edge))
 	if (holds.length === 1) return { ok: true, chart: holds[0] as Chart }
-	const from = (parseLine(edge.trim()).groups[0] ?? []).join(' & ')
+	const from = parseLine(edge.trim()).from.join(' & ')
 	if (holds.length > 1)
 		return {
 			ok: false,
@@ -319,7 +357,9 @@ export function renameEnd(line: string, name: string, to: string): string {
 	const hide = (all: string, label: string): string => all.replace(label, () => `\uE001${labels.push(label) - 1}`)
 	let text = aside.text.replace(PIPED, (all, _link: string, l: string) => hide(all, l))
 	for (const form of INLINE) text = text.replace(form, hide)
-	const end = new RegExp(String.raw`(${LINK}(?:\s*\|[^|]*\|)?\s*)${name}(?![\p{L}\p{N}_-])`, 'u')
+	// The link before the node: one of its own, or what closes a hidden inline label, as `.-x`.
+	const link = String.raw`(?:${LINK}(?:\s*\|[^|]*\|)?|\uE001\d+\s*-?\.+-${HEAD}?)`
+	const end = new RegExp(String.raw`(${link}\s*)${escaped(name)}(?!${CHAR})`, 'u')
 	text = text.replace(end, (_, lead: string) => `${lead}${to}`)
 	return aside.restore(text.replace(/\uE001(\d+)/g, (_, n: string) => labels[Number(n)] as string))
 }

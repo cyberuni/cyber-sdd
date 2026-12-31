@@ -146,14 +146,14 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E3: for an E ID of a code spec, the decision-graph edge label that defines it carries the new ID', () => {
 		put(
 			FN,
-			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "0.1"\n${IMP}---\n\n# T\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		const r = done('E7', `${FN}#E2`)
 		const text = get(FN)
 		expect(text).toContain('U -->|E7: two| o2[Two]')
 		expect(text).toContain('U -->|E1: one| o1[One]')
 		expect(text).not.toContain('|E2')
-		expect(r.renamed).toContain(`the decision-graph edge label E2 in ${FN}:13`)
+		expect(r.renamed).toContain(`the decision-graph edge label E2 in ${FN}:15`)
 		expect(retired(FN)).toEqual(['E2'])
 		expect(checkProject(root).failures).toEqual([])
 	})

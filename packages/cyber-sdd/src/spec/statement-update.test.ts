@@ -1332,6 +1332,17 @@ describe('the edge label of a changed E statement (spec-integrity#R567)', () => 
 		expect(r).toMatchObject({ updated: true, edge: { lines: [] } })
 	})
 
+	it('E60: a chart outside a decision graph section takes no edge (spec-integrity#R567, spec-integrity#R573)', () => {
+		put(
+			FN,
+			spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace(
+				/## Decision graph[\s\S]*?(?=## Notes)/,
+				'## Flow\n\n```mermaid\nflowchart TD\n  L([A list])\n```\n\n',
+			),
+		)
+		expect(refused({ edge: 'L -->|{id}: c| c[C]' }, `${FN}#E1`).message).toContain('holds no chart')
+	})
+
 	it('E60: an ID more than one edge defines is refused', () => {
 		code('  L -->|E1: a| a[A]\n  L -->|E1: b| b[B]\n')
 		const r = change({ edge: 'L -->|{id}: c| c[C]' })

@@ -317,7 +317,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 
 	it("E8: a code spec's statement moves to another code spec with its decision-graph edge label, its test names, and its verdicts row, under the next E ID", () => {
 		const graph = (...edges: string[]) =>
-			`\`\`\`mermaid\nflowchart TD\n  U([Do])\n${edges.map((e) => `  ${e}\n`).join('')}\`\`\`\n\n`
+			`## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  U([Do])\n${edges.map((e) => `  ${e}\n`).join('')}\`\`\`\n\n`
 		const fspec = (records: string, tests: string, edges: string[], ...items: string[]) =>
 			`---\nmetadata:\n  ail: "0.1"\n${records}tests:\n  - ${tests}\n---\n\n# T\n\n${graph(...edges)}${items.join('')}`
 		put(
@@ -439,6 +439,24 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		put(FN2, codeGraph(chartOf('V([A])', 'V -->|E1: a| a1[A]'), stmt('E1')))
 		done(`${FN}#E3`, FN2)
 		expect(get(FN2)).toContain('  V([after E3]) -->|E2: x| o3[y]\n')
+	})
+
+	it.each(['.-', '.-x', '.-o'])(
+		'E8: the end node of a dotted link closed by %s is renamed when the chart names another by it (spec-integrity#R577)',
+		(close) => {
+			put(FN, codeGraph(chartOf('V([A])', `V -. E2: x ${close} t`), stmt('E2') + stmt('E3')))
+			put(FN2, codeGraph(chartOf('V -->|E1: a| t[z]'), stmt('E1')).replace('V -->', 'V([A])\n  V -->'))
+			done(`${FN}#E2`, FN2)
+			expect(get(FN2)).toContain(`  V -. E2: x ${close} o2\n`)
+		},
+	)
+
+	it('E25: a destination with a chart but no decision graph section is refused (spec-integrity#R569)', () => {
+		const flow = codeGraph(chartOf('V([A])'), stmt('E1')).replace('## Decision graph', '## Flow')
+		put(FN, codeGraph(chartOf('V([A]) -->|E2: x| o2[y]'), stmt('E2') + stmt('E3')))
+		put(FN2, flow)
+		expect(JSON.stringify(run(`${FN}#E2`, FN2))).toContain('holds no chart')
+		expect(get(FN2)).toBe(flow)
 	})
 
 	it.each([

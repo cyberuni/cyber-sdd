@@ -2764,15 +2764,15 @@ Derived from how the code is split: sdd UC14 carries R373 (cyber-sdd#400).
 
 ## R374
 
-Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "a build that changes project files runs in a separate git worktree, never the Council's working tree, starting from the current commit plus a copy of the uncommitted changes (new untracked files included), recorded as the base so what was built is exactly the diff from it."
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "a build that changes project files runs in a separate git worktree, never the Council's working tree, starting from the current commit plus a copy of the uncommitted changes (new untracked files included), recorded as the base so what was built is exactly the diff from it." Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok": P13 "Ignored files copied in for a build, such as `.env`, never come back as part of the build." So the difference from the base leaves them out.
 
 ## R375
 
-Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A build changing no project file needs only a temporary folder; a project without git builds in a copy."
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A build changing no project file needs only a temporary folder; a project without git builds in a copy." Its "only the build's own changes are brought over" and "if later edits overlap the build's, ask, never overwrite" are not limited to a worktree.
 
 ## R376
 
-Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A spike is dropped by removing the worktree. Code worth keeping stays there until the spec is ready, then only the build's own changes are brought over and go through the normal checks." The checks are R232's and are not repeated here.
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A spike is dropped by removing the worktree. Code worth keeping stays there until the spec is ready, then only the build's own changes are brought over and go through the normal checks." The checks are R232's and are not repeated here. Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok", answering Q35: O25 "Right away: the code is brought into your files and treated like an edit you made by hand, so the spec and tests are updated to match it." Without that request, built code still waits for a ready spec.
 
 ## R377
 
@@ -2784,7 +2784,7 @@ Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write
 
 ## R379
 
-Decided: the Council added this to O23. The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" Its words: "The other thing is when the work is done, those worktree should be cleaned up and removed."
+Decided: the Council added this to O23. The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" Its words: "The other thing is when the work is done, those worktree should be cleaned up and removed." Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok": "p12 ask user what to do with them at the end", on P12, the worktree still holding code that has not been brought over when the work ends.
 
 ## R380
 
@@ -2793,6 +2793,10 @@ Assumed: what "the work is done" covers. Options: remove when the request ends; 
 ## R381
 
 Assumed. Options: remove every worktree when the work ends; or keep and name one that holds code found nowhere else. Chosen the second: removing it cannot be undone.
+
+Revised after the Council's P12 answer. Options: ask per worktree as each build ends, or once at the end for all; remove or keep while unanswered. Chosen: once for all, as the answer says "at the end" and R362 sends questions together; keep, since removing cannot be undone.
+
+Made self-contained: it reads without R379.
 
 ## R382
 
@@ -2807,3 +2811,13 @@ Assumed. Options: the rebuild counts, so the question is asked without it; or it
 Assumed. Options: copy only what the base holds; or also the ignored files the build needs. Chosen the second: without them a build may not reach the case, and R373 lets it copy real files. Whether an edit to such a file counts as built is asked in Q236.
 
 Updated through the command: text.
+
+Recorded in the base so the agent can tell whether the build changed one (R385).
+
+## R385
+
+Accepted: Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok", answering P13: "Ignored files copied in for a build, such as `.env`, never come back as part of the build. If the build changed one, you're told before the worktree is removed." P13 names only the worktree; what a copy in a project without git does is asked in Q237.
+
+## R386
+
+Assumed. Options: delete the copy when the work ends; or treat it as a worktree. Chosen second: kept code would otherwise be deleted unasked, and the Council's P12 answer asks first.

@@ -787,27 +787,31 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q27, O17}; sdd.serves: G7 -->
 - **R373** (accepted) A build-along may read or copy the Council's real files and data, and never changes them or sends them anywhere.
   <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 P10; sdd.serves: G7 -->
-- **R374** (accepted) A build-along that changes project files runs in a separate git worktree, never in the Council's working tree. The worktree starts from the current commit plus a copy of the uncommitted changes, new untracked files included, recorded as the base, so what was built is exactly the difference from it.
+- **R374** (accepted) A build-along that changes project files runs in a separate git worktree, never in the Council's working tree. The worktree starts from the current commit plus a copy of the uncommitted changes, new untracked files included, recorded as its base, so what was built is exactly the difference from it, save a copied git-ignored file (R385).
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, P13}; sdd.serves: G7 -->
+- **R375** (accepted) A build that changes no project file needs only a temporary folder. In a project without git, the build runs in a copy of the project, only the build's own changes are brought over from it, and where later edits overlap them the agent asks the Council and never overwrites them.
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
-- **R375** (accepted) A build that changes no project file needs only a temporary folder. In a project without git, a build runs in a copy of the project.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
-- **R376** (accepted) A spike is dropped by removing its worktree. Code worth keeping stays in the worktree until the spec is ready; then only the build's own changes are brought to the Council's working tree.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
+- **R376** (accepted) A spike is dropped by removing its worktree. Code worth keeping stays in the worktree until the spec is ready, or until the Council asks for the spec to follow it, which brings it over at once as a direct edit (K38); either way only the build's own changes are brought into the Council's working tree.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, Q35, O25}; sdd.serves: G7 -->
 - **R377** (accepted) Where later edits in the Council's working tree overlap the build's, the agent asks the Council and never overwrites them.
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
 - **R378** (accepted) A waiting build stays on one machine: work resumed on another builds again from the findings in the spec.
   <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
-- **R379** (decided) When the work is done, the build's worktree is cleaned up and removed.
-  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
+- **R379** (decided) When the work is done, the build's worktree is cleaned up and removed; for each worktree that still holds code worth keeping that was not brought over, the agent asks the Council at the end what to do with it.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, P12}; sdd.serves: G7 -->
 - **R380** (assumed) A spike's worktree is removed once its finding is written, and a kept build's once its changes are brought over and committed. Any branch or ref made for the worktree is removed with it.
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
-- **R381** (assumed) A worktree that still holds code not brought over is never removed silently, and the save and the hand-off name it.
+- **R381** (assumed) For worktrees still holding code worth keeping that was not brought over, the agent asks the Council what to do once, in the final message, for all of them together, naming each with what it holds. Until the Council answers, each is kept and nothing in it is removed; a run with nobody to ask keeps it and names it in the save or hand-off.
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
 - **R382** (assumed) Only a worktree a build made is ever removed.
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
 - **R383** (assumed) Building again on a resume elsewhere does not count toward the once-per-question limit of R351.
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
-- **R384** (assumed) Git-ignored files a build needs are copied into its worktree.
+- **R384** (assumed) Git-ignored files the build needs are copied into its worktree and recorded in its base; an unchanged one never counts as built.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R385** (accepted) A git-ignored file copied into a build's worktree is never brought over as part of what was built; when the build changed one, the Council is told before the worktree is removed.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 P13; sdd.serves: G7 -->
+- **R386** (assumed) In a project without git, the copy's starting state is recorded as its base, and the copy is kept and removed as a worktree is (R379, R381, R382).
   <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
 
 #### Verdicts and the gate
@@ -1425,13 +1429,10 @@ implementation set.
 - Q217: Does a `cyber-sdd.workflows` name that does not resolve leave that workflow unrun, with no default in its place and the request's other workflows running, and tell the Council (R260, UC15.6)? Recommended: yes, as for the controllers. It is assumed.
 - Q218: Do the protected matters and the signs of low confidence still send a question to the Council after a build-along, unless the build's evidence answers the sign (R353), and does readiness stay as K14 has it while a question is open (R354)? Recommended: yes to both. It is assumed.
 - Q230: Do these stand as the agent wrote them: a fact a build-along settles is recorded `assumed` (R364); a requested build-along is aimed at what you name and may repeat (R365); the agent asks at once where no build could help (R366); ruling out a destructive case says so (R367); questions are sent once no independent work is left (R368); a change to instructions is not wording-only (R369); and a new assumption may be built (R370)? Recommend: yes. It is assumed.
-- Q231: Do these stand as the agent wrote them: a spike's worktree goes once its finding is written and a kept build's once its changes are brought over and committed, with any branch or ref made for it (R380); a worktree still holding code not brought over is never removed silently and is named in the save and the hand-off (R381); and only a worktree a build made is ever removed (R382)? Recommend: yes. It is assumed.
-- Q232: When the work is done and a build's worktree still holds code that was not brought over, is the worktree kept or removed (R379, R381)? Kept: it stays, named in the save and the hand-off, until the code is brought over or you say to drop it. Removed: it is named and then removed, and that code is lost. Recommend: keep it. Unsure: that code may exist nowhere else, and your words say to remove the worktrees when the work is done.
-- Q233: In a project without git, does the build's copy follow the worktree's rules: its starting state recorded as the base, only the build's own changes brought over, you asked on overlap, and the copy kept while it holds code not brought over, then removed (R375 to R381)? Without them a whole copy may be brought over later edits, or kept code deleted with the folder. Recommend: yes. Unsure: your words say only that such a project builds in a copy, and a wrong guess can lose code.
-- Q234: When you ask the spec to follow code still in a build's worktree and the spec is not ready, is that code brought to your tree at once, as a direct edit (K38), or does it wait until the spec is ready (R376)? Recommend: at once, since a direct edit has no readiness check (K39). Unsure: the two settled statements give different results.
-- Q235: Do these stand as the agent wrote them: building again on a resume elsewhere does not count toward the once-per-question limit (R383), and git-ignored files a build needs are copied into its worktree (R384)? Recommend: yes. It is assumed.
-- Q236: When a build edits a git-ignored file that was copied into its worktree, such as a local config, is that edit part of what was built (R374, R384)? If it counts, it is brought over, or it keeps the worktree. If it does not, it is lost when the worktree is removed. Recommend: record the copied files in the base; an unchanged one never counts, and you are told of a changed one before the worktree is removed. Unsure: either way a wrong guess can lose your data or copy local settings where they should not go.
-- None open of the parent's own besides Q215 to Q218, Q230 and Q231 to Q236, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
+- Q231: Do these stand as the agent wrote them: a spike's worktree goes once its finding is written and a kept build's once its changes are brought over and committed, with any branch or ref made for it (R380); the agent asks about kept worktrees once, for all together, and keeps each until answered, or names it in the save or hand-off when nobody can be asked (R381); and only a worktree a build made is ever removed (R382)? Recommend: yes. It is assumed.
+- Q235: Do these stand as the agent wrote them: building again on a resume elsewhere does not count toward the once-per-question limit (R383); git-ignored files a build needs are copied into its worktree and recorded in its base (R384); and a copy in a project without git has a base and is kept and removed as a worktree is (R386)? Recommend: yes. It is assumed.
+- Q237: In a project without git, when a build changes a local settings or secrets file in its copy, such as `.env`, is that change brought over with the build's changes (R375), or left behind with you told, as for a worktree (R385)? Recommend: left behind, and you are told before the copy is removed. Unsure: your words on ignored files speak of a worktree, and a wrong guess can overwrite your settings or secrets.
+- None open of the parent's own besides Q215 to Q218, Q230, Q231, Q235, and Q237, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 

@@ -44650,6 +44650,13 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "project-spec#R313",
+							"resolved": [
+								".agents/spec/README.md#R313"
+							]
+						},
+						{
 							"list": "sdd.serves",
 							"item": "project-spec#K14",
 							"resolved": [

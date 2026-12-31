@@ -20,8 +20,9 @@ criterion answers.
    pending: a test you did not check is a check that did not run.
 3. A gap is a finding: edit nothing, and give each one, with the test that found it, to the round's judge, which labels
    it ([rounds](judge.md#rounds), which also says which gaps get a criterion); one that no judge labeled is recorded as a case with data at risk. Return each among the round's findings. Say
-   how many tests the reader wrote. Then record the run: `node <this skill's folder>/scripts/rules.mjs record reader
-   --file <spec folder>/verdicts.md --spec <spec folder> --reader <its model>`.
+   how many tests the reader wrote. Record the run only after the round that carries its gaps is recorded, so that no
+   run stands for gaps the review never took: `node <this skill's folder>/scripts/rules.mjs record reader --file <spec
+   folder>/verdicts.md --spec <spec folder> --reader <its model>`.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in
    the return that the independent reader did not run, and record no run: the spec cannot be ready without one.
 
@@ -33,4 +34,5 @@ This section is for the subagent that [Run the reader](#run-the-reader) starts. 
 one, and edit none. From the purpose, the goals, and the non-goals you were given, write the black-box tests you would
 expect the capability to pass: for each, what is given, what is done, and what is observed. Cover every actor the outcome
 affects, including people who never invoke it, and every way an attempt can miss a goal, whether the cause lies in what
-is acted on, in who acts, or in the state of things around them at that moment. Return the list; give no verdict.
+is acted on, in who acts, or in the state of things around them at that moment. Also write each test a goal calls for
+that a non-goal seems to exclude, and name that non-goal. Return the list; give no verdict.

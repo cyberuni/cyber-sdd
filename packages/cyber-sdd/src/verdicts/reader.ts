@@ -15,9 +15,16 @@ const STATES = /\((approved|decided|accepted|tentative|derived|borrowed|assumed)
 const SETTLED = /^(?:\*\*[^*]+\*\*\s*)?\((approved|decided|accepted)\)/
 const MARKER = /^(?:[-*+]|\d+\.)\s+/
 
+/**
+ * A comment that has its lines to itself, which goes with them, so that it parts no paragraph in two. The annotation
+ * under a statement is left to the general removal: the blank line it leaves ends that statement.
+ */
+const OWN_LINES = /^(?![ \t]+<!--\s*ail\b)[ \t]*<!--(?:(?!-->)[\s\S])*-->[ \t]*\n/gm
+
 /** The text with each comment left out, an unclosed one to the end. */
 const withoutComments = (text: string): string =>
 	text
+		.replace(OWN_LINES, '')
 		.split('<!--')
 		.map((part, i) => (i === 0 ? part : part.includes('-->') ? part.slice(part.indexOf('-->') + 3) : ''))
 		.join('')

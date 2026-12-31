@@ -80,9 +80,11 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       return. In any other case, such as a statement that is vague, make the statement exact: that no goal needs it is
       not yours to add, and the script refuses a removal that gives none of these grounds.
 
-   A gap the independent reader found gets a criterion only when a goal needs the behavior. Put the other gaps to the
-   Council as one open question that proposes them as non-goals, and record each under its ID. Never answer a finding
-   or a gap with a new or widened non-goal without the Council.
+   A gap the independent reader found that the judge labels inside or wording follows the table above. Fill any other
+   with a criterion only when a goal needs the behavior. One you could fill only by adding behavior no goal needs is a
+   test you [cannot fill](write.md#decide-or-ask): put all of these to the Council as one open question that proposes
+   them as non-goals, and record each under its ID. Never answer a finding or a gap with a new or widened non-goal
+   without the Council.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
    it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and
@@ -121,6 +123,10 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    - **It asks for more rounds, or changes direction.** Run the same command with `--as more-rounds` or `--as direction`,
      which starts a new count over the whole change.
    - **It accepts the spec as it is.** Follow [Accepted by the Council](ready.md#accepted-by-the-council).
+7. When the Council asks for more rounds, or a change of direction, at any point of an open review and not only at a
+   stop, record it with `record round --council "<where it said so>" --as more-rounds` or `--as direction`, which
+   starts a new count over the whole change. `--as answers` is for a stop only: before one, write the answers into the
+   spec, with no entry.
 
 ## Moved statements
 

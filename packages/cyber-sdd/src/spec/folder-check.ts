@@ -85,7 +85,7 @@ export const SECTIONS = [
 	'References',
 ]
 /** The sections V1 requires of each kind of spec (E20). */
-export const REQUIRED_SECTIONS = {
+const REQUIRED_SECTIONS = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }

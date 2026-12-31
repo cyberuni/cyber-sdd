@@ -128,7 +128,11 @@ statements (`sdd.spec.md` E7).
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
    edit of the spec is also sent, right after the Ask, to `spec-controller` as its own `Reconcile:` call, never folded into
    the Ask's text (E141). A request to start a feature from its existing code sends
-   `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs, since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
+   `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs, since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement. Once
+   they return, and before any Write or workflow for a new feature, a feature started from its code too: in a project
+   with no root project spec, ask the Council whether to create it, with a proposed one-sentence purpose, and stop
+   (`sdd.spec.md` E170). On yes, send the root spec's Write first; on no, tell the Council the feature spec needs it,
+   and write nothing.
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
    rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
@@ -145,11 +149,12 @@ statements (`sdd.spec.md` E7).
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide. The goals the Council's words give are not asked. The
    leash is the rule for what an agent decides without asking. The protected matters stay the Council's: the purpose,
-   the non-goals, a settled statement, an `approved`, `known-issue`, or `declined` mark, publishing or pushing, a
+   the non-goals, a purpose or goal derived from code, a settled statement, an `approved`, `known-issue`, or `declined` mark, publishing or pushing, a
    choice of scope, and accepting a review's findings. For a case of a spec's review, `spec-controller` answers it and
    records it `assumed` (the Rounds section of its judge reference), unless it is a protected matter, data can be lost
    or exposed and neither the Council's words nor a settled statement gives the answer, the answer changes, narrows, or
-   excepts a settled statement, or a named sign of low confidence is present. The leash covers no gate otherwise: every
+   excepts a settled statement, or a named sign of low confidence is present, such as a test from the independent
+   reader that could be filled only by adding behavior no goal needs. The leash covers no gate otherwise: every
    other four-try stop still goes to the Council. Name each statement you put to the Council by the ID
    the controller returned: an ID is unique within its spec file, so a feature's G1 and the project's G1 are two
    statements. For a feature started from its code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
@@ -175,9 +180,11 @@ statements (`sdd.spec.md` E7).
    `spec-controller`'s script counts them, and you count none. It rethinks after each second failed round. Once no more
    may fail and the closing read after the last one still leaves something to answer, the review stops
    (step 6 of those Rounds), and the Council may answer what is left or keep a
-   finding open, ask for more rounds, change direction, or accept the spec as it is. Send the Council's answers back to
-   `spec-controller` word for word, with where it said them, saying that they answer the review; `spec-controller`
-   decides how to record them.
+   finding open, ask for more rounds, change direction, or accept the spec as it is. It may ask for more rounds or a
+   change of direction at any point of an open review, not only at a stop. Send the Council's answers, and such an ask,
+   back to `spec-controller` word for word, with where it said them, saying that they answer the review;
+   `spec-controller` decides how to record them: it records such an ask in the review's rounds at any point, records
+   answers there only at a stop, and before a stop writes them into the spec.
 
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
    still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces is not

@@ -793,3 +793,5 @@ cyber-sdd#492 design (2026-12-30): F4: every sign of low confidence still applie
 cyber-sdd#492 F8 to F10: each rerun over the whole spec raised new cases, and each non-goal that answered one called for another rerun. A test about a non-goal is no gap, so one more non-goal can only take gaps away.
 
 cyber-sdd#492 design (2026-12-30): F10 and review D2, D7: the loop of gap, assumed non-goal, and rerun ends when only the Council adds or widens a non-goal.
+
+cyber-sdd#492 (2026-12-30): a gap only unneeded behavior could fill is the named sign of R313, a test no criterion answers and the agent cannot fill, so it is the Council's.

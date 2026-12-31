@@ -267,8 +267,8 @@ general: read those two first.
   <!-- ail sdd.from: project-spec#{R311, R343, R314}, E159 -->
 - **E188** (derived) that a statement is settled is not by itself a sign: `spec-controller` decides or asks about a case on it as for any other case, and a further statement that narrows or excepts the settled one is a conflict (E31), which is the Council's.
   <!-- ail from: project-spec#{R314, R343} -->
-- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`, and then over the whole intent. A test about a non-goal that no one settled, and that a goal calls for, is a finding, and it is the Council's. Any other gap gets a criterion only when a goal needs the behavior, and the rest go to the Council as one open question that proposes them as non-goals, each recorded under that question's ID. No finding or gap is answered by a new or widened non-goal without the Council.
-  <!-- ail from: cyber-sdd#492; sdd.serves: project-spec#K14 -->
+- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`, and then over the whole intent. A test about a non-goal that no one settled, and that a goal calls for, is a finding, and it is the Council's. A gap the judge labels inside or wording follows its label. Any other gap gets a criterion only when a goal needs the behavior. One that could be filled only by adding behavior no goal needs is the sign of a test the agent cannot fill, and all such gaps go to the Council as one open question that proposes them as non-goals, each recorded under that question's ID. No finding or gap is answered by a new or widened non-goal without the Council.
+  <!-- ail from: cyber-sdd#492, project-spec#R313; sdd.serves: project-spec#K14 -->
 
 ### Placement
 

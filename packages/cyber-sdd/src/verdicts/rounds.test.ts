@@ -245,6 +245,58 @@ describe('the rounds of a spec review', () => {
 		recordReader(target(), 'haiku')
 		expect(rounds(target()).readerDue).toBe(false)
 	})
+	it('E22: readerDue follows the What and the goals, not a settled non-goal, and the reply to a round carries it', () => {
+		const spec = (what: string, goal: string, ...nonGoals: string[]) =>
+			writeFileSync(
+				join(root, SPEC),
+				`# Archive\n\nOne.\n\n## What\n\n${what}\n\n## Goals\n\n- **G1** (decided) ${goal}\n\n## Non-goals\n\n${nonGoals.join('\n')}\n`,
+			)
+		spec('Why.', 'keep it')
+		expect(read().readerDue).toBe(true)
+		recordReader(target(), 'haiku')
+		spec('Why.', 'keep it', '- **N1** (decided) a fork')
+		expect(rounds(target()).readerDue).toBe(false)
+		expect(read().readerDue).toBe(false)
+		spec('Why not.', 'keep it')
+		expect(rounds(target()).readerDue).toBe(true)
+		spec('Why.', 'keep all of it')
+		expect(rounds(target()).readerDue).toBe(true)
+		expect(read().readerDue).toBe(true)
+	})
+	it('E23: a review that passed starts a new count before any edit, and only with where the Council said so', () => {
+		run(0)
+		expect(() => recordRound(target(), { council: ' ', as: 'more-rounds' })).toThrow(/--council/)
+		expect(recordRound(target(), { council: '#9 Q50', as: 'more-rounds' })).toMatchObject({ findings: [], round: 1 })
+	})
+	it("E5: the Council's answers are refused a second time, while their closing read is due", () => {
+		run(1, 1, 1, 1, 1, 1, 1)
+		recordRound(target(), { council: '#9 Q50', as: 'answers' })
+		const held = text()
+		expect(() => recordRound(target(), { council: '#9 Q51', as: 'answers' })).toThrow(/something left to answer/)
+		expect(text()).toBe(held)
+	})
+	it("E2: the command takes the Council's word at a stop and a new count, and no other entry with it", () => {
+		const cwd = process.cwd()
+		run(1, 1, 1, 1, 1, 1, 1)
+		process.chdir(root)
+		try {
+			const record = (...entry: string[]) =>
+				commands.record(['round', '--file', FILE, '--spec', '.agents/spec/archive', ...entry])
+			expect(() => record('--as', 'answers')).toThrow(/--council/)
+			for (const bad of [
+				['--council', 'x', '--as', 'answers', '--stands', '1', '--why', 'y'],
+				['--council', 'x', '--as', 'answers', '--assumption', 'y', '--showed', 'z'],
+			])
+				expect(() => record(...bad)).toThrow(/takes one of these/)
+			expect(record('--council', '#9 Q50', '--as', 'answers')).toMatchObject({ stop: false, closing: true })
+			expect(record('--council', '#9 Q51', '--as', 'more-rounds')).toMatchObject({
+				findings: [],
+				council: '#9 Q51',
+			})
+		} finally {
+			process.chdir(cwd)
+		}
+	})
 	it('E6: a round that passes ends no count, so a closing read that fails is one more failed round of it', () => {
 		expect(run(2, 0)).toMatchObject({ passed: true, round: 3, next: expect.stringMatching(/passed/) })
 		edit()

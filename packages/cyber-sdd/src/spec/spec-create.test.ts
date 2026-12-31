@@ -179,9 +179,19 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 	it('E31: a feature spec holds the sections of a root spec, so create finds each one', () => {
 		created(design())
 		const file = '.agents/spec/billing/spec.md'
-		for (const want of ['Goals', 'Non-goals', 'Key terms', 'Actors', 'References', 'Use cases'])
-			expect(headings(get(file))).toContain(want)
-		expect(sections(get(file))).toEqual(headings(get(file)))
+		const want = [
+			'What',
+			'Key terms',
+			'Goals',
+			'Non-goals',
+			'Actors',
+			'Use cases',
+			'Criteria',
+			'Open questions',
+			'References',
+		]
+		expect(sections(get(file))).toEqual(want)
+		expect(headings(get(file))).toEqual(want)
 		expect(checkFolder(at(file)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
 	it('E32: a code spec holds Use cases with its placeholder and an empty Decision graph', () => {

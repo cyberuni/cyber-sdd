@@ -72,4 +72,7 @@ Council's word, not by the judge's pass (parent R310): say so in the return, wit
 - **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
   Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
   the agent, was answered, recorded `assumed`, and named in the reply. Each case that still waited for the Council was
-  named again, with its two results and a recommendation, also when a later round did not return it.
+  named again, with its two results and a recommendation, also when a later round did not return it. A gap of the
+  independent reader got a criterion only when a goal needs the behavior; one that only behavior no goal needs could
+  fill was put to the Council, all such in one open question that proposes non-goals; and one labeled inside or wording
+  followed its label.

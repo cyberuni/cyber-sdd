@@ -150,6 +150,18 @@ flowchart TD
   W -->|E44: known-failing with no reason, over a row that stood at the base| kf[The reason filled in from that row]
   W -->|E45: known-failing with no reason and no such row| rej
   Y -->|E46: the reader's run| rdr[One row in the Reader runs section, which readiness needs]
+  F -->|E2: the judge model| oE2[In the Judge column, empty when a script decided the verdict]
+  W -->|E5: a row other than the review one| oE5[Inputs cell last, holding the hashes of the inputs]
+  W -->|E6: the record is new| oE6[Starts with the Verdicts heading, a blank line and the table]
+  W -->|E8: a row is written| oE8[Changes no spec statement and no other row but those E31 and E37 drop]
+  T -->|E16: a mark row is written| oE16[Records criterion, thin, finding, date, commit and hashes, replacing an earlier mark]
+  T -->|E18: the Coverage marks section is missing| oE18[It is added]
+  F -->|E19: a holds code row| oE19[Unsettled names the unsettled statements it rests on]
+  T -->|E20: no mark row is left| oE20[The section is left out of the record]
+  W -->|E23: the command line writes a row| oE23[Cannot set commit or date, and prints the row as JSON]
+  W -->|E24: the record is new and needs a title| oE24[Named by the feature folder or the file name]
+  W -->|E25: a declined or cleared known-issue row| oE25[The reason is carried as the caller words it]
+  W -->|E28: the --file path is relative or absolute inside the repository| oE28[The row is written to that file, never joined under the root twice]
 ```
 
 - **E1** (derived) a code row has the columns `Criterion | Case | Verdict | Commit | Date |

@@ -151,32 +151,12 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
 
 ```mermaid
 flowchart TD
+  Cp([A controller replies to a call])
   Rn([The entry point runs implement by name])
   Rn -->|E130: with an intent and references to criteria, or a direct edit of the code| go[It routes the change between the controllers and writes no set itself, or one agent carries the direct edit, and it hands off to the entry point]
   Rq([A return only the Council can answer: a conflict with a settled statement, a question, or a purpose or goal derived from code])
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
-  Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
-  H -->|E162: the run changed a spec's text, other than for a direct edit| rdy[Ready is sent for that spec before the hand-off]
-  H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
-  H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
-  H -->|E165: the cold reader finds fault with a hand edit| qf[Asked when it departs from a settled architecture concern; else fixed once when the reader is sure, and named in the report]
-  H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
-  De -->|E167: at once| one[One agent carries it to the end, and calls no controller]
-  De -->|E168: what the edit is| fd[Every change of the code the spec does not say yet, the older ones too, committed as it is]
-  De -->|E169: it crashes the code, or breaks the build or a check that is not a test| sp[Said, and stopped]
-  De -->|E170: it contradicts a settled statement, or a purpose or a goal| wt[One question, about the highest; the statement, what rests on it, its test, and that code stay as they are]
-  De -->|E171: it contradicts a tentative statement| tn[Changed when only the new behavior has a goal or a use case behind it, else asked]
-  De -->|E172: it contradicts any other statement| ot[It says what the code does now, as derived, once each settled statement it rests on is read and still holds]
-  De -->|E173: it brings a behavior that no statement gives| nw[One derived statement; the Council is asked who needs it when no goal or use case does]
-  De -->|E174: a statement was written or changed| ts[A test holds it, and fails when the behavior is taken out]
-  De -->|E175: the statements and tests are written| cr[One cold reader looks once; what it is sure of is fixed, and it is asked only whether that is gone]
-  De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
-  De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
-  De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
-  Mp -->|E180: asked of a code spec itself| cw[Sent to code Write; spec writes no code spec]
-  De -->|E181: it also changes the code of another feature| ofe[That feature is compared with this edit alone; its older commits wait until it is edited itself]
-  De -->|E182: the edit changed a test too| et[Committed as it is, also when it fails, and it waits with its statement]
-  an -->|E183: another statement is taken from the one the Council's words change| ks[It follows, and keeps its own state]
+  Cp -->|E138: the reply is what the call returns| oE138[Read by the workflow, which goes on to the next step until the hand-off]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code, or with a direct edit of the code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229). A direct edit is the exception: one agent carries it here, and writes the statements, the tests, and the fixes itself (parent K38).
@@ -209,6 +189,7 @@ flowchart TD
   Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than four revisions have left it]
   Im -->|E127: the Council marks a failing criterion known-issue, with its reason| km[The mark goes to the controller that owns the verdict record, and the criterion passes the gate]
   Im -->|E128: four revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
+  Im -->|E139: a failing check traces to code contradicting a settled statement| oE139[Evidence sought for which side is wrong, the code by default]
 ```
 
 - **E118** (decided)
@@ -245,6 +226,17 @@ flowchart TD
   <!-- ail sdd.from: E30; sdd.decided-by: Council 2026-12-08 F79, cyber-sdd#314 {Q32, O44} -->
 
 ### Calls
+
+```mermaid
+flowchart TD
+  Cl([The workflow calls a controller])
+  Cl -->|E3: an Ask sends an intent| oE3[Returns what it implies for the set, and whether the set already holds it]
+  Cl -->|E4: a Write sends intent and criteria references| oE4[Returns what was written]
+  Cl -->|E5: a Reconcile sends a change that landed| oE5[Returns what was kept, changed, and added]
+  Cl -->|E115: any call| oE115[Goes to the skill the setting cyber-sdd.controllers names, loaded by that name]
+  Cl -->|E150: the harness can spawn a subagent or not| oE150[Called on a subagent or in this session, and the reply returns as data]
+  Cl -->|E157: a brief is made| oE157[The call text alone, mode word and colon first]
+```
 
 - **E3** (decided) an Ask sends an intent and returns what it implies for the set, and whether the set already holds it.
   <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
@@ -284,6 +276,11 @@ flowchart TD
   H -->|E8: it is not conservative| other[Handed off to the other half]
   H -->|E9: a conservative change of the spec| sp[code is asked for the project criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
   H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs, or for a direct edit the checks of K39]
+  H -->|E162: the run changed a spec's text, other than for a direct edit| rdy[Ready is sent for that spec before the hand-off]
+  H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
+  H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
+  H -->|E165: the cold reader finds fault with a hand edit| qf[Asked when it departs from a settled architecture concern; else fixed once when the reader is sure, and named in the report]
+  H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
 ```
 
 - **E8** (approved) a command of one half that is not conservative (parent K11) hands off to the other.
@@ -328,6 +325,7 @@ flowchart TD
   Mp -->|E18: a code criterion| dc[It reaches the project criteria that cite it by serves:, read from the mapping view generated by script]
   Mp -->|E113: the change, other than a direct edit, began in the code| ri[code is asked which project criteria it touches, by the reverse index of the realizations]
   Mp -->|E19: a project criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
+  Mp -->|E180: asked of a code spec itself| cw[Sent to code Write; spec writes no code spec]
 ```
 
 - **E17** (decided) a change to a project criterion goes
@@ -385,6 +383,7 @@ flowchart TD
   Ob([Where the finding started])
   Ob -->|E24: it was already there at the change's base| apart[Reported apart, and it does not block the gate]
   Ob -->|E25: the change caused it| own[Charged to the change]
+  Or -->|E151: a finding on what the change added or changed| oE151[Within the change, goes back as reconcile work]
 ```
 
 - **E22** (decided) a finding is routed back as reconcile work, except a thin collaboration (E109).
@@ -505,6 +504,7 @@ flowchart TD
   Cg -->|E156: before any Write| count[It follows the failed-gate steps and counts the revisions already in the history]
   count --> Rv
   count --> Rj
+  Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
 ```
 
 - **E26** (derived)
@@ -531,6 +531,15 @@ flowchart TD
 
 ### Hand-off
 
+```mermaid
+flowchart TD
+  Ho([The workflow hands off a change])
+  Ho -->|E33: a change carried up from code, not a direct edit| oE33[Lists each statement gained or changed, with its state and commit]
+  Ho -->|E34: statements revised during the run| oE34[Listed with what led to each]
+  Ho -->|E94: known issues| oE94[Listed with the reason, as passing the gate]
+  Ho -->|E95: flaky criteria| oE95[Named as not passing the gate, never as holding]
+```
+
 (derived) Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's verdict. A run that adds to it adds what E33, E34, E94, or E95 gives.
 <!-- ail sdd.from: project-spec#{G6, R16, R23, R227}; sdd.why: the hand-off goes through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32 -->
 
@@ -553,10 +562,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  Cw([The workflow is about to send a Write])
   Ui([A statement derived from the edited code, against the spec's statements])
   Ui -->|E54: it conflicts with a settled statement| council[The Council keeps the edit and approves the new statement, or keeps the settled one and the edit is undone]
   Ui -->|E55: it conflicts only with unsettled statements| newer[The newer induction replaces them, and the replacement is recorded]
   Ui -->|E56: it conflicts with none| placed[It is placed in the spec as derived]
+  Cw -->|E158: it changes a settled statement| oE158[Not sent until the Council answer names that change]
 ```
 
 - **E54** (derived) a conflict with a settled statement goes to the Council, which
@@ -577,6 +588,21 @@ One agent carries a direct edit of the code (parent K38) by one page of the skil
 ```mermaid
 flowchart TD
   De([A direct edit of the code, from the entry point])
+  De -->|E167: at once| one[One agent carries it to the end, and calls no controller]
+  De -->|E168: what the edit is| fd[Every change of the code the spec does not say yet, the older ones too, committed as it is]
+  De -->|E169: it crashes the code, or breaks the build or a check that is not a test| sp[Said, and stopped]
+  De -->|E170: it contradicts a settled statement, or a purpose or a goal| wt[One question, about the highest; the statement, what rests on it, its test, and that code stay as they are]
+  De -->|E171: it contradicts a tentative statement| tn[Changed when only the new behavior has a goal or a use case behind it, else asked]
+  De -->|E172: it contradicts any other statement| ot[It says what the code does now, as derived, once each settled statement it rests on is read and still holds]
+  De -->|E173: it brings a behavior that no statement gives| nw[One derived statement; the Council is asked who needs it when no goal or use case does]
+  De -->|E174: a statement was written or changed| ts[A test holds it, and fails when the behavior is taken out]
+  De -->|E175: the statements and tests are written| cr[One cold reader looks once; what it is sure of is fixed, and it is asked only whether that is gone]
+  De -->|E176: the Council answers a question it asked| an[Carried by one agent in the same way: the statement follows the answer, or the edit or the behavior is taken out]
+  De -->|E177: the work is done| ck[Statements written by the script, its checks and the tests pass, and all is committed]
+  De -->|E178: it reports| rp[What it wrote, asked, and fixed, that no verdict was written, and whether the change is complete]
+  De -->|E181: it also changes the code of another feature| ofe[That feature is compared with this edit alone; its older commits wait until it is edited itself]
+  De -->|E182: the edit changed a test too| et[Committed as it is, also when it fails, and it waits with its statement]
+  an -->|E183: another statement is taken from the one the Council's words change| ks[It follows, and keeps its own state]
 ```
 
 - **E167** (derived) a direct edit of the code is carried by one agent, in the session that loaded the workflow, by the page for it, `references/hand-edit.md`, with no call to a controller.

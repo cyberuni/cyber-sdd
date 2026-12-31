@@ -64,6 +64,9 @@ flowchart TD
   U -->|E24: a statement already gone from its file| oE24[Its removal finished: the entry, the registry value, and the citers, or refused while one still cites it]
   U -->|E25: a settled statement, no Council decision| osc[Refused, nothing written]
   U -->|E26: a finding of a review to answer on it, and no successor| oE26[Refused, the finding and what to do instead named, unless its own words say no goal needs the outcome, or the Council decided the removal]
+  U -->|E27: a defining line holds another edge| oshared[Refused, nothing written]
+  U -->|E28: an edge left failing the check| ofail[Removed, each such edge named]
+  U -->|E29: a state-list item names it| oitem[Removed, the item left to edit]
 ```
 
 - **E1** (accepted) the statement, its annotation, and its record entry are gone and its ID is retired, each `from`, `sdd.serves`, and `sdd.decided-by` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -98,7 +101,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316} -->
 - **E16** (derived) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the successor, naming it once when it already names it, a braced group left with no member going whole, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer; a member of a braced group whose successor is under another key refuses the removal, naming the test file and line (UC21, R369, R387, R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472} -->
-- **E17** (derived) for an `E` ID of a code spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317). Each row of a decision graph written as a table that names it is gone too (spec-integrity R546).
+- **E17** (derived) for an `E` ID of a code spec, an extension included, its ID is gone from every edge label of the decision graph that defines it, in whatever way the chart writes an edge: a line whose label defines that ID alone is gone, and a line whose label other IDs share stays, defining those (UC21, R317, R571). Each table row of the graph whose first cell is that ID alone is gone too, whether or not the graph has a chart.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R317; sdd.decided-by: Council 2026-12-24 -->
 - **E18** (derived) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC21.10, R364).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R364 -->
@@ -118,3 +121,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K10 -->
 - **E26** (derived) while the review of its spec holds a finding to answer on a statement (`rounds.spec.md` E19), removing it with no successor is refused, whether or not something cites it, unless `--decided-by` names where the Council decided it, or `--unneeded` gives words of such a finding that say no goal needs the outcome. Of `--unneeded`, the script checks that the finding holds those words, three or more of them after the fields it begins with, and not what they mean. A finding on the statement that waits for the Council holds it until that one says so too, or is answered, or `--decided-by` is given. The decision is written on each finding to answer that the statement had, in the row of the review, or in the record entry of a statement only marked, since something cites it. The refusal gives the finding, and says to make the statement exact, to name the statement that keeps its outcome, to give those words, or to name the decision when the Council made it. A finding the Council answered holds no statement: its question left the spec, or, when it waits under none, the answers to a review that stopped are recorded. A finding that is not to answer, one on another statement, and a spec with no review open change nothing, and neither do `hold` and a move to another spec, which keep the statement, and finishing the removal of a statement already gone from its file (E24).
   <!-- ail sdd.from: spec-controller#E179, rounds#E19 -->
+- **E27** (assumed) a removal is refused and no file is changed when the line of an edge that defines the ID also holds another edge (R576, UC21.19).
+  <!-- ail from: spec-integrity#R576 -->
+- **E28** (assumed) a removal that makes an edge that passed the check of the code spec fail it is written, and the result names each such edge under `failing` (R574).
+  <!-- ail from: spec-integrity#R574 -->
+- **E29** (assumed) a removal in a code spec whose decision graph has no chart leaves a state-list item that names the statement as it is, and the result says under `toEdit` to edit it (R573).
+  <!-- ail from: spec-integrity#R573 -->

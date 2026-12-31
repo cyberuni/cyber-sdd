@@ -8,6 +8,17 @@ import { relative, resolve, sep } from 'node:path'
 import { type Committed, commitEdits } from './commit.js'
 import { entries } from './conservative.js'
 import { recordFileOf } from './create.js'
+import {
+	chartFor,
+	chartsOf,
+	definingEdges,
+	edgeFormProblem,
+	isDeparture,
+	isEdgeStatement,
+	newlyFailing,
+	takes,
+	withEdge,
+} from './edge-graph.js'
 import { type RecordName, readEntries } from './entries.js'
 import type { Files } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
@@ -68,6 +79,8 @@ export interface UpdateInput {
 	why?: string
 	/** Takes the `sdd.why` out of the statement (E56). */
 	removeWhy?: boolean
+	/** For an `E` statement of a code spec, the edge of the decision graph that defines it, with `{id}` for its ID (R567). */
+	edge?: string
 	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
 	record?: string
 }
@@ -118,6 +131,10 @@ export type Updated =
 			compact?: string
 			/** Set when the text of a spec's statement changed: what is still to do before the writer returns. */
 			next?: string
+			/** Set when the text of an `E` statement of a code spec changed with no edge given: its edge lines, to read (R567). */
+			edge?: { lines: string[]; next: string }
+			/** The edges the change left failing the check of the code spec, which passed it before (R574). */
+			failing?: string[]
 	  }
 	| {
 			updated: false
@@ -398,7 +415,15 @@ function plainStatement(doc: Doc, at: PlainField) {
 function changePlainField(at: PlainField, input: UpdateInput, session: Session, noText: boolean): Changed {
 	const { reading, commit } = session
 	const { abs, index: i, address } = at
-	if (noText || input.text === undefined || input.why !== undefined || input.removeWhy || input.entries?.length)
+	if (
+		noText ||
+		input.text === undefined ||
+		input.state !== undefined ||
+		input.why !== undefined ||
+		input.removeWhy ||
+		input.edge !== undefined ||
+		input.entries?.length
+	)
 		return failed(
 			'form',
 			`${address} is a field with no state, so it holds no why and no reference: give it a state with --state <state> (a derived one with --add-from <source>), and the why and the references in the same call; a new --text alone needs no state; nothing was written`,
@@ -476,6 +501,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		input.state === undefined &&
 		input.why === undefined &&
 		!input.removeWhy &&
+		input.edge === undefined &&
 		!listChange &&
 		(input.entries ?? []).length === 0
 	if (recordOnly && input.record === undefined)
@@ -972,8 +998,6 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		stateAt === undefined ? undefined : lines[stateAt],
 	)
 	if (!check.ok) return failed('form', `${check.message}, so nothing was written`)
-	if (changes.length === 0 && addedEntries.length === 0)
-		return failed('unchanged', `${at.address} already says that, so nothing was written`)
 	lines.splice(
 		i,
 		annotationAt - i + 1,
@@ -984,7 +1008,42 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 			? `${indent}  ${annotation}`
 			: `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)
-	const after = lines.join('\n')
+	let after = lines.join('\n')
+
+	// The edge label that defines an `E` ID of a code spec (R567): the one given, or the lines to read.
+	const edgeId = parsed.id !== undefined && isEdgeStatement(abs, parsed.id) ? parsed.id : undefined
+	let readEdge: { lines: string[]; next: string } | undefined
+	let failing: string[] = []
+	if (input.edge !== undefined) {
+		if (edgeId === undefined)
+			return failed(
+				'usage',
+				`${at.address} is no E statement of a code spec, so it takes no edge, and nothing was written`,
+			)
+		const malformed = edgeFormProblem(input.edge, edgeId)
+		if (malformed) return failed('form', `${malformed}, so nothing was written`)
+		const defined = relabeled(after, edgeId, input.edge.replaceAll('{id}', edgeId).trim())
+		if (!defined.ok) return failed('form', `${shown(abs)} ${defined.message}, so nothing was written`)
+		// R535: the edge it already has is a change with no effect, which refuses the whole call.
+		if (defined.text === after)
+			return failed('unchanged', `${at.address} already holds that edge, so nothing was written`)
+		changes.push('edge')
+		failing = newlyFailing(after, defined.text)
+		after = defined.text
+	} else if (edgeId !== undefined && changes.includes('text') && chartsOf(after).length > 0) {
+		// An accepted departure takes no edge, so none is asked for one that has none.
+		const held = definingEdges(after, edgeId).map((e) => e.text)
+		if (held.length > 0 || !isDeparture(newText))
+			readEdge = {
+				lines: held,
+				next:
+					held.length > 0
+						? `read the edge of ${edgeId}: when it no longer holds, give the one that does with --edge`
+						: `no edge label defines ${edgeId}: give one with --edge`,
+			}
+	}
+	if (changes.length === 0 && addedEntries.length === 0)
+		return failed('unchanged', `${at.address} already says that, so nothing was written`)
 
 	// The record entry: the caller's record text, or with none the change of state or text (R310); a change of references
 	// or of the why alone, with no record text, adds nothing.
@@ -1016,6 +1075,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 			...(parsed.id !== undefined ? { id: parsed.id } : {}),
 			address: at.address,
 			file: shown(abs),
+			...(readEdge ? { edge: readEdge } : {}),
+			...(failing.length > 0 ? { failing } : {}),
 			line: after.split('\n').findIndex((l, k) => k >= i && l === (replacement[0] as string)) + 1,
 			record: shown(recordFile),
 			changes,
@@ -1025,6 +1086,43 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 			registry: result.registry,
 		},
 	}
+}
+
+/**
+ * The text with the edge as the label that defines the ID (R567): in the line of the one edge that does, when its chart,
+ * read without that edge, takes it, a node the line declared staying declared when the edge declares it too, else in the
+ * chart that does, as a new edge is.
+ */
+function relabeled(
+	text: string,
+	id: string,
+	edge: string,
+): { ok: true; text: string } | { ok: false; message: string } {
+	const defining = definingEdges(text, id)
+	if (defining.length > 1)
+		return { ok: false, message: `defines ${id} on ${defining.length} edges, so which one changes is not said` }
+	const lines = text.split('\n')
+	const old = defining[0]
+	// R570: replacing a line that defines another ID, or holds another edge, would drop it unsaid.
+	if (old && (old.ids.length > 1 || old.nodes > 2))
+		return { ok: false, message: `defines ${id} on a line that holds another ID or edge, so change it by hand` }
+	if (old) {
+		const at = chartsOf(text).findIndex((c) => c.open < old.index && old.index < c.close)
+		const without = lines.filter((_, k) => k !== old.index).join('\n')
+		const charts = chartsOf(without)
+		const own = charts[at]
+		if (own && takes(own, charts, edge, lines[old.index])) {
+			// R535: the edge it already has stays as written, its spacing too.
+			if ((lines[old.index] as string).trim() === edge) return { ok: true, text }
+			const indent = /^\s*/.exec(lines[old.index] as string)?.[0] ?? ''
+			lines[old.index] = `${indent}${edge}`
+			return { ok: true, text: lines.join('\n') }
+		}
+		lines.splice(old.index, 1)
+	}
+	const rest = lines.join('\n')
+	const placed = chartFor(rest, edge)
+	return placed.ok ? { ok: true, text: withEdge(rest, placed.chart, edge) } : placed
 }
 
 /**

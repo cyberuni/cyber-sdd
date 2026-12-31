@@ -38,6 +38,7 @@ The code spec of the check that reads every spec file of a package through the s
 
 ```mermaid
 flowchart TD
+  Cm([A command of the spec set is run])
   P([A package root])
   P -->|E1: a project whose graph holds no invalid reference| o1[Reported valid]
   P -->|E2: a project whose graph holds an invalid reference| o2[Each failure with its file, line, and kind, and not valid]
@@ -70,6 +71,7 @@ flowchart TD
   P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
   P -->|E31: the repository verify script| o31[Runs the check]
   P -->|E32: a spec file in an old form| o32[Each old form reported with the form to write, and not valid]
+  Cm -->|E21: a command of the spec set| oE21[Served as cyber-sdd spec with the same JSON and exit code]
 ```
 
 - **E1** (derived) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.

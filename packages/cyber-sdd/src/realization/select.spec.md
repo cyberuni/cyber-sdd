@@ -103,6 +103,8 @@ flowchart TD
   C -->|E19: a file is the one a keyed source of an edge names| hit
   refs -->|E20: a vitest or integration test| pat[The pattern its runner selects it by]
   refs -->|E21: a test file whose titles are read| titles[Each title of a test call, none lost]
+  Q -->|E17: the key project-spec| oE17[The spec root realization, read with every feature, cites resolved from .agents/spec/]
+  C -->|E18: --touches| oE18[Prints only criterion refs and unmatched files, edges only with --edges]
 ```
 
 - **E1** (decided) a reference is `implement#R1,R2`, as the Ask writes it

@@ -61,6 +61,7 @@ flowchart TD
   r -->|E6: none| ok[clean, exit 0]
   r -->|E6: some| bad[The list, exit 1]
   f -->|E9: the registry| skip
+  L -->|E1: a reference to a deleted feature| oE1[Searched for by feature name and removed files in specs, code, tests, realizations and records]
 ```
 
 - **E1** (derived) a reference to a deleted feature is a reference

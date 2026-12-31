@@ -57,13 +57,14 @@ flowchart TD
   U -->|E19: a line address, <path>:<line>| o19[The statement at that line renumbered, or the line said]
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
   U -->|E21: a finding of an open review on it| o21[The finding naming the new ID]
+  U -->|E22: a state-list item names it| oitem[Renumbered, the item left to edit]
 ```
 
 - **E1** (accepted) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
   <!-- ail from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.decided-by: Council 2026-12-25, Council 2026-12-28 -->
 - **E2** (derived) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
-- **E3** (derived) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323). Each row of a decision graph written as a table that names it carries the new ID too (spec-integrity R546).
+- **E3** (derived) for an `E` ID of a code spec, an extension included, every edge label of the decision graph that defines it, in whatever way the chart writes an edge, carries the new ID, the other IDs a shared label holds kept (UC22, R323, R571). Each table row of the graph whose first cell is that ID alone carries the new ID too.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323; sdd.decided-by: Council 2026-12-24 -->
 - **E4** (derived) a new ID in use in the statement's spec file, or used there before and removed, is refused and no file is changed; the same ID in another spec file is no obstacle (UC22.1, R324).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R324 -->
@@ -101,3 +102,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R548, R323}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E21** (derived) the findings that an open review of the spec holds on the statement, in the `Left` and `Found` cells of its row, name the new ID, so they stay on it (`rounds.spec.md` E19); the rest of the row stays as it is.
   <!-- ail sdd.from: rounds#E19 -->
+- **E22** (assumed) a renumbering in a code spec whose decision graph has no chart leaves a state-list item that names the statement as it is, and the result says under `toEdit` to edit it (R573).
+  <!-- ail from: spec-integrity#R573 -->

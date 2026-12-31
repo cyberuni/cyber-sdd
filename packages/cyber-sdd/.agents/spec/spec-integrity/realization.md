@@ -1505,7 +1505,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R535
 
-- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`.
+- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`, `src/spec/statement-update.test.ts#E56`, `src/spec/statement-update.test.ts#E60`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-update.ts -->
 - **R535.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-renumber.ts -->
@@ -1680,3 +1680,94 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R562
 - R565
 - R566
+- R577
+
+## R578
+
+- **R578.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E35`, `src/spec/create.test.ts#E38`.
+  <!-- ail from: R578, ../../../src/spec/create.ts -->
+- **R578.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E60`.
+  <!-- ail from: R578, ../../../src/spec/statement-update.ts -->
+
+## R579
+
+- **R579.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E36`, `src/spec/create.test.ts#E37`.
+  <!-- ail from: R579, ../../../src/spec/create.ts -->
+
+## R567
+
+- **R567.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E60`, `src/spec/statement-update.test.ts#E61`.
+  <!-- ail sdd.from: R567, ../../../src/spec/statement-update.ts -->
+
+## R568
+
+- **R568.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E46`, `src/spec/folder-check.test.ts#E47`.
+  <!-- ail sdd.from: R568, ../../../src/spec/folder-check.ts -->
+
+## R569
+
+- **R569.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E25`, `src/spec/statement-move.test.ts#E8`.
+  <!-- ail sdd.from: R569, ../../../src/spec/statement-move.ts -->
+
+## R570
+
+- **R570.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E58`.
+  <!-- ail sdd.from: R570, ../../../src/spec/statement-update.ts -->
+
+## R571
+
+- **R571.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E35`, `src/spec/create.test.ts#E36`, `src/spec/create.test.ts#E37`.
+  <!-- ail sdd.from: R571, ../../../src/spec/create.ts -->
+- **R571.2** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E17`.
+  <!-- ail sdd.from: R571, ../../../src/spec/statement-remove.ts -->
+- **R571.3** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E3`.
+  <!-- ail sdd.from: R571, ../../../src/spec/statement-renumber.ts -->
+- **R571.4** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E8`, `src/spec/statement-move.test.ts#E26`.
+  <!-- ail sdd.from: R571, ../../../src/spec/statement-move.ts -->
+- **R571.5** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E58`.
+  <!-- ail sdd.from: R571, ../../../src/spec/statement-update.ts -->
+- **R571.6** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E46`, `src/spec/folder-check.test.ts#E47`.
+  <!-- ail sdd.from: R571, ../../../src/spec/folder-check.ts -->
+
+## R572
+
+- **R572.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E36`.
+  <!-- ail sdd.from: R572, ../../../src/spec/create.ts -->
+- **R572.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E60`.
+  <!-- ail sdd.from: R572, ../../../src/spec/statement-update.ts -->
+- **R572.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E25`.
+  <!-- ail sdd.from: R572, ../../../src/spec/statement-move.ts -->
+
+## R573
+
+- **R573.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E39`, `src/spec/create.test.ts#E40`.
+  <!-- ail sdd.from: R573, ../../../src/spec/create.ts -->
+- **R573.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E28`.
+  <!-- ail sdd.from: R573, ../../../src/spec/statement-move.ts -->
+- **R573.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E29`.
+  <!-- ail sdd.from: R573, ../../../src/spec/statement-remove.ts -->
+- **R573.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E22`.
+  <!-- ail sdd.from: R573, ../../../src/spec/statement-renumber.ts -->
+- **R573.5** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E61`.
+  <!-- ail sdd.from: R573, ../../../src/spec/statement-update.ts -->
+- **R573.6** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E46`.
+  <!-- ail sdd.from: R573, ../../../src/spec/folder-check.ts -->
+
+## R574
+
+- **R574.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E25`, `src/spec/statement-move.test.ts#E27`.
+  <!-- ail sdd.from: R574, ../../../src/spec/statement-move.ts -->
+- **R574.2** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E28`.
+  <!-- ail sdd.from: R574, ../../../src/spec/statement-remove.ts -->
+- **R574.3** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E59`.
+  <!-- ail sdd.from: R574, ../../../src/spec/statement-update.ts -->
+
+## R575
+
+- **R575.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E26`.
+  <!-- ail sdd.from: R575, ../../../src/spec/statement-move.ts -->
+
+## R576
+
+- **R576.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E27`.
+  <!-- ail sdd.from: R576, ../../../src/spec/statement-remove.ts -->

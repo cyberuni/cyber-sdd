@@ -2,6 +2,8 @@
 
 The record of the statements of `README.md` and `realization.md` (parent R292).
 
+Code compared with the spec up to f58d71c07f03b1841e4b510cc600bc6c1633785d.
+
 ## Section: Spec integrity
 
 Council 2026-12-18 and 2026-12-19, an agent placed this (induced) from the Council's words: "You need to build a graph and every changes need to go through the graph to ensure things are stable. This could be related to dna work." and "What we need is building cli that manage the graph(s) and changes to the graph."
@@ -254,6 +256,8 @@ Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
 ## UC18.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC18.
@@ -333,6 +337,8 @@ Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built nam
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F159.
 
 A passage is an input too (R564).
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
 
 ## UC20.1
 
@@ -479,6 +485,8 @@ An agent added UC23.14, as a subagent, on cyber-sdd#289 Q297 O523 (duplicate IDs
 Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent added UC23.16, as a subagent; see its entry.
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): the check of one code spec, which UC23.19 and R568 use, was no entry point.
 
 ## UC23.1
 
@@ -742,6 +750,12 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root project spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): a label shared with other IDs, other edge forms, and more than one defining edge were unsaid.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a table row was unsaid.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): which rows go was open, and a graph holding both a chart and a table.
+
 ## R318
 
 An agent placed this (induced), as a subagent, from UC21.2, to check G20, G19, G22.
@@ -839,6 +853,12 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F161.
 
 Revised by an agent (derived) to follow project-spec#R282 as changed for cyber-sdd#396: the item rewrite now covers `sdd.decided-by`. It also drops the claim that a citing statement gets a record paragraph, which project-spec#R282 and `statement-renumber.spec.md` E1 no longer make (cyber-sdd#345 Q71 O152).
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): a label shared with other IDs, other edge forms, and more than one defining edge were unsaid.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a table row was unsaid.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): which rows are rewritten was open.
 
 ## R324
 
@@ -1357,6 +1377,10 @@ Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F129; removed sdd.decided-by cyber-sdd#289 F161.
 
 Updated through the command: text.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): an extension of an E ID and a graph written as a table were unsaid.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a state list was not covered.
 
 ## R366
 
@@ -4680,6 +4704,12 @@ Agent-settled (induced), cyber-sdd#304 F80: 'has no effect' is defined in outcom
 
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a sentence began in lower case. Updated through the command: text.
 
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): the same edge given to move it off a chart that does not take it has an effect.
+
+Added with the rebase onto #494: removing a why that is not there is refused (R565), and the list of changes with no effect did not name it.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
@@ -4751,6 +4781,10 @@ Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as wa
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
 
 Closing check of cyber-sdd#304: Added the test src/spec/statement-update.test.ts#E35 to the edge.
+
+Updated through the command: text.
+
+Updated through the command: text.
 
 ## R535.2
 
@@ -4829,6 +4863,8 @@ Agent-settled (induced), cyber-sdd#304 F80: a move or a rename to the same path 
 ## UC20.17
 
 Agent-settled (induced), cyber-sdd#304 F80: an update to the same text or state is a change with no effect, which R535 now names.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): R535 cited this effect for the edge and no statement of the update said it.
 
 ## UC21.17
 
@@ -5220,3 +5256,302 @@ src/spec/statement-update.ts, `removeWhy`, commit a2a04561. G18 asks for every u
 ## R566
 
 src/spec/statement-update.ts and src/spec/locate.ts, commit a2a04561. G18 asks for every change of a statement to go through the command line.
+## R578
+
+From the issue cyber-sdd#451: a line that is no Mermaid, with an escaped pipe or none, was written into the graph and no check reported it.
+
+Reconcile of the direct edit: it now cites the extensions it answers, UC18.12 for create and UC20.22 for update, and the goal it serves. The words are unchanged.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): the literal arrow form refused edges that define the ID, as dotted and quoted ones, and an edge given for another statement was unsaid on a creation.
+
+## R579
+
+From the issue cyber-sdd#473: every edge went into the first chart of the file, and 18 edges of spec-controller.spec.md sat on a chart that declared none of their nodes. That a spec's only chart takes an edge declaring its own start node is assumed by the agent, so that the first edge of an empty chart can be written.
+
+Reconcile of the direct edit: it now cites the extension it answers, UC18.13, and the goal it serves. The words are unchanged; a move is R569's.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): which chart takes an edge is now said once, in R571; the only chart's case moved to R572.
+
+## R567
+
+From the issue cyber-sdd#452: update changed the text of an E statement and left the label of its edge saying the opposite. Whether a label is still true takes judgment, so the command shows it and the agent decides.
+
+Reconcile of the direct edit: the two other refusals of an edge, which statement-update.spec.md E60 and statement-update.ts hold and no statement here said, are added, derived from them, and it cites the extensions it answers, UC20.22 and UC20.23.
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): where the replaced edge goes, the ask when no edge defines the ID, and the graph with no chart were unsaid.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): whether the replaced edge counts toward the start node was unsaid.
+
+Reconciled from the code gate's finding F7 on statement-update.spec.md E60 (commit d39e7a83): a start node the replaced line declared stays declared.
+
+Reworded after the Reconcile review: the clause sat where it took the 'else' that follows.
+
+Updated through the command: text.
+
+## R568
+
+From the issues cyber-sdd#451 and cyber-sdd#473: a broken or misplaced edge passed check and check-spec. A graph written only as a table is not read, assumed by the agent.
+
+Reconcile of the direct edit: it now cites the extension it answers, UC23.19, and the goal it serves. The words are unchanged.
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): an edge with several start nodes, a label that only mentions an ID, and which check N19 means were unsaid.
+
+## R578.1
+
+The edge of the realization of R578, added when the commands and the check took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R578.2
+
+The edge of the realization of R578, added when the commands and the check took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+Updated through the command: text.
+
+## R579.1
+
+The edge of the realization of R579, added when the commands and the check took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R567.1
+
+The edge of the realization of R567, added when the commands and the check took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+Updated through the command: text.
+
+## R568.1
+
+The edge of the realization of R568, added when the commands and the check took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## UC18.12
+
+The path R578 answers, added on the Reconcile of the direct edit for cyber-sdd#451; derived from it and from create.ts.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): labels that define the ID are still refused, so the form is R578's.
+
+Updated through the command: text.
+
+## UC18.13
+
+The path R579 answers, added on the Reconcile of the direct edit for cyber-sdd#473; derived from it and from create.ts.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): it disagreed with R579 on a spec's only chart.
+
+Updated through the command: text.
+
+## UC20.22
+
+The paths R578 and R567 answer, added on the Reconcile of the direct edit for cyber-sdd#452; derived from statement-update.spec.md E60.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): it refused an edge R567 writes in place.
+
+Updated through the command: text.
+
+## UC20.23
+
+The path R567 answers, added on the Reconcile of the direct edit for cyber-sdd#452; derived from statement-update.spec.md E61.
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): the ask when no edge defines the ID was unsaid.
+
+## UC23.19
+
+The path R568 answers, added on the Reconcile of the direct edit for cyber-sdd#451 and cyber-sdd#473; derived from it and from folder-check.ts.
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): it said the failures again, apart from R568, and differently.
+
+## UC25.20
+
+The path R569 answers, added on the Reconcile of the direct edit: the move behavior of statement-move.spec.md E25, which no statement of this spec said.
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): it refused or moved a statement no edge label defines differently from R569.
+
+## R569
+
+Derived from statement-move.spec.md E25 and statement-move.ts: R458 (approved) says the edge moves with the statement and not which chart takes it, and R579 covers create only (cyber-sdd#473).
+
+From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statement now says the case it left out.
+
+Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): which chart takes an edge is now said once, in R571, and a shared line or a second defining edge is R575's.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a statement named only by a table row was unsaid.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): which table takes the row was unsaid.
+
+Revised after the fifth review round (cyber-sdd#473, #451, #452): not as many could read as fewer.
+
+## R570
+
+Options: refuse, or rewrite only the part of the line that is this ID's. Refuse, since replacing the whole line drops the other ID or edge, which the Reconcile review found in statement-update.ts, and a refusal loses nothing: N19 leaves the line to a hand edit. The code does not do this yet.
+
+## UC20.24
+
+The path R570 answers; assumed with it.
+
+## R569.1
+
+The edge of the realization of R569, added when the Reconcile of cyber-sdd#473, #451, #452 added the statement.
+
+## R570.1
+
+The edge of the realization of R570, added when the Reconcile of cyber-sdd#473, #451, #452 added the statement.
+
+## R571
+
+Derived from create.spec.md E35 to E37 and edge-graph.ts. Stated once after a review round found create, update, move, remove, renumber, and check each saying it apart.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): whether nodes joined with & make one edge was unsaid; the program counts more than two nodes as more than one.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): which table row names an ID was unsaid; a first cell refers to the item (R546) and a bare ID in prose is no reference a command covers (N17).
+
+## R572
+
+Options: refuse an edge whose start node no chart holds yet, or let the only chart take one that declares it. Taken, since otherwise no command writes the first edge of an empty chart; with one chart there is no other place the edge could mean. Moved here from R579.
+
+## R573
+
+Options: refuse every new `E` statement there, or create it without an edge. Created, since project-spec#R168 lets a table take the graph's place and R345 lets a controller add a statement only through the command. A graph with no chart was already not read by the check.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a state list was not covered.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): a state list's item on a removal, renumbering, or move, and a spec with no decision graph, were unsaid.
+
+Revised after the fifth review round (cyber-sdd#473, #451, #452): an accepted departure needs no edge (UC18.14).
+
+## R574
+
+Options: refuse the change, or write it and name the edge. Written, since a statement's edges move one at a time and a refusal would block moving or removing any edge another starts from; no reference is left broken and nothing is lost. The destination's node may share a short name with other words, so the chart is named.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): whether an edge already failing is named was unsaid.
+
+Reconciled from the code gate's finding F7 on statement-move.spec.md E29 (commit d39e7a83). Options: refuse such a move, or write it and name the statement. Written and named, as the other broken edges are: nothing is lost and no reference breaks.
+
+Reworded: a label that only mentions an ID names it without defining it, and only a defining label counts (R571).
+
+## R575
+
+Options: take the whole line, which takes another statement's edge out of the source; split the line; or refuse. Refused, matching R570, since a refusal loses nothing. The choice of the session running this change, not the Council's words.
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): several rows naming one ID, or a row beside an edge, would be dropped by a move.
+
+Revised after the fifth review round (cyber-sdd#473, #451, #452): an edge label that only mentions an ID does not define it.
+
+Reworded after the sixth review round (cyber-sdd#473): a single naming row could read as refused.
+
+## R576
+
+Options: drop the whole line, which loses the other edge; drop only the label, leaving an edge with no condition; or refuse. Refused, matching R570, since a refusal loses nothing.
+
+Revised after the next review round (cyber-sdd#473, #451, #452): it cited the extension of another path.
+
+## UC18.14
+
+Revised after the next review round (cyber-sdd#473, #451, #452): a graph written as a state list, and a spec with no graph, were answered two ways.
+
+## UC21.19
+
+Added with R576 after the review rounds on the edge statements (cyber-sdd#473): the path of a removal whose defining line also holds another edge, assumed as R576 is.
+
+## UC25.21
+
+Revised after the review round on tables and state lists (cyber-sdd#473, #451, #452): rows were unsaid.
+
+Revised after the fifth review round (cyber-sdd#473, #451, #452): an edge label that only mentions an ID does not define it.
+
+Reworded after the sixth review round (cyber-sdd#473): a single naming row could read as refused.
+
+## R571.1
+
+The edge of the realization of R571, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R571.2
+
+The edge of the realization of R571, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R571.3
+
+The edge of the realization of R571, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R571.4
+
+The edge of the realization of R571, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R572.1
+
+The edge of the realization of R572, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R572.2
+
+The edge of the realization of R572, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+Updated through the command: text.
+
+## R573.1
+
+The edge of the realization of R573, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R573.2
+
+The edge of the realization of R573, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R573.3
+
+The edge of the realization of R573, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R573.4
+
+The edge of the realization of R573, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R574.1
+
+The edge of the realization of R574, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R574.2
+
+The edge of the realization of R574, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R574.3
+
+The edge of the realization of R574, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R575.1
+
+The edge of the realization of R575, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R576.1
+
+The edge of the realization of R576, added when the move, remove, renumber, create, and update commands took the decision-graph rules (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R571.5
+
+The edge of the realization of R571, added on the Oracle's finding that the graph was thin (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R571.6
+
+The edge of the realization of R571, added on the Oracle's finding that the graph was thin (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R572.3
+
+The edge of the realization of R572, added on the Oracle's finding that the graph was thin (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R573.5
+
+The edge of the realization of R573, added on the Oracle's finding that the graph was thin (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+Updated through the command: text.
+
+## R573.6
+
+The edge of the realization of R573, added on the Oracle's finding that the graph was thin (cyber-sdd#473, cyber-sdd#451, cyber-sdd#452).
+
+## R577
+
+Derived from statement-move.ts and statement-move.test.ts (commit d39e7a83), after the code gate: a node is known by its name (R571), so an end node kept under a name the destination already uses would join two decisions unsaid.
+
+Reworded after the Reconcile review: it could read as only one of the charts.

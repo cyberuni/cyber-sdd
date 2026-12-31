@@ -75,6 +75,7 @@ flowchart TD
   S -->|E7: an entry is malformed| err[An error, never a standing row]
   S -->|E11: its criterion's own statement, apart from its other inputs| own[Same or changed]
   S -->|E12: no entry of its own statement| who[Unknown, unless its whole code spec is unchanged]
+  P([A path a command reads or writes])
   P -->|E13: a command run from any folder of the project| top[Read and written as from the project folder]
   P -->|E14: a path the caller gives| two[The current folder first, then the project folder]
   P -->|E15: a record not written yet| side[Beside its spec]

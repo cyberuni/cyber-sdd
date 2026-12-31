@@ -46,7 +46,7 @@ flowchart TD
   check([tdd check]) -->|E11: each step| replay[Replayed in a worktree outside the project]
   check -->|E12: order and loose changes| named[Problems named]
   replay -->|E13: it does not| named
-  end([tdd end]) -->|E14: the check passes| closed[The mark removed]
+  fin([tdd end]) -->|E14: the check passes| closed[The mark removed]
   gate([rules.mjs gate]) -->|E15: an open cycle| stop[passes false, the problems]
   gate -->|E16: tdd the default, none open| stop
   check -->|E17: resumed or squashed| named

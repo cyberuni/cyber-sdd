@@ -56,6 +56,7 @@ flowchart TD
   Q -->|E7: no edge| none[An empty list, and exit 0]
   Q -->|E5: a malformed realization line| err[An error naming the file and line]
   Q -->|E6: no name| use[A usage error]
+  Q -->|E8: an edge of the spec root realization, keyed project-spec| oE8[It cites a file resolved from .agents/spec/]
 ```
 
 - **E1** (derived) a piece serves the project criteria whose edges call it,

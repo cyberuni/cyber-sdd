@@ -58,6 +58,8 @@ Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph sho
 
 Updated through the command: text.
 
+cyber-sdd#473, #451, #452: which row names a statement was unsaid.
+
 ## E9
 
 Source: spec-integrity UC25.1, R322 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.
@@ -147,3 +149,27 @@ Closing check of cyber-sdd#304: the code did not meet the criterion, or no test 
 ## E24
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E25
+
+cyber-sdd#473. The move is not refused for it, assumed by the agent: check reports the edge left unreached.
+
+cyber-sdd#473, #451, #452: the statement now cites R569, and the chart joined is named.
+
+## E26
+
+cyber-sdd#473, #451, #452: a move split a shared label, which dropped an edge's other ID from the destination.
+
+## E27
+
+cyber-sdd#473, #451, #452: a moved edge can leave another without its start node.
+
+## E28
+
+cyber-sdd#473, #451, #452: an item of a state list is prose the command cannot rewrite.
+
+## E29
+
+Source: a Reconcile of 56581a35. Such a move succeeded and said nothing, though the check of the destination then fails (spec-integrity#R568).
+
+Reworded as spec-integrity R574.

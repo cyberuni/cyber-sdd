@@ -26,6 +26,8 @@ Source: spec-integrity R365 (approved by the Council), unit 7a of its build. Ind
 
 Updated through the command: text.
 
+cyber-sdd#473, #451, #452: an extension ID needs an edge too, and a graph with no chart takes none.
+
 ## E4
 
 Source: spec-integrity R404 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E4`.
@@ -203,3 +205,37 @@ Updated through the command: text.
 ## E34
 
 cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26
+
+## E35
+
+cyber-sdd#451.
+
+cyber-sdd#473, #451, #452: the one literal arrow form refused edges that define the ID.
+
+Updated through the command: text.
+
+## E36
+
+cyber-sdd#473. The charts are those of the Decision graph section, or of the whole file when it has none.
+
+Updated through the command: text.
+
+## E37
+
+cyber-sdd#473.
+
+Updated through the command: text.
+
+## E38
+
+cyber-sdd#473, #451, #452: an edge for another statement was written.
+
+Updated through the command: text.
+
+## E39
+
+cyber-sdd#473, #451, #452: a graph written as a table or a state list takes no edge.
+
+## E40
+
+cyber-sdd#473, #451, #452: such a code spec is not covered.

@@ -21,11 +21,13 @@ import {
 	namesOf,
 	rangeEndOf,
 	realizationOf,
+	stateItemsOf,
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
 import { commitEdits } from './commit.js'
 import { reasonProblem, recordFileOf } from './create.js'
+import { definingEdges, isEdgeStatement, newlyFailing, relabel } from './edge-graph.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate } from './locate.js'
@@ -126,6 +128,10 @@ export type Removed =
 			record: string
 			files: string[]
 			registry: string
+			/** The edges the removal left failing the check of the code spec, which passed it before (R574). */
+			failing?: string[]
+			/** The state-list items that name the statement, left for the agent to edit (R573). */
+			toEdit?: string[]
 	  }
 	| {
 			done: false
@@ -532,13 +538,25 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		if (end > lineEnd) deleteLines(abs, lineEnd, end)
 	}
 	records.set(record, recordBefore === undefined ? undefined : withoutEntry(recordBefore, id))
-	// A decision-graph edge label that defines an `E` ID of a code spec (R317).
-	if (abs.endsWith('.spec.md'))
-		doc.lines.forEach((l, k) => {
-			if (doc.skip[k] && new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`).test(l)) deleteLines(abs, k, k + 1)
-		})
-	// The rows of a decision graph written as a table refer to the statement, so they go with it (R546).
-	if (/^E\d+$/.test(id)) for (const k of edgeRowsOf(doc, id)) deleteLines(abs, k, k + 1)
+	// The decision graph of a code spec (R317): the ID goes from every edge label that defines it, and each table row
+	// that names it goes; a line whose label other IDs share stays.
+	const isEdgeId = isEdgeStatement(abs, id)
+	/** Edge lines rewritten, by their index in the file as it was read. */
+	const kept = new Map<number, string>()
+	if (isEdgeId) {
+		const defining = definingEdges(before, id)
+		// R576: removing a line that holds another edge would lose that edge.
+		const shared = defining.find((e) => e.nodes > 2)
+		if (shared)
+			return refuse(
+				'form',
+				`${shown(abs)}:${shared.index + 1} holds another edge on the line of the edge that defines ${id}, so write each edge on its own line first; nothing was written`,
+			)
+		for (const e of defining)
+			if (e.ids.some((x) => x !== id)) kept.set(e.index, relabel(doc.lines[e.index] as string, id))
+			else deleteLines(abs, e.index, e.index + 1)
+		for (const k of edgeRowsOf(doc, id)) deleteLines(abs, k, k + 1)
+	}
 	// Its own `verdicts.md` row, and its realization key with its Untraced line (R369, R409).
 	const verdicts = verdictsOf(abs)
 	if (verdicts && reading.fs.isFile(verdicts)) {
@@ -783,13 +801,19 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	}
 
 	// Apply the line edits, from the bottom of each file, and assemble the edit set.
-	const files = new Set<string>([...replaces.keys(), ...deletes.keys(), ...texts.keys()])
+	const files = new Set<string>([
+		...replaces.keys(),
+		...deletes.keys(),
+		...texts.keys(),
+		...(kept.size > 0 ? [abs] : []),
+	])
 	const edits: Edit[] = []
 	for (const file of files) {
 		const text = current(file)
 		const offset = shift(file)
 		const lines = text.split('\n')
 		for (const [k, t] of replaces.get(file) ?? []) lines[k] = t
+		if (file === abs) for (const [k, t] of kept) lines[k + offset] = t
 		const ranges = (deletes.get(file) ?? []).map(([x, y]): [number, number] => [x + offset, y + offset])
 		for (const [a, b] of ranges.sort((x, y) => y[0] - x[0])) {
 			lines.splice(a, b - a)
@@ -801,6 +825,9 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	for (const [file, text] of records)
 		if (text !== undefined)
 			edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
+	const after = edits.find((e) => e.path === abs)?.after ?? before
+	const failing = isEdgeId ? newlyFailing(before, after) : []
+	const toEdit = isEdgeId ? stateItemsOf(after, shown(abs), id) : []
 	const w = commit(edits)
 	if ('done' in w) return w
 	return {
@@ -817,5 +844,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		record: shown(record),
 		files: w.files,
 		registry: w.registry,
+		...(failing.length > 0 ? { failing } : {}),
+		...(toEdit.length > 0 ? { toEdit } : {}),
 	}
 }

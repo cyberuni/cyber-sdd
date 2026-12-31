@@ -7,6 +7,7 @@ import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { SECTION_KEY, UNTRACED_KEY } from '../realization/parse.js'
 import { testTitles } from '../realization/test-titles.js'
+import { firstCell, graphKind, graphLines } from './edge-graph.js'
 import { FRONT_YAML, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
 import { type Doc, isAnnotationComment, isProjectSpecName, projectSpecFileIn, read, section } from './markdown.js'
@@ -65,8 +66,7 @@ export interface RecordCite {
 
 const ITEM = `(?:[a-z][a-z0-9-]*#)?${LABEL}`
 
-/** The first cell of a table row as it is read: its text without the emphasis and code marks around it (R450). */
-export const firstCell = (line: string): string => (line.split('|')[1] ?? '').trim().replace(/^[*`]+|[*`]+$/g, '')
+export { firstCell }
 
 /** The indexes of the decision-graph table rows that name an edge: a row refers to the edge its statement declares (R546). */
 export function edgeRowsOf(doc: Doc, id: string): number[] {
@@ -77,6 +77,38 @@ export function edgeRowsOf(doc: Doc, id: string): number[] {
 		if (!doc.skip[k] && l.startsWith('|') && firstCell(l) === id) out.push(k)
 	}
 	return out
+}
+
+/**
+ * What a removal, renumbering, or move leaves for the agent to edit (R573): each item of a state list, in a decision
+ * graph with no chart, that names the statement.
+ */
+export function stateItemsOf(text: string, file: string, id: string): string[] {
+	if (graphKind(text) !== 'no-chart') return []
+	const lines = text.split('\n')
+	/** Each item of the section with the lines that carry on from it. */
+	const items: { line: number; text: string }[] = []
+	let open: { line: number; text: string } | undefined
+	let blank = false
+	for (const k of graphLines(text)) {
+		const l = lines[k] as string
+		if (l.trim() === '') {
+			blank = true
+			continue
+		}
+		if (/^\s*(?:[-*+]|\d+[.)])\s/.test(l)) {
+			// A statement's own line is no item of the list.
+			const statement = /^\s*[-*+]\s+\*\*[A-Z]{1,3}\d+(?:\.\d+)*\*\*\s+\(/.test(l)
+			open = statement ? undefined : { line: k, text: l }
+			if (open) items.push(open)
+			// After a blank line an item goes on only with an indented line.
+		} else if (open && !(blank && !/^\s/.test(l)) && !/^\s*(?:#|\||<!--)/.test(l)) open.text += ` ${l.trim()}`
+		else open = undefined
+		blank = false
+	}
+	return items
+		.filter((i) => bareToken(id).test(i.text))
+		.map((i) => `edit the state-list item on line ${i.line + 1} of ${file}, which names ${id} and is left as it is`)
 }
 
 /** The citations of the realization and the verdict record beside a spec file. A cell that is no ID, such as the path a judge's row of a piece holds, cites nothing. */

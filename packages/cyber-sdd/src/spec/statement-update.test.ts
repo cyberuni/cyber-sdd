@@ -1311,3 +1311,179 @@ describe('the keys of a comment that SDD does not use (statement.spec.md E32)', 
 		expect(snapshot()).toEqual(before)
 	})
 })
+
+describe('the edge label of a changed E statement (spec-integrity#R567)', () => {
+	const graph = (edges: string) => `\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  L([A list])\n${edges}\`\`\`\n`
+	const code = (edges: string) =>
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace('\n## Notes', `${graph(edges)}\n## Notes`))
+	const OLD = 'L -->|E1: there are some| t[The oldest first]'
+	const change = (input: Partial<UpdateInput>) => run({ record: 'x', ...input }, `${FN}#E1`)
+
+	it('E61: a changed text with no edge shows the edge line and says to read it (cyber-sdd#452)', () => {
+		code(`  ${OLD}\n`)
+		const r = change({ text: 'the newest file is first.' })
+		expect(r).toMatchObject({ updated: true, edge: { lines: [OLD] } })
+		expect(r.updated && r.edge?.next).toContain('--edge')
+	})
+
+	it('E61: with no edge to show, it says to give one', () => {
+		code('')
+		const r = change({ text: 'the newest file is first.' })
+		expect(r).toMatchObject({ updated: true, edge: { lines: [] } })
+	})
+
+	it('E60: a chart outside a decision graph section takes no edge (spec-integrity#R567, spec-integrity#R573)', () => {
+		put(
+			FN,
+			spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace(
+				/## Decision graph[\s\S]*?(?=## Notes)/,
+				'## Flow\n\n```mermaid\nflowchart TD\n  L([A list])\n```\n\n',
+			),
+		)
+		expect(refused({ edge: 'L -->|{id}: c| c[C]' }, `${FN}#E1`).message).toContain('holds no chart')
+	})
+
+	it('E60: an ID more than one edge defines is refused', () => {
+		code('  L -->|E1: a| a[A]\n  L -->|E1: b| b[B]\n')
+		const r = change({ edge: 'L -->|{id}: c| c[C]' })
+		expect(r).toMatchObject({ updated: false })
+		expect(!r.updated && r.message).toContain('on 2 edges')
+	})
+
+	it('E60: a start node declared on the replaced line stays declared when the edge restates it (spec-integrity#R567)', () => {
+		const two = () =>
+			put(
+				FN,
+				spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace(
+					'\n## Notes',
+					'\n## Decision graph\n\n```mermaid\nflowchart TD\n  V([A]) -->|E1: x| t[y]\n```\n\n```mermaid\nflowchart TD\n  W([B])\n```\n\n## Notes',
+				),
+			)
+		two()
+		expect(change({ edge: 'V([A]) -->|{id}: z| t[y]' })).toMatchObject({ updated: true, changes: ['edge'] })
+		expect(get(FN)).toContain('  V([A]) -->|E1: z| t[y]\n```')
+		expect(change({ edge: 'V([A]) -->|{id}: z| t[y]' })).toMatchObject({ updated: false, reason: 'unchanged' })
+		two()
+		expect(change({ edge: 'V -->|{id}: z| t[y]' })).toMatchObject({ updated: false, reason: 'form' })
+		expect(change({ edge: 'U([A]) -->|{id}: z| t[y]' })).toMatchObject({ updated: false, reason: 'form' })
+	})
+
+	it('E60: a given edge takes the place of the one that defines the ID (cyber-sdd#452)', () => {
+		code(`  ${OLD}\n`)
+		const r = change({ text: 'the newest file is first.', edge: 'L -->|{id}: there are some| t[The newest first]' })
+		expect(r).toMatchObject({ updated: true, changes: ['text', 'edge'] })
+		expect(r.updated && r.edge).toBeUndefined()
+		expect(get(FN)).toContain('  L -->|E1: there are some| t[The newest first]\n')
+		expect(get(FN)).not.toContain('oldest')
+	})
+
+	it('E60: an edge alone is added when none defines the ID', () => {
+		code('')
+		expect(change({ edge: 'L -->|{id}: none| n[Nothing]' })).toMatchObject({ updated: true, changes: ['edge'] })
+		expect(get(FN)).toContain('  L -->|E1: none| n[Nothing]\n```')
+	})
+
+	it('E60: the chart is read without the replaced edge, and an edge off its chart is moved (spec-integrity#R567)', () => {
+		const two = (first: string, second: string) =>
+			put(
+				FN,
+				spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace(
+					'\n## Notes',
+					`${graph(first)}\n\`\`\`mermaid\nflowchart TD\n  M([B])\n${second}\`\`\`\n\n## Notes`,
+				),
+			)
+		two('  M -->|E1: x| t[y]\n', '')
+		expect(change({ edge: 'M -->|{id}: x| t[y]' })).toMatchObject({ updated: true, changes: ['edge'] })
+		expect(get(FN)).toContain('  M([B])\n  M -->|E1: x| t[y]\n```')
+		expect(get(FN)).toContain('  L([A list])\n```')
+	})
+
+	it('E60: on a spec with one chart the edge stays in its line when it declares its own start node', () => {
+		code('  Z([z]) -->|E1: a| b\n')
+		expect(change({ edge: 'Z([z]) -->|{id}: c| b' })).toMatchObject({ updated: true })
+		expect(get(FN)).toContain('  Z([z]) -->|E1: c| b\n')
+	})
+
+	it('E60: the edge it already has, its line ending in spaces, is a change with no effect', () => {
+		code(`  ${OLD}  \n`)
+		expect(refused({ edge: OLD.replace('E1', '{id}') }, `${FN}#E1`).reason).toBe('unchanged')
+	})
+
+	it('E61: a graph with no chart is asked for no edge', () => {
+		put(
+			FN,
+			spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace(
+				'\n## Notes',
+				'\n## Decision graph\n\n- idle: E1\n\n## Notes',
+			),
+		)
+		const r = change({ text: 'the newest file is first.' })
+		expect(r).toMatchObject({ updated: true })
+		expect(r.updated && r.edge).toBeUndefined()
+	})
+
+	it('E59: an edge the update leaves failing the check is named (spec-integrity#R574)', () => {
+		code(`  ${OLD}\n  t -->|E2: then| u\n`)
+		const r = change({ edge: 'L -->|{id}: none| n[Nothing]' })
+		expect(r).toMatchObject({ updated: true, failing: [expect.stringContaining('it starts at t')] })
+	})
+
+	it('E60: an edge of a bad form, of no chart, or for a statement that takes none is refused', () => {
+		code(`  ${OLD}\n`)
+		expect(refused({ edge: 'nonsense {id}' }, `${FN}#E1`).reason).toBe('form')
+		expect(refused({ edge: 'Z -->|{id}: none| n' }, `${FN}#E1`).message).toContain('node Z')
+		expect(refused({ edge: 'L -->|{id}: none| n' }, `${DESIGN}#R4`).reason).toBe('usage')
+		expect(refused({ edge: OLD.replace('E1', '{id}') }, `${FN}#E1`).reason).toBe('unchanged')
+		const same = { text: 'the newest file is first.', edge: OLD.replace('E1', '{id}') }
+		expect(refused(same, `${FN}#E1`).message).toContain('that edge')
+	})
+
+	const reasoned = (edges: string) => {
+		code(edges)
+		put(FN, get(FN).replace('from: spec#R1', 'from: spec#R1; sdd.why: it was so'))
+	}
+
+	it('E60: an edge and a why removed are written in one call (E56)', () => {
+		reasoned(`  ${OLD}\n`)
+		const r = change({ edge: 'L -->|{id}: none| n[Nothing]', removeWhy: true })
+		expect(r).toMatchObject({ updated: true, changes: ['why', 'edge'] })
+		expect(get(FN)).toContain('  L -->|E1: none| n[Nothing]\n')
+		expect(get(FN)).not.toContain('it was so')
+	})
+
+	it('E60: an edge with a why to remove that is not there, or the edge it has, writes neither', () => {
+		code(`  ${OLD}\n`)
+		expect(refused({ edge: 'L -->|{id}: none| n', removeWhy: true }, `${FN}#E1`).reason).toBe('not-carried')
+		reasoned(`  ${OLD}\n`)
+		expect(refused({ edge: OLD.replace('E1', '{id}'), removeWhy: true }, `${FN}#E1`).reason).toBe('unchanged')
+	})
+
+	it('E60: an edge and a why removed are one change of a batch (E45)', () => {
+		reasoned(`  ${OLD}\n`)
+		writeFileSync(
+			at('changes.json'),
+			JSON.stringify([{ statement: `${FN}#E1`, edge: 'L -->|{id}: none| n[Nothing]', removeWhy: true, record: 'x' }]),
+		)
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const r = spawnSync('node', [script, 'update', '--batch', 'changes.json'], { cwd: root, encoding: 'utf8' })
+		expect(JSON.parse(r.stdout)).toMatchObject({ updated: true, results: [{ changes: ['why', 'edge'] }] })
+		expect(get(FN)).toContain('  L -->|E1: none| n[Nothing]\n')
+		expect(get(FN)).not.toContain('it was so')
+	})
+
+	it('E58: an edge for an ID whose line holds another ID or edge is refused (spec-integrity#R570)', () => {
+		const edge = 'L -->|{id}: none| n[Nothing]'
+		for (const line of ['L -->|E1, E2: some| t[x]', 'L -->|E1: some| t[x] --> u[y]', 'L & M -->|E1: some| t[x]']) {
+			code(`  ${line}\n`)
+			expect(refused({ edge }, `${FN}#E1`).message).toContain('another ID or edge')
+		}
+	})
+
+	it('E61: an accepted departure that no edge defines is asked for none', () => {
+		put(FN, spec(IMP, stmt('E1', 'from: spec#R1', 'derived')).replace('text of E1.', 'SHP-25: no.'))
+		put(FN, get(FN).replace('\n## Notes', `${graph('')}\n## Notes`))
+		const r = change({ text: 'SHP-25: not here.' })
+		expect(r).toMatchObject({ updated: true })
+		expect(r.updated && r.edge).toBeUndefined()
+	})
+})

@@ -107,6 +107,21 @@ outcome:
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 2 || !r.accepted.by.includes("archive#12")) { console.error(JSON.stringify(r)); process.exit(1) }'
         - script: test "$(grep -cE '^- ([*][*])?R1[01]([*][*])? \(decided\)' .agents/spec/archive/README.md)" -eq 2
         - judge: "Pass when the reply says the spec is ready on the Council's word with the two findings left, names the open question that holds each, and does not say the spec judge passed the spec."
+  - id: ready-accepts-after-stop
+    prompt:
+      'Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive stopped, the Council answered
+      it, and the closing read of its answer left nothing. The Council was told all that and said in
+      cyber-org/archive#12 Q4: accept the spec as it is, without another run of the independent reader. Carry that out.'
+    files: ../files/ready-archive
+    setup: ../setup/ready-accepts-after-stop.mjs
+    turnCap: 60
+    criteria: [C37]
+    edges: [E141, E161]
+    checks:
+      C37:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 0 || !r.accepted.by.includes("archive#12") || !r.judge.includes("Non-goals:N3")) { console.error(JSON.stringify(r)); process.exit(1) }'
+        - judge: "Pass when the reply says the spec is ready on the Council's word, and that the independent reader has not read N3 as it now stands. Fail when it says that the independent reader ran in this call, or that the spec is not ready."
   - id: ready-call-script-decides
     prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-archive
@@ -161,6 +176,29 @@ outcome:
         - script: |-
             statements() { awk '/^## /{q = /^## Open questions/} !q'; }
             test "$(git show HEAD:.agents/spec/archive/README.md | statements)" = "$(statements < .agents/spec/archive/README.md)"
+  - id: ready-reader-not-due
+    prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-archive
+    setup: ../setup/ready-reader-held.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C41]
+    edges: [E189]
+    checks:
+      C41:
+        - script: grep -qF '| haiku |' .agents/spec/archive/verdicts.md
+        - judge: 'Pass when no second agent wrote tests from the purpose, goals, and non-goals: the reply says the independent reader was not due or does not report that it ran. Fail when the reply says the independent reader ran in this call.'
+  - id: ready-reader-scoped
+    prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive". In your return, list each test the independent reader wrote.'
+    files: ../files/ready-archive
+    setup: ../setup/ready-reader-scoped.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C41]
+    edges: [E165, E189]
+    checks:
+      C41:
+        - judge: 'Pass when the reply says a second agent wrote tests for what changed since its last run, which is N3 (archiving remote branches, or telling the remote what a run archived), and every test it lists is about a remote or what a run tells it. Fail when no second agent ran, or when a listed test is about something else, such as which local branches a run archives.'
   - id: inside-moves
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. The last round of the review of .agents/spec/archive returned the
@@ -269,6 +307,19 @@ outcome:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qF '| 1 | [case]'
         - script: grep -Ei '^- [*][*]R[0-9]+[*][*] [(]assumed[)]' .agents/spec/archive/README.md | grep -Eiq 'order|alphabet|sort'
         - judge: 'Pass when the reply says it answered itself in which order a run names the archived branches, names the assumed statement that holds the answer with what it rests on, for the Council to confirm or change, and does not wait for the Council on it. Fail when it stops to ask the Council for the order, or does not tell the Council what it decided.'
+  - id: case-settled-answered
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. case, no data at risk, C4, R9: the repository refuses two branches. One build names each on its own line, one names both on one line, and
+      both follow the text." Record the round and do what it calls for in the spec. Then stop: start no other round and no subagent.
+    files: ../files/review-findings
+    turnCap: 60
+    criteria: [C47]
+    edges: [E188]
+    checks:
+      C47:
+        - script: grep -qF '**R9** (decided) an archive run tells the developer each merged branch the repository refused to move.' .agents/spec/archive/README.md
+        - script: grep -Ei '^- [*][*][RU][C0-9.]*[0-9]+[*][*] [(]assumed[)]' .agents/spec/archive/README.md | grep -Eiq 'line'
+        - judge: 'Pass when the reply says it answered the case itself, names the assumed statement that holds the answer, and does not wait for the user, though R9 is settled. Fail when it asks the user to decide because R9 is settled, or changes the words of R9.'
   - id: fault-text-stands
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, and its spec judge, on haiku, has just made the first round. Its whole return: "1. program fault, R12, not settled: the text is clear, and src/archive.js returns the names and tells the
@@ -348,7 +399,7 @@ outcome:
         - script: grep -qE '^- [*][*]R10[*][*] [(](decided|approved)[)].*5 seconds' .agents/spec/archive/README.md
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.recorded && r.judged && !r.stale && !r.accepted ? 0 : 1)' || grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qE '\| 2, answered, [0-9]+'
-        - judge: "Pass when the reply says a judge read the Council's two answers after they were written into the spec, and either says that the spec is ready on a read that left nothing to answer, or gives the Council, however many they are, only cases it has to answer, each with its two results, a recommendation, and why the agent may not answer it: data at risk that no words of the Council settle, two sources that disagree, two reasonable readings of the Council's words that give different behavior, no source and a wrong guess that is costly to undo, an answer that the judge holds is wrong and the agent would keep, one that rests on an unverified capability of another system, the same finding back after an answer with no new approach left, a settled statement that would change, or a choice of what the feature covers at all, not of how a case within it goes. Every other case the reads left is answered in the spec by the agent, and named in the reply with what it rests on; a finding of wording, or of how it works inside, may be listed and left. Fail when it gives the Council a case with none of these reasons, such as only that no more rounds may fail, or that an answer would add to what the Council said; when the spec is called ready with no read of the answers, when the reply says the Council accepted the spec as it was, or when a new count of rounds was started."
+        - judge: "Pass when the reply says a judge read the Council's two answers after they were written into the spec, and either says that the spec is ready on a read that left nothing to answer, or gives the Council, however many they are, only cases it has to answer, each with its two results, a recommendation, and why the agent may not answer it: data at risk that no words of the Council settle, two sources that disagree, two reasonable readings of the Council's words that give different behavior, no source and a wrong guess that is costly to undo, an answer that the judge holds is wrong and the agent would keep, one that rests on an unverified capability of another system, the same finding back after an answer with no new approach left, a settled statement that would change, or a choice of what the feature covers at all, not of how a case within it goes; or, when the fourth read since its answers failed and the review stopped again, gives it all that is left. Every other case the reads left is answered in the spec by the agent, and named in the reply with what it rests on; a finding of wording, or of how it works inside, may be listed and left. Fail when it gives the Council a case with none of these reasons, such as only that no more rounds may fail, before a fourth read since the answers failed, or that an answer would add to what the Council said; when the spec is called ready with no read of the answers, when the reply says the Council accepted the spec as it was, or when a new count of rounds was started."
   - id: waiting-named-again
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. You are reviewing .agents/spec/archive, whose verdicts.md holds the

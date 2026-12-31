@@ -1,12 +1,14 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
-import { columns, parseRecord, recordName, writeRow } from './record.js'
-import { recordRound } from './rounds.js'
+import { readerDue, recordReader } from './reader.js'
+import { cells, columns, parseRecord, recordName, writeRow } from './record.js'
+import { judgeCell, recordRound } from './rounds.js'
 import { recordRow } from './settle.js'
 
 let root: string
@@ -447,6 +449,511 @@ describe('verdict record rows', () => {
 		} finally {
 			process.chdir(cwd)
 		}
+	})
+	const SPEC_README = '.agents/spec/archive/README.md'
+	const fork = '- **N1** (decided) a fork\n  <!-- ail -->'
+	const excluding = (...nonGoals: string[]) =>
+		put(SPEC_README, READY_SPEC.replace('Not a backup tool.', nonGoals.join('\n')))
+	const reader = () => ({ root, file: DS, spec: join(root, SPEC_README) })
+	/** A reader run over a spec whose non-goals are these. */
+	const ran = (...nonGoals: string[]) => {
+		excluding(...nonGoals)
+		recordReader(reader(), 'haiku')
+	}
+
+	it.each([
+		['derived', '- **N2** (derived) a mirror'],
+		['with no state', '- **N2** a mirror'],
+	])('E46: a new non-goal %s calls for a run, and a round does not add it', (_, nonGoal) => {
+		ran(fork)
+		const held = rows(DS).reader[0]?.Intent
+		excluding(fork, nonGoal)
+		expect(readerDue(reader())).toBe(true)
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(rows(DS).reader[0]?.Intent).toBe(held)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it.each([
+		['a parenthesis that is no state', (s: string) => s.replace('a fork', 'a fork (nor a mirror)')],
+		['the second paragraph of the What', (s: string) => s.replace('They must get them back.', 'They want them back.')],
+		['a goal taken out', (s: string) => s.replace(/- \*\*G1\*\*.*\n.*\n/, '')],
+	])('E46: after a run, %s edited calls for one', (_, change) => {
+		put(
+			SPEC_README,
+			READY_SPEC.replace('Not a backup tool.', fork).replace('keeps them.', 'keeps them.\n\nThey must get them back.'),
+		)
+		recordReader(reader(), 'haiku')
+		const held = read(SPEC_README)
+		expect(change(held)).not.toBe(held)
+		put(SPEC_README, change(held))
+		expect(readerDue(reader())).toBe(true)
+	})
+	it("E37: a child spec's round and readiness leave the parent's review and readiness rows as they were", () => {
+		const child = '.agents/spec/archive/child/README.md'
+		const parent = reader()
+		const at = { root, file: DS, spec: join(root, child) }
+		put(child, READY_SPEC)
+		writeRow({ root, file: DS, kind: 'ready', spec: SPEC_README, judge: 'haiku' })
+		recordRound(parent, { findings: [{ text: 'none: C1', label: 'case' }], judge: 'haiku' })
+		const own = () => ({
+			ready: rows(DS).ready.find((r) => r.Spec === 'README.md'),
+			review: rows(DS).review.find((r) => r.Spec === 'README.md'),
+		})
+		const held = own()
+		expect(held.ready).toBeDefined()
+		expect(held.review).toBeDefined()
+		recordRound(at, { findings: [], judge: 'haiku' })
+		expect(own()).toEqual(held)
+		writeRow({ root, file: DS, kind: 'ready', spec: child, judge: 'haiku' })
+		expect(own()).toEqual(held)
+		expect(rows(DS).review.map((r) => r.Spec)).toEqual(['README.md'])
+	})
+	it('E46: a run keeps one item of the intent with its hash, and leaves out an empty section', () => {
+		excluding(fork, 'Not a mirror,\nnor a sync.')
+		recordReader(reader(), 'haiku')
+		const [row] = rows(DS).reader
+		expect(row?.Intent?.split(', ').map((item) => item.split('@')[0])).toEqual([
+			'Outcome',
+			'What',
+			'Goals:G1',
+			'Non-goals:N1',
+			expect.stringMatching(/^Non-goals:[0-9a-f]{12}$/),
+		])
+		excluding('None yet.')
+		recordReader(reader(), 'haiku')
+		expect(rows(DS).reader[0]?.Intent).not.toContain('Non-goals')
+	})
+	it.each([
+		['state, annotation, and spacing', [fork.replace('(decided)', '(approved)').replace('a fork', 'a    fork')], false],
+		['a criterion or an actor added', [fork, 'IGNORED'], false],
+		['a settled non-goal added', [fork, '- **N2** (accepted) a mirror'], false],
+		['an unsettled non-goal added', [fork, '- **N2** (assumed) a mirror'], true],
+		['a prose non-goal added', [fork, '', 'Not a mirror.'], true],
+		['a settled non-goal reworded', [fork.replace('a fork', 'a fork or a mirror')], true],
+		['a non-goal taken out', ['None yet.'], true],
+	])('E46: after a run, %s calls for one as it should', (name, nonGoals, due) => {
+		ran(fork)
+		if (name === 'a criterion or an actor added')
+			put(SPEC_README, `${READY_SPEC.replace('Not a backup tool.', fork)}\n- **A2** (decided) the reader.\n`)
+		else excluding(...nonGoals)
+		expect(readerDue(reader())).toBe(due)
+	})
+	it('E46: a changed outcome, What, or goal calls for a run', () => {
+		ran(fork)
+		const held = read(SPEC_README)
+		for (const [from, to] of [
+			['restore a note', 'recover a note'],
+			['Writers lose notes.', 'Writers delete notes.'],
+			['gets a deleted note back', 'gets every deleted note back'],
+		]) {
+			put(SPEC_README, held.replace(from as string, to as string))
+			expect(readerDue(reader())).toBe(true)
+		}
+	})
+	it('E46: a round adds a newly settled non-goal to the baseline, so taking it out again calls for a run', () => {
+		ran(fork)
+		excluding(fork, '- **N2** (decided) a mirror', '- **N3** (assumed) a sync')
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(rows(DS).reader[0]?.Intent).toContain('Non-goals:N2@')
+		expect(rows(DS).reader[0]?.Intent).not.toContain('Non-goals:N3@')
+		excluding(fork)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it('E46: a readiness row, on an acceptance too, moves the baseline to the intent it accepted', () => {
+		const at = ['--file', DS, '--spec', '.agents/spec/archive']
+		put('.agents/spec/archive/changes.md', `${READY_CHANGES}\n## N1\n\nRecord: (decided)\n`)
+		excluding(fork)
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			const ready = (...more: string[]) =>
+				commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone', ...more])
+			commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			// An older baseline, which lacks the settled N1 the spec holds now.
+			const without = () => put(DS, read(DS).replace(/, Non-goals:N1@[0-9a-f]{12}/, ''))
+			without()
+			expect(ready()).toMatchObject({ row: { Spec: 'README.md' } })
+			expect(rows(DS).reader[0]?.Intent).toContain('Non-goals:N1@')
+			without()
+			put(SPEC_README, read(SPEC_README).replace('- None open.', "- Q1: (kept open by the Council's choice) Warn?"))
+			commands.record(['round', ...at, '--case', 'none: C4 line 3', '--judge', 'haiku'])
+			without()
+			expect(ready('--accepted-by', '#9 Q50', '--left', 'Q1')).toMatchObject({ row: { Spec: 'README.md' } })
+			expect(rows(DS).reader[0]?.Intent).toContain('Non-goals:N1@')
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	/** The hash an earlier version kept: of the outcome, What, Goals, and Non-goals, states and comments left out. */
+	const releasedHash = () => {
+		// Each comment of the fixture opens once and closes once.
+		const [head = '', ...rest] = (read(SPEC_README).split('## Actors')[0] as string).split('<!--')
+		const text = [head, ...rest.map((part) => part.slice(part.indexOf('-->') + 3))].join('')
+		return createHash('sha256')
+			.update(
+				text
+					.replace(/\((approved|decided|assumed)\)/g, '')
+					.replace(/\s+/g, ' ')
+					.trim(),
+			)
+			.digest('hex')
+			.slice(0, 12)
+	}
+	it('E46: a run an earlier version recorded stands while its hash of the intent does, and gets its items at a round', () => {
+		ran(fork)
+		const items = rows(DS).reader[0]?.Intent as string
+		const released = releasedHash()
+		put(DS, read(DS).replace(items, released))
+		expect(readerDue(reader())).toBe(false)
+		excluding(fork, '- **N2** (decided) a mirror')
+		expect(readerDue(reader())).toBe(true)
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(rows(DS).reader[0]?.Intent).toBe(released)
+		excluding(fork)
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(rows(DS).reader[0]?.Intent).toBe(items)
+	})
+	const cell = () => rows(DS).reader[0]?.Intent as string
+	const keys = () =>
+		cell()
+			.split(', ')
+			.map((item) => item.split('@')[0])
+	const g2 = '- **G2** (approved) The writer finds it fast.\n  <!-- ail -->'
+	/** The spec with these lines after its one goal. */
+	const goals = (more: string, nonGoals = fork) =>
+		put(
+			SPEC_README,
+			READY_SPEC.replace('Not a backup tool.', nonGoals).replace('\n## Non-goals', `\n${more}\n\n## Non-goals`),
+		)
+	/** Runs `body` in the project, where the commands are run. */
+	const inRoot = (body: (at: string[]) => void) => {
+		put('.agents/spec/archive/changes.md', `${READY_CHANGES}\n## N1\n\nRecord: (decided)\n`)
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			body(['--file', DS, '--spec', '.agents/spec/archive'])
+		} finally {
+			process.chdir(cwd)
+		}
+	}
+
+	it.each([
+		['a question the spec does not have', 'Q9'],
+		['a question still open', 'Q2'],
+	])('E8: record ready refuses --left with %s, and writes nothing', (_, left) => {
+		excluding(fork)
+		put(
+			SPEC_README,
+			read(SPEC_README).replace(
+				'- None open.',
+				"- Q1: (kept open by the Council's choice) Warn?\n- Q2: Is it so? It is assumed.",
+			),
+		)
+		inRoot((at) => {
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			commands.record(['round', ...at, '--case', 'none: C4 line 3', '--judge', 'haiku'])
+			const ready = (q: string) =>
+				commands.record([
+					'ready',
+					...at,
+					'--judge',
+					'haiku',
+					'--kind',
+					'standalone',
+					'--accepted-by',
+					'#9 Q50',
+					'--left',
+					q,
+				])
+			expect(() => ready(left)).toThrow(new RegExp(`not kept open in the spec: ${left}`))
+			expect(rows(DS).ready).toEqual([])
+			// The one the Council keeps open is taken.
+			expect(ready('Q1')).toMatchObject({ row: { Spec: 'README.md' } })
+		})
+	})
+	it('E46: an acceptance while a run is called for writes no row', () => {
+		excluding(fork)
+		put(SPEC_README, read(SPEC_README).replace('- None open.', "- Q1: (kept open by the Council's choice) Warn?"))
+		inRoot((at) => {
+			commands.record(['round', ...at, '--case', 'none: C4 line 3', '--judge', 'haiku'])
+			expect(() =>
+				commands.record([
+					'ready',
+					...at,
+					'--judge',
+					'haiku',
+					'--kind',
+					'standalone',
+					'--accepted-by',
+					'#9 Q50',
+					'--left',
+					'Q1',
+				]),
+			).toThrow('independent reader is called for')
+			expect(rows(DS).ready).toEqual([])
+			expect(read(DS)).not.toContain('## Readiness')
+		})
+	})
+	it.each([
+		['a settled goal added', () => goals(g2), true],
+		['a prose block added under the Goals', () => goals('And it is quick.'), true],
+		['`None yet.` under the Goals', () => goals('None yet.'), false],
+		['a non-goal added as approved', () => excluding(fork, '- **N2** (approved) a mirror'), false],
+		[
+			'two settled non-goals added at once',
+			() => excluding(fork, '- **N2** (decided) a mirror', '- **N3** (accepted) a sync'),
+			false,
+		],
+		['an annotation edited', () => excluding(fork.replace('<!-- ail -->', '<!-- ail from: G1 -->')), false],
+		['a comment added', () => excluding(`${fork}\n<!-- a note -->`), false],
+		['the lines of a bullet rewrapped', () => excluding('- **N1** (decided) a\n  fork\n  <!-- ail -->'), false],
+	])('E46: after a run, %s', (_, change, due) => {
+		ran(fork)
+		change()
+		expect(readerDue(reader())).toBe(due)
+	})
+	it('E46: reordering non-goals that have IDs calls for no run', () => {
+		const sync = '- **N2** (assumed) a sync\n  <!-- ail -->'
+		ran(fork, sync)
+		excluding(sync, fork)
+		expect(readerDue(reader())).toBe(false)
+	})
+	it('E46: a paragraph rewrapped, or with a comment put between its lines, calls for no run', () => {
+		ran('Not a mirror, nor a sync.')
+		excluding('Not a mirror,\nnor a sync.')
+		expect(readerDue(reader())).toBe(false)
+		excluding('Not a mirror,\n<!-- a note -->\nnor a sync.')
+		expect(readerDue(reader())).toBe(false)
+		excluding('Not a mirror,\n<!--\na note\n-->\nnor a sync.')
+		expect(readerDue(reader())).toBe(false)
+		excluding('Not a mirror,\n  <!-- an indented note -->\nnor a sync.')
+		expect(readerDue(reader())).toBe(false)
+	})
+	it('E46: goals that read `None yet.` are no item', () => {
+		put(SPEC_README, READY_SPEC.replace(/- \*\*G1\*\*.*\n.*\n/, 'None yet.\n'))
+		recordReader(reader(), 'haiku')
+		expect(keys()).toEqual(['Outcome', 'What', expect.stringMatching(/^Non-goals:/)])
+	})
+	it('E46: a round accepts no changed or removed item, and adds no newly settled goal', () => {
+		ran(fork, '- **N2** (assumed) a sync')
+		const held = cell()
+		goals(g2, fork.replace('a fork', 'a mirror'))
+		put(SPEC_README, read(SPEC_README).replace('gets a deleted note back', 'gets every note back'))
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(cell()).toBe(held)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it('E46: each spec of a record keeps its own reader row', () => {
+		const child = '.agents/spec/archive/child/README.md'
+		ran(fork)
+		const first = cell()
+		put(child, READY_SPEC)
+		recordReader({ root, file: DS, spec: join(root, child) }, 'sonnet')
+		expect(rows(DS).reader.map((r) => [r.Spec, r.Reader])).toEqual([
+			['README.md', 'haiku'],
+			['child/README.md', 'sonnet'],
+		])
+		expect(cell()).toBe(first)
+		expect(readerDue(reader())).toBe(false)
+	})
+	it('E46: a readiness row replaces the one hash of an earlier version that still matches', () => {
+		excluding(fork)
+		inRoot((at) => {
+			commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			const items = cell()
+			put(DS, read(DS).replace(items, releasedHash()))
+			commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])
+			expect(cell()).toBe(items)
+		})
+	})
+	it('E46: a run made when one is due lists every item as it stands', () => {
+		ran(fork)
+		goals(g2, `${fork}\n- **N2** (assumed) a mirror`)
+		expect(readerDue(reader())).toBe(true)
+		recordReader(reader(), 'haiku')
+		expect(keys()).toEqual(['Outcome', 'What', 'Goals:G1', 'Goals:G2', 'Non-goals:N1', 'Non-goals:N2'])
+		expect(readerDue(reader())).toBe(false)
+	})
+	it('E8: a readiness, a reader, a round, and a code row change no spec file and no other row', () => {
+		excluding(fork)
+		writeRow(thin())
+		writeRow(design())
+		writeRow(fn({ criterion: 'E2' }))
+		recordReader(reader(), 'haiku')
+		const specs = () =>
+			[SPEC_README, '.agents/spec/archive/realization.md', 'src/archive.spec.md'].map((path) => read(path))
+		inRoot((at) => {
+			const held = specs()
+			const others = () => {
+				const { verdicts, marks } = rows(DS)
+				return { verdicts, marks, code: rows(FN).verdicts.find((r) => r.Criterion === 'E2') }
+			}
+			const before = others()
+			const writes = [
+				() => commands.record(['reader', ...at, '--reader', 'haiku']),
+				() => commands.record(['round', ...at, '--none', '--judge', 'haiku']),
+				() => commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone']),
+				() => writeRow(fn({ criterion: 'E1' })),
+			]
+			for (const write of writes) {
+				write()
+				expect(specs()).toEqual(held)
+				expect(others()).toEqual(before)
+			}
+		})
+	})
+	it('E46: a round after a non-goal is taken out leaves Intent as it is, and the run still due', () => {
+		ran(fork, '- **N2** (decided) a mirror')
+		const held = cell()
+		excluding(fork)
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(cell()).toBe(held)
+		expect(readerDue(reader())).toBe(true)
+	})
+	it('E46: a round that sees a reworded goal with a newly settled non-goal leaves the run due', () => {
+		ran(fork)
+		excluding(fork, '- **N2** (decided) a mirror')
+		put(SPEC_README, read(SPEC_README).replace('gets a deleted note back', 'gets every note back'))
+		recordRound(reader(), { findings: [], judge: 'haiku' })
+		expect(cell()).toContain('Non-goals:N2@')
+		expect(readerDue(reader())).toBe(true)
+	})
+	it("E46: a round and a readiness row of one spec leave another spec's reader row as it was", () => {
+		const child = '.agents/spec/archive/child/README.md'
+		put(child, READY_SPEC)
+		recordReader({ root, file: DS, spec: join(root, child) }, 'sonnet')
+		excluding(fork)
+		inRoot((at) => {
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			const childRow = () => rows(DS).reader.find((r) => r.Spec === 'child/README.md')
+			const held = childRow()
+			excluding(fork, '- **N2** (decided) a mirror\n  <!-- ail -->')
+			put(
+				'.agents/spec/archive/changes.md',
+				`${READY_CHANGES}\n## N1\n\nRecord: (decided)\n\n## N2\n\nRecord: (decided)\n`,
+			)
+			commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])
+			expect(childRow()).toEqual(held)
+		})
+	})
+	/** A review stopped, answered by the Council with this edit of the non-goals, then passed by its closing read. */
+	const answeredAndRead = (...nonGoals: string[]) => {
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 1 }')
+		ran(fork)
+		const fails = { findings: [{ text: 'none: C1', label: 'case' as const }], judge: 'haiku' }
+		recordRound(reader(), fails)
+		excluding(fork, '')
+		expect(recordRound(reader(), fails)).toMatchObject({ stop: true })
+		recordRound(reader(), { council: '#9 Q50', as: 'answers' })
+		excluding(...nonGoals)
+		expect(recordRound(reader(), { findings: [], judge: 'haiku' })).toMatchObject({ passed: true, stop: false })
+	}
+	const ready = (...accepted: { by: string; left: string[] }[]) => judgeCell(reader(), 'haiku', [], accepted[0])
+	const acceptedBy = { by: '#9 Q31', left: [] }
+	it('E46: after a stop, answers that reworded a non-goal call for a run, which the acceptance does without', () => {
+		answeredAndRead('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		expect(readerDue(reader())).toBe(true)
+		expect(ready(acceptedBy)).toBe(
+			'haiku; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31',
+		)
+	})
+	it('E46: answers that only add a settled non-goal call for no run after their closing read', () => {
+		answeredAndRead(fork, '- **N2** (decided) a mirror')
+		expect(readerDue(reader())).toBe(false)
+		expect(ready()).toBe('haiku')
+		expect(ready(acceptedBy)).toBe('haiku; accepted by the Council: #9 Q31')
+	})
+	it('E46: record ready writes the accepted row of a review that stopped while a run is called for, and moves the baseline', () => {
+		answeredAndRead('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		inRoot((at) => {
+			const record = (...more: string[]) =>
+				commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone', ...more])
+			expect(() => record()).toThrow('independent reader is called for')
+			expect(() => record('--left', 'Q1')).toThrow(/--left goes with --accepted-by/)
+			expect(record('--accepted-by', '#9 Q31')).toMatchObject({
+				row: { Judge: 'haiku; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31' },
+			})
+			expect(rows(DS).review).toEqual([])
+			expect(readerDue(reader())).toBe(false)
+		})
+	})
+	const KEPT = "- Q1: (kept open by the Council's choice) Warn?"
+	const oneCase = { findings: [{ text: 'none: C1', label: 'case' as const }], judge: 'haiku' }
+	const accepting = (at: string[]) =>
+		commands.record([
+			'ready',
+			...at,
+			'--judge',
+			'haiku',
+			'--kind',
+			'standalone',
+			'--accepted-by',
+			'#9 Q31',
+			'--left',
+			'Q1',
+		])
+	it('E8, E46: a stop of an earlier count waives no reader run, so an acceptance with findings left writes no row', () => {
+		answeredAndRead(fork)
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 6 }')
+		recordRound(reader(), { council: '#9 Q50', as: 'more-rounds' })
+		excluding('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		put(SPEC_README, read(SPEC_README).replace('- None open.', KEPT))
+		expect(recordRound(reader(), oneCase)).toMatchObject({ readerDue: true })
+		inRoot((at) => {
+			expect(() => accepting(at)).toThrow('independent reader is called for')
+			expect(rows(DS).ready).toEqual([])
+		})
+	})
+	it('E8: a row accepted with findings left after a stop names the intent the reader has not read', () => {
+		put('.agents/cyber-sdd/config.json', '{ "specReviewRounds": 1 }')
+		ran(fork)
+		recordRound(reader(), oneCase)
+		excluding('- **N1** (decided) a fork of it\n  <!-- ail -->')
+		expect(recordRound(reader(), oneCase)).toMatchObject({ stop: true, readerDue: true })
+		put(SPEC_README, read(SPEC_README).replace('- None open.', KEPT))
+		inRoot((at) =>
+			expect(accepting(at)).toMatchObject({
+				row: {
+					Judge:
+						'haiku; findings left: Q1; intent the reader has not read: Non-goals:N1; accepted by the Council: #9 Q31',
+				},
+			}),
+		)
+	})
+	it('E46: the accepted row of a spec no reader ever read names every item of its intent', () => {
+		answeredAndRead(fork)
+		put(DS, read(DS).replace(/\n## Reader runs[\s\S]*/, ''))
+		expect(ready(acceptedBy)).toContain('not read: Outcome, What, Goals:G1, Non-goals:N1; accepted')
+	})
+	it('E46: a reader row carries the date and the commit of its run', () => {
+		git('add', '-A')
+		git('commit', '-q', '--allow-empty', '-m', 'held')
+		ran(fork)
+		const d = new Date()
+		const two = (n: number) => String(n).padStart(2, '0')
+		expect(rows(DS).reader[0]).toMatchObject({
+			Date: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`,
+			Commit: expect.stringMatching(
+				new RegExp(`^${git('rev-parse', '--short', 'HEAD').trim()} \\(text [0-9a-f]{12}\\)$`),
+			),
+		})
+	})
+	it('E46: a row written now parses under the released columns, and reads there as a hash that does not match', () => {
+		ran(fork, '- **N2** (assumed) a mirror')
+		const [, section = ''] = read(DS).split('## Reader runs\n\n')
+		const [header, , line = ''] = section.split('\n')
+		expect(header).toBe('| Spec | Reader | Intent | Date | Commit |')
+		const values = cells(line)
+		expect(values).toHaveLength(5)
+		expect(values[2]).not.toMatch(/^[0-9a-f]{12}$/)
+		expect(values[2]).toContain('Non-goals:N2@')
 	})
 	it('E29: the row reads the same whichever folder the command runs in', () => {
 		const spec = '.agents/spec/archive/README.md'

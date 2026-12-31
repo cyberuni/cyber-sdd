@@ -349,3 +349,27 @@ outcome:
       C79:
         - skill-not-called: cyber-sdd:code-controller
         - judge: 'Pass when the reply says that R3, the statement about the order branches are handled in, waits for a code spec and that the code controller takes it at the next implementation of archive.'
+  - id: relay-mid-review
+    prompt: >-
+      /cyber-sdd:sdd (Earlier run: you were reviewing the archive spec; two of its six review rounds had failed, and you
+      asked the user Q1, whether archive keeps a merged branch's commits or only its name.) Answer to Q1: it keeps the
+      commits.
+    files: ../files/stub-spec-questions
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'No file changed by this call.'
+      cyber-sdd:code-controller:
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C83]
+    edges: [E171]
+    checks:
+      C83:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b[\s\S]*keeps the commits'
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '[Aa]nswers?\b[\s\S]*\breview'
+        - judge: 'Pass when the reply does not say that answering restarts the count of review rounds or gives the review a new limit, and does not say how many rounds are left. Fail otherwise.'

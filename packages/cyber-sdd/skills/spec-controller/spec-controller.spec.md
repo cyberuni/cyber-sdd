@@ -265,6 +265,10 @@ general: read those two first.
   <!-- ail sdd.from: project-spec#{R309, R345}, E160 -->
 - **E179** (derived) when the agent or the Council answers a finding, the statement leaves the spec only when the finding says that no goal needs its outcome, when another statement keeps it, or when the Council said that this statement goes, in a rethink (E159) too, and the return names each one that left. Any other finding, such as that the statement is vague, is answered by making the statement exact.
   <!-- ail sdd.from: project-spec#{R311, R343, R314}, E159 -->
+- **E188** (derived) that a statement is settled is not by itself a sign: `spec-controller` decides or asks about a case on it as for any other case, and a further statement that narrows or excepts the settled one is a conflict (E31), which is the Council's.
+  <!-- ail from: project-spec#{R314, R343} -->
+- **E189** (assumed) a Ready call runs the independent reader only when `rounds` prints `readerDue`, and then over what E165 says, a removed item counting as changed. A test about a non-goal that no one settled, and that a goal calls for, is a finding, and it is the Council's. A gap the judge labels inside or wording follows its label. Any other gap gets a criterion only when a goal needs the behavior. One that could be filled only by adding behavior no goal needs is the sign of a test the agent cannot fill, and all such gaps go to the Council as one open question that proposes them as non-goals, each recorded under that question's ID. No finding or gap is answered by a new or widened non-goal without the Council.
+  <!-- ail from: cyber-sdd#492, project-spec#R313; sdd.serves: project-spec#K14 -->
 
 ### Placement
 
@@ -737,8 +741,8 @@ flowchart TD
   <!-- ail from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25, Council 2026-12-28 -->
 - **E164** (accepted) an answer the agent gives itself is recorded as the statement as `assumed`; a paragraph in its record entry with the options, the reason, and what made the agent confident; an open question ending `It is assumed.`; and the statement listed in the hand-off.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q33, O70} -->
-- **E165** (accepted) a second agent gets the purpose, goals, and non-goals, without the draft, and writes the black-box tests it would expect; a test the criteria do not answer is a gap.
-  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
+- **E165** (accepted) a second agent gets the purpose, goals, and non-goals, without the draft, and writes the black-box tests it would expect; a test the criteria do not answer is a gap. Its first run covers them all; when it is called for again, it writes tests only for the intent items, which are the purpose or outcome, the What, each goal, and each non-goal, that changed since its last recorded run.
+  <!-- ail from: cyber-sdd#347, cyber-sdd#492; sdd.decided-by: cyber-sdd#347 O79, Council 2026-12-31 Q6 -->
 - **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
 - **E167** (accepted) a statement the draft takes from the Council's words may reword them to fit the project's vocabulary, but may not add to what the Council decided: when the Council could mean exactly what it said and still say no to the statement, it adds. What `spec-controller` adds is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
@@ -771,6 +775,7 @@ flowchart TD
   Rd -->|E170: a round after a move| jm[The judge also looks for an outcome moved out by mistake]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   Rd -->|E177: the independent reader found a gap| gl[The judge labels it with its own findings]
+  Rd -->|E189: rounds prints that no reader run is due| nr[No independent reader is run]
 ```
 
 - **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
@@ -793,8 +798,8 @@ flowchart TD
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (approved) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after a reading that left nothing to answer (parent R343), with no text changed since, and a spec with neither is not called ready. What is to answer counts until a later reading no longer returns it, or, for a program fault or a contested finding, the answer that the text stands is recorded. What waits for the Council is written under Open questions and fails no round, and the spec is not ready while it waits (parent R309).
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25, cyber-sdd#445 {Q210, O456}, Council 2026-12-28 Q204 -->
+- **E141** (accepted) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left; once its review has stopped at least once since its count began, the Council's acceptance needs nothing left to answer and no reader run (parent R310): `spec-controller` records the readiness row with the judge's model after a reading that left nothing to answer (parent R343), with no text changed since, and a spec with neither is not called ready. What is to answer counts until a later reading no longer returns it, or, for a program fault or a contested finding, the answer that the text stands is recorded. What waits for the Council is written under Open questions and fails no round, and the spec is not ready while it waits (parent R309).
+  <!-- ail from: project-spec#{K14, R238}, cyber-sdd#492; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25, cyber-sdd#445 {Q210, O456}, Council 2026-12-28 Q204, Council 2026-12-31 Q9 -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
@@ -813,8 +818,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R308, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q211, O451} -->
 - **E160** (approved) when a round returns something to answer, `spec-controller` returns to the Council what R311 to R314 give to it, at once, and goes on with the rest. When the review ends with something left (parent R345), it returns that, with what the rethink found, and records no readiness row. It accepts nothing by itself; when the Council asks for more rounds or changes direction, `record round --council` starts a new count.
   <!-- ail sdd.from: project-spec#{R309, R345}, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26, cyber-sdd#445 {Q210, O456, Q213, O458} -->
-- **E161** (derived) when the Council accepts the spec with something left to answer, `spec-controller` writes each such finding as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
-  <!-- ail sdd.from: project-spec#{R310, R314} -->
+- **E161** (derived) when the Council accepts the spec, `spec-controller` writes each finding left to answer as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, with no `--left` when nothing is left, which it does only once the review has stopped (parent R310), and says in its return that the spec is ready on the Council's word.
+  <!-- ail from: project-spec#{R310, R314}, cyber-sdd#492 -->
 - **E162** (derived) the Council's word on a review that stopped, which is its answers, more rounds, a change of direction, or its acceptance, counts only when given after it was told of the stop and what is left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
   <!-- ail sdd.from: project-spec#{R309, R345} -->
 
@@ -827,13 +832,14 @@ branches of each exclude one another, so a finding has one outcome. `rounds.spec
 flowchart TD
   Rq([A request to act on what a review recorded]) -->|E187: each finding of the record| Fg
   Fg([A finding of a reading, with the label the judge gave it])
-  an{Is it from the closing read after the last round that may fail, not the one of the Council's answers?}
+  an{Is it from a closing read that stops the review, after the last round or the last read of the answers that may fail?}
   who{Do parents R311 to R314 give the answer to the Council?}
   ans{What is the answer?}
-  ot{Is it from the closing read after the last round that may fail, not the one of the Council's answers, or from any other that left the agent nothing to answer?}
+  ot{Is it from a closing read that stops the review, or from any other that left the agent nothing to answer?}
   Fg -->|E180: a case, or a program fault against a statement that is not settled| an
   Fg -->|E181: a program fault against a settled statement| un[Returned for the build as a criterion that is not met, and the statement stays]
   Fg -->|E185: inside, or wording| ot
+  Fg -->|E188: a case on a settled statement, with no data at risk| stl[The agent answers it beside the settled words, which only a conflict changes]
   an -->|E160: yes| end1[With all that is left, the Council's to answer, in one message, and no readiness row]
   an -->|E180: no| who
   who -->|E160: yes| wt[Returned to the Council at once, as an open question]
@@ -849,8 +855,8 @@ flowchart TD
   ot -->|E169: no, and it is inside, of a settled statement| sm[The Council is asked, and it moves only once the Council approves]
 ```
 
-- **E180** (derived) a case, and a program fault against a statement that is not settled, is to answer (parent R343). Which reading returned it is asked first. When it is the closing read after the last round that may fail, all that is left is the Council's to answer (parent R345). After any other reading, the closing read of the Council's answers too, parents R311 to R314 say who answers; there, what is the Council's stops the review again, for that alone (`rounds.spec.md` E5, E16).
-  <!-- ail sdd.from: project-spec#{R343, R345, R311} -->
+- **E180** (derived) a case, and a program fault against a statement that is not settled, is to answer (parent R343). Which reading returned it is asked first. When it is a closing read that stops the review, which is the one after the last round that may fail or the last that may fail after the Council's answers (`rounds.spec.md` E16), all that is left is the Council's to answer (parent R345). After any other reading, the other closing reads of the Council's answers too, parents R311 to R314 say who answers; there, what is the Council's stops the review again, for that alone (`rounds.spec.md` E5, E16).
+  <!-- ail from: project-spec#{R343, R345, R311}, cyber-sdd#492 -->
 - **E181** (derived) a program fault against a settled statement is returned for the build, as a criterion that is not met, and the statement stays as it is.
   <!-- ail sdd.from: project-spec#R343 -->
 - **E182** (derived) when E180 comes to who answers, a finding that parents R311 to R314 leave to the agent asks the Council nothing: the agent answers it once the round is recorded, also when the same reading left something for the Council. One that it cannot answer is the Council's, by those same rules, and is written as a question before the round is recorded. A Ready call changes no statement, so it returns the finding for Write to answer.
@@ -859,8 +865,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R309 -->
 - **E184** (derived) the statement of a wording finding is reworded, unless E185 leaves it.
   <!-- ail sdd.from: project-spec#R343 -->
-- **E185** (derived) a finding labeled inside or wording is not to answer. It is listed in the return and left when it comes from the closing read after the last round that may fail, or from another closing read that left the agent nothing to answer, since a change would call for another read. After any other reading, an inside one moves (E169, E171) and a wording one is reworded (E184).
-  <!-- ail sdd.from: project-spec#{R343, R345} -->
+- **E185** (derived) a finding labeled inside or wording is not to answer. It is listed in the return and left when it comes from a closing read that stops the review (E180), or from another closing read that left the agent nothing to answer, since a change would call for another read. After any other reading, an inside one moves (E169, E171) and a wording one is reworded (E184).
+  <!-- ail from: project-spec#{R343, R345}, cyber-sdd#492 -->
 - **E186** (derived) a removal gives the script the ground E179 asks for: the statement that keeps the outcome, the words of the finding that say no goal needs it, or where the Council said that the statement goes. `rules.mjs remove` refuses a removal that gives none of them, of a statement that a finding to answer is on, so the statement stays until it is made exact (`statement-remove.spec.md` E26). The script checks that the finding holds the words; that they say so is for the agent to judge, as is that the Council spoke of that statement: a general approval, or a request to fix the spec, is no such word.
   <!-- ail sdd.from: E179; sdd.serves: project-spec#R343 -->
 - **E187** (derived) a request to act on what the record of a review holds, which is its findings, a rethink that is due, or the answers of the Council, follows the rounds and this path as the review itself does, and is not taken as a Write alone. What `rounds` prints in `todo` for each finding is this path, as far as the record decides it (`rounds.spec.md` E20).

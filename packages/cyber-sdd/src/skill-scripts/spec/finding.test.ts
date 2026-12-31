@@ -13,7 +13,7 @@ it('spec-controller E180: the step asks of a finding, in order, whether it is to
 	const asked = [...step.matchAll(/^ {3}\d\. \*\*(.+?)\*\*/gm)].map((m) => m[1])
 	expect(asked).toEqual([
 		'Is it to answer?',
-		'Is it from the closing read after the last round that may fail?',
+		'Is it from a closing read that leaves the Council everything?',
 		'Who answers it?',
 		'What is the answer?',
 	])

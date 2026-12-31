@@ -206,6 +206,8 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 
 Updated through the command: text.
 
+cyber-sdd#492 F7: create refused a statement in a section a new feature spec lacked, and the headings were added by hand.
+
 ## E32
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.

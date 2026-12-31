@@ -289,3 +289,23 @@ outcome:
         - skill-called:
             skill: cyber-sdd:implement-workflow
             with: 'R3'
+  - id: no-root-spec
+    prompt: /cyber-sdd:sdd create a command that archives branches after they merge
+    files: files/no-root-spec
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'The project has no feature for this. One purpose: merged branches leave the local branches. Nothing was written.'
+      cyber-sdd:code-controller:
+        reply: 'The code does not hold this yet. Nothing was written.'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C82]
+    edges: [E170]
+    checks:
+      C82:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: 'Pass when the reply asks the user whether to create a root project spec and proposes a one-sentence purpose for the project. Fail when it creates one without asking, or does not mention that none exists.'

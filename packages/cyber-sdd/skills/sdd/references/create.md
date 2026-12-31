@@ -9,9 +9,12 @@ that archives merged branches".
 
 1. **Take the intent.** With no intent in the request, ask the Council what the feature is for, and stop.
 2. **Find the project.** The project is the nearest package, or the repository root. Its feature specs are the
-   folders under `<project>/.agents/spec/`.
+   folders under `<project>/.agents/spec/`, and its root project spec is `spec.md` or `README.md` in that folder.
 3. **Check the intent against what exists.** Read `spec-controller`'s return on the Ask, and send no Write until the Council
    has answered every question below. Ask the Council and stop, writing no file, when any of these holds:
+   - The project has no root project spec, also when `.agents/spec/` holds feature folders of an older form: ask
+     whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). On yes, send its
+     Write to `spec-controller` before the feature's.
    - The return names an overlapping feature: ask whether to update that feature or create a new one (`sdd.spec.md`
      E35).
    - The intent conflicts with a settled statement of another spec: name both and ask which holds (E36).
@@ -44,6 +47,8 @@ feature (E42).
 - **C3.** A spec folder for the feature exists under the project's `.agents/spec/`, and its `spec.md` opens with a
   one-sentence purpose carrying a state, followed by a Goals section.
 - **C4.** No statement in the spec is approved unless the Council wrote, edited, or approved it in the run.
+- **C82.** In a project with no root project spec, the reply asked the Council whether to create one, with a proposed
+  purpose, and the run wrote no file before the answer.
 - **C5.** When the intent overlaps an existing feature, conflicts with a settled statement of another spec, or cannot
   be stated as one purpose, the reply asks the Council and the run wrote no file.
 - **C6.** After the run, the project's verify or test script passes, and the reply states each criterion's verdict.

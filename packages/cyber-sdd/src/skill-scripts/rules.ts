@@ -7,7 +7,7 @@
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
-//   | ready <spec> [--sections <title>,<title>...] [--statements <ID>,...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
+//   | ready <spec> [--sections <title>,<title>...] [--statements <ID>,...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> [--left <Q>,...]]
 //   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--case|--data-case|--fault|--unmet|--inside|--wording <text>... | --none) | --assumption <a> --showed <s> | --stands <n> --why <w> [--approved-by <where>] | --council <where> --as answers|more-rounds|direction (src/verdicts/rounds.spec.md)
 //   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
@@ -72,9 +72,9 @@ import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/ha
 import { holdStatement, releaseHeld, waiting } from '../verdicts/held.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
-import { recordReader, requireReader } from '../verdicts/reader.js'
+import { moveBaseline, recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
-import { COUNCIL_WORDS, judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
+import { COUNCIL_WORDS, hasStopped, judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
@@ -619,11 +619,12 @@ export const commands = {
 				const target = { root, file, spec: specPath(check.file) }
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
-				requireReader(target)
-				return {
-					readiness: readFrom,
-					...writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell }),
-				}
+				// record.spec.md E46: once the review stopped, the Council's acceptance needs no reader run.
+				if (by === undefined || !hasStopped(target)) requireReader(target)
+				const written = writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell })
+				// record.spec.md E46: the accepted intent is the reader's baseline now.
+				moveBaseline(target)
+				return { readiness: readFrom, ...written }
 			})
 		}
 		const inputs = flags.get('input')?.map(input)

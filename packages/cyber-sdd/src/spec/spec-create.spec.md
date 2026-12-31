@@ -6,6 +6,7 @@ metadata:
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.spec-create: ./spec-create.ts
   ail.imports.project-spec: ../../.agents/spec/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Create a spec file through the spec reference graph
@@ -132,8 +133,8 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R377 -->
 - **E30** (derived) a new root project spec holds the sections What, Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Open questions, and References, in the order folder-check V1 asks for, each holding the placeholder `None yet.`, and no What it serves, Decision graph, or Causes section, which a spec has only when it holds their items
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E31** (derived) a new feature spec holds the sections Use cases, Criteria, and Open questions, in that order, each holding the placeholder `None yet.`, the terms and actors staying in its parent
-  <!-- ail sdd.from: spec-integrity#R377 -->
+- **E31** (assumed) a new feature spec holds the sections of a root project spec (E30), in the same order, each holding the placeholder `None yet.`, so each statement a draft writes has its section.
+  <!-- ail from: spec-integrity#R377, cyber-sdd#492 -->
 - **E32** (derived) a new code spec holds the section Use cases with the placeholder `None yet.`, then the section Decision graph with an empty flowchart, so `create` can write its use cases and its edges
   <!-- ail sdd.from: project-spec#R168 -->
 - **E33** (derived) a spec that has a parent and gains its first child gains a `## References` section beside its table of children (R443, R438).

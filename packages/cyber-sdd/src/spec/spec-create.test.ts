@@ -78,7 +78,7 @@ describe('create a spec (spec-integrity#UC26, spec-integrity#R377, spec-integrit
 		expect(child).toContain('# Billing\n\n(assumed) Customers are billed.\n<!-- ail -->')
 		expect(child).toContain('[SDD](../spec.md)')
 		expect(child).toMatch(
-			/## Use cases\n\nNone yet\.\n\n## Criteria\n\nNone yet\.\n\n## Open questions\n\nNone yet\.\n$/,
+			/## Use cases\n\nNone yet\.\n\n## Criteria\n\nNone yet\.\n\n## Open questions\n\nNone yet\.\n\n## References\n\nNone yet\.\n$/,
 		)
 		expect(child).toContain('metadata:\n  ail: "0.1"')
 		expect(child).not.toMatch(/^(imports|implements|sources):/m)
@@ -176,11 +176,22 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 		expect(headings(get(ROOT))).toEqual(want)
 		expect(checkFolder(at(ROOT)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
-	it('E31: a feature spec holds the child sections, each with its placeholder', () => {
+	it('E31: a feature spec holds the sections of a root spec, so create finds each one', () => {
 		created(design())
 		const file = '.agents/spec/billing/spec.md'
-		expect(headings(get(file))).toEqual(['Use cases', 'Criteria', 'Open questions'])
-		expect(sections(get(file))).toEqual(headings(get(file)))
+		const want = [
+			'What',
+			'Key terms',
+			'Goals',
+			'Non-goals',
+			'Actors',
+			'Use cases',
+			'Criteria',
+			'Open questions',
+			'References',
+		]
+		expect(sections(get(file))).toEqual(want)
+		expect(headings(get(file))).toEqual(want)
 		expect(checkFolder(at(file)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
 	it('E32: a code spec holds Use cases with its placeholder and an empty Decision graph', () => {

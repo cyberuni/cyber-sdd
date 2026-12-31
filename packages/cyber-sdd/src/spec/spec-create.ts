@@ -12,7 +12,7 @@ import { withChildRow, withReferences } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { entryName, isKey } from './entries.js'
-import { DELIVERY, REQUIRED_SECTIONS, ROOT_SECTIONS } from './folder-check.js'
+import { DELIVERY, ROOT_SECTIONS } from './folder-check.js'
 import { isProjectSpecName, projectSpecFileIn, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { sectionHeading } from './record.js'
@@ -199,8 +199,8 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 			after: added.table && nested ? withReferences(added.text) : added.text,
 		})
 	}
-	// The sections of the kind, in V1's order (E30, E31).
-	body += placeheld(parent === undefined ? ROOT_SECTIONS : REQUIRED_SECTIONS.child)
+	// Every section a statement may be written in, in V1's order (E30, E31).
+	body += placeheld(ROOT_SECTIONS)
 	// The outcome line carries a state, so it has a record entry from the start (E29, folder-check E32).
 	const record = recordFileOf(file)
 	const recordBefore = existsSync(record) ? readFileSync(record, 'utf8') : undefined

@@ -8,12 +8,12 @@
 
 ## Readiness
 
-| Spec | Sections | Judge | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| README.md | all | claude-opus-5-5 (same-model, no judge ran this round) | 2026-12-18 | 704b56db | README.md@bf240e742cb5 |
+| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| README.md | all | K14, R310, R345, R347 | claude-opus-5-6 | 2026-12-31 | 973a5e50 | statements:README.md@63c9c284cbc6 |
 
-## Review rounds
+## Reader runs
 
-| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| README.md | 8 | C7, R172 and R203: a flaky criterion that fails every rerun stays flaky by one and is charged to the change by the other; C7, K9: the gate leaves out R307's exception for an uncovered criterion older than the change; C7, R195 and R254: the realization is keyed by the bare ID (spec-integrity R505), not the citation ID; C5, R198: 'the form is the one the evidence names' names no form; C7, R13: cites implement UC1.8, which moved into this spec; C5, R167: a code spec's criteria are its tests, so R307's uncovered code criterion cannot exist; C6, R303: nothing says what happens to a question when no subagent can read it; C7, Q65: the list of unconfirmed assumed statements leaves out R302 | claude-sonnet-5-6 |  |  |  | b883c7c06085 | 2026-12-23 | 38e0f32a |
+| Spec | Reader | Intent | Date | Commit |
+| --- | --- | --- | --- | --- |
+| README.md | claude-sonnet-5-6 | Outcome@f2009a66d059, What@f59d211f04e3, Goals:e586630fccb2@e586630fccb2, Goals:G11@159badd69738, Goals:fe65dff478eb@fe65dff478eb, Goals:G1@27f216a5e1f4, Goals:G2@415cd3817817, Goals:G3@496aad71ce67, Goals:G4@708e079db52f, Goals:G5@98a78e646f58, Goals:G6@2bd9bbfd0608, Goals:G7@7a61dddc022a, Goals:G8@d181441dfd72, Goals:G13@d977666b3bb1, Goals:G14@6a08fbc0a3e5, Goals:G15@bb30d6b625aa, Goals:G16@2d629d1c65d0, Non-goals:34ac45a166d9@34ac45a166d9, Non-goals:N1@c16a77f1bac3, Non-goals:N2@7502967b3d94, Non-goals:N3@5ca15e77bb00, Non-goals:N5@c917bec06507, Non-goals:N6@19c845df8b06, Non-goals:N7@80b8f3187ceb, Non-goals:N8@81b831744166, Non-goals:N9@4ff9bfb59dbc | 2026-12-31 | 973a5e50 |

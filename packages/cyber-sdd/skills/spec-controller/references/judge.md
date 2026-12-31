@@ -1,4 +1,4 @@
-<!-- ail 0.1; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
+<!-- ail 0.1; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, controller.md#conflicts-with-a-settled-statement, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
 
 # Judge: grade the spec cold
 
@@ -29,7 +29,7 @@ R247). The writer never grades its own draft.
 
 ## Rounds
 
-<!-- ail depends: #run-the-judge, #as-the-judge, #moved-statements, write.md, ready.md#accepted-by-the-council -->
+<!-- ail depends: #run-the-judge, #as-the-judge, #moved-statements, write.md, ready.md#accepted-by-the-council, controller.md#conflicts-with-a-settled-statement -->
 
 A spec is judged in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
 `verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
@@ -61,13 +61,17 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       | inside | no: `rules.mjs hold <statement>` takes the statement out and keeps it for the code spec; a settled one only when the Council approves ([Moved statements](#moved-statements)) | `--inside` |
       | wording | no: reword the statement | `--wording` |
 
-      List an inside or a wording one in your return and leave it when it comes from the closing read (step 5) after the
-      last round that may fail, or from another closing read that left you nothing to answer.
-   2. **Is it from the closing read after the last round that may fail?** Then the Council answers all that is left
-      (step 6). The closing read of the Council's answers is not that one: go on to question 3.
+      List an inside or a wording one in your return and leave it when it comes from a closing read (step 5) that
+      question 2 names, or from another closing read that left you nothing to answer.
+   2. **Is it from a closing read that leaves the Council everything?** That is the one after the last round that may
+      fail, and the last one that may fail after the Council's answers (step 6). Then the Council answers all that is
+      left. After any other closing read of its answers, go on to question 3.
    3. **Who answers it?** The Council, when data is at risk and neither its words nor a settled statement give the answer,
       which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
       says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
+      That a statement is settled is not by itself a sign: apply decide or ask as for any case. A further statement
+      that narrows or excepts a settled one is a [conflict](controller.md#conflicts-with-a-settled-statement), which is
+      the Council's.
    4. **What is the answer?** For a program fault, that the text stands when it is right (step 3); the program is no
       source for the answer. When another statement keeps the outcome, `remove` the statement with that one as its
       `--successor`; when the finding itself says that no goal needs the outcome, with `--successor none --unneeded
@@ -76,6 +80,12 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       about that statement: a general approval, or a request to fix the spec, is none. Name each one removed in your
       return. In any other case, such as a statement that is vague, make the statement exact: that no goal needs it is
       not yours to add, and the script refuses a removal that gives none of these grounds.
+
+   A gap the independent reader found that the judge labels inside or wording follows the table above. Fill any other
+   with a criterion only when a goal needs the behavior. One you could fill only by adding behavior no goal needs is a
+   test you [cannot fill](write.md#decide-or-ask): put all of these to the Council as one open question that proposes
+   them as non-goals, and record each under its ID. Never answer a finding or a gap with a new or widened non-goal
+   without the Council.
 
    Only what you have to answer fails the round. What waits for the Council fails none, and the spec is not ready while
    it waits: name each question in `waiting` again in every return, also when the review passed, with its two results and
@@ -87,29 +97,45 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    <its number in left> --why "<the reason>"`: the finding needs no edit and no other round. Any other finding you hold
    to be wrong is contested: ask the Council, with your evidence, and when it rules that the text stands, add
    `--approved-by "<where it said so>"`.
-4. When `rounds` prints `"rethinkDue":true`, after each second failed round while more may fail, rethink before any
-   further fix. Write down in one sentence the assumption your fixes shared, test it with an observation that would come
+4. When `rounds` prints `"rethinkDue":true`, after each second failed round, or second failed closing read of the
+   Council's answers, while more may fail, rethink before any further fix. Write down in one sentence the assumption your fixes shared, test it with an observation that would come
    out differently if it were false, and change approach when it was wrong. `found` lists the findings so far. They
    differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
    the new approach may restructure or cut a section, and step 2 says what may leave the spec. Record it with `record round --assumption "<the sentence>" --showed
    "<what the test showed>"`. The script refuses the next round until then (parent R308).
 5. No text becomes ready that no judge has read (parent R345). After you fix or answer what a round returned, though it
-   passed, and after the last round that may fail, a **closing read** is due: a round by a judge that did not write the
+   passed, after the Council answers what waited, and after the last round that may fail, a **closing read** is due: a round by a judge that did not write the
    text, over only what changed and any conflict it causes. When it leaves nothing to answer, the review has passed:
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
-6. When `rounds` prints `"stop":true`, no more rounds may fail (`limit`, which the `specReviewRounds` setting sets): stop.
+   A reading that passed, called for no edit, and left nothing waiting for the Council ends its count, also after a
+   stop. An inside finding whose settled statement an open question asks to move waits too, and `waiting` lists the
+   question. A finding of `left` marked `owed` is one an earlier reading called for and nobody has fixed: act on it, though the last reading was a closing read. The next change to the text outside Open questions is then no fix of it: `rounds` prints round 1, no failed
+   round, the failed rounds of the ended counts in `closed`, and a `grade` that reads only that change. The script decides this from the record, so start no count yourself.
+6. The review stops when `rounds` prints `"stop":true`: no more rounds may fail (`limit`, which the
+   `specReviewRounds` setting sets), and the closing read after the last failed round still left something to answer.
+   That the last round failed is not yet the stop, since that read is due first. An answer the Council gives before the
+   stop, write into the spec with no entry: the next reading reads it.
+   At the stop:
    Return, for the Council, in one message, everything in `left` that is to answer, also what you could answer yourself
    and what already waits, each with its two results and your recommendation, and what the rethinks found. Never accept it yourself, and take no
    approval given before the Council was told of this stop as its word (E162). By what it says:
    - **It answers them.** Write the answers, a finding it keeps open as a question `kept open by the Council's choice`,
      and run `record round --council "<where it said so>" --as answers`. The next round is a closing read of the
      answers. Record a case it returns under a kept question with that question's ID: the Council has answered it. Any
-     other case is yours to answer or the Council's, as step 2 says, and only the Council's stops the review again. After you answer yours, a judge checks only that the text says the answer and conflicts with nothing
-     else, until it does.
+     other case is yours to answer or the Council's, as step 2 says, and the Council's stops the review again. After you
+     answer yours, a judge checks only that the text says the answer and conflicts with nothing else, until it does.
+     Each such read that leaves you something fails: rethink after the second (step 4), and at the fourth, or at `limit`
+     when that is smaller, the review stops again with all that is left the Council's. Its next answers start that
+     count again.
    - **It asks for more rounds, or changes direction.** Run the same command with `--as more-rounds` or `--as direction`,
      which starts a new count over the whole change.
-   - **It accepts the spec as it is.** Follow [Accepted by the Council](ready.md#accepted-by-the-council).
+   - **It accepts the spec as it is.** Follow [Accepted by the Council](ready.md#accepted-by-the-council). Once a review
+     has stopped, it may do so later in the same count too, also when the last reading left nothing.
+7. When the Council asks for more rounds, or a change of direction, at any point of an open review and not only at a
+   stop, record it with `record round --council "<where it said so>" --as more-rounds` or `--as direction`, which
+   starts a new count over the whole change. `--as answers` is for a stop only: before one, write the answers into the
+   spec, with no entry.
 
 ## Moved statements
 

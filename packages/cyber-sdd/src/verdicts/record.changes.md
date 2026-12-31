@@ -66,6 +66,8 @@ Revised with E31 (cyber-sdd#296): the rows it drops are the exception. Updated t
 
 E37 drops one more row. Updated through the command: text.
 
+cyber-sdd#492 design (2026-12-30): E46 writes the reader row when a readiness row or a round is written.
+
 ## E9
 
 Record before 2026-12-18: (assumed)
@@ -269,3 +271,17 @@ Created from the eval recheck of 2026-12-23: a run left out a `known-failing` ro
 Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.ts, with its tests in skill-scripts/rules.test.ts.
 
 Updated through the command: text.
+
+cyber-sdd#492 F9 and F10: a changed non-goal called for a new run over the whole spec, also after a closing read had passed it.
+
+cyber-sdd#492 design (2026-12-30): per-item baseline in place of the non-goal ID list of the first build (review D2, D3, D6). An unsettled non-goal that is added calls for a run, and the readiness row and each round keep the baseline current.
+
+cyber-sdd#492 (2026-12-30): a released version refuses a record with a column it does not name, so the items go in the Intent cell, which it reads as a hash that does not match.
+
+Updated through the command: text.
+
+cyber-sdd#492 Q6 and Q9 (Council 2026-12-31): a later run reads only the changed items, and an acceptance after a stop needs no run. cyber-sdd#492 Q9 (Council 2026-12-31): acceptance after a stop writes the row while a run is called for.
+
+cyber-sdd#492 review of 2026-12-31: states when a review stops and when a count ends, so the statement gives one result.
+
+cyber-sdd#492, from the final review: the baseline moved with a round and a readiness row, but where its words are did not, so what was later removed had none. In another clone, or once git drops the blob, a later commit has them. Also: where the words are moves with the baseline.

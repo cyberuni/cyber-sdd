@@ -274,6 +274,10 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail sdd.decided-by: cyber-sdd#414 -->
 - **E167** (derived) when both ends changed, the edit of the spec is placed first, then the edit of the code goes to its workflow in the same turn, with no Ready call before it, and one Ready call follows, for the statements the Council edited. What a controller or the workflow returns in between ends nothing, and what each wrote is committed.
   <!-- ail sdd.from: E49, architecture#R12 -->
+- **E170** (derived) before any Write for a new feature in a project with no root project spec, neither `.agents/spec/spec.md` nor `.agents/spec/README.md`, the entry point asks the Council whether to create one, with a proposed one-sentence purpose, and writes nothing until it answers, nor on a no, when it tells the Council that the feature spec needs one, whatever older feature folders the project holds.
+  <!-- ail from: project-spec#R314 -->
+- **E171** (derived) the Council's answers to what a review returned go back to `spec-controller` word for word, with where it said them, saying that they answer the review. `spec-controller` decides how to record them, and the entry point counts no rounds.
+  <!-- ail from: project-spec#R345; sdd.serves: project-spec#R344 -->
 
 ### Arguments
 
@@ -441,6 +445,7 @@ flowchart TD
   Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as a settled statement]
   Qc -->|E16: a purpose or goal code derived| goal[To the Council for approval before the spec's readiness check]
   Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
+  Qc -->|E171: the Council answers during the review| relay[Its words go back with where it said them, as answers to the review]
 ```
 
 - **E11** (accepted) a conflict with a settled statement that a controller returns goes to the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer back as a settled statement: approved, decided, or accepted, as the answer gives it (K3, K4, K32). The workflow resolves no conflict itself.
@@ -478,6 +483,7 @@ flowchart TD
   Cr -->|E36: the intent conflicts with a settled statement of another spec| cf[The Council is asked which holds; the conflict is held as an open question, and no statement is written]
   Cr -->|E37: the intent states no single purpose| np[The Council is asked to narrow it or split it, and nothing is written]
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
+  Cr -->|E170: the project has no root project spec| nroot[The Council is asked whether to create it, and nothing is written]
 ```
 
 - **E35** (derived) before any Write for a new feature, the intent goes to

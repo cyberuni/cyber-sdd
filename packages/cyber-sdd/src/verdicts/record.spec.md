@@ -31,8 +31,8 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ## Use cases
 
-- **E46** (derived) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
-  <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
+- **E46** (assumed) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`. `Intent` holds one `key@hash` for each item of the spec's intent: the outcome sentence, the What, and each block of the Goals and the Non-goals, bulleted or prose, with `None yet.` left out. A hash leaves out states, annotations, comments, and spacing, and an item's key is its section and its ID, or its section and its hash when it has no ID. `Commit` holds the commit of the run and, as `(text <blob>, ...)`, the git blob of each text the items of `Intent` came from, since that text is often not committed; an earlier version reads neither. The words an item had are read from the blobs, then from that commit, then from each later commit of the spec, only where they hash as `Intent` says. A reader run is called for when no row of the spec stands. A row stands while no item its `Intent` holds is gone or changed and each item new to it is a non-goal the Council settled (approved, decided, or accepted). A row whose `Intent` is one hash of the whole intent, as an earlier version wrote, stands while that hash matches. An earlier version reads the list as a hash that does not match, and runs the reader again. A first run reads the whole intent, as does one after a row of one hash that no longer matches; a later one reads only the items that changed since the row, a removed one among them (spec-controller E165). `record round` with a round's findings adds each newly settled non-goal to `Intent`, and replaces one hash that still matches with the list. `record ready` writes no row while a run is called for, on the Council's acceptance too, save once the review has stopped since its count began (`rounds.spec.md` E8), when the row names each intent item the reader has not read as it now stands; and when it writes one it moves the reader row's `Intent` and `Commit` to the accepted spec.
+  <!-- ail from: project-spec#K14, cyber-sdd#492; sdd.why: Readiness reads the independent reader's recorded result where one is called for (spec-controller E165), and a baseline of each item tells a change the reader has to read from one the Council settled. -->
 
 ### **UC1** — Record a code verdict (A1)
 
@@ -149,7 +149,7 @@ flowchart TD
   W -->|E43: an eval case with a judge check, and no judge given| rej
   W -->|E44: known-failing with no reason, over a row that stood at the base| kf[The reason filled in from that row]
   W -->|E45: known-failing with no reason and no such row| rej
-  Y -->|E46: the reader's run| rdr[One row in the Reader runs section, which readiness needs]
+  Y -->|E46: the reader's run| rdr[One row in the Reader runs section, which readiness needs save on an acceptance after a stop]
   F -->|E2: the judge model| oE2[In the Judge column, empty when a script decided the verdict]
   W -->|E5: a row other than the review one| oE5[Inputs cell last, holding the hashes of the inputs]
   W -->|E6: the record is new| oE6[Starts with the Verdicts heading, a blank line and the table]
@@ -189,7 +189,7 @@ flowchart TD
   <!-- ail -->
 - **E7** (derived) the key of a row is its criterion ID, such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it in its place and changes no other row but those E31 drops, so a verdict and a mark each keep one row per criterion.
   <!-- ail sdd.from: controller, project-spec#R195 -->
-- **E8** (derived) a row written changes no statement of a spec and no other row but those E31 and E37 drop, and the script reads a realization only to hash it.
+- **E8** (derived) a row written changes no statement of a spec and no other row but those E31 and E37 drop and the reader row E46 updates, and the script reads a realization only to hash it.
   <!-- ail sdd.from: controller -->
 - **E9** (assumed) a row for a criterion with no row is appended after the last row of its table.
   <!-- ail -->

@@ -56,7 +56,9 @@ plugin's `start-mission`, not here.
   wording is fixed, and a statement about how the thing works inside moves to the code spec, a settled one only with the
   Council's approval. Six rounds may fail, or as many as the `specReviewRounds` setting says, with a rethink after each
   second one, and a closing read of what changed last comes before the spec is ready. What that read leaves once no more
-  rounds may fail goes to the Council in one message. A criterion revised in two or more rounds is checked for placement
+  rounds may fail goes to the Council in one message. The reads of its answers are limited too: a rethink after the
+  second that fails, and back to the Council at the fourth, or at the setting when that is smaller. A review that passed
+  and called for no edit ends its count, so the next change starts at zero. A criterion revised in two or more rounds is checked for placement
   before it is revised again.
 - **Split** moves a spec into a parent and feature specs by capability, never by layer, keeping every ID, in a commit
   that only moves text.

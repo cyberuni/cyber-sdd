@@ -4708,6 +4708,8 @@ From the cold review of the Reconcile of cyber-sdd#473, #451, #452: the statemen
 
 Revised after a review round on the edge statements (cyber-sdd#473, #451, #452): the same edge given to move it off a chart that does not take it has an effect.
 
+Added with the rebase onto #494: removing a why that is not there is refused (R565), and the list of changes with no effect did not name it.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
@@ -4779,6 +4781,8 @@ Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as wa
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
 
 Closing check of cyber-sdd#304: Added the test src/spec/statement-update.test.ts#E35 to the edge.
+
+Updated through the command: text.
 
 Updated through the command: text.
 
@@ -5427,6 +5431,8 @@ Options: refuse the change, or write it and name the edge. Written, since a stat
 Revised after the next review round (cyber-sdd#473, #451, #452): whether an edge already failing is named was unsaid.
 
 Reconciled from the code gate's finding F7 on statement-move.spec.md E29 (commit d39e7a83). Options: refuse such a move, or write it and name the statement. Written and named, as the other broken edges are: nothing is lost and no reference breaks.
+
+Reworded: a label that only mentions an ID names it without defining it, and only a defining label counts (R571).
 
 ## R575
 

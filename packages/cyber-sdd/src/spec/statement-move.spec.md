@@ -63,7 +63,7 @@ flowchart TD
   U -->|E26: a shared line, or several edges or rows| oshared[Refused, nothing written]
   U -->|E27: an edge left failing the check| ofail[Written, each such edge named]
   U -->|E28: a state-list item names it| oitem[Moved, the item left to edit]
-  U -->|E29: a statement no edge or row names| ounnamed[Moved, the statement named]
+  U -->|E29: a statement no edge defines and no row names| ounnamed[Moved, the statement named]
 ```
 
 - **E1** (derived) a statement moved to another spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -122,5 +122,5 @@ flowchart TD
   <!-- ail from: spec-integrity#R574 -->
 - **E28** (assumed) a move in a code spec whose decision graph has no chart leaves a state-list item that names the statement as it is, and the result says under `toEdit` to edit it (R573).
   <!-- ail from: spec-integrity#R573 -->
-- **E29** (assumed) a move of an `E` statement that no edge label or table row names, into a code spec whose decision graph has a chart, is written, and the result names the statement under `failing`; an accepted departure from a check is not named (R574).
+- **E29** (assumed) a move of an `E` statement that no edge label defines and no table row names, into a code spec whose decision graph has a chart, is written, and the result names the statement under `failing`; an accepted departure from a check is not named (R574).
   <!-- ail from: spec-integrity#R574 -->

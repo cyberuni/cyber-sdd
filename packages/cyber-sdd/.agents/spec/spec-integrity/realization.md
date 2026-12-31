@@ -1505,7 +1505,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R535
 
-- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`, `src/spec/statement-update.test.ts#E60`.
+- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`, `src/spec/statement-update.test.ts#E56`, `src/spec/statement-update.test.ts#E60`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-update.ts -->
 - **R535.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-renumber.ts -->

@@ -21174,6 +21174,13 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "R565",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R565"
+							]
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G18",
 							"resolved": [

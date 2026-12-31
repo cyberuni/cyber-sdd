@@ -171,3 +171,5 @@ cyber-sdd#473, #451, #452: an item of a state list is prose the command cannot r
 ## E29
 
 Source: a Reconcile of 56581a35. Such a move succeeded and said nothing, though the check of the destination then fails (spec-integrity#R568).
+
+Reworded as spec-integrity R574.

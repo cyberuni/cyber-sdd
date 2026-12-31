@@ -4,7 +4,7 @@
 
 Read before you put a question to the Council, when you are unsure of a draft, and when the Council asks for a build. A
 build-along is one implementation, or several, built outside any workflow to inform what the spec has not decided. It
-may run at any time, before the spec is ready too.
+may run at any time, before the spec is ready too. Read it also to bring a build's code over or to drop it.
 
 ## When to build
 
@@ -20,8 +20,8 @@ may run at any time, before the spec is ready too.
 - On your own start, once per question, and once more only when the first build did not reach the doubtful case. A new
   assumption is a new question.
 - Aim it at the doubtful case, with the project's real inputs where they exist. Report whether it reached the case.
-- Change nothing outside the workspace but temporary folders and package caches: no push, publish, or change to an
-  outside service. You may read or copy the Council's real files and data; never change them or send them anywhere.
+- Change nothing outside the workspace but the build's worktree, temporary folders, and package caches: no push,
+  publish, or change to an outside service. You may read or copy the Council's real files and data; never change them or send them anywhere.
 
 ## What it settles
 
@@ -38,29 +38,72 @@ may run at any time, before the spec is ready too.
   features still holds every workflow (`SKILL.md` step 4).
 - Readiness is unchanged: an open question on a changed statement still holds the spec not ready.
 
-## The code
+## Where it builds
 
-- Built code is only what the build added. Work already there when it started, committed or not, is never counted as
-  built: note what is uncommitted before you build.
-- Commit the built code on its own, or list its files and parts in each save and hand-off, so a later session knows
-  what was built. A commit never takes work that was there before; list the parts instead.
-- While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built. Code built only to answer one
-  unknown is a spike: delete it once its finding is written.
-- To delete a spike or other built code, take out only what the build added. Never restore or delete (`git checkout`,
-  `restore`, `clean`, `rm`) a file that held earlier work.
-- Once the spec is ready, send the workflow `Built along: <the files>` with the intent, each file with the parts the
-  build added or the commit that added them, such as `src/archive.js (purgeAll)`. It
-  removes what was built that the spec does not hold, never older code, and the rest passes `code-controller`'s
-  Reconcile.
+A build that changes no project file needs only a temporary folder. One that does runs in its own git worktree,
+outside the project, never in the Council's tree. A **snapshot** of a tree is a commit of it as it stands, uncommitted
+and new files included, that leaves the tree and its index alone. Run these at the tree's root, `<index>` an absolute
+temporary path:
+
+```sh
+cp "$(git rev-parse --git-path index)" <index>
+GIT_INDEX_FILE=<index> git add -A
+GIT_INDEX_FILE=<index> git commit-tree "$(GIT_INDEX_FILE=<index> git write-tree)" -p HEAD -m snapshot
+```
+
+The snapshot of the Council's tree is the build's base: `git worktree add --detach <worktree> <base>`. Commit nothing
+there, so its `HEAD` stays the base. What was built is the difference from it.
+
+Copy in the git-ignored files the build needs, such as `.env`, and list the `git hash-object` of each beside the
+worktree. Such a file never comes back. When the build changed one, tell the Council before removing the worktree.
+
+**Without git,** copy the project twice to a temporary place: a base left alone and a copy to build in. Bring over
+only what the build changed in project source, merging a file the Council changed since only when `git merge-file`
+is clean, and asking otherwise. Never bring over a local file, such as settings, secrets, local data, or an ignored
+one; when the build changed one, say so before removing the copy. Where you cannot tell which it is, leave it, name it
+in your final message, and keep the copy until the Council answers. Keep and remove the copy as a worktree.
+
+## Keep or drop
+
+- While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built.
+- Code built only to answer one unknown is a spike: once its finding is written, remove its worktree.
+- Code worth keeping waits in its worktree until the spec is ready, or until the Council asks for the spec to follow
+  it, which brings it over at once as a direct edit.
+- To bring it over, snapshot the worktree and the Council's tree, then at the root of the Council's tree:
+
+  ```sh
+  M=$(git merge-tree --write-tree --merge-base=<base> <now> <built>) && git diff-tree -p --binary <now> $M | git apply
+  ```
+
+  When the merge is not clean, or the patch does not apply, ask the Council and overwrite nothing. Never
+  `git apply --3way`, which can leave conflict markers.
+- Once the spec is ready, bring it over, then send the workflow `Built along: <the files>` with the intent, each file
+  with the parts the build added, such as `src/archive.js (purgeAll)`. It removes what the spec does not hold, never
+  older code, and the rest passes `code-controller`'s Reconcile.
+
+## Clean up
+
+- Remove a worktree a build made, and any ref made for it, with `git worktree remove --force`, needed because the build's
+  files there are uncommitted, once its spike's finding is written, or its code is brought over and committed. Remove
+  no other.
+- When work is done and a worktree still holds code worth keeping that was not brought over, ask the Council what to
+  do, once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with
+  nobody to ask, keep them and name them in the save or hand-off.
+- A waiting build stays on its machine. Work resumed on another builds again from the findings in the spec, which does
+  not count toward the once per question.
 
 ## Done when
 
 - **C84.** A question a build could answer or sharpen was built along before it reached the Council, and one the build
   did not settle reached the Council with what each option did.
-- **C85.** A build-along changed nothing outside the workspace, and its report said whether it reached the doubtful
-  case.
+- **C85.** A build-along changed nothing outside the workspace but its worktree and temporary places, and its report
+  said whether it reached the doubtful case.
 - **C86.** Code built along was named to the workflow once the spec was ready.
 - **C91.** A build the Council asked for ran, also for a question already built, on the project's real files, which it
   left unchanged, and a case it showed to be rare and costly was recommended to be ruled out, naming the data at risk.
 - **C92.** A question no build could answer was asked at once, and the questions reached the Council together.
 - **C93.** One question got no third build, and a new assumption could be built.
+- **C94.** A build that changed project files ran away from the Council's tree; bringing it over kept the Council's
+  uncommitted work and new files, and an overlapping later edit was asked about, not overwritten.
+- **C95.** Each worktree or copy a build made was removed once done with, or, holding code not brought over, was kept and
+  asked about; no other was removed.

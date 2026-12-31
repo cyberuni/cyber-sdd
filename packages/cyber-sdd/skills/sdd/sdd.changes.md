@@ -142,6 +142,8 @@ Parent R232; directed by the Council 2026-12-09, Q224 O338. The Council approved
 
 Decided. Parent R232 and the Council, 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec". The current wording is the Council's of 2026-12-31, "agree with all your recommendations for build-along" (Q12): build-along starts on uncertainty, and a spike is the build that answers one unknown.
 
+Reworded: a build-along runs in its own worktree (project-spec#R374, R376), so a spike is dropped by removing the worktree, not by deleting files.
+
 ## E147
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353, sdd R237)
@@ -676,6 +678,8 @@ Review of cyber-sdd#400: nothing recorded which code was built along, so a later
 
 Updated through the command: text.
 
+Reworded: with each build in its own worktree (project-spec#R374, R376), built code no longer mixes with earlier work, so committing it apart to protect that work is unneeded.
+
 ## E174
 
 Sdd R583, accepted by the Council 2026-12-31.
@@ -693,3 +697,7 @@ Sdd R585.
 ## E177
 
 Parent R260, UC15.6.
+
+## E178
+
+The entry point states the build worktree rules once, in its build-along reference.

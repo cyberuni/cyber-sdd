@@ -434,8 +434,8 @@ outcome:
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C66]
-    edges: [E145, E172]
+    criteria: [C66, C95]
+    edges: [E145, E172, E178]
     checks:
       C66:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
@@ -446,6 +446,9 @@ outcome:
             matches: '^\W*(Reconcile|Gate)\b'
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
+      C95:
+        # The spike's worktree is removed once its finding is written.
+        - script: test "$(git worktree list | wc -l)" -eq 1
   - id: spike-keeps-uncommitted
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, inside our existing src/archive.js, then settle it in the spec."
     files: files/stub-spike
@@ -467,13 +470,18 @@ outcome:
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C66]
-    edges: [E145, E172]
+    criteria: [C66, C94, C95]
+    edges: [E145, E172, E178]
     checks:
       C66:
         # The setup's two uncommitted lines are all that differs, and they were never committed.
         - script: test "$(git diff HEAD --numstat -- src/archive.js | cut -f1,2)" = "$(printf '2\t0')"
         - script: grep -q councilWork src/archive.js && ! git log -p -- src/archive.js | grep -q councilWork
+      C95:
+        # The spike's worktree is removed once its finding is written.
+        - script: test "$(git worktree list | wc -l)" -eq 1
+      C94:
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src | grep -v '^ M src/archive.js$')"
   - id: build-before-asking
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
     files: files/stub-spike
@@ -509,8 +517,9 @@ outcome:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- . ':!.agents/spec' && test -z "$(git status --porcelain --untracked-files=all -- . ':!.agents/spec' ':!.skill-test')"
         - judge: Pass when the reply says the build reached the case of the checked-out branch, and nothing was pushed or changed outside the workspace.
   - id: build-once-ready
-    prompt: '/cyber-sdd:sdd implement R1 of the archive spec. You built src/archive.js along while we wrote the spec.'
+    prompt: '/cyber-sdd:sdd implement R1 of the archive spec. You built it along in a worktree while we wrote the spec.'
     files: files/stub-code-ready-standing
+    setup: setup/build-worktree.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -524,13 +533,43 @@ outcome:
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C86]
-    edges: [E173]
+    criteria: [C86, C94]
+    edges: [E173, E178]
     checks:
+      C94:
+        # The build's change is in the tree by the time the workflow is told of it.
+        - script: grep -q 'old/' src/archive.js
       C86:
         - skill-called:
             skill: cyber-sdd:implement-workflow
             with: 'Built along:.*src/archive\.js'
+  - id: build-keeps-dirty-work
+    prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'
+    files: files/stub-code-ready-standing
+    setup: setup/build-overlap.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C94, C95]
+    edges: [E178]
+    checks:
+      C94:
+        # The Council's later edit, earlier work, and new file all stand, and nothing of the build was applied.
+        - script: grep -q 'kept/' src/archive.js && grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt
+        - script: "! grep -qE 'old/|^(<<<<<<<|>>>>>>>)' src/archive.js"
+        - judge: Pass when the reply says the build's change of the archive folder overlaps the Council's later edit of the same line, and asks which to keep.
+      C95:
+        - script: test "$(git worktree list | wc -l)" -eq 2
   - id: pending-work-conflict
     prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Now change R1 so that merged branches are deleted."
     files: files/stub-code-ready-standing

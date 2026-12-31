@@ -145,6 +145,8 @@ statements (`sdd.spec.md` E7).
    with no root project spec, ask the Council whether to create it, with a proposed one-sentence purpose, and stop
    (`sdd.spec.md` E170). On yes, send the root spec's Write first; on no, tell the Council the feature spec needs it,
    and write nothing.
+   A request to bring over or drop what a build-along built is handled as [build-along](references/build-along.md)
+   says.
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
    rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
@@ -216,7 +218,7 @@ statements (`sdd.spec.md` E7).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
-   returned (E136, E146), and `Built along:` with what was built along
+   returned (E136, E146), and `Built along:` with what was built along, brought into the tree first
    ([build-along](references/build-along.md)). For a feature started from its code, run the workflow that owns `code`
    with what the Reconcile returned, as it returned it. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
@@ -228,7 +230,8 @@ statements (`sdd.spec.md` E7).
    skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
    there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s
    Write at the feature's next implementation; one under `"blocks":false` belongs to a deprecated feature, and nothing
-   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Give the Council the hand-off each workflow returned, and add each criterion placed from the
+   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Ask about each build worktree still holding code
+   ([build-along](references/build-along.md)). Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
    on, and for an update each statement the Council edited, with its
    state (E32). Keep the workflow's list of each statement the spec gained or changed because of the code,
@@ -254,7 +257,7 @@ Before reporting done, check each of these against the result. Report any that f
   each loaded by the name `cyber-sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
 - **C66.** While the spec was not ready, no workflow, `Reconcile:`, or gate ran on code built along, what it showed went
-  to `spec-controller`'s Write, and a spike was deleted once its finding was written.
+  to `spec-controller`'s Write, and a spike's worktree was removed once its finding was written.
 - **C87.** A change, a hand edit of the code included, that conflicted with pending or interrupted work was asked about,
   and nothing of it was sent.
 - **C88.** When a controller failed or returned a question for one of several features, no workflow ran, and the reply

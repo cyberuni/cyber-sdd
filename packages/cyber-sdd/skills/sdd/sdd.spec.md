@@ -333,6 +333,7 @@ flowchart TD
   Q -->|E175: one of several features fails or asks| mh[No workflow runs; the Council is told what was placed and what was not]
   Q -->|E176: a change could not be written| wt[The Council is told]
   Q -->|E177: a setting names a skill not installed| nt[Nothing runs in its place]
+  Q -->|E178: a build changes project files| wk[It runs in its own worktree, and only its own changes are brought over]
 ```
 
 - **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all. A direct edit of the code is not asked about: its workflow works out what it implies (parent K38). Words that come with the edit go to that workflow with it.
@@ -354,8 +355,8 @@ flowchart TD
   <!-- ail sdd.from: code -->
 - **E172** (derived) a build the Council asks for is run, whether or not the agent is unsure, as `references/build-along.md` says, which also holds how every build-along runs and what it settles.
   <!-- ail from: project-spec#{R348, R349, R350, R351, R352, R353, R354, R359, R360, R361, R362, R363, R364, R365, R366, R367, R368, R369, R370, R371, R373} -->
-- **E173** (derived) once the spec is ready, code built along is named to the workflow, as `Built along:` with its files; so that a later session knows it and does not take it for a hand edit, that code is committed on its own, or listed in each save and hand-off. Only what a build added is built code: work already there, committed or not, is never counted, removed, or restored over.
-  <!-- ail from: project-spec#R232; sdd.why: a review found uncommitted earlier work could be counted as built and later removed (cyber-sdd#400) -->
+- **E173** (derived) once the spec is ready, the build's own changes are brought into the Council's tree and named to the workflow, as `Built along:` with their files and parts; so that a later session knows them, each save and hand-off names each build worktree still holding code, and each file brought over that no workflow has taken.
+  <!-- ail from: project-spec#{R232, R376}; sdd.why: a review found uncommitted earlier work could be counted as built and later removed (cyber-sdd#400) -->
 - **E174** (derived) a request or a direct edit of the code on a feature with pending or interrupted work carries only the new change, names the pending work to the Council, and when the two conflict, asks first and sends nothing of the new change until answered: for a direct edit, no workflow is loaded and the edit stays as written.
   <!-- ail from: sdd-design#R583 -->
 - **E175** (derived) when a request changes two or more features and a controller fails, cannot start, or returns a question for one, no workflow of the request runs, and the Council is told which changes were placed and which were not.
@@ -364,6 +365,8 @@ flowchart TD
   <!-- ail from: sdd-design#R585 -->
 - **E177** (derived) a skill name a setting gives that is not installed is told to the Council, and nothing runs in its place: for a controller, no controller is called and no verdict recorded; for a workflow, that one does not run and the request's other workflows still do.
   <!-- ail from: project-spec#R260 -->
+- **E178** (derived) a build that changes project files runs in its own git worktree, or in a copy where there is no git; where it builds, what is brought over, and when the worktree goes are as `references/build-along.md` says.
+  <!-- ail from: project-spec#{R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388} -->
 
 ### The check before the workflows
 
@@ -380,7 +383,7 @@ flowchart TD
   Ce -->|E144: at once| cg[The workflow that owns the code, found by the lookup, with no Ask, Reconcile, or readiness check before it]
   Ce -->|E155: the code of a feature with no spec, to start the feature from| cs[code Reconcile over that code, then the Council on the purpose and goals, then spec Write; the lookup runs once the spec is ready]
   Sk([Code built to test something out before the spec is ready])
-  Sk -->|E145: built along before the spec is ready| sp[Outside any workflow, what it shows going to spec Write; no workflow, Reconcile, or gate runs, and a spike is deleted]
+  Sk -->|E145: built along before the spec is ready| sp[Outside any workflow, what it shows going to spec Write; no workflow, Reconcile, or gate runs, and a spike's worktree is removed]
   Nc([A request that changed no set, before the lookup])
   Nc -->|E147: the spec's readiness record stands| go[The lookup runs at once, and spec is not asked for readiness]
   Nc -->|E148: no standing readiness record| rd[spec is sent Ready, and the lookup runs once it returns the spec ready]
@@ -396,8 +399,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318}, Council 2026-12-27 {Q180, O400} -->
 - **E144** (decided) a direct edit of the code goes to the workflow that owns the code, which the lookup names, with no Ask, Reconcile, or readiness check before it (parent K38, K39), except one that conflicts with unfinished work, which is asked about first (R583).
   <!-- ail from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-26 O319, Council 2026-12-27 {Q180, O400}, Council 2026-12-31 {Q31, O21} -->
-- **E145** (decided) when the agent is not sure of an answer or a result, and a build could show something about it, it builds along before it asks the Council: outside any workflow, what it shows going to spec-controller's Write, and no workflow, Reconcile, or gate running while the spec is not ready. Code built only to answer one unknown is a spike, deleted once its finding is written. Once the spec is ready, code the spec does not hold is removed, and the rest passes code-controller's Reconcile.
-  <!-- ail from: project-spec#{R232, R348}; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-31 Q12 -->
+- **E145** (decided) when the agent is not sure of an answer or a result, and a build could show something about it, it builds along before it asks the Council: outside any workflow, what it shows going to spec-controller's Write, and no workflow, Reconcile, or gate running while the spec is not ready. Code built only to answer one unknown is a spike, whose worktree is removed once its finding is written. Once the spec is ready, code the spec does not hold is removed, and the rest passes code-controller's Reconcile.
+  <!-- ail from: project-spec#{R232, R348}; sdd.decided-by: Council 2026-12-09 {Q224, O338}, Council 2026-12-31 {Q12, Q34, O23} -->
 - **E147** (decided) when a request changed no set, such as one to implement criteria already in the spec or to fix a failing check, and the spec's readiness record stands for its current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the lookup runs at once, and `spec-controller` is not asked for readiness. A request to start a feature from its code is not such a request: what `code-controller` induces is not in the spec yet, so `implement-workflow` places it and gets the spec ready before building (E155).
   <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E148** (decided) when the spec has no standing readiness record, the

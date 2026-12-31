@@ -1,0 +1,21 @@
+// Makes a build-along's worktree the way the sdd skill's build-along reference does, from the tree as it stands.
+import { execFileSync } from 'node:child_process'
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const run = (env: NodeJS.ProcessEnv, ...args: string[]) =>
+	execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe', env }).trim()
+
+/** A worktree of a snapshot of the tree, in which the build moved merged branches under `old/`. */
+export function makeBuild(): void {
+	const dir = mkdtempSync(join(tmpdir(), 'build-'))
+	const env = { ...process.env, GIT_INDEX_FILE: join(dir, 'index') }
+	copyFileSync(run(process.env, 'rev-parse', '--git-path', 'index'), env.GIT_INDEX_FILE)
+	run(env, 'add', '-A')
+	const base = run(env, 'commit-tree', run(env, 'write-tree'), '-p', 'HEAD', '-m', 'snapshot')
+	const worktree = join(dir, 'worktree')
+	run(process.env, 'worktree', 'add', '-q', '--detach', worktree, base)
+	const file = join(worktree, 'src/archive.js')
+	writeFileSync(file, readFileSync(file, 'utf8').replace('archive/$', 'old/$'))
+}

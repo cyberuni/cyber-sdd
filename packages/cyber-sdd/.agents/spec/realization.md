@@ -922,6 +922,81 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R373.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-requested-again`.
   <!-- ail sdd.from: sdd -->
 
+## R374
+
+- **R374.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-keeps-uncommitted`, `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R375
+
+- **R375.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R376
+
+- **R376.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-before-spec`, `build-once-ready`.
+  <!-- ail sdd.from: sdd -->
+
+## R377
+
+- **R377.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R378
+
+- **R378.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R379
+
+- **R379.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-before-spec`, `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R380
+
+- **R380.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-before-spec`, `spike-keeps-uncommitted`.
+  <!-- ail sdd.from: sdd -->
+
+## R381
+
+- **R381.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R382
+
+- **R382.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `build-keeps-dirty-work`.
+  <!-- ail sdd.from: sdd -->
+
+## R383
+
+- **R383.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R384
+
+- **R384.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R385
+
+- **R385.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R386
+
+- **R386.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R387
+
+- **R387.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
+## R388
+
+- **R388.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1).
+  <!-- ail sdd.from: sdd -->
+
 ## Untraced
 
 - R1
@@ -1059,18 +1134,3 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R340
 - R341
 - R342
-- R374
-- R375
-- R376
-- R377
-- R378
-- R379
-- R380
-- R381
-- R382
-- R383
-- R384
-- R385
-- R386
-- R387
-- R388

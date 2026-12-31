@@ -2833,3 +2833,63 @@ Updated through the command: text.
 ## R388
 
 Assumed, carrying the Council's Q34 O23 (a copy without git) and P13 (ignored files never come back) to the copy. Options: bring such a change over; or leave it and tell. Chosen the second: R373 says a build-along never changes the Council's real data.
+
+## R374.1
+
+Derived from how the code is split: sdd UC14 carries R374 (cyber-sdd#400).
+
+## R375.1
+
+Derived from how the code is split: sdd UC14 carries R375 (cyber-sdd#400).
+
+## R376.1
+
+Derived from how the code is split: sdd UC14 carries R376 (cyber-sdd#400).
+
+## R377.1
+
+Derived from how the code is split: sdd UC14 carries R377 (cyber-sdd#400).
+
+## R378.1
+
+Derived from how the code is split: sdd UC14 carries R378 (cyber-sdd#400).
+
+## R379.1
+
+Derived from how the code is split: sdd UC14 carries R379 (cyber-sdd#400).
+
+## R380.1
+
+Derived from how the code is split: sdd UC14 carries R380 (cyber-sdd#400).
+
+## R381.1
+
+Derived from how the code is split: sdd UC14 carries R381 (cyber-sdd#400).
+
+## R382.1
+
+Derived from how the code is split: sdd UC14 carries R382 (cyber-sdd#400).
+
+## R383.1
+
+Derived from how the code is split: sdd UC14 carries R383 (cyber-sdd#400).
+
+## R384.1
+
+Derived from how the code is split: sdd UC14 carries R384 (cyber-sdd#400).
+
+## R385.1
+
+Derived from how the code is split: sdd UC14 carries R385 (cyber-sdd#400).
+
+## R386.1
+
+Derived from how the code is split: sdd UC14 carries R386 (cyber-sdd#400).
+
+## R387.1
+
+Derived from how the code is split: sdd UC14 carries R387 (cyber-sdd#400).
+
+## R388.1
+
+Derived from how the code is split: sdd UC14 carries R388 (cyber-sdd#400).

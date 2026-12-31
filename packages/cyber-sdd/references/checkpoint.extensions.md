@@ -18,8 +18,8 @@ implementation; for any other topic every point is skipped. `<rules>` is `node <
 3. **Offer the tracker update.** When the spec names a tracker item, offer to update it with the next step and the
    state of the work. Offer nothing when it names none.
 4. Return, with the next step first: each settled statement with its state (under `## Settled decisions`), each
-   answered question with its answer, each open question (under `## Open questions`), the code built along with its
-   files and parts (under `## Built along`), and each file still uncommitted,
+   answered question with its answer, each open question (under `## Open questions`), each build worktree with what it
+   holds, and code brought over that no workflow has taken, with its files and parts (under `## Built along`), and each file still uncommitted,
    a declined offer's change included, under `## Not in git` as `git status --short` prints it (`nothing` when `count`
    is 0). Write the checkpoint whether the Council accepted or declined each offer.
 

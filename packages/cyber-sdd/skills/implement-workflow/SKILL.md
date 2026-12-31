@@ -30,8 +30,8 @@ do that work yourself, in this session, the statements, the code, and the tests 
   criteria to implement, the feature to start from its code, the failing check, or the spec to derive tests from;
 - for a feature started from its code: the statements `code-controller`'s Reconcile returned;
 - the answers the Council gave to what this workflow returned on an earlier call;
-- `Built along: <files>`, the files a build-along built before the spec was ready, each with the parts it added or the
-  commit that added them.
+- `Built along: <files>`, the files a build-along built before the spec was ready, each with the parts it added, already in
+  the tree.
 
 ## What goes back to the caller
 

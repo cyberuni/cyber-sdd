@@ -10,7 +10,7 @@ Write the spec first. Build while writing it when the Council asks for a build, 
 1. **Something is unknown that building would show,** such as whether a platform allows it, a design choice that
    reading cannot settle, or a conflict in the spec that only trying both sides resolves. Build along, outside any
    workflow, as the `sdd` skill's build-along rules say, and write what it showed into the spec through
-   `spec-controller`. Code built only to answer one unknown is a spike: delete it once its finding is written.
+   `spec-controller`. Code built only to answer one unknown is a spike: remove its worktree once its finding is written.
 2. **The spec is close to ready:** each goal has its use cases and criteria, and no open question changes what to
    build. Once `spec-controller` returns the spec ready, run the workflows as `SKILL.md` steps 6 and 7 say: they build to the spec, with the
    tests its criteria name, or an eval for agent instructions.

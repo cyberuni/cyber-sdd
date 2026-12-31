@@ -45,7 +45,7 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. With a `Built along: <files>` line, remove
    from those files the code built along that no spec statement holds. Code that was there before, committed or not, stays, held or not; never restore or delete a file that held it;
-   where its commit or the named parts do not show which is which, keep it and return it. Build each piece by
+   where the named parts do not show which is which, keep it and return it. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
    the gate's judge grades the piece by (E122). With the default
    `cyber-sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings

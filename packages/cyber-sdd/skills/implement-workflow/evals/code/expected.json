@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2027-01-01T00:53:14.489Z",
+	"at": "2027-01-01T01:41:13.902Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 18.2492,
-	"totalRuns": 55,
+	"cost": 18.4661,
+	"totalRuns": 56,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-25T03:42:39.200Z",
@@ -18,9 +18,10 @@
 			"2026-12-28T05:32:12.754Z",
 			"2026-12-28T05:33:18.845Z",
 			"2026-12-28T05:33:20.767Z",
-			"2027-01-01T00:53:14.489Z"
+			"2027-01-01T00:53:14.489Z",
+			"2027-01-01T01:41:13.902Z"
 		],
-		"entries": 47
+		"entries": 48
 	},
 	"criteria": [
 		"C80",
@@ -114,6 +115,54 @@
 					"model": "4667d7dec2710bfc",
 					"judge": "74234e98afe7498f",
 					"plugin": "23e9847f7ef26a22"
+				}
+			}
+		},
+		"code-built-along": {
+			"scope": "code",
+			"status": "pass",
+			"passed": 1,
+			"ran": 1,
+			"criteria": {
+				"C53": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.2169,
+					"max": 0.2169,
+					"input": 619636,
+					"output": 4219,
+					"durationMs": 44380
+				}
+			},
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2027-01-01T01:41:13.902Z",
+			"hashes": {
+				"case": "sha256:c9537435cb34aec6c7a88db8166b4f825b8d56e08f9ba20a619286677ae98682",
+				"scope": "sha256:dd660fcc483a49198f1296411e2d1a168da82f01bb1d06ae4b7173aa39a5671e",
+				"basis": "edges",
+				"outside": "sha256:f87bae0b8f73a08867abed6520e2dad22eead6157c98e7cc574071b3f76fd2ab",
+				"run": {
+					"case": "8433d0da713827ce",
+					"skill": "299a0d9e8a951dcf",
+					"checks": "6b31c3f0abd3cb71",
+					"timeout": "e49ec846db7527df",
+					"harness": "d84da32b9aa10a02",
+					"provider": "62d0cb78da72b0b7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "74234e98afe7498f",
+					"plugin": "f6c74e1736719653"
 				}
 			}
 		},

@@ -767,8 +767,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P6}; sdd.serves: G7 -->
 - **R362** (accepted) Questions for the Council reach it together, save a conflict that R339 covers, which is asked as R339 says.
   <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P7}; sdd.serves: G7 -->
-- **R363** (accepted) Where the agent is unsure about a draft, by the signs of low confidence (R313) that also make it build along, and a build could show something about it, the draft is built along first and the judge then reads the text with what the build showed; a draft the agent is sure of goes straight to the judge. The rethink after each second failed review round (R308) includes a build when a build could test the assumption; otherwise it is as R308 says. A wording-only change is judged without a build.
-  <!-- ail from: UC*; sdd.decided-by: Council 2026-12-31 {Q26, O15}; sdd.serves: G7 -->
+- **R363** (accepted) Where the agent is unsure about a draft, by the signs of low confidence (R313) that also make it build along, or the Council is unsure about it, and a build could show something about it, the draft is built along first and the judge then reads the text with what the build showed; any other draft goes straight to the judge. The rethink after each second failed review round (R308) includes a build when a build could test the assumption; otherwise it is as R308 says. A wording-only change is judged without a build.
+  <!-- ail from: UC*; sdd.decided-by: Council 2026-12-31 {Q26, O15, Q38}; sdd.serves: G7 -->
 - **R364** (assumed) A question of fact that a build-along settles is recorded `assumed`.
   <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
 - **R365** (assumed) A build-along the Council requests is aimed at what the request names, and is honored again for a question already built: the once-per-question limit of R351 is on builds the agent starts.

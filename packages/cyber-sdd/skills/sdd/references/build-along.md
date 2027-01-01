@@ -2,7 +2,7 @@
 
 # Build-along
 
-Read before you put a question to the Council, when you are unsure of a draft, and when the Council asks for a build. A
+Read before you put a question to the Council, when you or the Council are unsure of a draft, and when the Council asks for a build. A
 build-along is one implementation, or several, built outside any workflow to inform what the spec has not decided. It
 may run at any time, before the spec is ready too. Read it also to bring a build's code over or to drop it.
 
@@ -11,8 +11,8 @@ may run at any time, before the spec is ready too. Read it also to bring a build
 - **You are not sure** of an answer or a result (a sign of low confidence), and a build could answer the question or
   sharpen your recommendation: build before you ask the Council. Where no build could, ask at once.
 - **The Council asks for one:** build, sure or not, aimed at what it names, also for a question already built.
-- **You are unsure of a draft,** and a build could show something about it: build first, and send what it showed with
-  `Ready:`. A draft you are sure of goes straight to `Ready:`. A wording-only change needs no build; a change to a
+- **You or the Council are unsure of a draft,** and a build could show something about it: build first, and send what it showed with
+  `Ready:`. A draft neither is unsure of goes straight to `Ready:`. A wording-only change needs no build; a change to a
   skill's or an agent's instructions is not wording-only.
 
 ## The build

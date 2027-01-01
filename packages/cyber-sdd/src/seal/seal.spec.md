@@ -38,11 +38,11 @@ flowchart TD
   gate -->|E10: a manifest removed| gone[Broken unless its spec folder went too]
 ```
 
-- **E1** (derived) the manifest lists each sealed test file once with a hash of its content, relative to the project root, in sorted order.
+- **E1** (derived) the manifest lists each sealed test file once with a hash of its content, a text file's line endings read as LF, relative to the project root, in sorted order.
   <!-- ail sdd.from: project-spec#R221 -->
 - **E2** (derived) a seal of no file, of a file that does not exist, or of one outside the project is refused and writes nothing.
   <!-- ail sdd.from: project-spec#R221 -->
-- **E3** (derived) a check is intact when each file the manifest at the seal commit lists holds content with the hash listed for it.
+- **E3** (derived) a check is intact when each file the manifest at the seal commit lists holds content with the hash listed for it, so a checkout where git converted the line endings is intact.
   <!-- ail sdd.from: project-spec#R221 -->
 - **E4** (derived) a listed file that differs or is gone is named, whether or not the change was committed.
   <!-- ail sdd.from: project-spec#R221 -->

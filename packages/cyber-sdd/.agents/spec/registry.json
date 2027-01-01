@@ -62034,6 +62034,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-03 {Q135, D11}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2027-01-01 O13",
+							"resolved": []
 						}
 					]
 				},
@@ -62044,6 +62049,13 @@
 							"item": "project-spec#R196",
 							"resolved": [
 								".agents/spec/README.md#R196"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E1",
+							"resolved": [
+								"src/verdicts/hash.spec.md#E1"
 							]
 						}
 					]

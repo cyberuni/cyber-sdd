@@ -48,8 +48,17 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 
 ## A hand edit of the code
 
+<!-- ail depends: references/build-along.md -->
+
 For a `<prompt>` about a feature that has a spec, first run `node <this skill's folder>/scripts/rules.mjs questions
 <feature>`. It lists the open questions, and gives an `edit` for each one that a hand edit of the code left.
+
+When the edit conflicts with pending or interrupted work on the feature, an unfinished change the Council asked for or a
+saved checkpoint of one, ask the Council first: load no workflow and change no file, the edit left as written, until it
+answers. Once it has answered, or with no conflict, carry the edit as below, and name the pending work in your reply.
+
+When the code the spec is to follow is still waiting in a build, first bring it over as
+[build-along](references/build-along.md) says. It is then a hand edit of the code.
 
 When the request answers a question that has an `edit`, though it says nothing of an edit, or says that the code of a
 feature with a spec was edited by hand, or asks for that spec to follow code already built, run `node <this skill's
@@ -75,10 +84,11 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 
 ## Roles
 
-<!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.workflows -->
+<!-- ail depends: references/build-along.md, ref:cyber-sdd.controllers, ref:cyber-sdd.workflows -->
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
-record, no mark, and no code or test itself, and judges no criterion.
+record, no mark, and no code or test itself but what a [build-along](references/build-along.md) builds, and judges no
+criterion.
 
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set, the code specs too: a change
   asked of a `<name>.spec.md` beside a code file goes to `code-controller`, by the workflow, and is no `Write:` to
@@ -90,6 +100,9 @@ record, no mark, and no code or test itself, and judges no criterion.
   (`metadata.reads`, `metadata.owns`); `implement-workflow` reads `spec` and owns `code` and `test`. Run a workflow by
   loading, in this session, the skill the `cyber-sdd.workflows` setting names for it, `cyber-sdd:<workflow>` by default, with the
   intent and the references to the criteria.
+- When a setting names a skill that is not installed, run nothing in its place, and tell the Council which name did not
+  resolve. A controller: call neither controller, so no verdict is recorded. A workflow: that one does not run, and the
+  request's other workflows still do.
 
 Start each call's text with its shape and a colon, then the intent and references, never the criteria's text:
 
@@ -98,11 +111,11 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
-| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller`, with `Changed:` and the statement IDs the run's Writes added or reworded | whether the spec is ready, the row it recorded, and the findings |
+| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller`, with `Changed:` and the statement IDs the run's Writes added or reworded, and `Built:` with what a build-along showed | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
 
-<!-- ail depends: #roles, ref:cyber-sdd.controllers, ref:cyber-sdd.delegation, ref:cyber-sdd.explore-method, ref:cyber-sdd.workflows -->
+<!-- ail depends: references/build-along.md, #roles, ref:cyber-sdd.controllers, ref:cyber-sdd.delegation, ref:cyber-sdd.explore-method, ref:cyber-sdd.workflows -->
 
 Load `cyber-sdd.controllers` and `cyber-sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
 `cyber-sdd.explore-method` before a spec is written, and `cyber-sdd.workflows` before step 7, each by its name. When that cannot
@@ -118,11 +131,15 @@ statements (`sdd.spec.md` E7).
    feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
    folder nor an implementation: tell the Council, call nothing, and stop (E125). Spec work, such as `review the
    spec`, that needs a feature, folder, or source and names none: ask the Council which, call nothing, and stop (E121).
-   Only these three stops come before the
-   Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
+   Of the stops for a request that cannot
+   be worked out, only these three come before the Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council. A request to build the change with TDD, such as `add token
    refresh, TDD` or "test-drive it", sets the mode: end the intent step 7 sends the workflow with `TDD`. A request about
    TDD, such as `document our TDD practice`, does not. The project's `mode` setting is the workflow's to read.
+   When the words leave a choice only the Council may make, ask it, and send nothing until it answers. When the feature
+   has pending or interrupted work, such as an unfinished change or a saved checkpoint, carry only the new change from
+   the sets as they stand, and name the pending work to the Council; when the two conflict, ask first and send nothing of
+   the new change until it answers.
 2. **Ask the controllers.** Send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
@@ -133,13 +150,18 @@ statements (`sdd.spec.md` E7).
    with no root project spec, ask the Council whether to create it, with a proposed one-sentence purpose, and stop
    (`sdd.spec.md` E170). On yes, send the root spec's Write first; on no, tell the Council the feature spec needs it,
    and write nothing.
+   A request to bring over or drop what a build-along built is handled as [build-along](references/build-along.md)
+   says.
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
    rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
 4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
    change when confident of their answer and their result, and record it `assumed`; put each question they return to the
-   Council with its recommendation and the sign that fired. Ask an open question as the spec holds it: read it from the
+   Council with its recommendation and the sign that fired. Before you put any question to the Council, one from
+   `Ready:` (step 6) or a workflow (step 8) too, follow [build-along](references/build-along.md). When a request changes more than one feature, and a controller fails, cannot
+   start, or returns a question for one, run no workflow for any of them, and tell the Council which changes were placed
+   and which were not. Tell it too, with one feature, when a change could not be written to the spec. Ask an open question as the spec holds it: read it from the
    spec's Open questions and give the question with its `Recommend:` and `Unsure:`, not the return's summary of it
    (E157); reading it there, you write no statement and answer none. These go to the Council, and no statement that the
    answer decides is settled until it answers; what is derived from code is still placed as derived: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
@@ -152,7 +174,7 @@ statements (`sdd.spec.md` E7).
    the non-goals, a purpose or goal derived from code, a settled statement, an `approved`, `known-issue`, or `declined` mark, publishing or pushing, a
    choice of scope, and accepting a review's findings. For a case of a spec's review, `spec-controller` answers it and
    records it `assumed` (the Rounds section of its judge reference), unless it is a protected matter, data can be lost
-   or exposed and neither the Council's words nor a settled statement gives the answer, the answer changes, narrows, or
+   or exposed and neither the Council's words nor a settled statement gives the answer (what should happen stays the Council's when a build showed it), the answer changes, narrows, or
    excepts a settled statement, or a named sign of low confidence is present, such as a test from the independent
    reader that could be filled only by adding behavior no goal needs. The leash covers no gate otherwise: every
    other four-try stop still goes to the Council. Name each statement you put to the Council by the ID
@@ -164,17 +186,18 @@ statements (`sdd.spec.md` E7).
    decided, its words copied unchanged or not; approved is only for text the Council wrote or edited in the spec itself,
    or wording it approved. Where the Council only said ok to a proposal, it is accepted. What `code-controller` derived is
    not yours to place: the workflow has it placed (E155).
-6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
+6. **Check each set first.** When the Council asks for a build, or you or the Council are unsure of a draft, follow
+   [build-along](references/build-along.md) first, before any `Ready:`. Find no workflow until every set the change touched has passed its check (E142). The
    spec set's check is its readiness, which only a `Ready:` call of `spec-controller` gives; a Write or a Reconcile
    checks nothing and returns the sections it changed and the statements it added or reworded. When the draft of a spec the run changed is complete, its
    questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, with `Changed: <IDs>` naming those statements, before you give
    the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
-   need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
-   without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings that do not wait for the Council, send them to `spec-controller`'s Write and then `Ready:` again,
+   need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: build-alongs and Writes
+   alternate without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings that do not wait for the Council, send them to `spec-controller`'s Write and then `Ready:` again,
    until none is left or it says the review stopped. What it returns for the Council, a case that waits for its
    answer or, at a stop, all that is left in one message, goes to the Council with its two results and the recommendation, and the answer goes back to `spec-controller`, word for word, as below. When a check fails, give the Council its findings,
-   run no workflow, and stop (E143). When a feature starts from its code, send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
-   a spike: it runs no workflow, and its findings go to `spec-controller`'s Write (E145).
+   run no workflow, and stop (E143). When a feature starts from its code, send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). While the spec is not ready,
+   code built along runs no workflow ([build-along](references/build-along.md), E145).
 
    A review counts its failed rounds, across calls and sessions, up to the `specReviewRounds` setting (six by default);
    `spec-controller`'s script counts them, and you count none. It rethinks after each second failed round. Once no more
@@ -200,7 +223,8 @@ statements (`sdd.spec.md` E7).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
-   returned (E136, E146). For a feature started from its code, run the workflow that owns `code`
+   returned (E136, E146), and `Built along:` with what was built along, brought into the tree first
+   ([build-along](references/build-along.md)). For a feature started from its code, run the workflow that owns `code`
    with what the Reconcile returned, as it returned it. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
@@ -211,7 +235,8 @@ statements (`sdd.spec.md` E7).
    skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
    there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s
    Write at the feature's next implementation; one under `"blocks":false` belongs to a deprecated feature, and nothing
-   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Give the Council the hand-off each workflow returned, and add each criterion placed from the
+   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Ask about each kept build worktree
+   ([build-along](references/build-along.md)). Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
    on, and for an update each statement the Council edited, with its
    state (E32). Keep the workflow's list of each statement the spec gained or changed because of the code,
@@ -232,12 +257,17 @@ Before reporting done, check each of these against the result. Report any that f
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
   `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
 - **C61.** Each controller was called by the name `cyber-sdd.controllers` gives, and this skill wrote no statement, verdict
-  record, mark, code, or test itself.
+  record, mark, code, or test itself, but what a build-along built.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
   each loaded by the name `cyber-sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
-- **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
-  went to `spec-controller`'s Write, and no workflow ran before the spec was ready.
+- **C66.** While the spec was not ready, no workflow, `Reconcile:`, or gate ran on code built along, what it showed went
+  to `spec-controller`'s Write, and a spike's worktree was removed once its finding was written.
+- **C87.** A change, a hand edit of the code included, that conflicted with pending or interrupted work was asked about,
+  and nothing of it was sent.
+- **C88.** When a controller failed or returned a question for one of several features, no workflow ran, and the reply
+  said which changes were placed and which were not; a change that could not be written was named.
+- **C89.** A skill name a setting gave that did not resolve was told to the Council, and no other skill ran in its place.
 - **C68.** A feature started from its code had that code sent to `code-controller` as a Reconcile before any statement was
   written, and the purpose and goals it derived were put to the Council before the spec's readiness check.
 - **C67.** For a request that changed no set, the run read the spec's readiness record with `rules.mjs stale --ready`

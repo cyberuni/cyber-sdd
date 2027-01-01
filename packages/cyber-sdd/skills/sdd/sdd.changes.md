@@ -78,7 +78,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## UC14.4
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
+Council 2026-12-09 {Q224, O338} had this a spike outside any workflow. Reworded on the Council's words, "ok, update the UC14.4 wording" (2026-12-31): E145 now says build along.
 
 ## UC14.5
 
@@ -136,11 +136,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## E144
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232). The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400). The lookup names the workflow that owns the code, and nothing runs before it.
+Parent R232; directed by the Council 2026-12-09, Q224 O338. The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step. The Council, 2026-12-27, on this wording: "yes to all 33 rule texts" (Q180 O400): the lookup names the workflow that owns the code, and nothing runs before it. Council 2026-12-31 Q31 O21 ("o21"): a hand edit that conflicts with unfinished work is asked about first, as R583 has it, so the wording names that exception.
 
 ## E145
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec"; parent R232)
+Decided. Parent R232 and the Council, 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec". The current wording is the Council's of 2026-12-31, "agree with all your recommendations for build-along" (Q12): build-along starts on uncertainty, and a spike is the build that answers one unknown.
+
+Reworded: a build-along runs in its own worktree (project-spec#R374, R376), so a spike is dropped by removing the worktree, not by deleting files.
 
 ## E147
 
@@ -663,3 +665,39 @@ Updated through the command: text.
 cyber-sdd#492 F3: a coordinator sent every answer as a plain Write and told the Council that answering starts a new count.
 
 cyber-sdd#492 design (2026-12-30): the entry point cannot see the count the first wording had it branch on (F3).
+
+## E172
+
+Parent R348 to R373, the build-along rules; the entry point states them once, in its build-along reference.
+
+## E173
+
+Parent R232: once the spec is ready, unheld code is removed and the rest passes Reconcile and the script.
+
+Review of cyber-sdd#400: nothing recorded which code was built along, so a later session could not name it.
+
+Updated through the command: text.
+
+Reworded: with each build in its own worktree (project-spec#R374, R376), built code no longer mixes with earlier work, so committing it apart to protect that work is unneeded.
+
+## E174
+
+Sdd R583, accepted by the Council 2026-12-31.
+
+R583 covers a direct edit of the code too; the hand-edit path of sdd did not ask. Reconcile of 7478c882
+
+## E175
+
+Sdd R582 and R584.
+
+## E176
+
+Sdd R585.
+
+## E177
+
+Parent R260, UC15.6.
+
+## E178
+
+The entry point states the build worktree rules once, in its build-along reference.

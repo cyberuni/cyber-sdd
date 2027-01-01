@@ -214,10 +214,13 @@ flowchart TD
   K([An Ask, whose intent deletes no feature])
   K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
   H([A Reconcile of code built along, once the spec is ready]) -->|E157: in the same call| hg[The project's script runs over the criteria that code touches, and its failures are returned]
+  H -->|E160: a Write of built-along code| rm[What no spec statement holds is removed]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
   <!-- ail sdd.from: code-controller, implement-workflow#E3 -->
+- **E160** (derived) a Write told that files were built along removes from them the code built along that no spec statement holds; code that was there before stays.
+  <!-- ail from: project-spec#R232 -->
 
 ### Split
 

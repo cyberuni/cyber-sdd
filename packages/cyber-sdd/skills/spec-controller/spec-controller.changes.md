@@ -803,3 +803,13 @@ cyber-sdd#492 design (2026-12-30): F10 and review D2, D7: the loop of gap, assum
 cyber-sdd#492 (2026-12-30): a gap only unneeded behavior could fill is the named sign of R313, a test no criterion answers and the agent cannot fill, so it is the Council's.
 
 cyber-sdd#492 Q6 (Council 2026-12-31): a later run of the reader is no longer over the whole intent. That a removed item counts as changed is the writer's reading.
+
+## E190
+
+Parent R348, R364, R371, and R313 as the Council approved Q29.
+
+The earlier words left out what R371 says is still asked. Cold judge finding on 7478c882.
+
+## E191
+
+Parent R363, accepted by the Council 2026-12-31 (Q26, O15).

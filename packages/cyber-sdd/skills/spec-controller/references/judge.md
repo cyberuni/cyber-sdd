@@ -26,6 +26,7 @@ R247). The writer never grades its own draft.
    was not judged.
 5. Give the judge what the program does, or the code, only when the change starts from code that is already built: it
    labels a program fault only when it knows what the program does.
+   When the call has `Built:` lines, what a build-along showed, give the judge those too.
 
 ## Rounds
 
@@ -67,7 +68,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
       fail, and the last one that may fail after the Council's answers (step 6). Then the Council answers all that is
       left. After any other closing read of its answers, go on to question 3.
    3. **Who answers it?** The Council, when data is at risk and neither its words nor a settled statement give the answer,
-      which an `assumed` or `derived` statement or the code does not; or when [decide or ask](write.md#decide-or-ask)
+      which an `assumed` or `derived` statement or the code does not. A build that showed it happening settles only
+      the question of fact: what should happen there is still the Council's. Also the Council when [decide or ask](write.md#decide-or-ask)
       says to ask, as when you cannot answer it. Return its findings at once, and go on without waiting. Otherwise you do, and ask nothing.
       That a statement is settled is not by itself a sign: apply decide or ask as for any case. A further statement
       that narrows or excepts a settled one is a [conflict](controller.md#conflicts-with-a-settled-statement), which is
@@ -99,7 +101,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    `--approved-by "<where it said so>"`.
 4. When `rounds` prints `"rethinkDue":true`, after each second failed round, or second failed closing read of the
    Council's answers, while more may fail, rethink before any further fix. Write down in one sentence the assumption your fixes shared, test it with an observation that would come
-   out differently if it were false, and change approach when it was wrong. `found` lists the findings so far. They
+   out differently if it were false, and change approach when it was wrong. When a build could test it, the test includes a
+   build, which follows The build and Where it builds of `<this skill's folder>/../sdd/references/build-along.md`. `found` lists the findings so far. They
    differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
    the new approach may restructure or cut a section, and step 2 says what may leave the spec. Record it with `record round --assumption "<the sentence>" --showed
    "<what the test showed>"`. The script refuses the next round until then (parent R308).

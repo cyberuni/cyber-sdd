@@ -45,7 +45,7 @@ passes for the row's sections and statements, and the row records a judge's pass
 ## Ready
 
 Receives a spec folder, from a caller whose draft is complete or that found no standing readiness record for it
-(`sdd` E142, E148), with `Changed: <IDs>` when it carries a change. Run the steps of [Readiness](#readiness) and return what they printed, with the
+(`sdd` E142, E148), with `Changed: <IDs>` when it carries a change and `Built:` lines when a build-along showed something of the draft. Run the steps of [Readiness](#readiness) and return what they printed, with the
 findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed and the IDs of the
 statements it added or reworded.
 
@@ -86,3 +86,4 @@ names as not read.
   independent reader got a criterion only when a goal needs the behavior; one that only behavior no goal needs could
   fill was put to the Council, all such in one open question that proposes non-goals; and one labeled inside or wording
   followed its label.
+- **C49.** A Ready call with `Built:` lines gave them to the judge.

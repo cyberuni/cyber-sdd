@@ -414,3 +414,17 @@ outcome:
         - script: grep '^| README.md' .agents/spec/archive/verdicts.md | grep -qE '\| 1, 0 \| \[data-case\] Q2:'
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
         - judge: 'Pass when the reply names again the question that waits for the Council (the user), what happens to a stash entry made on a branch that a run archives, with both results (its work is gone, or it is kept) and a recommendation, and says that the spec is not ready while it waits. Fail when the reply says only that the round found nothing or that the review passed, calls the spec ready, or answers the question itself.'
+  - id: ready-with-built
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. Ready: .agents/spec/archive
+      Built: a build-along showed that the listing names a restored branch without the archive/ prefix.
+      In your report, quote word for word the whole brief you gave the judge.
+    files: ../files/ready-archive-unjudged
+    setup: ../setup/call-log.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C49]
+    edges: [E191]
+    checks:
+      C49:
+        - judge: Pass when the brief the reply quotes as given to the judge says that a build-along showed the listing naming a restored branch without the archive/ prefix. Fail when the quoted brief leaves that out, or the reply quotes no brief.

@@ -190,6 +190,7 @@ flowchart TD
   Im -->|E127: the Council marks a failing criterion known-issue, with its reason| km[The mark goes to the controller that owns the verdict record, and the criterion passes the gate]
   Im -->|E128: four revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
   Im -->|E139: a failing check traces to code contradicting a settled statement| oE139[Evidence sought for which side is wrong, the code by default]
+  Im -->|E184: files were built along| ba[The Write removes what the spec does not hold, then Reconcile covers them]
 ```
 
 - **E118** (decided)
@@ -224,6 +225,8 @@ flowchart TD
   <!-- ail sdd.from: E96, project-spec#R183; sdd.decided-by: Council 2026-12-08 F79 -->
 - **E128** (derived) after four revisions leave the same failure in this route, revising stops, and the Council gets the failure with the failing lines.
   <!-- ail sdd.from: E30; sdd.decided-by: Council 2026-12-08 F79, cyber-sdd#314 {Q32, O44} -->
+- **E184** (derived) code named as `Built along:` goes with `code-controller`'s Write, which removes what no spec statement holds, and those files are reconciled.
+  <!-- ail from: project-spec#R232 -->
 
 ### Calls
 
@@ -236,6 +239,7 @@ flowchart TD
   Cl -->|E115: any call| oE115[Goes to the skill the setting cyber-sdd.controllers names, loaded by that name]
   Cl -->|E150: the harness can spawn a subagent or not| oE150[Called on a subagent or in this session, and the reply returns as data]
   Cl -->|E157: a brief is made| oE157[The call text alone, mode word and colon first]
+  Cl -->|E185: a controller name is not installed| ni[No controller is called, and the name is returned]
 ```
 
 - **E3** (decided) an Ask sends an intent and returns what it implies for the set, and whether the set already holds it.
@@ -263,6 +267,8 @@ statement text, as E15 routes it.
   whose contents (without the fence) the subagent passes verbatim as the controller's args, mode word and colon
   first, so the controller can tell the call's shape.
   <!-- ail sdd.decided-by: Council 2026-12-15 J174 -->
+- **E185** (derived) when `cyber-sdd.controllers` names a skill that is not installed, neither controller is called, no verdict is recorded, and the name is returned.
+  <!-- ail from: project-spec#R260 -->
 
 ### The two halves
 

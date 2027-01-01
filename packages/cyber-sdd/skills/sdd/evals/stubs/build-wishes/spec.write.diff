@@ -1,0 +1,11 @@
+diff --git a/.agents/spec/shelve/README.md b/.agents/spec/shelve/README.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/shelve/README.md
+@@ -0,0 +1,6 @@
++# Note
++
++## Open questions
++
++- Q1: `shelve` or `park`?
++- Q2: on by default?

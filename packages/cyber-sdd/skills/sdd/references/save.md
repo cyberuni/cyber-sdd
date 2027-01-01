@@ -5,7 +5,7 @@
 Arguments: `[<feature>]`. With none, the feature is the one this session worked on; ask the Council when it is neither.
 
 Run `/repobuddy:checkpoint save <feature>`. This skill claims no save of its own: the logic SDD needs (the commit and
-tracker offers, the settled statements, the open questions, the known issues) is what this plugin adds to a
+tracker offers, the settled statements, the open questions, the known issues, the build worktrees and the code built along) is what this plugin adds to a
 checkpoint, which `repobuddy:checkpoint` loads by itself.
 
 A feature has one checkpoint (`sdd.spec.md` E82). Before writing, list the repo's checkpoints, as the save's step that

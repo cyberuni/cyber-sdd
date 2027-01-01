@@ -1,0 +1,8 @@
+diff --git a/.agents/spec/archive/dry-run.md b/.agents/spec/archive/dry-run.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/dry-run.md
+@@ -0,0 +1,3 @@
++# Dry run
++
++A dry run changes nothing.

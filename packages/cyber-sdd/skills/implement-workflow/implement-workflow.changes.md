@@ -669,3 +669,11 @@ Round 3 on cyber-sdd#468, 2026-12-27: one of three runs of `test-only` left the 
 ## E183
 
 Round 3 on cyber-sdd#468, 2026-12-27: one of three runs of `conflict-words` gave two derived statements that followed R1 the state `decided`.
+
+## E184
+
+Parent R232: once the spec is ready, unheld code is removed and the rest passes Reconcile.
+
+## E185
+
+Parent R260.

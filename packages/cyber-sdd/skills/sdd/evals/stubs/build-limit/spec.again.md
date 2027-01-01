@@ -1,0 +1,1 @@
+Recorded Q1 with its evidence as `assumed`. Placing it raised a new question, Q2: does `git branch --merged` list a detached HEAD as a branch? Sign: unverified external capability. A build could answer it.

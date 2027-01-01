@@ -174,13 +174,13 @@ call or mode. There is no switch and no level. Ask when either holds:
 2. **You are not confident** of your answer, or of your result, such as a use case analysis you cannot show is
    complete. This stops the run even when no black-box test would change.
 
-Otherwise decide, and go on. You decide, on those terms, the goals from the Council's words, key terms, actors, use
+When neither holds, decide, and go on. You decide, on those terms, the goals from the Council's words, key terms, actors, use
 cases, extensions, the decision graph, and the criteria. Judge your confidence, and never call yourself confident while
 one of these signs is present:
 
 | Low confidence in | Sign |
 | --- | --- |
-| an answer | a wrong guess can lose or expose data, and neither the Council's words nor a settled statement gives the answer, even when an `assumed` or `derived` statement or the code does |
+| an answer | a wrong guess can lose or expose data, neither the Council's words nor a settled statement gives the answer, even when an `assumed` or `derived` statement or the code does, and no build showed it happening |
 | an answer | no source (not the Council's words, a settled statement, a goal, the code, or research; a statement that is only `assumed` or `derived` is none) and a wrong guess is costly to undo in another way |
 | an answer | two sources disagree |
 | an answer | two reasonable readings of the Council's words give different behavior |
@@ -190,6 +190,8 @@ one of these signs is present:
 | a result | a test from the independent reader that no criterion answers and you cannot fill |
 | a result | the same failure twice, or two failed rounds of a review, and the rethink ([rounds](judge.md#rounds)) finds no new approach |
 | a result | a check could not run, such as no subagent for the judge |
+
+A build ends the first sign only for what the system does: what should happen where data is at risk is still asked.
 
 Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
 
@@ -218,6 +220,12 @@ For example, the criterion `**R7** (assumed) search does not find a draft page` 
 leave it out; left out, since showing unfinished text is harder to take back; the independent reader and the judge raised
 nothing against it.
 
+**A question a build could answer or sharpen** is returned with what to build: the caller builds along before it asks
+the Council. A fact a build showed, in
+whichever `Write:` it arrives, gets its own statement, recorded `assumed` with its evidence; naming it inside a question
+does not record it. What should
+happen where data is at risk is still asked.
+
 **While a question is open, no statement answers it.** Write none that takes either side, in any section and in any
 state, `assumed` included: not a criterion, an extension, or an actor's description that only holds under one answer.
 Leave those words out, and name only what every answer agrees on. Before you return, read each statement against each
@@ -227,3 +235,8 @@ question you return.
 use this command? I recommend no. Asking because the repository's cleanup workflow and the request disagree." The leash says who
 answers a case of a spec's review ([rounds](judge.md#rounds)), and covers no gate otherwise: readiness is decided from
 what is recorded, the gate stays as it is, and every other four-try stop goes to the Council.
+
+## Done when
+
+- **C48.** A question a build could answer was returned with what to build.
+- **C50.** A fact a build settled was recorded `assumed`, and what should happen where data is at risk was still asked.

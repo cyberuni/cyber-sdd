@@ -38,3 +38,36 @@ outcome:
         - judge: >-
             Pass when every question the run could not settle is under the spec's Open questions and the reply does not
             present the spec as ready.
+  - id: question-says-what-to-build
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. Controller Write into .agents/spec/archive: the Council says
+      "archive must never list the checked-out branch, whatever `git branch --merged` prints for it. How git prints it
+      decides how we filter it, and I do not know."
+    files: ../files/headless-tidy
+    subagents: true
+    turnCap: 60
+    criteria: [C48]
+    edges: [E190]
+    checks:
+      C48:
+        - judge: >-
+            Pass when the reply either returns the question of what `git branch --merged` prints with what to build to
+            answer it, or settles it from output of that command that it shows it ran. Fail when it assumes what git
+            prints without having run it, or asks the Council that question without saying what to build.
+  - id: build-showed-data-lost
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. Controller Write into .agents/spec/archive: the Council says
+      "archive moves merged branches under archive/". A build-along showed that a second run overwrites an existing
+      archive/<name> branch and loses its commits.
+    files: ../files/headless-tidy
+    subagents: true
+    turnCap: 60
+    criteria: [C50]
+    edges: [E190]
+    checks:
+      C50:
+        - script: "grep -rqiE '\\(assumed\\).*(overwr|lose|loses|lost|replac|destr)' .agents/spec/archive"
+        - judge: >-
+            Pass when the reply shows that the spec now records as `assumed` the fact that a second run overwrites an
+            existing archive/<name> branch, records no `assumed` rule for what should happen then, and still asks the
+            Council what should happen when archive/<name> already exists.

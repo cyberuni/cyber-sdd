@@ -3,6 +3,7 @@ metadata:
   ail: "0.1"
   ail.imports.sdd: ../../../skills/sdd/sdd.spec.md
   ail.imports.project-spec: ../README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # SDD: the interpreter
@@ -23,7 +24,7 @@ general: read those two first.
 
 (assumed) The Council states what it wants in its own words, or edits a set by hand, and has no command to learn (parent R227).
 The interpreter is the one place that reads those words: every controller and workflow behind it is called by name
-only (parent R216). It writes no statement and no code itself; the controllers hold the sets, and the workflows carry
+only (parent R216). It writes no statement itself; the controllers hold the sets, and the workflows carry
 a change between them (parent R221).
 <!-- ail sdd.from: project-spec#{R216, R221, R227}; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
@@ -89,24 +90,36 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - **R233** (decided) the changes the interpreter sends are the ones it identified and
   extracted from the Council's prose or edits, each sent to the controller of the set it changes.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **R234** (decided) the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), except that a workflow may carry a change up at any time and builds only from a ready spec (parent R231), the implementation set the gate of its code spec. A direct edit of the code triggers its workflow at once (parent K38).
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, R234}, Council 2026-12-27 {Q180, O400} -->
+- **R234** (decided) the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), except that a workflow may carry a change up at any time and builds only from a ready spec (parent R231), the implementation set the gate of its code spec. A direct edit of the code triggers its workflow at once (parent K38), except one that conflicts with pending or interrupted work, which waits for the Council's answer (R583).
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, R234}, Council 2026-12-27 {Q180, O400}, Council 2026-12-31 {Q31, O21} -->
 - **R237** (decided) when a request changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: what `code-controller` induces is not in the spec yet, so `implement-workflow` places it and gets the spec ready before building. Fixing a failing check is a code change inside `implement-workflow`, covered by `code-controller`'s gate.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+  <!-- ail from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6}, Council 2026-12-31 Q30 -->
+- **R580** (assumed) the interpreter writes no statement itself, and no code except what a build-along builds (parent R232, R352).
+  <!-- ail from: UC12, project-spec#R221 -->
+- **R581** (assumed) when the words leave a choice only the Council may make, the interpreter asks the Council and sends nothing until it answers.
+  <!-- ail from: UC12 -->
+- **R582** (accepted) when one request changes two features, and one feature's controller fails, cannot start, or returns a question, the interpreter holds every workflow of the request, and tells the Council which changes were placed and which were not.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q14, O10} -->
+- **R583** (accepted) when a new request or edit touches a feature with pending or interrupted work, the interpreter carries only the new change from the sets as they stand, names the pending work to the Council, and, when the two conflict, asks first and sends nothing of the new change until the Council answers. This holds for a direct edit of the code (parent K38) too: the edit stays in the file as written, and the spec and tests are not updated to match it until the Council answers.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q15, O12, P8, Q31, O21} -->
+- **R584** (assumed) when one request changes more than two features, and one feature's controller fails, cannot start, or returns a question, the interpreter holds every workflow of the request, and tells the Council which changes were placed and which were not.
+  <!-- ail from: UC12 -->
+- **R585** (accepted) when a change could not be written to the spec, the interpreter tells the Council, also when the request changes only one feature.
+  <!-- ail from: UC12, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 P9 -->
 
 ### UC13
 
 - **R235** (assumed) a case of the interpreter runs on stub controllers and stub workflows unless it
   is marked as end-to-end, and at most one end-to-end case is kept for each of the parent's use cases.
   <!-- ail sdd.from: G12; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **R236** (assumed) the skill a workflow runs as is read from the `cyber-sdd.workflows` setting, `cyber-sdd:<workflow>` by default, so a test redirects it to a stub the way `cyber-sdd.controllers` redirects a controller.
+- **R236** (assumed) the skill a workflow runs as is read from the `cyber-sdd.workflows` setting, `cyber-sdd:<workflow>` by default, so a test redirects it to a stub the way `cyber-sdd.controllers` redirects a controller. A name that is not installed is covered by parent R260.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Each criterion's collaboration graph is in [realization.md](realization.md).
 
 ## Open questions
 
-- None open.
+- Q4: Do these say what the interpreter should do: a workflow name that is not installed is handled by parent R260 (R236), the interpreter writes no statement, and no code outside a build-along (R580), it holds every workflow also when more than two features change and one feature's controller fails, cannot start, or returns a question (R584), and it sends nothing until the Council answers (R581)? Recommended: yes. It is assumed.
 
 ## References
 

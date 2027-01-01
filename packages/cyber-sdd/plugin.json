@@ -26,6 +26,7 @@
 				"skills/spec-controller/scripts/rules.mjs": "src/skill-scripts/rules/spec.ts",
 				"skills/implement-workflow/scripts/rules.mjs": "src/skill-scripts/rules/implement.ts",
 				"skills/sdd/scripts/rules.mjs": "src/skill-scripts/rules/sdd.ts",
+				"skills/sdd/scripts/build.mjs": "src/skill-scripts/build/sdd.ts",
 				"skills/config-sdd/scripts/rules.mjs": "src/skill-scripts/rules/config-sdd.ts",
 				"skills/code-controller/evals/setup/gate-flaky-leaves.mjs": "src/skill-scripts/code-evals/gate-flaky-leaves.ts",
 				"skills/code-controller/evals/setup/gate-flaky-stays.mjs": "src/skill-scripts/code-evals/gate-flaky-leaves.ts",
@@ -86,7 +87,12 @@
 				"skills/sdd/evals/setup/save-declined.mjs": "src/skill-scripts/implement-evals/save-declined.ts",
 				"skills/sdd/evals/setup/save-no-tracker.mjs": "src/skill-scripts/implement-evals/save-no-tracker.ts",
 				"skills/sdd/evals/setup/save-offers.mjs": "src/skill-scripts/implement-evals/save-offers.ts",
-				"skills/sdd/evals/setup/save-uncommitted.mjs": "src/skill-scripts/implement-evals/save-uncommitted.ts"
+				"skills/sdd/evals/setup/save-uncommitted.mjs": "src/skill-scripts/implement-evals/save-uncommitted.ts",
+				"skills/sdd/evals/setup/build-removes.mjs": "src/skill-scripts/implement-evals/build-removes.ts",
+				"skills/sdd/evals/setup/build-overlap.mjs": "src/skill-scripts/implement-evals/build-overlap.ts",
+				"skills/sdd/evals/setup/build-worktree.mjs": "src/skill-scripts/implement-evals/build-worktree.ts",
+				"skills/sdd/evals/setup/git-log.mjs": "src/skill-scripts/implement-evals/git-log.ts",
+				"skills/sdd/evals/setup/uncommitted-work.mjs": "src/skill-scripts/implement-evals/uncommitted-work.ts"
 			}
 		}
 	}

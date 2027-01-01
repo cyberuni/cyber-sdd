@@ -29,7 +29,9 @@ do that work yourself, in this session, the statements, the code, and the tests 
 - the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the
   criteria to implement, the feature to start from its code, the failing check, or the spec to derive tests from;
 - for a feature started from its code: the statements `code-controller`'s Reconcile returned;
-- the answers the Council gave to what this workflow returned on an earlier call.
+- the answers the Council gave to what this workflow returned on an earlier call;
+- `Built along: <files>`, the files a build-along built before the spec was ready, each with the parts it added, already in
+  the tree.
 
 ## What goes back to the caller
 
@@ -44,7 +46,9 @@ the evidence recorded.
 <!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.delegation -->
 
 The controllers are the skills the `cyber-sdd.controllers` setting names for `spec-controller` and for `code-controller`, `cyber-sdd:spec-controller` and
-`cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
+`cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. When a name the setting
+gives is not installed, call neither controller, not even the one that resolves, record no verdict, and return which
+name did not resolve. A call is
 a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
 (`cyber-sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
 controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in
@@ -121,7 +125,8 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    spec folder the change touches that is still there; it prints each statement held for a code spec, and fails while one waits
    (`src/verdicts/held.spec.md` E8, E11). Send what it prints to `code-controller`'s Write with the references, and as a Write
    of its own when nothing else needs one, as for a conservative change. A deprecated feature's stays held. Send the references to `code-controller`'s Write. It plans the split, updates the code
-   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
+   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. With a `Built along: <files>` line, whichever path the request
+   takes, send the line with the Write, which removes what the spec does not hold, and Reconcile those files too. A project-spec
    change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
    `serves:`. When a change began in the code, such as a feature started from its code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
@@ -214,5 +219,9 @@ Before reporting done, check each of these against the result. Report any that f
   criterion left `unevaluated` only when the collaboration was revised, the Oracle no longer found it thin, and `spec-controller`
   removed the row.
 - **C65.** The Oracle was a fresh subagent that did not write the work, never the session that wrote it.
+
+- **C90.** With `cyber-sdd.controllers` naming a skill that is not installed, neither controller was called, and the name was
+  returned.
+- **C91.** Files named as `Built along:` went with the Write and were reconciled, on whichever path.
 
 Each path's own criteria are at the end of its file, in the table above.

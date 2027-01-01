@@ -703,3 +703,9 @@ The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller 
 R232 as the Council approved it on 2026-12-27 has the code built along pass a Reconcile and the project's script. This held a direct edit too, which no longer comes here (parent K38).
 
 R232 says when code is built along; R231 no longer does.
+
+## E160
+
+Parent R232: once the spec is ready, the agent removes the code the spec does not hold.
+
+R232 reaches only code built along, not older unspecified code (review of cyber-sdd#400).

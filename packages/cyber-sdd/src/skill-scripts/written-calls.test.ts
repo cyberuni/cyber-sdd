@@ -18,6 +18,8 @@ function words(call: string): string[] {
 
 /** The call a code span writes, as its words, or undefined when it writes none. */
 function callIn(span: string): string[] | undefined {
+	// `--build` is a flag of `build.mjs` alone, whose `check` shares its name with a `rules.mjs` command
+	if (span.includes('--build')) return undefined
 	const [, after] = /rules\.mjs\s+(.*)/.exec(span) ?? []
 	const all = words(after ?? span)
 	if (!isCommand(all[0])) return undefined
@@ -80,6 +82,8 @@ const markdown = (dir: string): string[] =>
 
 const skills = join(packageRoot, 'skills')
 const scripts = join(packageRoot, 'src/skill-scripts')
+/** The usage of `build.mjs`, the one other script whose flags the texts and messages name (build.spec.md). */
+const BUILD = readFileSync(join(scripts, 'build/sdd.ts'), 'utf8')
 /** The entry file of each skill's script, which lists the commands it serves. */
 const ENTRY: Record<string, string> = {
 	'code-controller': 'code',
@@ -105,9 +109,8 @@ describe('the calls an agent is told to make', () => {
 				const [, other = ''] = /\.\.\/([a-z-]+)\/scripts\/rules\.mjs/.exec(text) ?? []
 				const own = ENTRY[other] ? quoted(join(scripts, 'rules', `${ENTRY[other]}.ts`)) : served
 				const serves = (span: string) => (span.includes("<this skill's folder>/scripts/rules.mjs") ? served : own)
-				return faults(text, serves, text.includes('select.mjs') ? select : '').map(
-					(x) => `${relative(skills, f)}: ${x}`,
-				)
+				const flagsElsewhere = `${text.includes('select.mjs') ? select : ''}${text.includes('build.mjs') ? BUILD : ''}`
+				return faults(text, serves, flagsElsewhere).map((x) => `${relative(skills, f)}: ${x}`)
 			}),
 		).toEqual([])
 	})
@@ -136,6 +139,7 @@ describe('the calls an agent is told to make', () => {
 				return [
 					...calls.flatMap((c) => refusal(c) ?? []),
 					...alone
+						.filter((flag) => !(f === 'sdd/build.ts' && BUILD.includes(flag)))
 						.filter((flag) => !all.some((c) => takesFlag(c, flag)))
 						.map((flag) => `no command takes ${flag}: ${m}`),
 				].map((x) => `${f}: ${x}`)

@@ -4,7 +4,8 @@ The plugin's entry point, `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`).
 code, and gets back a spec and an implementation that agree, with the purpose, the goals, and what the result does to
 judge without reading the middle. A hand edit of the code goes at once to the workflow that owns the code. For the rest,
 the skill reads the request as prose, asks each set's controller what the intent implies,
-asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
+builds along when it is unsure and a build could help ([build-along](references/build-along.md)), asks the Council only
+what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
 writes no statement and judges no criterion: `spec-controller` and `code-controller` hold the sets, and `implement-workflow` carries a change from the
 spec to the code. It is not a router: `help`, `check`, `status`, `save`, and `resume` are the only words it
 routes by.
@@ -45,3 +46,5 @@ each workflow runs as, `cyber-sdd:implement-workflow` by default.
 
 `scripts/rules.mjs` serves `workflows`, `known-issues`, `changes`, `save-facts`, `stale`, `sdd-check`, and `sdd-status`, compiled from the
 package's `src/` by the plugin build.
+`scripts/build.mjs` runs a build-along's files (`start`, `list`, `check`, `bring`, `clean`), so
+`build-along.md` keeps only the judgment.

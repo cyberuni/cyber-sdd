@@ -99,7 +99,8 @@ files, and find there each statement and question you name.
 7. **A question** is a line under Open questions of the feature's spec, in place of `None.`: `- Q1: (edit <commit>) <the
    statement's ID, what it says, what the code now does, and the choice>. Recommend: <one of them, and why>. Unsure:
    <what speaks against it>.` The commit is the one of the edit it is about: by it, a later session knows the answer for
-   one to a hand edit. Ask only about a statement that waits, or who needs a behavior. Recommend from the goals, and
+   one to a hand edit. Ask only about a statement that waits, or who needs a behavior. Before asking, where a build could answer
+   or sharpen the question, build along as `<this skill's folder>/../sdd/references/build-along.md` says. Recommend from the goals, and
    quote a reason somebody wrote down. A question asked before keeps its number. A question stops nothing else: do steps
    5, 6, and 8 with it open, also when no statement changed.
 8. **Check and commit.** After the last change, run `rules.mjs check` on each spec you changed, by its folder, or by its

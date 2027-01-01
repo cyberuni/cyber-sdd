@@ -10,7 +10,9 @@ Arguments: `[<feature>]`. With none, the saved work is the repository's.
    below before its `## NEXT` action.
 2. **Reconcile what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>
    --since <the checkpoint's commit>`. When statements changed, place them as [update](update.md) says for an edit of
-   the spec, and run the checks and workflows of `SKILL.md`'s steps 6 and 7. When code changed, go on as `SKILL.md` says
+   the spec, and run the checks and workflows of `SKILL.md`'s steps 6 and 7. Code the checkpoint lists as built along is no hand edit:
+   keep it, and bring it over and send it as `Built along:` once the spec is ready. `node <this skill's folder>/scripts/build.mjs
+   list` shows the builds on this machine; one it names that is not among them is built again from the findings in the spec. When other code changed, go on as `SKILL.md` says
    for a hand edit of the code, with the changed files in place of the request's words, and come back here with its
    report. A change is never too small for either: the controllers and workflows judge whether it matters, never this
    session. Then run again each verdict whose row no longer stands

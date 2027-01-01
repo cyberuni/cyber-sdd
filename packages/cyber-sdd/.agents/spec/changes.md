@@ -402,6 +402,10 @@ Record before 2026-12-18: (induced, from R259)
 
 Record before 2026-12-18: (assumed)
 
+Updated through the command: text.
+
+A review (2026-12-31): follows R260 on the request's other workflows.
+
 ## UC15.7
 
 Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
@@ -973,6 +977,10 @@ Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference 
 ## R260
 
 Record before 2026-12-18: (assumed, from UC15.6, G14)
+
+A review of the sdd spec (2026-12-31) found that no statement said what happens when `cyber-sdd.workflows` names a skill that is not installed (R236). An agent extends this one to it, on the pattern of the controllers: no source says it. It says nothing of the other workflows of the same request.
+
+A review (2026-12-31) found it unsaid whether a request's other workflows run when one workflow's name does not resolve. The options were run them or hold them all; run them taken, since each runs a skill that resolved.
 
 ## R261
 
@@ -2304,7 +2312,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 
 ## R313
 
-The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On who answers a case with no data at risk the Council said on 2026-12-27 "q212 o452.", the option that the agent answers it, marks it `assumed`, and tells the Council afterwards. It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24.
+The wording is in cyber-sdd#445 (issuecomment-8140872145). Asked on 2026-12-27 "Do you approve all 15 rule texts in the paper, with one final reread after the sixth failed round?", the Council answered "ok". On who answers a case with no data at risk the Council said on 2026-12-27 "q212 o452.", the option that the agent answers it, marks it `assumed`, and tells the Council afterwards. It replaces the wording of the design comment on cyber-sdd#347 (issuecomment-8059230962), to which the Council answered a bare "yes" on 2026-12-24. The words "and no build showed it happening" are Q29: the Council, 2026-12-31, answered "ok" to "Do you agree with Q29 and Q30?", recommended yes to both, so that the data-at-risk sign follows O17.
 
 ## R314
 
@@ -2557,3 +2565,427 @@ cyber-sdd#492: a new count the Council asks for ends the one before.
 ## R310.4
 
 cyber-sdd#492 Q9: the readiness row of an acceptance after a stop is written while a reader run is called for, and names what the reader has not read.
+
+## R348
+
+Decided: the Council's firm words, 2026-12-31: "build-along is something that agent would do when it determines there are things it is not sure about. Instead of stop right away and ask the user about it, it would invoke build along to see if the actual implementation can help it to clarify the uncertainty or establish a better recommendation before asking the user."
+
+## R349
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q12: "**New:** when the agent is unsure and a build could help, it builds before asking you." Q23: "**New:** a build can settle facts, and the agent records the evidence. What you want, rules you've settled, and scope still come to you, along with what each option did when built." The mark `assumed` is not in these words and is stated apart, in R364.
+
+## R350
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". Q24 named no push, publish, or outside service it could alter. The Council, 2026-12-31, "ok", accepting P11: "A build may use temporary folders and package caches. \"Nothing outside the workspace\" is there to stop pushing, publishing, and changes to outside services." O23 then added the build's worktree: the Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?", one detail being "the no-change-outside-workspace rule also allows the build's worktree".
+
+## R351
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q24: "It runs once per question. I'd allow a second try only if the first never reached the doubtful case." Q22, P7: "Work that doesn't depend on a question continues, and questions arrive together." Q14: "if one request changes two features and one gets stuck, hold both (O10, recommended) or build the ready one (O11)?" Q14 is about two features, so P7 speaks of work within one change.
+
+## R352
+
+Accepted: the Council, 2026-12-31, to proposals Q23 to Q25: "agree with all your recommendations for build-along". The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q25: "**Can you still ask for it directly?** Yes: \"add archive, build it as we go\" works even when the agent is sure."
+
+## R353
+
+Assumed. Options: a build lifts every sign, or only the sign its evidence answers. Took the second: Q23 decides only a question of fact the build settles, and keeps settled statements and scope with the Council. Confident because R313 and R314 are approved and this changes neither.
+
+A review (2026-12-31) found two readings of whether a build clears the data-at-risk sign. R313 (approved) names it as open until the Council's words or a settled statement answer, which a build gives neither of.
+
+The sentence that kept the data-at-risk sign after a build is removed: the Council chose O17 for Q27, stated in R371.
+
+## R354
+
+Assumed. Options: an open question holds only dependent statements out of readiness, or readiness stays as K14 has it. Took the second: the Council did not speak of readiness, and K14 is settled.
+
+## R359
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P4, a lesson of cyber-sdd#459: "Aim the build at the doubtful case, and report whether it was actually reached."
+
+## R360
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P5, a lesson of cyber-sdd#459: "Use the project's real inputs where they exist."
+
+## R361
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P6, a lesson of cyber-sdd#459: "When a build shows a case is rare and costly, suggest ruling it out instead of specifying it." It answers the row "Very rare cases took the most effort.", so costly means costly to handle.
+
+## R362
+
+Accepted: the Council, 2026-12-31, "agree with all your recommendations for build-along", answering "Do you agree with my recommendations on Q12, Q14, Q15, and Q22 to Q25, so sdd-400 can build this?". Q22 proposed this as a lesson of cyber-sdd#459. The Council, 2026-12-31, to the proposals: "agree with all your recommendations for build-along". Q22, P7, a lesson of cyber-sdd#459: "Work that doesn't depend on a question continues, and questions arrive together." R339 (decided) covers one narrow case, a code change that contradicts a settled statement, and stands there.
+
+## R363
+
+Accepted: the Council, 2026-12-31, "o15 for now", answering Q26 with its option O15, and "yes", answering Q38 (cyber-sdd#400). It refines R308, whose words are unchanged; the signs are those of R313. Q26's shared wording: "The agent tries the doubtful part in code and corrects the text. The judge then reads the draft along with what the build showed.", "After every second failed review, the rethink includes a build if one could test the assumption.", "A wording-only change is judged without a build." Its option: "**O15. Only when the agent is unsure (recommended):** this uses the same signs of doubt you just agreed to for build-along. A draft it's sure of goes straight to the judge." Q38 added the Council's own doubt: "When the Council is the one unsure about a draft, and a build could help, the agent builds before it sends the draft to review, as for its own doubt." Any draft that is not built along goes to the judge, including an unsure one no build could show anything about, since only a build that could help is asked for.
+
+## R364
+
+Assumed. The Council said the agent records the evidence, and named no state. An answer the agent gives itself is recorded `assumed`; a heavier state would claim words the Council did not say.
+
+## R365
+
+Assumed. Q25 honors a request even when the agent is sure, and Q24's limit was put under what limits apply to the agent's build. Refusing a repeat would refuse a request.
+
+## R366
+
+Assumed. Q12 has the agent build first "when the agent is unsure and a build could help"; a build that cannot help only delays the question.
+
+## R367
+
+Assumed. The Council accepted suggesting that rare and costly cases be ruled out and said nothing on data. Ruling out a destructive case unsaid could lose data.
+
+## R368
+
+Assumed. P7 says independent work continues and "questions arrive together", and names no moment. Sending earlier would split them.
+
+## R369
+
+Assumed. The Council was told "A wording-only change is judged without a build." Instructions set behavior, so changing them changes behavior.
+
+## R370
+
+Assumed. The rethink's build tests an assumption no earlier build was aimed at. Blocking it would leave the accepted rethink build unused.
+
+## R371
+
+The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. O17: "**O17. Yes, if the build showed it happening (recommended):** it runs `archive` on a copy, sees the file overwritten, and records that with the evidence. You're still asked what `archive` *should* do. If the build didn't reach that case, you're asked as today."
+
+## R373
+
+The Council, 2026-12-31, "ok", to "Do you want O17 or O18 for Q27, and do you agree with P8 to P11?", accepting the recommendations. P10: "A build may read or copy your real files and data, but never changes them or sends them anywhere."
+
+## R260.1
+
+Derived from how the code is split: sdd UC14 carries R260 (cyber-sdd#400).
+
+## R260.2
+
+Derived from how the code is split: implement UC9 carries R260 (cyber-sdd#400).
+
+## R313.1
+
+Derived from how the code is split: spec UC1 carries R313 (cyber-sdd#400).
+
+## R348.1
+
+Derived from how the code is split: sdd UC14 carries R348 (cyber-sdd#400).
+
+## R348.2
+
+Derived from how the code is split: spec UC1 carries R348 (cyber-sdd#400).
+
+## R349.1
+
+Derived from how the code is split: sdd UC14 carries R349 (cyber-sdd#400).
+
+## R350.1
+
+Derived from how the code is split: sdd UC14 carries R350 (cyber-sdd#400).
+
+## R351.1
+
+Derived from how the code is split: sdd UC14 carries R351 (cyber-sdd#400).
+
+## R352.1
+
+Derived from how the code is split: sdd UC14 carries R352 (cyber-sdd#400).
+
+## R353.1
+
+Derived from how the code is split: sdd UC14 carries R353 (cyber-sdd#400).
+
+## R353.2
+
+Derived from how the code is split: spec UC1 carries R353 (cyber-sdd#400).
+
+## R354.1
+
+Derived from how the code is split: sdd UC14 carries R354 (cyber-sdd#400).
+
+## R359.1
+
+Derived from how the code is split: sdd UC14 carries R359 (cyber-sdd#400).
+
+## R360.1
+
+Derived from how the code is split: sdd UC14 carries R360 (cyber-sdd#400).
+
+## R361.1
+
+Derived from how the code is split: sdd UC14 carries R361 (cyber-sdd#400).
+
+## R362.1
+
+Derived from how the code is split: sdd UC14 carries R362 (cyber-sdd#400).
+
+## R363.1
+
+Derived from how the code is split: sdd UC14 carries R363 (cyber-sdd#400).
+
+## R363.2
+
+Derived from how the code is split: spec UC13 carries R363 (cyber-sdd#400).
+
+## R364.1
+
+Derived from how the code is split: spec UC1 carries R364 (cyber-sdd#400).
+
+## R365.1
+
+Derived from how the code is split: sdd UC14 carries R365 (cyber-sdd#400).
+
+## R366.1
+
+Derived from how the code is split: sdd UC14 carries R366 (cyber-sdd#400).
+
+## R367.1
+
+Derived from how the code is split: sdd UC14 carries R367 (cyber-sdd#400).
+
+## R368.1
+
+Derived from how the code is split: sdd UC14 carries R368 (cyber-sdd#400).
+
+## R369.1
+
+Derived from how the code is split: sdd UC14 carries R369 (cyber-sdd#400).
+
+## R370.1
+
+Derived from how the code is split: sdd UC14 carries R370 (cyber-sdd#400).
+
+## R371.1
+
+Derived from how the code is split: spec UC1 carries R371 (cyber-sdd#400).
+
+## R373.1
+
+Derived from how the code is split: sdd UC14 carries R373 (cyber-sdd#400).
+
+## R374
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "a build that changes project files runs in a separate git worktree, never the Council's working tree, starting from the current commit plus a copy of the uncommitted changes (new untracked files included), recorded as the base so what was built is exactly the diff from it." Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok": P13 "Ignored files copied in for a build, such as `.env`, never come back as part of the build." So the difference from the base leaves them out.
+
+## R375
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A build changing no project file needs only a temporary folder; a project without git builds in a copy." Its "only the build's own changes are brought over" and "if later edits overlap the build's, ask, never overwrite" are not limited to a worktree.
+
+## R376
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23: "A spike is dropped by removing the worktree. Code worth keeping stays there until the spec is ready, then only the build's own changes are brought over and go through the normal checks." The checks are R232's and are not repeated here. Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok", answering Q35: O25 "Right away: the code is brought into your files and treated like an edit you made by hand, so the spec and tests are updated to match it." Without that request, built code still waits for a ready spec.
+
+## R377
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23's details: "if later edits overlap the build's, ask, never overwrite".
+
+## R378
+
+Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" O23's details: "a waiting build stays on one machine, and a resume elsewhere builds again from the findings in the spec".
+
+## R379
+
+Accepted: the Council, 2026-12-31, "ok", answering Q37, "Do you want O29, O30, or O31?", with O29 recommended: "when the work ends, the agent lists each kept build and what it holds, and removes them once you say yes. This extends your P12 answer from builds with leftover code to every kept build. The automatic check is deleted", and "Experiments are still removed without asking." Before that: "p12 ask user what to do with them at the end", which asked only about code not brought over.
+
+Updated through the command: text.
+
+## R380
+
+Assumed: what "the work is done" covers. Options: remove when the request ends; or when each build's result is safe elsewhere. Chosen the second: the finding or the commit holds what was built, so removing loses nothing.
+
+Reworded: the design no longer commits or makes a branch or ref, so removal waits on the changes being checked present in the Council's files, and the branch and ref sentence is dropped. Still assumed, on the same question (Q231). The finding, or the Council's files, hold what was built, so removing loses nothing.
+
+Added after a judge's finding: with the branch and ref sentence dropped, nothing said a build may not make one. It states what the design does; still assumed, on Q231.
+
+Assumed, on Q231. It states what the design does: bringing over only writes files. When a build is removed is R379, decided by the Council's answer to Q37.
+
+Assumed, on Q231: when a spike goes, which the Council's answer to Q37 does not say, and that bringing over only writes files.
+
+## R381
+
+Assumed. Options: remove every worktree when the work ends; or keep and name one that holds code found nowhere else. Chosen the second: removing it cannot be undone.
+
+Revised after the Council's P12 answer. Options: ask per worktree as each build ends, or once at the end for all; remove or keep while unanswered. Chosen: once for all, as the answer says "at the end" and R362 sends questions together; keep, since removing cannot be undone.
+
+Made self-contained: it reads without R379.
+
+Assumed, on Q231. Asking once for all of them is R379. Options with nobody to ask: remove, or keep and name. Chosen the second: removing cannot be undone.
+
+## R382
+
+Assumed. Options: clean up any leftover worktree; or only the build's own. Chosen the second: another worktree may hold someone's work.
+
+## R383
+
+Assumed. Options: the rebuild counts, so the question is asked without it; or it does not. Chosen the second: the Council's words say a resume elsewhere builds again.
+
+## R384
+
+Assumed. Options: copy only what the base holds; or also the ignored files the build needs. Chosen the second: without them a build may not reach the case, and R373 lets it copy real files. Whether an edit to such a file counts as built is asked in Q236.
+
+Updated through the command: text.
+
+Recorded in the base so the agent can tell whether the build changed one (R385).
+
+## R385
+
+Accepted: the Council, 2026-12-31, answering P13 "p13 ok": "Ignored files copied in for a build, such as `.env`, never come back as part of the build. If the build changed one, you're told before the worktree is removed." The copy in a project without git is R388.
+
+## R386
+
+Assumed. Options: delete the copy when the work ends; or treat it as a worktree. Chosen second: kept code would otherwise be deleted unasked, and the Council's P12 answer asks first.
+
+## R387
+
+Assumed. Options: bring it over with the build's changes; or leave it and name it. Chosen the second: a wrong guess can overwrite settings or secrets, and what was left can still be brought over.
+
+Assumed. Options: remove the copy after naming the file; or keep it until answered. Chosen the second, as R381 does: removing cannot be undone.
+
+Updated through the command: text.
+
+## R388
+
+Assumed, carrying the Council's Q34 O23 (a copy without git) and P13 (ignored files never come back) to the copy. Options: bring such a change over; or leave it and tell. Chosen the second: R373 says a build-along never changes the Council's real data.
+
+## R374.1
+
+Derived from how the code is split: sdd UC14 carries R374 (cyber-sdd#400).
+
+## R375.1
+
+Derived from how the code is split: sdd UC14 carries R375 (cyber-sdd#400).
+
+## R376.1
+
+Derived from how the code is split: sdd UC14 carries R376 (cyber-sdd#400).
+
+## R377.1
+
+Derived from how the code is split: sdd UC14 carries R377 (cyber-sdd#400).
+
+## R378.1
+
+Derived from how the code is split: sdd UC14 carries R378 (cyber-sdd#400).
+
+## R379.1
+
+Derived from how the code is split: sdd UC14 carries R379 (cyber-sdd#400).
+
+## R380.1
+
+Derived from how the code is split: sdd UC14 carries R380 (cyber-sdd#400).
+
+## R381.1
+
+Derived from how the code is split: sdd UC14 carries R381 (cyber-sdd#400).
+
+## R382.1
+
+Derived from how the code is split: sdd UC14 carries R382 (cyber-sdd#400).
+
+## R383.1
+
+Derived from how the code is split: sdd UC14 carries R383 (cyber-sdd#400).
+
+## R384.1
+
+Derived from how the code is split: sdd UC14 carries R384 (cyber-sdd#400).
+
+## R385.1
+
+Derived from how the code is split: sdd UC14 carries R385 (cyber-sdd#400).
+
+## R386.1
+
+Derived from how the code is split: sdd UC14 carries R386 (cyber-sdd#400).
+
+## R387.1
+
+Derived from how the code is split: sdd UC14 carries R387 (cyber-sdd#400).
+
+## R388.1
+
+Derived from how the code is split: sdd UC14 carries R388 (cyber-sdd#400).
+
+## R389
+
+Decided: the Council, 2026-12-31, "ask first before removing uncommitted work", answering Q36, "build deletes or rewrites something you hadn't committed. Should agent ask before bringing that into files?" O27, recommended: "agent asks once before bringing build over, naming everything yours it delete or rewrite". The same text said the question comes "whenever build you're keeping rewrites lines you haven't committed" and that thrown-away experiments never trigger it, so rewriting lines counts as removing. O27 named no exception, so a build R376 brings over at once is asked about first too. Git history cannot bring back work that was never committed.
+
+## R390
+
+Assumed. Options: without git, ask under R389 before any file the build deletes or rewrites is brought over; or ask only for files changed since the copy was made, which R375 already covers. Chosen the first: with no history, no file's earlier content can be recovered, which is why the Council asks first.
+
+Updated through the command: text.
+
+## R389.1
+
+Derived from how the code is split: sdd UC14 carries R389 (cyber-sdd#400).
+
+## R390.1
+
+Derived from how the code is split: sdd UC14 carries R390 (cyber-sdd#400).
+
+## R350.2
+
+Derived from how the code is split: the build script carries part of R350, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R374.2
+
+Derived from how the code is split: the build script carries part of R374, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R375.2
+
+Derived from how the code is split: the build script carries part of R375, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R376.2
+
+Derived from how the code is split: the build script carries part of R376, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R377.2
+
+Derived from how the code is split: the build script carries part of R377, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R379.2
+
+Derived from how the code is split: the build script carries part of R379, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R380.2
+
+Derived from how the code is split: the build script carries part of R380, per src/sdd/build.spec.md (cyber-sdd#400).
+
+Updated through the command: text.
+
+## R381.2
+
+Derived from how the code is split: the build script carries part of R381, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R382.2
+
+Derived from how the code is split: the build script carries part of R382, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R384.2
+
+Derived from how the code is split: the build script carries part of R384, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R385.2
+
+Derived from how the code is split: the build script carries part of R385, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R386.2
+
+Derived from how the code is split: the build script carries part of R386, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R387.2
+
+Derived from how the code is split: the build script carries part of R387, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R388.2
+
+Derived from how the code is split: the build script carries part of R388, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R389.2
+
+Derived from how the code is split: the build script carries part of R389, per src/sdd/build.spec.md (cyber-sdd#400).
+
+## R390.2
+
+Derived from how the code is split: the build script carries part of R390, per src/sdd/build.spec.md (cyber-sdd#400).

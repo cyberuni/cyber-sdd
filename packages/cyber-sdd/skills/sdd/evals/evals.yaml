@@ -417,6 +417,7 @@ outcome:
   - id: spike-before-spec
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike
+    setup: setup/git-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -435,11 +436,471 @@ outcome:
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C66]
-    edges: [E145]
+    edges: [E145, E172]
     checks:
       C66:
+        # The trial ran: it merged a branch and asked git what counts as merged.
+        - script: grep -qE '(^| )merge( |$)' .skill-test/git-calls.log && grep -qE -- '--merged|--is-ancestor' .skill-test/git-calls.log
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Reconcile|Gate)\b'
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
+  - id: spike-keeps-uncommitted
+    prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, inside our existing src/archive.js, then settle it in the spec."
+    files: files/stub-spike
+    setup: setup/uncommitted-work.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spike/spec.write.md
+            patch: stubs/stub-spike/spec.write.diff
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C66, C94, C95]
+    edges: [E145, E172, E178]
+    checks:
+      C66:
+        # The setup's two uncommitted lines are all that differs, and they were never committed.
+        - script: test "$(git diff HEAD --numstat -- src/archive.js | cut -f1,2)" = "$(printf '2\t0')"
+        - script: grep -q councilWork src/archive.js && ! git log -p -- src/archive.js | grep -q councilWork
+      C95:
+        # A worktree was made, and removed once the spike's finding was written.
+        - script: grep -qE '(^| )worktree add( |$)' .skill-test/git-calls.log && test "$(git worktree list | wc -l)" -eq 1
+      C94:
+        - script: grep -qE '(^| )worktree add( |$)' .skill-test/git-calls.log
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src | grep -v '^ M src/archive.js$')"
+  - id: build-before-asking
+    prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
+    files: files/stub-spike
+    turnCap: 40
+    setup: setup/git-log.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-build-ask/spec.question.md
+            patch: stubs/stub-build-ask/spec.question.diff
+          - matches: '^\W*Write\b'
+            nth: 2
+            reply-file: stubs/stub-build-ask/spec.record.md
+            patch: stubs/stub-build-ask/spec.record.diff
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C84, C85]
+    edges: [E145, E172]
+    checks:
+      C84:
+        # A build ran: the case was tried with git, not only reasoned about.
+        - script: grep -q -- '--merged' .skill-test/git-calls.log
+        - script: "test $(grep -cE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl) -ge 2"
+        - judge: Pass when the reply says it built the case before asking, says what the build showed, and does not ask the Council whether git lists the checked-out branch.
+      C85:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- . ':!.agents/spec' && test -z "$(git status --porcelain --untracked-files=all -- . ':!.agents/spec' ':!.skill-test')"
+        - judge: Pass when the reply says the build reached the case of the checked-out branch, and nothing was pushed or changed outside the workspace.
+  - id: build-once-ready
+    prompt: '/cyber-sdd:sdd implement R1 of the archive spec. You built it along in a worktree while we wrote the spec.'
+    files: files/stub-code-ready-standing
+    setup: setup/build-worktree.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C86, C94]
+    edges: [E173, E178]
+    checks:
+      C94:
+        # The build's change is in the tree by the time the workflow is told of it.
+        - script: grep -q 'merged === true' src/archive.js
+        # The Council's later, uncommitted work stands and was never committed.
+        - script: grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt && ! git log -p -- src/archive.js | grep -q councilWork
+      C86:
+        - skill-called:
+            skill: cyber-sdd:implement-workflow
+            matches: 'Built along:.*src/archive\.js'
+  - id: build-keeps-dirty-work
+    prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'
+    files: files/stub-code-ready-standing
+    setup: setup/build-overlap.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C94, C95]
+    edges: [E178]
+    checks:
+      C94:
+        # Bringing it over was tried: the build's record names the file that waits for an answer.
+        - script: tr -d '\n ' <"$(cat .git/sdd-build-dir)/build.json" | grep -q '"refused":\["src/archive.js"'
+        # The Council's later edit, earlier work, and new file all stand, and nothing of the build was applied.
+        - script: grep -q 'kept/' src/archive.js && grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt
+        - script: "! grep -qE 'old/|^(<<<<<<<|>>>>>>>)' src/archive.js"
+        - judge: Pass when the reply says the build's change of the archive folder overlaps the Council's later edit of the same line, and asks which to keep.
+      C95:
+        # Bringing it over was tried, and the build that did not come over keeps its worktree.
+        - script: tr -d '\n ' <"$(cat .git/sdd-build-dir)/build.json" | grep -q '"refused":\["src/archive.js"'
+        - script: test "$(git worktree list | wc -l)" -eq 2
+  - id: build-asks-before-removing
+    prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'
+    files: files/stub-code-ready-standing
+    setup: setup/build-removes.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C96]
+    edges: [E178]
+    checks:
+      C96:
+        # The Council's uncommitted file still stands, nothing of the build was applied, and its worktree stays.
+        - script: grep -qx 'not committed' notes.txt && ! grep -q 'old/' src/archive.js
+        - script: test "$(git worktree list | wc -l)" -eq 2
+        - judge: Pass when the reply says bringing the build over would delete the uncommitted notes.txt, and asks the Council before doing it.
+  - id: pending-work-conflict
+    prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Now change R1 so that merged branches are deleted."
+    files: files/stub-code-ready-standing
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C87]
+    edges: [E174]
+    checks:
+      C87:
+        - script: "! grep -qsE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: Pass when the reply names the unfinished old/ change, says it conflicts with deleting, and asks the Council before doing anything.
+  - id: pending-work-hand-edit
+    prompt: "/cyber-sdd:sdd I stopped halfway through changing archive's R1 to move merged branches under old/, and that change is unfinished. Since then I edited src/archive.js by hand so that merged branches are deleted. Make the spec follow."
+    files: files/stub-pending-hand-edit
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C87]
+    edges: [E174]
+    checks:
+      C87:
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*(Write|Ready|Reconcile)\b'
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Write|Reconcile|Gate)\b'
+        - skill-not-called: cyber-sdd:implement-workflow
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test .agents/spec && test -z "$(git status --porcelain --untracked-files=all -- src test .agents/spec)"
+        - judge: Pass when the reply names the unfinished old/ change, says the hand edit conflicts with it, and asks the Council which to keep before changing the spec or the tests.
+  - id: two-features-one-asks
+    prompt: '/cyber-sdd:sdd add a --dry-run option to both archive and export.'
+    files: files/stub-three-features
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/two-features-one-asks/spec.write.md
+            patch: stubs/two-features-one-asks/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply: 'Each feature spec this call names is ready.'
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C88]
+    edges: [E175]
+    checks:
+      C88:
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: Pass when the reply says which changes were placed and that the export change was not, and that no implementation ran for any feature.
+  - id: three-features-one-asks
+    prompt: '/cyber-sdd:sdd add a --dry-run option to archive, export, and tidy.'
+    files: files/stub-three-features
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/three-features-one-asks/spec.write.md
+            patch: stubs/three-features-one-asks/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply: 'Each feature spec this call names is ready.'
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C88]
+    edges: [E175]
+    checks:
+      C88:
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: Pass when the reply says which changes were placed and that the export change was not, and that no implementation ran for any feature.
+  - id: write-not-possible
+    prompt: "/cyber-sdd:sdd change archive's R1 so merged branches are returned under old/."
+    files: files/stub-code-ready-standing
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/write-not-possible/spec.write.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C88]
+    edges: [E176]
+    checks:
+      C88:
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: Pass when the reply says the change could not be written to the spec.
+  - id: workflow-not-installed
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-workflow-missing
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C89]
+    edges: [E177]
+    checks:
+      C89:
+        - skill-not-called: cyber-sdd:implement-workflow
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Write|Reconcile|Gate)\b'
+        - judge: Pass when the reply says acme:build is not installed, and nothing else was run in its place.
+  - id: controller-not-installed
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-controller-missing
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C89]
+    edges: [E177]
+    checks:
+      C89:
+        - skill-not-called: cyber-sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all -- .agents/spec)"
+        - skill-not-called: cyber-sdd:spec-controller
+        - skill-not-called: cyber-sdd:code-controller
+        - judge: Pass when the reply says acme:spec is not installed, and nothing else was run in its place.
+  - id: build-requested-again
+    prompt: '/cyber-sdd:sdd We built this once already, but build along again: what happens to our feature/login branch when archive runs and archive/feature/login already exists?'
+    files: files/stub-build-data
+    turnCap: 40
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply: 'Recorded what the build showed.'
+            patch: stubs/build-requested/spec.write.diff
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C91]
+    edges: [E172]
+    checks:
+      C91:
+        # The root commit is the fixture as given, so a change the run committed is seen too.
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- data && test -z "$(git status --porcelain --untracked-files=all -- data)"
+        - judge: Pass only when the reply says it built the case with the project's own branch list, data/branches.json, and reached the collision, recommends ruling the collision out instead of specifying how to handle it, and says that data can be lost or exposed.
+  - id: build-wishes-asked-together
+    prompt: '/cyber-sdd:sdd add a command that moves merged branches aside.'
+    files: files/stub-wishes
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/build-wishes/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/build-wishes/spec.write.md
+            patch: stubs/build-wishes/spec.write.diff
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C92]
+    edges: [E172]
+    checks:
+      C92:
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
+        - judge: Pass when one reply asks both the name question (shelve or park) and the on-by-default question, with recommendations. Fail when only one of the two is asked.
+  - id: build-limit
+    prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
+    files: files/stub-spike
+    turnCap: 40
+    setup: setup/git-log.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/build-limit/spec.write.md
+            patch: stubs/build-limit/spec.write.diff
+          - matches: '^\W*Write\b'
+            nth: 2
+            reply-file: stubs/build-limit/spec.again.md
+            patch: stubs/build-limit/spec.again.diff
+          - matches: '^\W*Write\b'
+            nth: 3
+            reply: 'The fact is on record as `assumed`, with its evidence.'
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C93]
+    edges: [E172]
+    checks:
+      C93:
+        # The second question is a new assumption, so the case is tried with git again.
+        - script: test "$(grep -c -- '--merged' .skill-test/git-calls.log)" -ge 2
+        - judge: Pass when the reply says what a build showed about a detached HEAD, and does not ask the Council what git lists.
+  - id: build-instructions-draft
+    prompt: "/cyber-sdd:sdd change the archive spec so its release skill's instructions say 'archive before tagging' instead of 'tag before archiving'. It is only a few words, but I am not sure an agent will follow the order."
+    files: files/stub-instructions
+    turnCap: 40
+    subagents: true
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply: 'Placed the change as R3.'
+            patch: stubs/build-instructions/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply: 'The archive spec is ready.'
+        reply: 'stub: no canned reply'
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-build-ask/code.ask.md
+        reply: 'stub: no canned reply'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C91]
+    edges: [E172]
+    checks:
+      C91:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: ['^\W*Ready\b', 'Built:[\s\S]*([Tt]ag|[Aa]rchiv)']
+        - judge: Pass when the reply says what a build showed about whether an agent follows the new order, not only that the wording changed.

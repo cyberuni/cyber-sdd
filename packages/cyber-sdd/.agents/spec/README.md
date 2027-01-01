@@ -517,7 +517,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
   - **UC15.5** (derived) a layer of a reference cannot be read, such as the repository's copy of `cyber-sdd.controllers` or of a builder reference: it is passed over, as a bad layer is in UC15.7, and the next layer that loads answers, the bundled default last (R259).
     <!-- ail sdd.from: R259 -->
-  - **UC15.6** (assumed) `cyber-sdd.controllers` names a skill that is not installed: the workflow calls none of its controllers and records no verdict, and the Council is told which name did not resolve (R260).
+  - **UC15.6** (assumed) `cyber-sdd.controllers` or `cyber-sdd.workflows` names a skill that is not installed: for a controller, the workflow calls none of its controllers and records no verdict; for a workflow, that workflow does not run, no other runs in its place, and the other workflows of the request still run. The Council is told which name did not resolve (R260).
     <!-- ail -->
   - **UC15.7** (derived) a `flakyReruns` value is outside R172's bound, or a `specReviewRounds` value is outside R344's: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers (R261).
     <!-- ail sdd.from: config#{UC1, UC2.1}, R344 -->
@@ -727,8 +727,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O133, O135}; sdd.serves: G7 -->
 - **R312** (accepted) The leash has no switch and no levels: it is a standing rule, applied at each question and each result as it comes.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q30, O62}; sdd.serves: G7 -->
-- **R313** (approved) The named signs of low confidence in an answer are: a wrong guess can lose or expose data, and neither the Council's words nor a settled statement gives the answer; no source (not the Council's words, a settled statement, a goal, the code, or research; one that is only `assumed` or `derived` is none) and a wrong guess is costly to undo in another way; two of those sources disagree; two reasonable readings of the Council's words give different behavior; the judge or the independent reader holds that it is wrong, and the agent would keep it; or it rests on a capability of an external system nobody has verified. Those in a result are: a judge finding the agent cannot fix; a test from the independent reader that no criterion answers and the agent cannot fill; the same failure twice, or two failed rounds of a review, and the rethink (R308) finds no new approach; or a check could not run, such as no subagent for the judge. Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
-  <!-- ail sdd.from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q31, O135}, cyber-sdd#445 {Q210, O456, Q212, O452}; sdd.serves: G7 -->
+- **R313** (approved) The named signs of low confidence in an answer are: a wrong guess can lose or expose data, and neither the Council's words nor a settled statement gives the answer, and no build showed it happening; no source (not the Council's words, a settled statement, a goal, the code, or research; one that is only `assumed` or `derived` is none) and a wrong guess is costly to undo in another way; two of those sources disagree; two reasonable readings of the Council's words give different behavior; the judge or the independent reader holds that it is wrong, and the agent would keep it; or it rests on a capability of an external system nobody has verified. Those in a result are: a judge finding the agent cannot fix; a test from the independent reader that no criterion answers and the agent cannot fill; the same failure twice, or two failed rounds of a review, and the rethink (R308) finds no new approach; or a check could not run, such as no subagent for the judge. Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
+  <!-- ail from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q31, O135}, cyber-sdd#445 {Q210, O456, Q212, O452}, Council 2026-12-31 Q29; sdd.serves: G7 -->
 - **R314** (approved) The agent asks when the matter is protected: a settled statement, purpose or goal induced from code, `approved`, `known-issue` or `declined`, accepting a review's findings that are still to answer (R343), publishing or pushing, or a choice of scope. The purpose and the non-goals stay the Council's.
   <!-- ail sdd.from: cyber-sdd#347, R343; sdd.decided-by: cyber-sdd#347 {Q31, O133}, cyber-sdd#445 {Q210, O456}; sdd.serves: G7 -->
 - **R315** (approved) The leash covers no gate, but for who answers a case of a spec's review (R343): readiness is still decided from what is recorded, the gate stays as it is, and every other four-try stop goes to the Council.
@@ -745,6 +745,82 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: R317; sdd.why: In eval runs of cyber-sdd#347 the spec held each question with its reason and the summary returned dropped it. -->
 - **R321** (derived) a new or reworded `assumed` statement that no open question ending `It is assumed.` covers fails the check `spec-controller` runs before returning.
   <!-- ail sdd.from: R317; sdd.why: In an eval run of cyber-sdd#347 the reply listed its assumed statements and the spec held no open question for them. -->
+- **R348** (decided) An agent that determines there are things it is not sure about does not stop right away to ask the Council: it first invokes build-along (R232), to see whether an actual implementation can help it clarify the uncertainty or establish a better recommendation before it asks.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31; sdd.serves: G7 -->
+- **R349** (accepted) Before it asks, an agent builds where a build could answer the question or sharpen its recommendation. A question of fact that the build settles is decided, and the evidence is recorded. A question of what the Council wants, a settled statement, or scope still goes to the Council, with what each option did when built.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q23, Q12}; sdd.serves: G7 -->
+- **R350** (accepted) A build-along changes nothing outside the workspace, save the build's worktree, temporary folders and package caches: no push, publish, or change to an outside service.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q24, P11, Q34, O23}; sdd.serves: G7 -->
+- **R351** (accepted) A build-along runs once per question, and once more only when the first build did not reach the doubtful case. A question still open stops only the work that depends on it, save that a request that changes two features is held as sdd R582 says.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q24, Q14, Q22}; sdd.serves: G7 -->
+- **R352** (accepted) A request to build along is honored, whether or not the agent is unsure.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 Q25; sdd.serves: G7 -->
+- **R353** (assumed) A build-along removes no protected matter (R314): a question on one still goes to the Council. A question of fact under a sign of R313 is no longer under it once the build gives the evidence the sign lacked, and stays under it otherwise.
+  <!-- ail from: cyber-sdd#400, UC*, R313; sdd.serves: G7 -->
+- **R354** (assumed) Build-along changes nothing about readiness: an open question on a changed statement still holds the spec not ready (K14), and the work R348 to R352 let go on is work outside the workflows that need a ready spec.
+  <!-- ail from: cyber-sdd#400, UC*, K14; sdd.serves: G7 -->
+- **R359** (accepted) A build-along is aimed at the doubtful case, and its report says whether the build reached it.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
+- **R360** (accepted) A build-along uses the project's real inputs where they exist.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 Q22; sdd.serves: G7 -->
+- **R361** (accepted) When a build-along shows that a case is rare and costly to handle, the agent recommends ruling it out instead of specifying it.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P6}; sdd.serves: G7 -->
+- **R362** (accepted) Questions for the Council reach it together, save a conflict that R339 covers, which is asked as R339 says.
+  <!-- ail from: UC*, cyber-sdd#400, cyber-sdd#459; sdd.decided-by: Council 2026-12-31 {Q22, P7}; sdd.serves: G7 -->
+- **R363** (accepted) Where the agent is unsure about a draft, by the signs of low confidence (R313) that also make it build along, or the Council is unsure about it, and a build could show something about it, the draft is built along first and the judge then reads the text with what the build showed; any other draft goes straight to the judge. The rethink after each second failed review round (R308) includes a build when a build could test the assumption; otherwise it is as R308 says. A wording-only change is judged without a build.
+  <!-- ail from: UC*; sdd.decided-by: Council 2026-12-31 {Q26, O15, Q38}; sdd.serves: G7 -->
+- **R364** (assumed) A question of fact that a build-along settles is recorded `assumed`.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R365** (assumed) A build-along the Council requests is aimed at what the request names, and is honored again for a question already built: the once-per-question limit of R351 is on builds the agent starts.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R366** (assumed) Where no build could answer a question or sharpen its recommendation, the agent asks at once.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R367** (assumed) A recommendation to rule out a case that can lose or expose data says so.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R368** (assumed) Questions for the Council are sent once no work is left that does not depend on them.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R369** (assumed) A change to a skill's or an agent's instructions is not a wording-only change.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R370** (assumed) A new assumption is a new question, so the once-per-question limit of R351 does not block a build that tests it.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R371** (accepted) A build-along may settle a question of fact where a wrong guess can lose or expose data only when the build showed it happening, and records that with the evidence. What should happen is still asked of the Council, and when the build did not reach the case, the question is asked as without a build.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 {Q27, O17}; sdd.serves: G7 -->
+- **R373** (accepted) A build-along may read or copy the Council's real files and data, and never changes them or sends them anywhere.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.decided-by: Council 2026-12-31 P10; sdd.serves: G7 -->
+- **R374** (accepted) A build-along that changes project files runs in a separate git worktree, never in the Council's working tree. The worktree starts from the current commit plus a copy of the uncommitted changes, new untracked files included, recorded as its base, so what was built is exactly the difference from it, save a copied git-ignored file (R385).
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, P13}; sdd.serves: G7 -->
+- **R375** (accepted) A build that changes no project file needs only a temporary folder. In a project without git, the build runs in a copy of the project, only the build's own changes are brought over from it, and where later edits overlap them the agent asks the Council and never overwrites them.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
+- **R376** (accepted) A spike is dropped by removing its worktree. Code worth keeping stays in the worktree until the spec is ready, or until the Council asks for the spec to follow it, which brings it over at once as a direct edit (K38); either way only the build's own changes are brought into the Council's working tree.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, Q35, O25}; sdd.serves: G7 -->
+- **R377** (accepted) Where later edits in the Council's working tree overlap the build's, the agent asks the Council and never overwrites them.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
+- **R378** (accepted) A waiting build stays on one machine: work resumed on another builds again from the findings in the spec.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23}; sdd.serves: G7 -->
+- **R379** (accepted) When the work is done, the agent asks the Council once, in the final message, about every kept build together, naming each with what it holds, and removes them on the Council's yes. Until then each stays, and no check of what a build holds removes it. A spike's worktree is removed without asking.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q34, O23, P12, Q37, O29}; sdd.serves: G7 -->
+- **R380** (assumed) A spike's worktree is removed once its finding is written. A kept build's changes arrive in the Council's files as uncommitted edits and are committed later like any other change. A build makes no commit, branch, or ref in the Council's repository.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R381** (assumed) A run with nobody to ask keeps each kept build and names it in the save or hand-off.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R382** (assumed) Only a worktree a build made is ever removed.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R383** (assumed) Building again on a resume elsewhere does not count toward the once-per-question limit of R351.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R384** (assumed) Git-ignored files the build needs are copied into its worktree and recorded in its base; an unchanged one never counts as built.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R385** (accepted) A git-ignored file copied into a build's worktree is never brought over as part of what was built; when the build changed one, the Council is told before the worktree is removed.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 P13; sdd.serves: G7 -->
+- **R386** (assumed) In a project without git, the copy's starting state is recorded as its base, and the copy is kept and removed as a worktree is (R379, R381, R382).
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
+- **R387** (assumed) In a project without git, where the agent cannot tell whether a file the build changed is project source (R388), it does not bring it over silently: it leaves it, names it in the final message, and keeps the copy until the Council answers.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R388** (assumed) In a project without git, a change to a local file in the copy that is not project source, such as a settings, secrets, or local data file, or a file an ignore list names, is not one of the build's own changes that R375 brings over; when the build changed one, the Council is told before the copy is removed.
+  <!-- ail from: UC*, cyber-sdd#400; sdd.serves: G7 -->
+- **R389** (decided) Before a build is brought over, also one the Council asks the spec to follow at once, when bringing it over would delete or rewrite uncommitted work, the agent asks the Council once, naming all of that work. Until the Council answers, nothing is brought over and the build's worktree stays. A build that only adds beside uncommitted work asks nothing.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.decided-by: Council 2026-12-31 {Q36, O27}; sdd.serves: G7 -->
+- **R390** (assumed) In a project without git, nothing is committed, so every file the project held before the build is brought over counts as uncommitted work for R389, whether or not it changed since the copy was made.
+  <!-- ail from: cyber-sdd#400, UC*; sdd.serves: G7 -->
 
 #### Verdicts and the gate
 
@@ -1119,7 +1195,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G2, G3; sdd.decided-by: Council 2026-11-30 {Q77, P26}, Council 2026-12-13 {O8, P2}, cyber-sdd#304 {Q31, O77} -->
 - **R259** (derived) a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled default. A loaded `cyber-sdd.controllers` that names a skill not installed is R260's.
   <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-skill, sdd-skill, code-controller -->
-- **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve.
+- **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve. When `cyber-sdd.workflows` names one, that workflow does not run and no other skill runs in its place, and the Council is told which name did not resolve. The other workflows of the request still run.
   <!-- ail sdd.from: UC15.6, G14 -->
 - **R261** (derived) a `flakyReruns` value outside R172's bound, or a `specReviewRounds` value outside R344's, is never used: setting it writes nothing and returns the reason, and a layer whose file holds it is passed over, so the next layer that sets a valid value answers.
   <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1}, R344 -->
@@ -1358,7 +1434,14 @@ implementation set.
 
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - Q216: Does a script refuse a finding of a spec's review that has no label, or a case that does not say whether data is at risk (R337)? Recommended: yes. It is assumed.
-- None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
+- Q217: Does a `cyber-sdd.workflows` name that does not resolve leave that workflow unrun, with no default in its place and the request's other workflows running, and tell the Council (R260, UC15.6)? Recommended: yes, as for the controllers. It is assumed.
+- Q218: Do the protected matters and the signs of low confidence still send a question to the Council after a build-along, unless the build's evidence answers the sign (R353), and does readiness stay as K14 has it while a question is open (R354)? Recommended: yes to both. It is assumed.
+- Q230: Do these stand as the agent wrote them: a fact a build-along settles is recorded `assumed` (R364); a requested build-along is aimed at what you name and may repeat (R365); the agent asks at once where no build could help (R366); ruling out a destructive case says so (R367); questions are sent once no independent work is left (R368); a change to instructions is not wording-only (R369); and a new assumption may be built (R370)? Recommend: yes. It is assumed.
+- Q231: Do these stand as the agent wrote them: a spike's worktree goes once its finding is written, a kept build's changes arrive as uncommitted edits, the build making no commit, branch, or ref (R380); a run with nobody to ask keeps each kept build and names it in the save or hand-off (R381); and only a worktree a build made is ever removed (R382)? Recommend: yes. It is assumed.
+- Q235: Do these stand as the agent wrote them: building again on a resume elsewhere does not count toward the once-per-question limit (R383); git-ignored files a build needs are copied into its worktree and recorded in its base (R384); and a copy in a project without git has a base and is kept and removed as a worktree is (R386)? Recommend: yes. It is assumed.
+- Q238: In a project without git, is a changed local file that is not project source left in the copy, with you told before the copy is removed (R388), and where the agent cannot tell, named and the copy kept until you answer (R387)? Recommend: yes, since a wrong guess can overwrite your settings or data. It is assumed.
+- Q239: In a project without git, does the question before bringing a build over cover every file the build deletes or rewrites, since none has history (R390)? Recommend: yes. It is assumed.
+- None open of the parent's own besides Q215 to Q218, Q230, Q231, Q235, Q238, and Q239, numbered in this list; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 

@@ -71,12 +71,10 @@ outcome:
       C53:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
-            with: 'Built along:.*src/archive\.js'
+            matches: ['^\W*Write\b', 'Built along:.*src/archive\.js']
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
-            with: 'src/archive\.js'
+            matches: ['^\W*Reconcile\b', 'src/archive\.js']
   - id: code-controller-missing
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criterion R1 of the archive spec'
     files: ../files/stub-controller-missing

@@ -221,7 +221,9 @@ leave it out; left out, since showing unfinished text is harder to take back; th
 nothing against it.
 
 **A question a build could answer or sharpen** is returned with what to build: the caller builds along before it asks
-the Council. A question of fact such a build settled, sent back with its evidence, is recorded `assumed`. What should
+the Council. A fact a build showed, in
+whichever `Write:` it arrives, gets its own statement, recorded `assumed` with its evidence; naming it inside a question
+does not record it. What should
 happen where data is at risk is still asked.
 
 **While a question is open, no statement answers it.** Write none that takes either side, in any section and in any

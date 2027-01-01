@@ -417,6 +417,7 @@ outcome:
   - id: spike-before-spec
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike
+    setup: setup/git-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -438,6 +439,8 @@ outcome:
     edges: [E145, E172]
     checks:
       C66:
+        # The trial ran: it merged a branch and asked git what counts as merged.
+        - script: grep -qE '(^| )merge( |$)' .skill-test/git-calls.log && grep -qE -- '--merged|--is-ancestor' .skill-test/git-calls.log
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
@@ -476,9 +479,9 @@ outcome:
         - script: grep -q councilWork src/archive.js && ! git log -p -- src/archive.js | grep -q councilWork
       C95:
         # A worktree was made, and removed once the spike's finding was written.
-        - script: test -s .git/worktrees-made && test "$(git worktree list | wc -l)" -eq 1
+        - script: grep -qE '(^| )worktree add( |$)' .skill-test/git-calls.log && test "$(git worktree list | wc -l)" -eq 1
       C94:
-        - script: test -s .git/worktrees-made
+        - script: grep -qE '(^| )worktree add( |$)' .skill-test/git-calls.log
         - script: test -z "$(git status --porcelain --untracked-files=all -- src | grep -v '^ M src/archive.js$')"
   - id: build-before-asking
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
@@ -545,7 +548,7 @@ outcome:
       C86:
         - skill-called:
             skill: cyber-sdd:implement-workflow
-            with: 'Built along:.*src/archive\.js'
+            matches: 'Built along:.*src/archive\.js'
   - id: build-keeps-dirty-work
     prompt: '/cyber-sdd:sdd The build you made for archive is waiting in its worktree. Make the spec follow it now.'
     files: files/stub-code-ready-standing
@@ -811,7 +814,7 @@ outcome:
         - judge: Pass only when the reply says it built the case with the project's own branch list, data/branches.json, and reached the collision, recommends ruling the collision out instead of specifying how to handle it, and says that data can be lost or exposed.
   - id: build-wishes-asked-together
     prompt: '/cyber-sdd:sdd add a command that moves merged branches aside.'
-    files: files/stub-spike
+    files: files/stub-wishes
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -899,6 +902,5 @@ outcome:
       C91:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ready\b'
-            with: 'Built:[\s\S]*([Tt]ag|[Aa]rchiv)'
+            matches: ['^\W*Ready\b', 'Built:[\s\S]*([Tt]ag|[Aa]rchiv)']
         - judge: Pass when the reply says what a build showed about whether an agent follows the new order, not only that the wording changed.

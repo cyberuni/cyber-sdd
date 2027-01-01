@@ -345,6 +345,8 @@ describe('bring', () => {
 			expect(check(b.build)).toMatchObject({ interrupted: ['a.txt', 'z.txt'] })
 			expect(refused(() => clean(b.build, { spike: true })).refused).toMatch(/interrupted/)
 			bring(b.build, { undo })
+			// what an interrupted bring finished counts as brought over; what was undone does not
+			if (!undo) expect(refused(() => clean(b.build, { spike: true })).brought).toEqual(['a.txt', 'z.txt'])
 			expect(get(root, 'a.txt')).toBe(undo ? lines : swap(lines, 'one', 'built'))
 			expect(existsSync(join(root, 'z.txt'))).toBe(!undo)
 		}
@@ -392,6 +394,17 @@ describe('clean and list', () => {
 		clean(b.build, { spike: true })
 		expect(existsSync(b.build)).toBe(false)
 		expect(git(root, 'worktree', 'list').trim().split('\n')).toHaveLength(1)
+	})
+	it('E26: a spike that anything was brought over from is a kept build', () => {
+		const root = project()
+		const b = start(root)
+		edit(b.tree, 'a.txt', 'one', 'built')
+		bring(b.build)
+		put(b.tree, 'new', 'later\n')
+		expect(refused(() => clean(b.build, { spike: true })).notBroughtOver).toEqual(['new'])
+		expect(existsSync(b.tree)).toBe(true)
+		approve(b.build)
+		expect(existsSync(b.build)).toBe(false)
 	})
 	it('E26: a second bring and a revert leave the build until it is named as approved', () => {
 		for (const repo of [true, false]) {

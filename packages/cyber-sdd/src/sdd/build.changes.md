@@ -84,6 +84,8 @@ Created through the command (derived), from project-spec#R376.
 
 Created through the command (derived), from project-spec#R379.
 
+Updated through the command: text.
+
 ## E27
 
 Created through the command (derived), from project-spec#R380.

@@ -64,6 +64,7 @@ branch in the build's tree.
 - While the spec is not ready, no workflow, `Reconcile:`, or gate runs on what was built.
 - Code built only to answer one unknown is a spike: once its finding is written, `clean --build <dir> --spike`. It
   still refuses while the build changed a local file: tell the Council, then name it with `--drop`.
+  Once anything was brought over from it, it is a kept build: `--spike` refuses.
 - Code worth keeping waits in its build until the spec is ready, or until the Council asks for the spec to follow
   it, which brings it over at once as a direct edit.
 - **To bring it over,** run `check`, then `bring`. What comes over is uncommitted edits, committed later as any other

@@ -97,7 +97,7 @@ flowchart TD
   <!-- ail from: project-spec#R376 -->
 - **E19** (derived) after a run killed while writing, every command says so and names the files, and a bring finishes or undoes it, writing nothing when a file is neither as before nor as after.
   <!-- ail from: project-spec#R376 -->
-- **E26** (derived) a build that is not a spike is removed only when named as approved, with the token of what it holds as it still is, whatever it holds or brought over; otherwise it is kept and what it holds is given.
+- **E26** (derived) a build that is not a spike, or that anything was brought over from, is removed only when named as approved, with the token of what it holds as it still is, whatever it holds or brought over; otherwise it is kept and what it holds is given.
   <!-- ail from: project-spec#R379 -->
 - **E29** (derived) only a build the script made is removed.
   <!-- ail from: project-spec#R382 -->

@@ -814,12 +814,12 @@ function holds(build, state) {
 		token: sha(Buffer.from(JSON.stringify(seen))).slice(0, 12)
 	};
 }
-/** E26, E29, E38: removes a spike, or a kept build named as approved; nothing it holds lets it remove one itself. */
+/** E26, E29, E38: removes a spike nothing came over from, or a kept build named as approved; nothing it holds lets it remove one itself. */
 function clean(build, flags = {}) {
 	const { dir, state } = load(build);
 	const tree = join(dir, "tree");
 	if (state.pending) return refuse("a bring was interrupted; finish or undo it first", interrupted(state));
-	if (flags.spike) {
+	if (flags.spike && Object.keys(state.brought).length === 0) {
 		const wouldLose = existsSync(tree) ? changedLocals(dir, state, flags.drop ?? []) : [];
 		if (wouldLose.length > 0) return refuse("the build changed local files, so it was kept: tell the Council, then --drop them", { wouldLose });
 	} else {

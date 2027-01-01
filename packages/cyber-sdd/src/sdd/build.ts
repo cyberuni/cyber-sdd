@@ -880,12 +880,13 @@ function holds(build: string, state: State) {
 	}
 }
 
-/** E26, E29, E38: removes a spike, or a kept build named as approved; nothing it holds lets it remove one itself. */
+/** E26, E29, E38: removes a spike nothing came over from, or a kept build named as approved; nothing it holds lets it remove one itself. */
 export function clean(build: string, flags: CleanFlags = {}): Record<string, unknown> {
 	const { dir, state } = load(build)
 	const tree = join(dir, 'tree')
 	if (state.pending) return refuse('a bring was interrupted; finish or undo it first', interrupted(state))
-	if (flags.spike) {
+	// once anything was brought over from it, a spike's build is a kept one
+	if (flags.spike && Object.keys(state.brought).length === 0) {
 		// a spike's code is the build's own to drop; a changed local file is told of first
 		const wouldLose = existsSync(tree) ? changedLocals(dir, state, flags.drop ?? []) : []
 		if (wouldLose.length > 0)

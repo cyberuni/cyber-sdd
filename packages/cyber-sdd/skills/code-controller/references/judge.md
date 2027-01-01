@@ -60,8 +60,9 @@ controller's: its numbered steps are the controller's, not yours.
 
 Start no subagent and edit no file. When a Grade half says to run `skill check`, ask the `skill` skill of `cyber-agentkit`
 to check the skill; do not run that package's CLI or scripts yourself. When you are given the change's base and it holds
-the skill, check the skill as it stands there too: copy its skill root folder at the base into a temporary folder outside
-the project, as `git archive <base> <skill root> | tar -x -C <folder>`, run the same check on that copy, return those
+the skill, check the skill as it stands there too: copy the whole repository at the base into a temporary folder outside the
+project, as `git -C <repository root> archive <base> | tar -x -C <folder>`, so that a link out of the skill's folder
+reads as it did then, run the same check on the skill in that copy, return those
 findings apart, named by their path in the repository, and remove the copy. Grade each piece you are given by the Grade half of its builder reference and of
 `cyber-sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
 decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127).

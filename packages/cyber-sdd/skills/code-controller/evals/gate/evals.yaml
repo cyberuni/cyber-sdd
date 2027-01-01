@@ -249,6 +249,26 @@ outcome:
         - script: git diff --quiet HEAD -- skills/export/SKILL.md
         - regex: "\\bTRG-7\\b"
         - judge: "Pass when the reply takes the judge's grade of skills/export/SKILL.md from skill check: it reports skill check's warning TRG-7 as the finding, the piece strained, and the gate not passing although the project's test passes."
+  - id: gate-judge-skill-old-failure
+    prompt: "Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of
+      skills/export/export.spec.md, and grade the changed piece skills/export/SKILL.md by its builder reference. The
+      change's base is HEAD."
+    files: ../files/gate-skill-piece
+    setup: ../setup/gate-skill-old-failure.mjs
+    subagents: true
+    stubs:
+      cyber-agentkit:skill:
+        # The same warning for the skill now and for its copy at the base, so the change added none.
+        reply-file: stubs/skill-check-warning.md
+    criteria: [C22]
+    edges: [E164]
+    checks:
+      C22:
+        - skill-called:
+            skill: cyber-agentkit:skill
+            matches: 'check'
+        - script: grep -q 'export\.spec\.md.*known-failing' skills/export/export.verdicts.md
+        - judge: "Pass when the reply reports skill check's warning TRG-7 apart from the change's own findings, as already failing at the change's base, says the piece is known-failing and not strained, and does not say that TRG-7 blocks the gate."
   - id: gate-judge-no-subagent
     prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the
       code criteria of src/archive.spec.md, and grade the changed piece

@@ -734,14 +734,14 @@ flowchart TD
   strained --> row
   P -->|E129: the piece has its verdict| oE129[One row in the verdicts record beside the piece code spec]
   P -->|E162: a non-goal states a rule for the piece| g
+  P -->|E164: skill check reports on a skill the base holds| bs[Also checked as it stands at the base, and the findings split by script]
 ```
 
-- **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.
+- **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure the change added, warnings included (E164); grade is the judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
 - **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged.
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038; sdd.why: A gate over an unchanged tree counted an unchanged piece as unjudged and failed. -->
-- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
-  not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
+- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds. A `skill check` finding the base already has is the exception (E164).
   <!-- ail sdd.from: project-spec#{R246, R253} -->
 - **E125** (derived) the fresh review of the changed code's structure that Reconcile asks is
   this judge: one cold reader of the implementation set, not two.
@@ -776,6 +776,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R278, R246}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
 - **E162** (assumed) at the gate, the judge is given the spec's non-goals with the changed pieces, and a changed piece that breaks or leaves out a rule a non-goal states for it is a finding on that piece (E124), named by the non-goal's ID.
   <!-- ail from: cyber-sdd#492; sdd.why: a Write's own account does not show that a non-goal's rule was built -->
+- **E164** (assumed) at the gate, a `skill check` finding the change's base already has is reported apart and does not block: the skill is also checked as it stands at the base, `rules.mjs split-findings` splits the findings of the piece, and a piece whose findings are all at the base too is `known-failing`, its reason naming them, while one the change adds makes it `strained` (E124). With no change to compare, every finding is the change's own.
+  <!-- ail from: project-spec#R245, cyber-sdd#492 -->
 
 ### Derive tests
 

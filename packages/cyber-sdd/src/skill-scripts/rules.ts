@@ -11,6 +11,7 @@
 //   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--case|--data-case|--fault|--unmet|--inside|--wording <text>... | --none) | --assumption <a> --showed <s> | --stands <n> --why <w> [--approved-by <where>] | --council <where> --as answers|more-rounds|direction (src/verdicts/rounds.spec.md)
 //   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
+//   | split-findings --now <file> --base <file|none> (src/verdicts/base-findings.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
@@ -63,6 +64,7 @@ import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement, updateStatements } from '../spec/statement-update.js'
 import { brokenCycles, check as checkCycle, closeCycles, end, PHASES, type Phase, start, step } from '../tdd/cycle.js'
+import { readFindings, splitFindings } from '../verdicts/base-findings.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, flakyReruns, getConfig, isKey, setConfig } from '../verdicts/config.js'
@@ -581,6 +583,17 @@ export const commands = {
 		const [spec] = rest
 		if (spec === undefined || rest.length !== 1) throw new UsageError('uncovered takes one code spec')
 		return guard(() => uncoveredCriteria(resolve(spec), one(flags, 'base')))
+	},
+	'split-findings': (args: Args) => {
+		const { flags, rest } = parse(args)
+		if (rest.length !== 0) throw new UsageError('split-findings takes --now and --base only')
+		const base = one(flags, 'base')
+		return guard(() =>
+			splitFindings(
+				readFindings(resolve(one(flags, 'now'))),
+				base === 'none' ? undefined : readFindings(resolve(base)),
+			),
+		)
 	},
 	record: (args: Args) => {
 		const { flags, rest } = parse(args, ['remove', 'none'])

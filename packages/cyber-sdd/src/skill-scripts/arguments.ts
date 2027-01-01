@@ -56,6 +56,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'sdd-check': ['sdd-check [<feature>] [--root <dir>]'],
 	'sdd-status': ['sdd-status [<feature>] [--root <dir>]'],
 	uncovered: ['uncovered <code spec> --base <rev|none>'],
+	'split-findings': ['split-findings --now <file> --base <file|none>'],
 	record: [
 		'record round --file <record> --spec <spec> --judge <model> [--case <finding>]... [--data-case <finding>]... [--fault <finding>]... [--unmet <finding>]... [--inside <finding>]... [--wording <finding>]..., a finding as "<ID of each statement it is on>|none: <text>", after "<Q>: " when it waits under that question',
 		'record round --file <record> --spec <spec> --judge <model> --none',

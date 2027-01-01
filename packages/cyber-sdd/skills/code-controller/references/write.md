@@ -58,8 +58,9 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    where the named parts do not show which is which, keep it and return it. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
    the gate's judge grades the piece by (E122). With the default
-   `cyber-sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings
-   included; one a repository or a user replaced is finished as its method says, with no `skill check` (E13). A departure from a check that the Council
+   `cyber-sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it that the change
+   added, warnings included: one the skill already had at the change's base is returned apart, not fixed
+   (code-controller.spec.md E164); one a repository or a user replaced is finished as its method says, with no `skill check` (E13). A departure from a check that the Council
    accepted stands in the piece's code spec as a decided statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](record-entries.md) says.
    Each criterion this Write adds or rewords gets its test in the same change, or its eval case for an agent skill, in

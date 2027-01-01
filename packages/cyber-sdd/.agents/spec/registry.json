@@ -5574,6 +5574,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-13 P1",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-31",
+							"resolved": []
 						}
 					]
 				},
@@ -40336,6 +40341,22 @@
 						}
 					]
 				},
+				"E164": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R245",
+							"resolved": [
+								".agents/spec/README.md#R245"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -61124,6 +61145,66 @@
 							"item": "project-spec#R221",
 							"resolved": [
 								".agents/spec/README.md#R221"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/verdicts/base-findings.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E164",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E164"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E164",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E164"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E164",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E164"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E164",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E164"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E164",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E164"
 							]
 						}
 					]

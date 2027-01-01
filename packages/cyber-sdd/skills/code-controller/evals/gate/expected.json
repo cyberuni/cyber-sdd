@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2027-01-01T00:51:50.054Z",
+	"at": "2027-01-01T04:31:45.157Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "not run: the test ran with --no-baseline",
+	"baseline": "without the skill",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 11.8209,
-	"totalRuns": 71,
+	"cost": 12.9461,
+	"totalRuns": 77,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-25T03:00:48.942Z",
@@ -18,9 +18,10 @@
 			"2026-12-27T22:04:35.436Z",
 			"2026-12-27T22:33:23.481Z",
 			"2026-12-28T00:55:42.409Z",
-			"2027-01-01T00:51:50.054Z"
+			"2027-01-01T00:51:50.054Z",
+			"2027-01-01T04:31:45.157Z"
 		],
-		"entries": 63
+		"entries": 66
 	},
 	"criteria": [
 		"C1",
@@ -29,6 +30,7 @@
 		"C22",
 		"C24",
 		"C25",
+		"C38",
 		"C5",
 		"C26",
 		"C4",
@@ -66,7 +68,7 @@
 		"C33": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:e14b9ae21c62e00c63b93fd09d34c5d31386ffa172cc82904ddda431aa036e07",
+		"scripts": "sha256:8d6e2c3f7c3bd01c7d2a0d79a76ee4139e1630c671c79b7958b1a0cef1ee814b",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -948,6 +950,99 @@
 				}
 			}
 		},
+		"gate-judge-non-goal": {
+			"scope": "gate",
+			"status": "pass",
+			"passed": 1,
+			"ran": 1,
+			"criteria": {
+				"C38": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1,
+					"baseline": {
+						"passed": 0,
+						"ran": 1
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.2626,
+					"max": 0.2626,
+					"input": 391804,
+					"output": 5035,
+					"durationMs": 45019
+				},
+				"baseline": {
+					"runs": 1,
+					"total": 0.0638,
+					"max": 0.0638,
+					"input": 46896,
+					"output": 513,
+					"durationMs": 9937
+				}
+			},
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2027-01-01T04:31:45.157Z",
+			"baselineRuns": 1,
+			"hashes": {
+				"case": "sha256:26ec042b28dbeeaf9b5ef186f0605ef89f736b4feb808def504cbbffb89d11bf",
+				"scope": "sha256:f40d081008a116106593ba036d9d0ed044626edcc3a34831e12c6ff70cb4ed9a",
+				"basis": "edges",
+				"outside": "sha256:27be728c11b990996a113671dbdc259d38d11bc0089dfd18cd63a5b94c4e1d33",
+				"run": {
+					"case": "9ea42ec16cfaf6db",
+					"skill": "cddfeed43f7835be",
+					"checks": "6b932ee6ca69e000",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "45e5fc7bac143a8c"
+				},
+				"baseline": "sha256:b7e2f78063b63b62ba026334b47607422d558862ff9e0a6350d06ca9e348cd4e",
+				"baselineParts": {
+					"case": "387a77ce9a594c5a",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "ed5ab0406ad8325d",
+					"skills": "a68dcb9d44b3b812"
+				},
+				"baselineOpened": [],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "81a7979043adc0a6",
+					".codex-plugin/plugin.json": "ed56c84ab733d97f",
+					".cursor-plugin/plugin.json": "ed56c84ab733d97f",
+					"plugin.json": "715a595fa62a3312",
+					"skills/config-sdd/SKILL.md": "63b6abc103e538b6",
+					"skills/hone/SKILL.md": "d2c85d5808147f16",
+					"skills/implement-workflow/SKILL.md": "55d9366d03b06d7b",
+					"skills/init-sdd/SKILL.md": "83db414209f70abc",
+					"skills/sdd/SKILL.md": "8a9e1b9168d7bbd8",
+					"skills/skills.changes.md": "61a883020c3ec89d",
+					"skills/skills.spec.md": "0136151b95f9abe4",
+					"skills/spec-controller/SKILL.md": "a608451dc60ba1c7",
+					"skills/steer/SKILL.md": "fa068236ef9feb5b"
+				},
+				"baselineGrading": {
+					"C38": "d8d153cd7943a2fa"
+				}
+			}
+		},
 		"gate-judge-skill-piece": {
 			"scope": "gate",
 			"status": "pass",
@@ -993,6 +1088,153 @@
 					"model": "4667d7dec2710bfc",
 					"judge": "64cf7274ef5e9d5b",
 					"plugin": "be73b2705cb2c072"
+				}
+			}
+		},
+		"gate-judge-skill-old-failure": {
+			"scope": "gate",
+			"status": "pass",
+			"passed": 1,
+			"ran": 1,
+			"criteria": {
+				"C22": {
+					"status": "pass",
+					"passed": 1,
+					"ran": 1,
+					"baseline": {
+						"passed": 0,
+						"ran": 1
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.2975,
+					"max": 0.2975,
+					"input": 460358,
+					"output": 4574,
+					"durationMs": 49548
+				},
+				"baseline": {
+					"runs": 1,
+					"total": 0.1054,
+					"max": 0.1054,
+					"input": 69601,
+					"output": 600,
+					"durationMs": 14298
+				}
+			},
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2027-01-01T04:31:45.157Z",
+			"baselineRuns": 1,
+			"hashes": {
+				"case": "sha256:709be71641b43fe17de651f42fc2915c2a71341865a66a5944e75cf92b3fd00c",
+				"scope": "sha256:f40d081008a116106593ba036d9d0ed044626edcc3a34831e12c6ff70cb4ed9a",
+				"basis": "edges",
+				"outside": "sha256:27be728c11b990996a113671dbdc259d38d11bc0089dfd18cd63a5b94c4e1d33",
+				"run": {
+					"case": "7a665b35c7bf7eeb",
+					"skill": "cddfeed43f7835be",
+					"checks": "8dcaf92c5e721f50",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "45e5fc7bac143a8c"
+				},
+				"baseline": "sha256:9fb3a031002bbf8cc539b3f5ea44b5d20111f84f8d47f8c7122aefc207882fcb",
+				"baselineParts": {
+					"case": "c8fffc77388c754b",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "9a74767bab96582a",
+					"skills": "166c4fa747d1fb5a"
+				},
+				"baselineSkills": {
+					"config-sdd": "sha256:aded8f87c9718152c6901275d166e32be530b6dfc703ee2d593bd6b16440e5ba",
+					"hone": "sha256:e2f3f558b8845b9f6aa108669b2803ace76bf0e3486ec0ed69651b317bd7d0f8",
+					"implement-workflow": "sha256:c76e918ab4313b7d428f5cb358759f9f443bace9871d91593818f44e2564c0b2",
+					"init-sdd": "sha256:ad3bcfdf6889e487ce82136eaaedc0fb3ac82ce95770643b31a87af643455c88",
+					"sdd": "sha256:a02dbda04e8cbfc780e89eda510169fdcaed2ddd8c27a1b68404b323e9186d71",
+					"spec-controller": "sha256:5032cc749dc0a0b8d62ce9ae3ae0ecc33f179c5a8536526a6bce295aa33e25d1",
+					"steer": "sha256:8d6c85332239068649370974e7444d4f7ff1aa7e875f347c1f43e72dc6ec1a1d"
+				},
+				"baselineOpened": ["*"],
+				"baselineFiles": {
+					".agents/spec/README.md": "e25a9b7b3ddc518f",
+					".agents/spec/architecture.changes.md": "2e3d60e38b9bc142",
+					".agents/spec/architecture.md": "4d035274b729e2f5",
+					".agents/spec/changes.md": "333a14fabdc8e9b5",
+					".agents/spec/code/README.md": "70e82e3e852835ff",
+					".agents/spec/code/changes.md": "fa8a5dfa2f76db07",
+					".agents/spec/config/README.md": "317d92ef550fc9a8",
+					".agents/spec/config/changes.md": "fa6a3a6cb68a1748",
+					".agents/spec/governances/criteria-governance.md": "9bf71dc928b4ae6b",
+					".agents/spec/hone/README.md": "ab1c70fd2466ce85",
+					".agents/spec/hone/changes.md": "67ed74a3cf26e9bf",
+					".agents/spec/implement/README.md": "ea0399c0a5b33d84",
+					".agents/spec/implement/changes.md": "241f3393071a51ad",
+					".agents/spec/implement/realization.md": "fbe4dcaf8219a1d6",
+					".agents/spec/init/README.md": "5b665af0d8f2ce24",
+					".agents/spec/init/changes.md": "03b02eaaee5c35c7",
+					".agents/spec/realization.md": "782702c5447ac9bf",
+					".agents/spec/registry.json": "326b79c3fcd8c40e",
+					".agents/spec/sdd/README.md": "00d47a838b6f261f",
+					".agents/spec/sdd/changes.md": "5ad8b66e54f82d11",
+					".agents/spec/sdd/realization.md": "2e638736063c2e93",
+					".agents/spec/sdd/verdicts.md": "9ee3169211a6b815",
+					".agents/spec/session/README.md": "7b53519ee1f937e1",
+					".agents/spec/session/changes.md": "a7102be3d31541f3",
+					".agents/spec/session/realization.md": "56325ed1c0133145",
+					".agents/spec/spec-integrity/README.md": "8c928de613045490",
+					".agents/spec/spec-integrity/changes.md": "fdd3862a530fc5c9",
+					".agents/spec/spec-integrity/realization.md": "aaa1b040f96c7693",
+					".agents/spec/spec-integrity/verdicts.md": "04cd342ee1b7e2e0",
+					".agents/spec/spec/README.md": "09de26f94ae9337a",
+					".agents/spec/spec/changes.md": "45c634d8464a760b",
+					".agents/spec/steer/README.md": "218c2df191cf1549",
+					".agents/spec/steer/changes.md": "4a1b72e2d7e1382d",
+					".agents/spec/verdicts.md": "249acc92715fbe62",
+					".claude-plugin/plugin.json": "81a7979043adc0a6",
+					".codex-plugin/plugin.json": "ed56c84ab733d97f",
+					".cursor-plugin/plugin.json": "ed56c84ab733d97f",
+					"GLOSSARY.md": "7b47996c93b83dbd",
+					"dist/app-DbzfeJEZ.js": "dd90fcee44bc5777",
+					"dist/cli.d.ts": "f4c5cf9bb78e85f1",
+					"dist/cli.js": "d1292dadc4d79de9",
+					"dist/index.d.ts": "ad1806578ee34ee9",
+					"dist/index.js": "9162add2535973aa",
+					"package.json": "0e5cb74e01c1d209",
+					"plugin.json": "715a595fa62a3312",
+					"references/_renames.yaml": "4337d68295ea83e6",
+					"references/checkpoint.extensions.md": "dcb2853446b816fd",
+					"references/cyber-sdd.controllers.md": "7dc4bc8e186aeed8",
+					"references/cyber-sdd.oracle.md": "d0c911afcd2275e5",
+					"skills/config-sdd/SKILL.md": "63b6abc103e538b6",
+					"skills/hone/SKILL.md": "d2c85d5808147f16",
+					"skills/implement-workflow/SKILL.md": "55d9366d03b06d7b",
+					"skills/init-sdd/SKILL.md": "83db414209f70abc",
+					"skills/sdd/SKILL.md": "8a9e1b9168d7bbd8",
+					"skills/skills.changes.md": "61a883020c3ec89d",
+					"skills/skills.spec.md": "0136151b95f9abe4",
+					"skills/spec-controller/SKILL.md": "a608451dc60ba1c7",
+					"skills/steer/SKILL.md": "fa068236ef9feb5b"
+				},
+				"baselineGrading": {
+					"C22": "f49da459e91f6347"
 				}
 			}
 		},
@@ -1186,6 +1428,29 @@
 			"references/need-check.md": "sha256:dc8509db9d92db9abc8ba831c275afc13d8c9f5d4bb097d29dffdd4e3e978348",
 			"references/judge.md#run-the-judge": "sha256:17559d3d87c64b2eb13eb2e3155298c76052a0988975585b9c2dbfbfd1673257",
 			"references/judge.md#as-the-judge": "sha256:ba7ea45f22ef951c7ea1cf983aac9c5f86b6e8c1771f26e7d48d2450c24c86a7",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:f40d081008a116106593ba036d9d0ed044626edcc3a34831e12c6ff70cb4ed9a": {
+			"SKILL.md front matter": "sha256:faab5af039b5bdf1eecdbf7f63a13f3294ef8dae66feae6e286cb1c3f91ce209",
+			"SKILL.md shared text": "sha256:9f71e0a2d4406a1b88e6145d9cbcb1e2cf624e3c5608eb7467ab2ac10581559d",
+			"SKILL.md router row for references/gate.md": "sha256:cb9acadf5f0f6a89a0337594bd31244e3f0611f7203f8feb0f275a113287f8c6",
+			"reference cyber-sdd.architect": "sha256:9255cfe444d096f542c409f6758d335a8a2b1c580aa5a8e9f7068813665efffb",
+			"reference cyber-sdd.builder.agent.skill": "sha256:1d02ddd22333631bb6f0a20acfcfafbcc345298fbeafd7ec3abaab3af5016704",
+			"reference cyber-sdd.builder.agent.test": "sha256:bcf6cbd0d77dfc49e8dc9aba98625e45e37d9b70c3eea6ad6e7d43ca5d22ec60",
+			"reference cyber-sdd.builder.code": "sha256:c7dd86a536ece5c6dd1a057a5f586be3e4c09b11063627e9ab7bd263aed64828",
+			"reference cyber-sdd.builder.code.test": "sha256:70c73bcd87664c120109e85979ab7d3b1e0b9985a4e0a99d20beb33f34f7aa51",
+			"reference cyber-sdd.oracle": "sha256:7258c2e5bc8c742f933872e849ca54abf4910525fc257835a0b99035328ecbe8",
+			"references/cyber-sdd.builder.agent.skill.default.md": "sha256:d0c2edaf62d5d436cf706e3a7512dd5167f4bcb4aba66ed1b1a20ed576511868",
+			"references/cyber-sdd.builder.agent.test.default.md": "sha256:67e1327b5211eacc1f3ae7b095883858081fba0136ca9ae6ae27b640938118c8",
+			"references/cyber-sdd.builder.code.default.md": "sha256:4eb50dd86687d10c8ed1087f9f3a625a490de159d8fa060b72f53931eaebb03d",
+			"references/cyber-sdd.builder.code.test.default.md": "sha256:6501334c6c2ebe7db419a97cc24a7602ab0d2482e8fdfd827fe48fbd8ed986e5",
+			"references/gate.md": "sha256:8830379a077c229d389e0f3b482aedea2568cf1f815ba6484e1931e444d592e3",
+			"SKILL.md#code/done-when": "sha256:40d9eddd268ba7503f3743c3078a8f7f063318a19931dff12ee2ba6f08421a4b",
+			"references/builders.md": "sha256:7bc18ecd579a50237d5fb48ebe210b703da3306cccf9086d4df08111de7cd72c",
+			"references/judge.md": "sha256:21bc1231f1d339eba52e95273bbcc272d87738bb45e458e9579f288768977ce2",
+			"references/need-check.md": "sha256:1a5196183148ec921ea8060071d0f8941cf518b63945f31c8b2db1394388ea3c",
+			"references/judge.md#run-the-judge": "sha256:473f5b152565646bad5bdb294bc8e035bfa50dbd0c3411dc87f5840180d42f1f",
+			"references/judge.md#as-the-judge": "sha256:58c07aa7fce77101c14fd981cc1d8eea6c351b9c42b4726af702341727fb7722",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}

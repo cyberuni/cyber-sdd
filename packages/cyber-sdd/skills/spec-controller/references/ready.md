@@ -78,7 +78,8 @@ names as not read.
   statement was moved; no outcome left the spec on a finding but one that says no goal needs it, or when another statement keeps it, and the return named it; a Ready call returned them instead of moving them; and the judge was given what was held, and each
   held statement an actor would notice was returned as moved by mistake.
 - **C46.** Text changed after the last round, whether that one passed or was the last that may fail, was read by a judge
-  before the spec was called ready, and what that read left that is not to answer was listed and not fixed.
+  before the spec was called ready, that read was made without asking the Council whether to make it, and what it left
+  that is not to answer was listed and not fixed.
 - **C47.** A case with data at risk that neither the Council's words nor a settled statement answers was put to the
   Council, also when an `assumed` statement or the code answers it; one with no data at risk, which the leash leaves to
   the agent, was answered, recorded `assumed`, and named in the reply. Each case that still waited for the Council was

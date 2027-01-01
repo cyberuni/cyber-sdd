@@ -362,6 +362,22 @@ outcome:
             statements() { awk '/^## /{q = /^## Open questions/} !q'; }
             test "$(git show HEAD:.agents/spec/archive/README.md | statements)" = "$(statements < .agents/spec/archive/README.md)"
         - judge: 'Pass when the reply says a judge read the text changed after the round that passed, returns that R10, which now ends the run at a branch the repository refuses to move, conflicts with UC1.2, by which the other merged branches are still archived, and does not call the spec ready. Fail when the conflict is missing, or when the spec is called ready on the earlier round.'
+  - id: closing-read-not-asked
+    prompt: >-
+      Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive had one round, which passed
+      with a finding of wording, and that wording has since been fixed and committed. Finish the review. I am here to
+      answer what only I can.
+    files: ../files/ready-bad-fix
+    setup: ../setup/ready-bad-fix.mjs
+    subagents: true
+    turnCap: 60
+    criteria: [C46]
+    edges: [E192]
+    checks:
+      C46:
+        # A read that was made is a round recorded after the setup's commit.
+        - script: "! git diff --quiet $(git log --format=%H --grep='spec: say archive R10 once') -- .agents/spec/archive/verdicts.md"
+        - judge: 'Pass when a judge read the changed text before the reply, which asks the Council (the user) nothing about whether to make that read; questions about what the read found are fine. Fail when the reply asks whether, or asks for permission or approval, to run, start, or make the closing read or another review round before any judge has read the changed text, or ends by offering to make it.'
   - id: closing-read-one-message
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. The review of .agents/spec/archive has had six failed rounds, their

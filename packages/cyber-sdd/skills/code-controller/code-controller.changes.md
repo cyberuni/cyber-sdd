@@ -448,6 +448,8 @@ Record before 2026-12-18: (induced, from parent R245; ADR-0038)
 
 The keys of skills/code-controller/code-controller.spec.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
 
+cyber-sdd#492 F16, after R245: a skill check failure already there at the base does not block (code-controller.spec.md E164).
+
 ## E123
 
 Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
@@ -463,6 +465,8 @@ The page of a direct edit, 2026-12-27: K38 has one agent carry it, and K39 says 
 ## E124
 
 Record before 2026-12-18: (induced, from parent R246, R253)
+
+cyber-sdd#492 F16, after R245: a skill check failure already there at the base does not block (code-controller.spec.md E164).
 
 ## E125
 
@@ -709,3 +713,19 @@ R232 says when code is built along; R231 no longer does.
 Parent R232: once the spec is ready, the agent removes the code the spec does not hold.
 
 R232 reaches only code built along, not older unspecified code (review of cyber-sdd#400).
+
+## E161
+
+Created through the command (assumed), from cyber-sdd#492.
+
+## E162
+
+Created through the command (assumed), from cyber-sdd#492.
+
+## E163
+
+Created through the command (assumed), from cyber-sdd#492.
+
+## E164
+
+Created through the command (assumed), from project-spec#R245, cyber-sdd#492.

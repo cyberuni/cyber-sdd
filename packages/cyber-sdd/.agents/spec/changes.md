@@ -814,7 +814,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q218; from UC*, G6)
 
 ## R245
 
-Approved by the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038; from UC14.
+Approved by the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038; from UC14. Reworded for cyber-sdd#492 F16, so that a check failure already there at the change's base does not block; asked with an example and this wording, the Council answered 2026-12-31: "agree".
 
 ## R246
 

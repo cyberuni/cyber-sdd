@@ -778,6 +778,7 @@ flowchart TD
   Rd -->|E189: rounds prints that no reader run is due| nr[No independent reader is run]
   Rd -->|E190: a question a build could answer| bq[Returned with what to build]
   Rd -->|E191: the call has Built lines| jb[The judge reads the text with what the build showed]
+  Rd -->|E192: a closing read is due| cr[Made at once, with no question to the Council]
 ```
 
 - **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
@@ -828,6 +829,8 @@ flowchart TD
   <!-- ail from: project-spec#{R313, R348, R364, R371} -->
 - **E191** (derived) the judge is given what a build-along showed of the draft, the `Built:` lines of the Ready call, and a rethink includes a build when a build could test its assumption.
   <!-- ail from: project-spec#{R308, R363} -->
+- **E192** (assumed) a closing read that is due is made at once: the Council is not asked whether to make it, since the review calls for it.
+  <!-- ail from: cyber-sdd#492; sdd.why: the Council asked whether a closing read can be made without asking it -->
 
 ### A finding of a review
 

@@ -108,7 +108,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    "<what the test showed>"`. The script refuses the next round until then (parent R308).
 5. No text becomes ready that no judge has read (parent R345). After you fix or answer what a round returned, though it
    passed, after the Council answers what waited, and after the last round that may fail, a **closing read** is due: a round by a judge that did not write the
-   text, over only what changed and any conflict it causes. When it leaves nothing to answer, the review has passed:
+   text, over only what changed and any conflict it causes. Make it at once: ask
+   the Council nothing about whether to make it (E192). When it leaves nothing to answer, the review has passed:
    list its other findings in your return and leave them, since fixing one would call for another read. When it leaves
    you something to answer and more rounds may fail, it is a failed round like any other.
    A reading that passed, called for no edit, and left nothing waiting for the Council ends its count, also after a

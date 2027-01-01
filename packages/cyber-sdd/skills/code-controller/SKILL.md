@@ -51,9 +51,13 @@ the call's part links. Report any that fails.
 - **C19.** At the gate, each changed piece was graded by a subagent that did not write it, from the Grade half of its
   builder reference and of `cyber-sdd.architect`, which edited nothing and was given none of the Write's reasoning, and the
   Reconcile review of structure was that same judge, not a second reader.
-- **C22.** A skill built by `cyber-sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings
-  included, and the judge's grade of it was `skill check`'s result.
+- **C22.** A skill built by `cyber-sdd.builder.agent.skill` ended only when `skill check` reported no failure on it that
+  the change added, warnings included, each one already there at the change's base being reported apart and not blocking
+  the gate; and the judge's grade of it was `skill check`'s result.
 - **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
   Council the piece was not judged.
 - **C25.** Each statement a Write changed was changed with its record entry, and each it left settled has an entry of one paragraph, compacted through `compact`.
+- **C38.** On a Write, each rule a non-goal states for a piece it changed was built, with text or code that contradicted
+  it changed, or was returned as unmet; and the gate's judge was given the spec's non-goals and reported a changed
+  piece that broke or left out such a rule, by the non-goal's ID.

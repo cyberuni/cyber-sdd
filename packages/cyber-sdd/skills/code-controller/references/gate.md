@@ -85,7 +85,8 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    Council's reason>"` as step 8 records a row (code-controller.spec.md E63).
    A call that only carries the mark asks about no criterion: write that row and decide nothing. Write it only from what the Council marked; never mark one yourself (E58).
 10. Have each changed piece graded by a cold judge, as [judge](judge.md) says (E123 to E129). A changed piece is one the call names, or one the change's diff from its base touches (a verdict record is no piece); when there is neither, start no judge and pass no `--unjudged`. A finding
-    makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
+    makes the piece `strained`, and a piece with none `holds`; a skill the base holds takes its verdict from
+    `rules.mjs split-findings`, which is `known-failing` when every finding was there at the base (E164). Record one row per piece, keyed by its spec file, with the
     judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it
     was not judged (judge step 4, E134).
 11. Decide the gate from the rows (E153, `src/verdicts/gate-record.spec.md`): `node <this skill's folder>/scripts/rules.mjs gate

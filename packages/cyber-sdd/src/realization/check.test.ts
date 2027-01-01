@@ -75,6 +75,13 @@ describe('check the realization an code Write produced', () => {
 			'- **R1.1** (derived) Council -> piece: [x](https://example.com/a#b).\n  <!-- ail sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(`## R1\n\n${url}`), 'R1')).toEqual([])
 	})
+	it('code-controller E163: an edge may name a file that has no code spec, by citing the file itself', () => {
+		const files = { 'skills/demo/references/demo.run.md': '# Run\n', 'skills/demo/scripts/run.sh': '' }
+		const edges = (file: string) =>
+			`## R1\n\n- **R1.1** (derived) piece -> run: [run](../../../${file}). Tests: demo cases \`case-a\`.\n  <!-- ail sdd.from: src/demo.ts -->\n- **R1.2** (derived) piece -> script \`skills/demo/scripts/run.sh\`: [run.sh](../../../skills/demo/scripts/run.sh). The script has no piece spec yet.\n  <!-- ail sdd.from: src/demo.ts -->\n`
+		expect(kinds(project(edges('skills/demo/references/demo.run.md'), files), 'R1')).toEqual([])
+		expect(kinds(project(edges('skills/demo/references/gone.md'), files), 'R1')).toEqual(['no-piece-spec:R1.1'])
+	})
 	it('E4: a vitest or integration test needs its file and a test titled with the ID', () => {
 		const tests = (t: string) => `## R1\n\n${edge('R1.1', t)}`
 		expect(kinds(project(tests('Tests: vitest tests `src/piece/piece.test.ts#E1`.')), 'R1')).toEqual([])

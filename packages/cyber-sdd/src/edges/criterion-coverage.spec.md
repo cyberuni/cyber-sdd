@@ -65,6 +65,7 @@ flowchart TD
   B([The base]) -->|E13: none, or the spec is not in it| ch
   B -->|E14: no such revision, or no such spec| err[A usage error]
   unc -->|E16: only its state or its annotation differs| old
+  unc -->|E17: the result says where it looked| looked[Which files count a bare ID, which only a named one, and the eval files]
 ```
 
 - **E1** (derived) the criteria of a code spec are the edges its decision graph declares; with no graph, they are its statements labeled `E`.
@@ -97,3 +98,5 @@ flowchart TD
   <!-- ail sdd.from: criterion-coverage -->
 - **E16** (derived) a change to a state or an annotation alone rewords nothing, and an edge with no statement of its own is worded by its label.
   <!-- ail sdd.from: changes#E3 -->
+- **E17** (assumed) when a criterion is uncovered, the result says where it looked: the test files whose titles cover it by its bare ID, that a title in any other test file covers it only as `<spec name> E<n>` or `<key>#E<n>`, the eval files, and that an `ail.imports` entry lists no test file.
+  <!-- ail from: cyber-sdd#492; sdd.why: an uncovered criterion gave no way to tell which test would cover it -->

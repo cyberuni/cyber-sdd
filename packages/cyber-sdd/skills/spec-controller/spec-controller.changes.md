@@ -813,3 +813,7 @@ The earlier words left out what R371 says is still asked. Cold judge finding on 
 ## E191
 
 Parent R363, accepted by the Council 2026-12-31 (Q26, O15).
+
+## E192
+
+Created through the command (assumed), from cyber-sdd#492.

@@ -249,6 +249,7 @@ flowchart TD
   plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
   upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
   upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
+  plan -->|E161: a non-goal states a rule for a piece the Write changes| ng[Built as a criterion is, or returned as unmet]
 ```
 
 - **E8** (decided) the Architect decides which pieces change or are
@@ -284,6 +285,8 @@ flowchart TD
   <!-- ail sdd.from: code-controller, E122 -->
 - **E149** (decided) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `cyber-sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
+- **E161** (assumed) on a Write, a rule a non-goal of the spec states for a piece the Write changes binds that piece as a criterion does: the Write builds it, changing text or code that contradicts it, and returns one it does not build as unmet. A non-goal that only says what the spec does not cover states no rule.
+  <!-- ail from: cyber-sdd#492; sdd.why: a rule stated only as a non-goal was never built: the Write read the non-goals and changed nothing the criteria did not reach -->
 
 (decided) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.
@@ -315,6 +318,7 @@ flowchart TD
   fc --> row
   row -->|E132: the criterion was listed under Untraced| un[The Architect removes its entry from the realization's Untraced list]
   row -->|E133: before the Write returns| tr[The trace check runs over the feature, and each problem it lists is fixed]
+  fc -->|E163: a file that carries it has no code spec| nf[The edge names the file and cites the file itself]
 ```
 
 - **E14** (decided) a project outcome that needs a black-box test is written by the Builder as an integration test on
@@ -334,6 +338,8 @@ flowchart TD
   an `## Untraced` entry, not a graph; an entry or section that names no criterion in force is removed, and a section
   with no edge gets its edges or is removed. The form is `src/realization/trace.spec.md`'s (E3).
   <!-- ail sdd.from: project-spec#R254; sdd.decided-by: Council 2026-12-14 {Q32, O79, O96, J151} -->
+- **E163** (assumed) an edge may name a file that carries a criterion and has no code spec, such as a skill's reference file: the callee is a name for the file, or `script` with its path for a script, and the cite links the file itself. The checks accept it, and no code spec is written for the file.
+  <!-- ail from: cyber-sdd#492; sdd.why: a realization could name only pieces with code specs, as far as the instructions said -->
 
 ### Record entries
 
@@ -727,14 +733,15 @@ flowchart TD
   holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
   strained --> row
   P -->|E129: the piece has its verdict| oE129[One row in the verdicts record beside the piece code spec]
+  P -->|E162: a non-goal states a rule for the piece| g
+  P -->|E164: skill check reports on a skill the base holds| bs[Also checked as it stands at the base, and the findings split by script]
 ```
 
-- **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.
+- **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure the change added, warnings included (E164); grade is the judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
 - **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged.
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038; sdd.why: A gate over an unchanged tree counted an unchanged piece as unjudged and failed. -->
-- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
-  not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
+- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds. A `skill check` finding the base already has is the exception (E164).
   <!-- ail sdd.from: project-spec#{R246, R253} -->
 - **E125** (derived) the fresh review of the changed code's structure that Reconcile asks is
   this judge: one cold reader of the implementation set, not two.
@@ -767,6 +774,10 @@ flowchart TD
   all the judge needs: the judge starts no subagent, edits no file, does not report a departure the piece's code
   spec accepts (E127), and returns findings by check or rule, file, and line, or none, with no verdict.
   <!-- ail sdd.from: project-spec#{R278, R246}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
+- **E162** (assumed) at the gate, the judge is given the spec's non-goals with the changed pieces, and a changed piece that breaks or leaves out a rule a non-goal states for it is a finding on that piece (E124), named by the non-goal's ID.
+  <!-- ail from: cyber-sdd#492; sdd.why: a Write's own account does not show that a non-goal's rule was built -->
+- **E164** (assumed) at the gate, a `skill check` finding the change's base already has is reported apart and does not block: the skill is also checked as it stands at the base, `rules.mjs split-findings` splits the findings of the piece, and a piece whose findings are all at the base too is `known-failing`, its reason naming them, while one the change adds makes it `strained` (E124). With no change to compare, every finding is the change's own.
+  <!-- ail from: project-spec#R245, cyber-sdd#492 -->
 
 ### Derive tests
 

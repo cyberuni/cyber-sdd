@@ -1,5 +1,6 @@
 // R196: each verdict row records the hashes of its inputs, and a row is stale when a recorded hash no longer matches.
-// An input is a file, a folder, or one part of a Markdown file, named relative to the root. A file hashes by its bytes;
+// An input is a file, a folder, or one part of a Markdown file, named relative to the root. A file hashes by its bytes,
+// a text file's line endings read as LF, so a checkout where git converted them hashes the same (E1);
 // a folder by the sorted `<relative path>:<file hash>` lines of every file under it (`.git` and `node_modules` left
 // out); a part, `<file>.md#R7`, by the text of the statement `- **R7** ...` with its indented lines but not its `ail`
 // annotation, or of the section whose heading is, or ends in, `R7` (as `## R7` in a realization), so a row rests on its own
@@ -9,10 +10,12 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { hashFileContent } from 'cyber-agentkit/content-hash'
 import { isAnnotationComment, isAnnotationLine, read } from '../spec/markdown.js'
 import { headingStateAt, partsOf } from '../spec/statement.js'
 
-const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
+const sha = (text: string): string => createHash('sha256').update(text).digest('hex').slice(0, 12)
+const fileSha = (path: string): string => hashFileContent(readFileSync(path)).hash.slice(0, 12)
 
 const SKIPPED = new Set(['.git', 'node_modules'])
 
@@ -116,10 +119,10 @@ export function hashInput(root: string, input: string): string {
 	}
 	const path = join(root, normalize(input))
 	if (!existsSync(path)) return 'missing'
-	if (!statSync(path).isDirectory()) return sha(readFileSync(path))
+	if (!statSync(path).isDirectory()) return fileSha(path)
 	const lines = filesUnder(path)
 		.sort()
-		.map((f) => `${f}:${sha(readFileSync(join(path, f)))}`)
+		.map((f) => `${f}:${fileSha(join(path, f))}`)
 	return sha(lines.join('\n'))
 }
 

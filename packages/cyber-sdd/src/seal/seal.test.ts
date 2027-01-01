@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -47,6 +47,24 @@ describe('the seal of judged tests', () => {
 	it('E3: untouched files are intact', () => {
 		const s = sealed()
 		expect(checkSeal(s.root, 'f', s.seal)).toMatchObject({ intact: true, changed: [], missing: [] })
+	})
+	it('E1: a test file with converted line endings is listed with the hash it has as LF', () => {
+		const { root } = sealed()
+		const listed = () => readFileSync(join(root, '.agents/spec/f/sealed-tests.json'), 'utf8')
+		const before = listed()
+		writeFileSync(join(root, 'test/a.test.ts'), 'a\r\n')
+		seal(root, 'f', ['test/a.test.ts', 'test/b.test.ts'])
+		expect(listed()).toBe(before)
+	})
+	it('E3: a clone where git converted the line endings is intact', () => {
+		const s = sealed()
+		const clone = mkdtempSync(join(tmpdir(), 'seal-clone-'))
+		tempDirs.push(clone)
+		git(clone, 'clone', '-q', '-c', 'core.autocrlf=true', s.repo, 'copy')
+		const root = join(clone, 'copy')
+		expect(readFileSync(join(root, 'test/a.test.ts'), 'utf8')).toBe('a\r\n')
+		expect(git(root, 'status', '--porcelain')).toBe('')
+		expect(checkSeal(root, 'f', s.seal)).toMatchObject({ intact: true, changed: [], missing: [] })
 	})
 	it('E4: a changed file and a removed one are named, committed or not', () => {
 		const s = sealed()

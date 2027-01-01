@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -22,6 +23,23 @@ describe('input hashes (project-spec#R196)', () => {
 		expect(hashInput(root, 'a.md')).toMatch(/^[0-9a-f]{12}$/)
 		put('b.md', 'two')
 		expect(hashInput(root, 'a.md')).not.toBe(hashInput(root, 'b.md'))
+	})
+	it("E1: a text file's line endings read as LF, and a file already LF keeps the hash of its bytes", () => {
+		put('lf.md', 'one\ntwo\n')
+		put('crlf.md', 'one\r\ntwo\r\n')
+		const bytes = createHash('sha256').update('one\ntwo\n').digest('hex').slice(0, 12)
+		expect(hashInput(root, 'lf.md')).toBe(bytes)
+		expect(hashInput(root, 'crlf.md')).toBe(bytes)
+	})
+	it('E1: a binary file hashes by its bytes as they are', () => {
+		put('lf.bin', 'a\0\n')
+		put('crlf.bin', 'a\0\r\n')
+		expect(hashInput(root, 'crlf.bin')).not.toBe(hashInput(root, 'lf.bin'))
+	})
+	it('E2: a folder hashes the same when the line endings of a text file in it were converted', () => {
+		put('lf/a.ts', 'one\ntwo\n')
+		put('crlf/a.ts', 'one\r\ntwo\r\n')
+		expect(hashInput(root, 'crlf')).toBe(hashInput(root, 'lf'))
 	})
 	it('E2: a folder hashes by every file under it, by name and bytes, and skips node_modules and .git', () => {
 		put('src/x/a.ts', 'a')

@@ -2,9 +2,9 @@
 // a check that compares each file with the hash the manifest held at the seal commit. The baseline is read from git, so
 // editing the manifest in the working tree changes nothing, and a squash merge keeps it.
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
+import { hashFileContent } from 'cyber-agentkit/content-hash'
 
 export class SealError extends Error {}
 
@@ -14,7 +14,8 @@ export type BrokenSeal = { manifest: string; why: string }
 
 const MANIFEST = 'sealed-tests.json'
 const posix = (p: string) => p.split(sep).join('/')
-const hash = (content: Buffer) => createHash('sha256').update(content).digest('hex')
+/** E1: a text file's line endings are read as LF, so a checkout where git converted them keeps its seal. */
+const hash = (content: Buffer) => hashFileContent(content).hash
 
 const git = (cwd: string, ...args: string[]): string =>
 	execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }).toString('utf8')

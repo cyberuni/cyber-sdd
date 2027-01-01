@@ -20,9 +20,13 @@ Record before 2026-12-18: (induced, from `hash.ts`)
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D11, from parent R196)
 
+Council 2027-01-01, O13, on cyber-sdd#489: "yes" to reading a text file's line endings as LF before hashing. Git converts line endings on some checkouts, and a row recorded on one read as stale on another while `git status` was clean. The recipe is `hashFileContent` of cyber-agentkit.
+
 ## E2
 
 Record before 2026-12-18: (induced, from parent R196)
+
+cyber-sdd#489: a folder takes each file's hash as E1 gives it, so a checkout that converted line endings hashes the same. The folder form stays SDD's own, since the one of cyber-agentkit does not leave out `node_modules`, and recorded rows keep their hashes.
 
 ## E3
 

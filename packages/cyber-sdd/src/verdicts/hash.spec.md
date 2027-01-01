@@ -83,12 +83,10 @@ flowchart TD
   H -->|E17: a spec file, named statements:| sa[What it says, without front matter, annotations, or blank lines]
 ```
 
-- **E1** (decided) a file hashes by its bytes, so the same text
-  hashes the same wherever it sits and a commit that does not change it leaves the hash alone.
-  <!-- ail sdd.from: project-spec#R196; sdd.decided-by: Council 2026-12-03 {Q135, D11} -->
-- **E2** (derived) a folder hashes by the name and bytes of every file under it, so adding, removing,
-  renaming, or editing a file changes it; `.git` and `node_modules` are left out.
-  <!-- ail sdd.from: project-spec#R196 -->
+- **E1** (decided) a file hashes by its bytes, with a text file's line endings read as LF, so the same text hashes the same wherever it sits and a commit that does not change it leaves the hash alone.
+  <!-- ail from: project-spec#R196; sdd.decided-by: Council 2026-12-03 {Q135, D11}, Council 2027-01-01 O13 -->
+- **E2** (derived) a folder hashes by the name and bytes of every file under it, each file's bytes read as E1 reads them, so adding, removing, renaming, or editing a file changes it; `.git` and `node_modules` are left out.
+  <!-- ail from: project-spec#R196, E1 -->
 - **E3** (derived) a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
   <!-- ail sdd.from: hash -->

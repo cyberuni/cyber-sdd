@@ -63,6 +63,9 @@ function refused(run: () => unknown): Record<string, any> {
 	throw new Error('was not refused')
 }
 
+/** Removes a kept build as after the Council's yes. */
+const approve = (build: string) => clean(build, { approved: build, asOf: refused(() => clean(build)).token })
+
 const edit = (root: string, path: string, from: string, to: string) => put(root, path, swap(get(root, path), from, to))
 
 describe('start', () => {
@@ -192,7 +195,7 @@ describe('bring', () => {
 		put(b.tree, 'out/x', 'x\n')
 		expect(bring(b.build)).toMatchObject({ changedCopies: ['.env'], brought: [] })
 		expect(get(root, '.env')).toBe('KEY=1\n')
-		expect(refused(() => clean(b.build)).wouldLose).toEqual(['.env', 'out/'])
+		expect(refused(() => clean(b.build))).toMatchObject({ notBroughtOver: ['.env', 'out/'], changedCopies: ['.env'] })
 	})
 	it('E11: a nested repository the build commits is a gitlink, not brought, and listed by clean', () => {
 		const root = project()
@@ -205,7 +208,7 @@ describe('bring', () => {
 		git(b.tree, 'add', '-A')
 		git(b.tree, 'commit', '-qm', 'built')
 		expect(bring(b.build)).toMatchObject({ brought: [], notBrought: ['vendor'] })
-		expect(refused(() => clean(b.build)).wouldLose).toEqual(['vendor/'])
+		expect(refused(() => clean(b.build)).notBroughtOver).toEqual(['vendor/'])
 	})
 	it('E12: a build that deletes or rewrites uncommitted work is refused until approved', () => {
 		const root = project()
@@ -370,43 +373,56 @@ describe('git', () => {
 		expect(bring(b.build)).toMatchObject({ verified: true })
 		expect(state()).toEqual(before)
 		expect(git(root, 'status', '--porcelain')).toBe(' M a.txt\nM  notes.txt\n?? made.txt\n')
-		clean(b.build)
+		approve(b.build)
 		expect(state()).toEqual(before)
 		expect(git(root, 'worktree', 'list').trim().split('\n')).toHaveLength(1)
 	})
 })
 
 describe('clean and list', () => {
-	it('E26: a build holding what did not come over is kept until each is dropped, or it is a spike', () => {
+	it('E26: a build is kept and says what it holds, and a spike is removed without asking', () => {
 		const root = project()
 		const b = start(root)
 		appendFileSync(join(b.tree, 'a.txt'), 'built\n')
 		put(b.tree, 'node_modules/x/i.js', '1\n')
 		rmSync(join(b.tree, 'notes.txt'))
-		expect(refused(() => clean(b.build)).wouldLose).toEqual(['a.txt', 'node_modules/', 'notes.txt'])
+		const held = refused(() => clean(b.build))
+		expect(held.notBroughtOver).toEqual(['a.txt', 'node_modules/', 'notes.txt'])
 		expect(existsSync(b.tree)).toBe(true)
-		expect(refused(() => clean(b.build, { drop: ['node_modules'] })).wouldLose).toEqual(['a.txt', 'notes.txt'])
 		clean(b.build, { spike: true })
 		expect(existsSync(b.build)).toBe(false)
 		expect(git(root, 'worktree', 'list').trim().split('\n')).toHaveLength(1)
 	})
-	it('E27: a build whose brought change is no longer in the Council files is kept until named', () => {
+	it('E26: a second bring and a revert leave the build until it is named as approved', () => {
 		for (const repo of [true, false]) {
 			const root = project({ 'a.txt': lines }, repo)
 			const b = start(root)
+			const over = () => {
+				const asked = check(b.build) as { token: string }
+				bring(b.build, repo ? {} : { approve: ['a.txt'], asOf: asked.token })
+			}
 			edit(b.tree, 'a.txt', 'ten', 'built')
-			put(b.tree, 'made.txt', 'm\n')
-			const asked = check(b.build) as { token: string }
-			bring(b.build, repo ? {} : { approve: ['a.txt'], asOf: asked.token })
-			edit(root, 'a.txt', 'one', 'later')
-			rmSync(join(root, 'made.txt'))
-			expect(refused(() => clean(b.build)).missing).toEqual(['made.txt'])
-			put(root, 'made.txt', 'm\n')
+			over()
+			edit(b.tree, 'a.txt', 'two', 'more')
+			over()
 			put(root, 'a.txt', lines)
-			expect(refused(() => clean(b.build)).missing).toEqual(['a.txt'])
-			clean(b.build, { drop: ['a.txt'] })
+			const held = refused(() => clean(b.build))
+			expect(held).toMatchObject({ brought: ['a.txt'], notBroughtOver: [] })
+			expect(get(b.tree, 'a.txt')).toContain('built')
+			clean(b.build, { approved: b.build, asOf: held.token })
 			expect(existsSync(b.build)).toBe(false)
 		}
+	})
+	it('E26: a yes holds only for the build it names, as it was when asked', () => {
+		const root = project()
+		const b = start(root)
+		const other = start(root)
+		const { token } = refused(() => clean(b.build))
+		expect(refused(() => clean(b.build, { approved: other.build, asOf: token })).refused).toMatch(/--approved/)
+		expect(refused(() => clean(b.build, { approved: b.build })).refused).toMatch(/--as-of/)
+		put(b.tree, 'later.txt', 'l\n')
+		expect(refused(() => clean(b.build, { approved: b.build, asOf: token })).notBroughtOver).toEqual(['later.txt'])
+		expect(existsSync(b.tree)).toBe(true)
 	})
 	it('E29: only a build this command made is removed', () => {
 		const root = project()
@@ -428,9 +444,10 @@ describe('clean and list', () => {
 		put(tree, 'x', 'x\n')
 		const kept = run('clean', '--build', build)
 		expect(kept.status).toBe(1)
-		expect(JSON.parse(kept.stdout).wouldLose).toEqual(['x'])
+		const { notBroughtOver, token } = JSON.parse(kept.stdout)
+		expect(notBroughtOver).toEqual(['x'])
 		expect(run('bring').status).toBe(2)
-		expect(run('clean', '--build', build, '--spike').status).toBe(0)
+		expect(run('clean', '--build', build, '--approved', build, '--as-of', token).status).toBe(0)
 	})
 })
 
@@ -468,7 +485,7 @@ describe('nothing is written or removed through a symbolic link', () => {
 		bring(b.build)
 		expect(lstatSync(join(root, 'd')).isSymbolicLink()).toBe(true)
 		expect(get(o, 'f')).toBe('theirs\n')
-		clean(b.build)
+		approve(b.build)
 		expect(get(o, 'f')).toBe('theirs\n')
 	})
 })

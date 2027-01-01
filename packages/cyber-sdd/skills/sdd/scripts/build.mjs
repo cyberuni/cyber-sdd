@@ -722,11 +722,7 @@ function apply(build, state, changes, hooks) {
 	settle(build, state, changes);
 }
 function settle(build, state, changes) {
-	for (const c of changes) state.brought[c.path] = {
-		before: c.before,
-		after: c.after,
-		built: c.built
-	};
+	for (const c of changes) state.brought[c.path] = { built: c.built };
 	state.pending = null;
 	save(build, state);
 }
@@ -781,7 +777,7 @@ function bring(build, flags = {}, hooks = {}) {
 	};
 }
 /** What the build's tree holds that did not come over: a new folder is named once, with a closing slash. */
-function notBroughtOver(build, state, named) {
+function notBroughtOver(build, state) {
 	const tree = join(build, "tree");
 	const base = join(build, "base");
 	const baseFiles = walk(base);
@@ -789,7 +785,7 @@ function notBroughtOver(build, state, named) {
 	for (const path of /* @__PURE__ */ new Set([...baseFiles, ...walk(tree)])) {
 		const was = readFile(base, path);
 		const is = readFile(tree, path);
-		if (under(path, named) || same(was, is) && !path.includes("�")) continue;
+		if (same(was, is) && !path.includes("�")) continue;
 		const brought = state.brought[path];
 		if (brought && !state.local.includes(path) && same(brought.built, is)) continue;
 		const parts = path.split("/");
@@ -805,26 +801,20 @@ function changedLocals(build, state, named) {
 	const skip = state.mode === "copy" ? ignored(build, state.root, paths) : /* @__PURE__ */ new Set();
 	return paths.filter((path) => (state.local.includes(path) || state.mode === "copy" && (skip.has(path) || basename(path).startsWith(".env"))) && !under(path, named) && !same(readFile(base, path), readFile(join(build, "tree"), path)));
 }
-/** E27: the brought files whose change the Council's file no longer holds. */
-function notInPlace(build, state, named) {
-	const scratch = mkdtempSync(join(build, "scratch-"));
-	try {
-		return Object.entries(state.brought).filter(([path, b]) => {
-			if (under(path, named) || same(b.before, b.after)) return false;
-			const now = readFile(state.root, path);
-			const after = kept(build, b.after);
-			if (same(now, after)) return false;
-			const again = merge(scratch, now, kept(build, b.before), after);
-			return again === void 0 || !same(again, now);
-		}).map(([path]) => path);
-	} finally {
-		rmSync(scratch, {
-			recursive: true,
-			force: true
-		});
-	}
+/** What a build holds, as the Council is asked about it; `token` changes when any of it does. */
+function holds(build, state) {
+	const tree = join(build, "tree");
+	const there = existsSync(tree);
+	const files = there ? walk(tree).sort() : [];
+	const seen = [state.brought, ...files.map((path) => [path, seenAs(read(tree, path))])];
+	return {
+		notBroughtOver: there ? notBroughtOver(build, state) : [],
+		brought: Object.keys(state.brought),
+		changedCopies: there ? changedLocals(build, state, []) : [],
+		token: sha(Buffer.from(JSON.stringify(seen))).slice(0, 12)
+	};
 }
-/** E26..E30: removes a build's worktree or copy, unless it holds what would be lost. */
+/** E26, E29, E38: removes a spike, or a kept build named as approved; nothing it holds lets it remove one itself. */
 function clean(build, flags = {}) {
 	const { dir, state } = load(build);
 	const tree = join(dir, "tree");
@@ -833,10 +823,11 @@ function clean(build, flags = {}) {
 		const wouldLose = existsSync(tree) ? changedLocals(dir, state, flags.drop ?? []) : [];
 		if (wouldLose.length > 0) return refuse("the build changed local files, so it was kept: tell the Council, then --drop them", { wouldLose });
 	} else {
-		const wouldLose = existsSync(tree) ? notBroughtOver(dir, state, flags.drop ?? []) : [];
-		if (wouldLose.length > 0) return refuse("removing this build would destroy what was not brought over, so it was kept", { wouldLose });
-		const missing = notInPlace(dir, state, flags.drop ?? []);
-		if (missing.length > 0) return refuse("what was brought over is no longer all in your files, so the build was kept", { missing });
+		const held = holds(dir, state);
+		if (flags.approved === void 0 || resolve(flags.approved) !== dir || flags.asOf !== held.token) return refuse("a kept build is removed only on the Council's yes: ask, naming what it holds, then pass --approved <this build> with --as-of <token>; a token no longer stands once the build changed", {
+			build: dir,
+			...held
+		});
 	}
 	if (state.mode === "worktree" && existsSync(tree)) git(state.root, "worktree", "remove", "--force", tree);
 	rmSync(dir, {
@@ -867,8 +858,7 @@ function list(cwd) {
 			build: dir,
 			tree: join(dir, "tree"),
 			mode: state.mode,
-			notBroughtOver: existsSync(join(dir, "tree")) ? notBroughtOver(dir, state, []) : [],
-			brought: Object.keys(state.brought),
+			...holds(dir, state),
 			waiting: state.refused ?? [],
 			...state.pending ? interrupted(state) : {}
 		});
@@ -939,7 +929,8 @@ const USAGE = `build.mjs start [--copy <path>]... [--keep-link <path>]...
 build.mjs list
 build.mjs check --build <dir> [--leave <path>]... [--take <path>]... [--approve <path>]... [--overwrite <path>]...
 build.mjs bring --build <dir> [the flags of check] [--as-of <token>] [--undo]
-build.mjs clean --build <dir> [--drop <path>]... [--spike]`;
+build.mjs clean --build <dir> --approved <dir> --as-of <token>
+build.mjs clean --build <dir> --spike [--drop <path>]...`;
 const TAKES = {
 	start: ["copy", "keep-link"],
 	list: [],
@@ -962,7 +953,9 @@ const TAKES = {
 	clean: [
 		"build",
 		"drop",
-		"spike"
+		"spike",
+		"approved",
+		"as-of"
 	]
 };
 function run([command = "", ...args]) {
@@ -973,16 +966,22 @@ function run([command = "", ...args]) {
 	if (command === "start") return start(process.cwd(), many("copy"), many("keep-link"));
 	if (command === "list") return list(process.cwd());
 	const build = one(flags, "build");
-	if (command === "clean") return clean(build, {
-		drop: many("drop"),
-		spike: flags.has("spike")
-	});
+	const asOf = flags.has("as-of") ? one(flags, "as-of") : void 0;
+	if (command === "clean") {
+		const approved = flags.has("approved") ? one(flags, "approved") : void 0;
+		return clean(build, {
+			drop: many("drop"),
+			spike: flags.has("spike"),
+			approved,
+			asOf
+		});
+	}
 	const given = {
 		leave: many("leave"),
 		take: many("take"),
 		approve: many("approve"),
 		overwrite: many("overwrite"),
-		asOf: flags.has("as-of") ? one(flags, "as-of") : void 0
+		asOf
 	};
 	return command === "check" ? check(build, given) : bring(build, {
 		...given,

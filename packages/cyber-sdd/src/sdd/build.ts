@@ -48,8 +48,8 @@ type State = {
 	root: string
 	mode: 'worktree' | 'copy'
 	local: string[]
-	/** Per file: what the last bring found, what it wrote, and the build's file it came from. */
-	brought: Record<string, { before: Meta | null; after: Meta | null; built: Meta | null }>
+	/** Per file brought over: the build's file it came from. */
+	brought: Record<string, { built: Meta | null }>
 	pending: (Change & { built: Meta | null })[] | null
 	/** The files the last `check` or `bring` could not bring over without an answer. */
 	refused?: string[]
@@ -749,7 +749,7 @@ function apply(build: string, state: State, changes: NonNullable<State['pending'
 }
 
 function settle(build: string, state: State, changes: NonNullable<State['pending']>): void {
-	for (const c of changes) state.brought[c.path] = { before: c.before, after: c.after, built: c.built }
+	for (const c of changes) state.brought[c.path] = { built: c.built }
 	state.pending = null
 	save(build, state)
 }
@@ -825,7 +825,7 @@ export function bring(
 // ---- clean and list ----
 
 /** What the build's tree holds that did not come over: a new folder is named once, with a closing slash. */
-function notBroughtOver(build: string, state: State, named: string[]): string[] {
+function notBroughtOver(build: string, state: State): string[] {
 	const tree = join(build, 'tree')
 	const base = join(build, 'base')
 	const baseFiles = walk(base)
@@ -833,7 +833,7 @@ function notBroughtOver(build: string, state: State, named: string[]): string[] 
 	for (const path of new Set([...baseFiles, ...walk(tree)])) {
 		const was = readFile(base, path)
 		const is = readFile(tree, path)
-		if (under(path, named) || (same(was, is) && !path.includes('\uFFFD'))) continue
+		if (same(was, is) && !path.includes('\uFFFD')) continue
 		const brought = state.brought[path]
 		if (brought && !state.local.includes(path) && same(brought.built, is)) continue
 		const parts = path.split('/')
@@ -845,7 +845,12 @@ function notBroughtOver(build: string, state: State, named: string[]): string[] 
 	return [...out].sort()
 }
 
-export type CleanFlags = { drop?: string[]; spike?: boolean }
+export type CleanFlags = {
+	drop?: string[]
+	spike?: boolean
+	approved?: string | undefined
+	asOf?: string | undefined
+}
 
 /** The local files the build changed: the Council's settings, secrets, or data, whose changed copy is nowhere else. */
 function changedLocals(build: string, state: State, named: string[]): string[] {
@@ -861,27 +866,21 @@ function changedLocals(build: string, state: State, named: string[]): string[] {
 	)
 }
 
-/** E27: the brought files whose change the Council's file no longer holds. */
-function notInPlace(build: string, state: State, named: string[]): string[] {
-	const scratch = mkdtempSync(join(build, 'scratch-'))
-	try {
-		return Object.entries(state.brought)
-			.filter(([path, b]) => {
-				if (under(path, named) || same(b.before, b.after)) return false
-				const now = readFile(state.root, path)
-				const after = kept(build, b.after)
-				if (same(now, after)) return false
-				// a later edit elsewhere in the file leaves the build's change in it
-				const again = merge(scratch, now, kept(build, b.before), after)
-				return again === undefined || !same(again, now)
-			})
-			.map(([path]) => path)
-	} finally {
-		rmSync(scratch, { recursive: true, force: true })
+/** What a build holds, as the Council is asked about it; `token` changes when any of it does. */
+function holds(build: string, state: State) {
+	const tree = join(build, 'tree')
+	const there = existsSync(tree)
+	const files = there ? walk(tree).sort() : []
+	const seen = [state.brought, ...files.map((path) => [path, seenAs(read(tree, path))])]
+	return {
+		notBroughtOver: there ? notBroughtOver(build, state) : [],
+		brought: Object.keys(state.brought),
+		changedCopies: there ? changedLocals(build, state, []) : [],
+		token: sha(Buffer.from(JSON.stringify(seen))).slice(0, 12),
 	}
 }
 
-/** E26..E30: removes a build's worktree or copy, unless it holds what would be lost. */
+/** E26, E29, E38: removes a spike, or a kept build named as approved; nothing it holds lets it remove one itself. */
 export function clean(build: string, flags: CleanFlags = {}): Record<string, unknown> {
 	const { dir, state } = load(build)
 	const tree = join(dir, 'tree')
@@ -892,12 +891,12 @@ export function clean(build: string, flags: CleanFlags = {}): Record<string, unk
 		if (wouldLose.length > 0)
 			return refuse('the build changed local files, so it was kept: tell the Council, then --drop them', { wouldLose })
 	} else {
-		const wouldLose = existsSync(tree) ? notBroughtOver(dir, state, flags.drop ?? []) : []
-		if (wouldLose.length > 0)
-			return refuse('removing this build would destroy what was not brought over, so it was kept', { wouldLose })
-		const missing = notInPlace(dir, state, flags.drop ?? [])
-		if (missing.length > 0)
-			return refuse('what was brought over is no longer all in your files, so the build was kept', { missing })
+		const held = holds(dir, state)
+		if (flags.approved === undefined || resolve(flags.approved) !== dir || flags.asOf !== held.token)
+			return refuse(
+				"a kept build is removed only on the Council's yes: ask, naming what it holds, then pass --approved <this build> with --as-of <token>; a token no longer stands once the build changed",
+				{ build: dir, ...held },
+			)
 	}
 	if (state.mode === 'worktree' && existsSync(tree)) git(state.root, 'worktree', 'remove', '--force', tree)
 	rmSync(dir, { recursive: true, force: true })
@@ -930,8 +929,7 @@ export function list(cwd: string): Record<string, unknown> {
 			build: dir,
 			tree: join(dir, 'tree'),
 			mode: state.mode,
-			notBroughtOver: existsSync(join(dir, 'tree')) ? notBroughtOver(dir, state, []) : [],
-			brought: Object.keys(state.brought),
+			...holds(dir, state),
 			waiting: state.refused ?? [],
 			...(state.pending ? interrupted(state) : {}),
 		})

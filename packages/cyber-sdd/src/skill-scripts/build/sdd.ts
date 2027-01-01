@@ -6,14 +6,15 @@ const USAGE = `build.mjs start [--copy <path>]... [--keep-link <path>]...
 build.mjs list
 build.mjs check --build <dir> [--leave <path>]... [--take <path>]... [--approve <path>]... [--overwrite <path>]...
 build.mjs bring --build <dir> [the flags of check] [--as-of <token>] [--undo]
-build.mjs clean --build <dir> [--drop <path>]... [--spike]`
+build.mjs clean --build <dir> --approved <dir> --as-of <token>
+build.mjs clean --build <dir> --spike [--drop <path>]...`
 
 const TAKES: Record<string, string[]> = {
 	start: ['copy', 'keep-link'],
 	list: [],
 	check: ['build', 'leave', 'take', 'approve', 'overwrite'],
 	bring: ['build', 'leave', 'take', 'approve', 'overwrite', 'as-of', 'undo'],
-	clean: ['build', 'drop', 'spike'],
+	clean: ['build', 'drop', 'spike', 'approved', 'as-of'],
 }
 
 function run([command = '', ...args]: string[]): unknown {
@@ -24,13 +25,17 @@ function run([command = '', ...args]: string[]): unknown {
 	if (command === 'start') return start(process.cwd(), many('copy'), many('keep-link'))
 	if (command === 'list') return list(process.cwd())
 	const build = one(flags, 'build')
-	if (command === 'clean') return clean(build, { drop: many('drop'), spike: flags.has('spike') })
+	const asOf = flags.has('as-of') ? one(flags, 'as-of') : undefined
+	if (command === 'clean') {
+		const approved = flags.has('approved') ? one(flags, 'approved') : undefined
+		return clean(build, { drop: many('drop'), spike: flags.has('spike'), approved, asOf })
+	}
 	const given = {
 		leave: many('leave'),
 		take: many('take'),
 		approve: many('approve'),
 		overwrite: many('overwrite'),
-		asOf: flags.has('as-of') ? one(flags, 'as-of') : undefined,
+		asOf,
 	}
 	return command === 'check' ? check(build, given) : bring(build, { ...given, undo: flags.has('undo') })
 }

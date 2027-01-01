@@ -969,7 +969,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R380.1** (derived) Council -> sdd: [sdd UC14](../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `spike-before-spec`, `spike-keeps-uncommitted`.
   <!-- ail sdd.from: sdd -->
-- **R380.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E27`.
+- **R380.2** (derived) sdd -> script `src/sdd`: [build](../../src/sdd/build.spec.md#build-the-files-of-a-build-along). Tests: vitest tests `src/sdd/build.test.ts#E41`.
   <!-- ail sdd.from: build -->
 
 ## R381

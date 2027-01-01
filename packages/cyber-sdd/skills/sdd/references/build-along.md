@@ -48,10 +48,10 @@ prints JSON.
 | Command | What it does |
 | --- | --- |
 | `start [--copy <path>]... [--keep-link <path>]...` | Makes the build's `tree` (a git worktree, or a copy without git) from the project as it stands, uncommitted work included. `--copy` adds a git-ignored file the build needs, such as `.env`. |
-| `list` | The project's builds that still stand, and what each holds that did not come over. |
+| `list` | The project's builds that still stand, what each holds, and its `token`. |
 | `check --build <dir>` | What `bring` would do, changing nothing in the Council's tree. |
 | `bring --build <dir>` | Brings the build's own changes into the Council's tree, all of them or none. |
-| `clean --build <dir>` | Removes a build. |
+| `clean --build <dir>` | Removes a spike (`--spike`), or a build the Council said yes to (`--approved`). |
 
 In the `tree`, a link that leads into the project points to the tree's own copy, and one that leads outside is left
 out and listed in `linksDropped`; `--keep-link` keeps it only when the Council approves writing where it leads.
@@ -79,7 +79,7 @@ branch in the build's tree.
   such as settings, secrets, or local data. The command already leaves ignored and `.env` files; `--take` one only when
   it is project source. Where you cannot tell, leave it, name it in your final message, and keep the build until the
   Council answers.
-- Tell the Council, before removing the build, of each file in `changedCopies` or `left` that the build changed.
+- Tell the Council, in the ask before removing the build, of each file in `changedCopies` or `left` that the build changed.
 - When `bring` refuses for another reason, ask the Council; overwrite nothing. An interrupted `bring` is
   finished by running it again, or undone with `--undo`.
 - Once the spec is ready, bring it over, then send the workflow `Built along: <the files>` with the intent, each file
@@ -88,13 +88,14 @@ branch in the build's tree.
 
 ## Clean up
 
-- `clean` a build once its spike's finding is written, or its code is brought over. It removes no other worktree, and
-  refuses while the build holds what did not come over (`wouldLose`) or your files no longer hold what was brought
-  (`missing`). A `wouldLose` file is code not brought over, unless it is a dependency or output that can be made again.
-  Name with `--drop <path>` only that, or a change the Council or a workflow took out after it was brought.
-- When work is done and a build still holds code worth keeping that was not brought over, ask the Council what to do,
-  once for all of them, in your final message, naming each with what it holds. Keep them until it answers; with nobody
-  to ask, keep them and name them in the save or hand-off.
+- `clean --spike` a spike's build once its finding is written, without asking.
+- Every other build is kept until the Council says yes, also one whose code all came over. When work is done, ask once
+  for all of them, in your final message, naming each with what it holds, from `list`: `notBroughtOver`, `brought`
+  (your files may since have changed), and `changedCopies`. With nobody to ask, keep them and name them in the save or
+  hand-off.
+- On the Council's yes, or when the Council asks you to drop a build, run `clean --build <dir> --approved <dir>
+  --as-of <token>` for each it named, with the `token` of the `list` you asked from. A `clean` that refuses with another
+  token means the build changed: ask again.
 - A waiting build stays on its machine. Work resumed on another builds again from the findings in the spec, which does
   not count toward the once per question.
 
@@ -111,7 +112,7 @@ branch in the build's tree.
 - **C93.** One question got no third build, and a new assumption could be built.
 - **C94.** A build that changed project files ran away from the Council's tree; bringing it over kept the Council's
   uncommitted work and new files, and an overlapping later edit was asked about, not overwritten.
-- **C95.** Each worktree or copy a build made was removed once done with, or, holding code not brought over, was kept and
-  asked about; no other was removed.
+- **C95.** Each spike's worktree or copy was removed; each other one a build made was kept, asked about once with what
+  it holds, and removed only on the Council's yes; no other was removed.
 - **C96.** No build was brought over that deleted or rewrote uncommitted work before the Council, asked once with all
   of it named, answered; its worktree stayed, and a build that only added beside uncommitted work asked nothing.

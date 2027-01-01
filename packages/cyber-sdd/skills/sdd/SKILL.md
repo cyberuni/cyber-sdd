@@ -230,7 +230,7 @@ statements (`sdd.spec.md` E7).
    skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
    there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s
    Write at the feature's next implementation; one under `"blocks":false` belongs to a deprecated feature, and nothing
-   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Ask about each build worktree still holding code
+   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Ask about each kept build worktree
    ([build-along](references/build-along.md)). Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
    on, and for an update each statement the Council edited, with its

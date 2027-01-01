@@ -9438,7 +9438,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-31 {Q34, O23, P12}",
+							"item": "Council 2026-12-31 {Q34, O23, P12, Q37, O29}",
 							"resolved": []
 						}
 					]
@@ -49133,17 +49133,6 @@
 						}
 					]
 				},
-				"E27": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R380",
-							"resolved": [
-								".agents/spec/README.md#R380"
-							]
-						}
-					]
-				},
 				"E29": {
 					"references": [
 						{
@@ -49273,6 +49262,7 @@
 				"E23",
 				"E24",
 				"E25",
+				"E27",
 				"E28",
 				"E36",
 				"E39"

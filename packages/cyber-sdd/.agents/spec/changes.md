@@ -2784,7 +2784,9 @@ Accepted: The Council, 2026-12-31, "generally ok. There is also a `copy-on-write
 
 ## R379
 
-Decided: the Council added this to O23. The Council, 2026-12-31, "generally ok. There is also a `copy-on-write` idea floating around in the internet, would that be something we should be interested in? The other thing is when the work is done, those worktree should be cleaned up and removed.", answering "Do you want O23, with these four details, added to #502 before the evals run?" Its words: "The other thing is when the work is done, those worktree should be cleaned up and removed." Then Council, 2026-12-31, "q35 o25. p12 ask user what to do with them at the end. p13 ok": "p12 ask user what to do with them at the end", on P12, the worktree still holding code that has not been brought over when the work ends.
+Accepted: the Council, 2026-12-31, "ok", answering Q37, "Do you want O29, O30, or O31?", with O29 recommended: "when the work ends, the agent lists each kept build and what it holds, and removes them once you say yes. This extends your P12 answer from builds with leftover code to every kept build. The automatic check is deleted", and "Experiments are still removed without asking." Before that: "p12 ask user what to do with them at the end", which asked only about code not brought over.
+
+Updated through the command: text.
 
 ## R380
 
@@ -2794,6 +2796,10 @@ Reworded: the design no longer commits or makes a branch or ref, so removal wait
 
 Added after a judge's finding: with the branch and ref sentence dropped, nothing said a build may not make one. It states what the design does; still assumed, on Q231.
 
+Assumed, on Q231. It states what the design does: bringing over only writes files. When a build is removed is R379, decided by the Council's answer to Q37.
+
+Assumed, on Q231: when a spike goes, which the Council's answer to Q37 does not say, and that bringing over only writes files.
+
 ## R381
 
 Assumed. Options: remove every worktree when the work ends; or keep and name one that holds code found nowhere else. Chosen the second: removing it cannot be undone.
@@ -2801,6 +2807,8 @@ Assumed. Options: remove every worktree when the work ends; or keep and name one
 Revised after the Council's P12 answer. Options: ask per worktree as each build ends, or once at the end for all; remove or keep while unanswered. Chosen: once for all, as the answer says "at the end" and R362 sends questions together; keep, since removing cannot be undone.
 
 Made self-contained: it reads without R379.
+
+Assumed, on Q231. Asking once for all of them is R379. Options with nobody to ask: remove, or keep and name. Chosen the second: removing cannot be undone.
 
 ## R382
 
@@ -2943,6 +2951,8 @@ Derived from how the code is split: the build script carries part of R379, per s
 ## R380.2
 
 Derived from how the code is split: the build script carries part of R380, per src/sdd/build.spec.md (cyber-sdd#400).
+
+Updated through the command: text.
 
 ## R381.2
 

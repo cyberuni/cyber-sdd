@@ -45,8 +45,7 @@ flowchart TD
   cp -->|E17: without git| ask
   take -->|E18: an error| whole[All files, or none, or a report]
   take -->|E19: killed| whole
-  only -->|E26: clean, something left| keep[Kept and listed]
-  take -->|E27: clean, not committed| keep
+  only -->|E26: clean, no yes named| keep[Kept and listed]
   only -->|E29: not a build| keep
   take -->|E30: modes and links| only
   keep -->|E31: list| keep
@@ -78,7 +77,7 @@ flowchart TD
   <!-- ail from: project-spec#R377 -->
 - **E9** (derived) a file named to leave is not brought over.
   <!-- ail from: project-spec#R387 -->
-- **E10** (derived) a copied git-ignored file and a new ignored file are not brought over, and a changed one is reported and keeps the build from being removed.
+- **E10** (derived) a copied git-ignored file and a new ignored file are not brought over, and a changed one is reported, also in what the build holds.
   <!-- ail from: project-spec#R385 -->
 - **E11** (derived) a nested repository the build made or committed is not brought over and is named, and a commit made in the build changes nothing about what is brought.
   <!-- ail from: project-spec#R376 -->
@@ -98,15 +97,13 @@ flowchart TD
   <!-- ail from: project-spec#R376 -->
 - **E19** (derived) after a run killed while writing, every command says so and names the files, and a bring finishes or undoes it, writing nothing when a file is neither as before nor as after.
   <!-- ail from: project-spec#R376 -->
-- **E26** (derived) a build holding what was not brought over is kept and lists it, until each is named to drop or the build is a spike.
+- **E26** (derived) a build that is not a spike is removed only when named as approved, with the token of what it holds as it still is, whatever it holds or brought over; otherwise it is kept and what it holds is given.
   <!-- ail from: project-spec#R379 -->
-- **E27** (derived) a build is kept while a change that was brought over is no longer in the Council's files, until that file is named to drop.
-  <!-- ail from: project-spec#R380 -->
 - **E29** (derived) only a build the script made is removed.
   <!-- ail from: project-spec#R382 -->
 - **E30** (derived) a file's executable bit and a symbolic link are brought over as such.
   <!-- ail from: project-spec#R376 -->
-- **E31** (derived) the builds of the project that still stand are listed with what each holds that did not come over.
+- **E31** (derived) the builds of the project that still stand are listed with what each holds and its token.
   <!-- ail from: project-spec#R381 -->
 - **E32** (derived) the built script prints one JSON object, and fails with it when it refuses.
   <!-- ail from: project-spec#R350 -->

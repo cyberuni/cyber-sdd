@@ -49253,6 +49253,17 @@
 							]
 						}
 					]
+				},
+				"E42": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R379",
+							"resolved": [
+								".agents/spec/README.md#R379"
+							]
+						}
+					]
 				}
 			},
 			"retired": [

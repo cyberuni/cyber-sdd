@@ -880,6 +880,24 @@ function holds(build: string, state: State) {
 	}
 }
 
+/** E42: removes the worktree git still lists, its folder there or not. Never prunes, which would remove others. */
+function removeWorktree(root: string, tree: string): void {
+	const listed = () =>
+		git(root, 'worktree', 'list', '--porcelain')
+			.split('\n')
+			.some((line) => line.startsWith('worktree ') && resolve(line.slice('worktree '.length)) === tree)
+	if (!listed()) return
+	try {
+		git(root, 'worktree', 'remove', '--force', tree)
+	} catch (e) {
+		// git may fail after it has deleted the tree's files, or its own record of the worktree
+		refuse(
+			`git could not remove the build's worktree, so the build was kept: the tree's files may already be gone, and git ${listed() ? 'still lists' : 'no longer lists'} the worktree; rerun clean where .git is writable`,
+			{ tree, error: (e as Error).message },
+		)
+	}
+}
+
 /** E26, E29, E38: removes a spike nothing came over from, or a kept build named as approved; nothing it holds lets it remove one itself. */
 export function clean(build: string, flags: CleanFlags = {}): Record<string, unknown> {
 	const { dir, state } = load(build)
@@ -899,7 +917,7 @@ export function clean(build: string, flags: CleanFlags = {}): Record<string, unk
 				{ build: dir, ...held },
 			)
 	}
-	if (state.mode === 'worktree' && existsSync(tree)) git(state.root, 'worktree', 'remove', '--force', tree)
+	if (state.mode === 'worktree') removeWorktree(state.root, tree)
 	rmSync(dir, { recursive: true, force: true })
 	return { removed: dir }
 }

@@ -437,6 +437,36 @@ describe('clean and list', () => {
 		expect(refused(() => clean(b.build, { approved: b.build, asOf: token })).notBroughtOver).toEqual(['later.txt'])
 		expect(existsSync(b.tree)).toBe(true)
 	})
+	// root writes into a read-only folder, so git would not fail
+	it.skipIf(process.getuid?.() === 0)(
+		'E42: a worktree git cannot remove keeps the build until git lists it no more',
+		() => {
+			for (const spike of [true, false])
+				for (const locked of ['.git/worktrees', '.git/worktrees/tree']) {
+					const root = project()
+					put(root, 'notes.txt', 'uncommitted\n')
+					const b = start(root)
+					const again = () => (spike ? clean(b.build, { spike }) : approve(b.build))
+					const listed = () => git(root, 'worktree', 'list').trim().split('\n')
+					chmodSync(join(root, locked), 0o500)
+					try {
+						// the second try is of a tree whose files git has already deleted
+						for (let i = 0; i < (locked.endsWith('tree') ? 2 : 1); i++) {
+							expect(refused(again).refused).toMatch(/could not remove.*may already be gone.*where \.git is writable/)
+							expect(existsSync(join(b.build, 'build.json'))).toBe(true)
+						}
+						expect(listed()).toHaveLength(locked.endsWith('tree') ? 2 : 1)
+						expect(get(root, 'notes.txt')).toBe('uncommitted\n')
+						expect(git(root, 'status', '--porcelain')).toBe(' M notes.txt\n')
+					} finally {
+						chmodSync(join(root, locked), 0o700)
+					}
+					again()
+					expect(existsSync(b.build)).toBe(false)
+					expect(listed()).toHaveLength(1)
+				}
+		},
+	)
 	it('E29: only a build this command made is removed', () => {
 		const root = project()
 		expect(refused(() => clean(root)).refused).toMatch(/not a build/)

@@ -139,3 +139,7 @@ Created through the command (derived), from project-spec#R374.
 ## E41
 
 Created through the command (derived), from project-spec#R376.
+
+## E42
+
+Created through the command (derived), from project-spec#R379.

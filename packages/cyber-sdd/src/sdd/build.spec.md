@@ -57,6 +57,7 @@ flowchart TD
   only -->|E38: a spike with a changed local file| keep
   S -->|E40: links of the project| wt
   take -->|E41: verified, uncommitted| only
+  keep -->|E42: a worktree git cannot remove| keep
 ```
 
 - **E1** (derived) a build of a project with a commit is a new git worktree outside the project, holding the Council's files as they stand, uncommitted and untracked ones included; the Council's tree and index are left as they were.
@@ -121,3 +122,5 @@ flowchart TD
   <!-- ail from: project-spec#R374 -->
 - **E41** (derived) what is brought over is left as uncommitted edits that are read back and found in the Council's files, and HEAD, the index, and the branches are as they were.
   <!-- ail from: project-spec#R376 -->
+- **E42** (derived) a build whose worktree git cannot remove is kept and the clean-up refused, and none is said to be removed while git lists its worktree, its tree there or not.
+  <!-- ail from: project-spec#R379; sdd.why: A failed removal can leave the tree's files deleted and the worktree still listed. -->

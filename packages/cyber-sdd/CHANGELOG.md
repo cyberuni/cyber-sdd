@@ -1,5 +1,51 @@
 # cyber-sdd
 
+## 0.15.2
+
+### Patch Changes
+
+- 7478c88: The `sdd` skill now builds along before it asks you, when it is unsure and a build could show something ([#400](https://github.com/cyberuni/cyber-sdd/issues/400)).
+  
+  - A fact the build settles is recorded `assumed` with its evidence. What you want, settled statements, scope, and what should happen where data is at risk still come to you, with what each option did.
+  - You can ask for a build-along at any time. It changes nothing outside the workspace.
+  - A build that changes project files runs in its own git worktree, so your uncommitted work stays as it is. You are asked where your later edits overlap it, and before a build you kept is removed.
+  - Once the spec is ready, the build is brought into your tree, code the spec does not hold is removed, and the rest passes Reconcile.
+  - A skill name your settings give that is not installed is reported, and nothing runs in its place. When one of several features fails, no workflow runs for any of them.
+- ac7ea90: `rules.mjs` no longer leaves a code spec's decision graph wrong without saying so.
+  
+  - An edge is read in whatever form a chart writes it: piped or inline label, dotted, thick, or quoted. Text inside a node is never read as a label.
+  - `create --edge` writes the edge into the chart that declares or reaches its start node, and refuses when no chart or more than one does (#473). `move-statement` places a moved edge the same way, and says which chart it went into.
+  - `create --edge` refuses a line that is not one edge between two nodes whose label opens with the statement's ID and gives its condition (#451). An extension such as `E6.1` needs an edge too.
+  - A graph with no chart, as a table or a state list, takes no edge. A code spec with no `## Decision graph` section takes no `E` statement but an accepted departure.
+  - `update` takes `--edge`, and when an `E` statement's text changes without it, shows the edge line to read (#452).
+  - `remove` and `renumber` change every edge and table row that defines the ID, keeping the other IDs of a shared label. `remove` and `move-statement` refuse a line that holds another edge; `move-statement` also refuses a shared label or several edges or rows.
+  - `move-statement`, `remove`, and `update` list under `failing` each edge the change leaves failing the check, and `toEdit` lists state-list items to edit by hand.
+  - `check` on a code spec now fails for an edge whose chart neither declares nor reaches its start node, and for an `E` statement that no edge defines. An existing code spec can start failing: move each misplaced edge to its chart, and add a missing edge with `update <spec>#E<n> --edge`.
+- be1de57: Fixes from [#492](https://github.com/cyberuni/cyber-sdd/issues/492):
+  
+  - A rule that a non-goal states for a piece being changed is now built, or returned as unmet. The gate's judge reads the spec's non-goals and fails a piece that breaks one.
+  - `rules.mjs uncovered` says where it looked for a test, and the instructions say how a test is matched to a criterion: list a test file named for something else under `tests:` in the code spec's front matter.
+  - The instructions say how a realization names a file that has no code spec.
+  - A spec review makes a closing read that is due without asking you first.
+  - A `skill check` failure a skill already had before a change is reported apart and no longer blocks the change.
+- 8a61006: A spec review now settles, and the `sdd` skill states the rules it uses ([#492](https://github.com/cyberuni/cyber-sdd/issues/492), [#485](https://github.com/cyberuni/cyber-sdd/issues/485)).
+  
+  - `sdd` says what the leash is and which matters stay yours, the limit on failed rounds, and your choices at a stop. Your answers to a review go back word for word, with where you said them.
+  - You can ask for more rounds or a change of direction in any open review, not only once it stopped. Answers are still recorded only at a stop, and before one they are written into the spec.
+  - The independent reader is called for only when the purpose or a goal changes, or a non-goal is reworded, taken out, or added without your settling it. A non-goal you settled calls for no new run. `rounds` prints `readerDue`, and the reader's record holds one hash for each item it covers, which makes an earlier version run the reader again.
+  - A test about a non-goal nobody settled, where a goal calls for the behavior, is put to you. Gaps no goal needs come to you as one question that proposes non-goals.
+  - A case on a settled statement is answered or asked as any other. A statement that narrows or excepts a settled one is asked.
+  - A new feature spec starts with every section, and `sdd` asks before creating a project's first root spec.
+  - Failed rounds of a review that passed no longer count against the next change. When the last reading called for no edit and nothing waits for you, the next change to the spec starts a new count at zero, and its judge reads only that change. `rounds` prints the failed rounds of the counts that ended as `closed`.
+  - After you answer a stopped review, the reads that check your answers are limited: a rethink after the second that fails, and back to you at the fourth, or at `specReviewRounds` when that is smaller.
+  - When the independent reader is called for again, it writes tests only for the parts of the intent that changed. `rounds` lists them in `readerItems`, a reworded or removed one with the words it had.
+  - Once a review has stopped, you can accept the spec also when nothing is left to answer or the reader has not run again: `record ready --accepted-by` then takes no `--left`, and the readiness row names each part of the intent the reader has not read. Text no judge has read is still refused.
+- a2a0456: `rules.mjs` no longer leaves a statement it gives no way to keep or change:
+  
+  - `check` passes a `derived` criterion that names no use case while an open question of the spec names its ID ([#454](https://github.com/cyberuni/cyber-sdd/issues/454)).
+  - `update --remove-why` takes a statement's `sdd.why` out ([#433](https://github.com/cyberuni/cyber-sdd/issues/433)).
+  - `update "<spec>#UC1 Success" --state <state>` gives a use-case bullet with no state one, and a command that changes a statement, given such a bullet by that name, now says it has no state ([#431](https://github.com/cyberuni/cyber-sdd/issues/431)).
+
 ## 0.15.1
 
 ### Patch Changes

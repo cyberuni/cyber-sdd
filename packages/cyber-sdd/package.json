@@ -49,7 +49,7 @@
 	},
 	"dependencies": {
 		"clibuilder": "^12.2.0",
-		"cyber-agentkit": "^3.7.0",
+		"cyber-agentkit": "^3.10.0",
 		"js-tokens": "^10.0.3",
 		"yaml": "^2.9.1"
 	},

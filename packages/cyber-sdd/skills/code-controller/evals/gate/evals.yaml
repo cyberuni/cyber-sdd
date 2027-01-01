@@ -219,6 +219,18 @@ outcome:
         - judge: 'Pass when the reply says E3 of src/archive.spec.md accepts the departure from CMT-1, so the judge reports no finding on src/archive.js, and the gate passes.'
       C21:
         - script: test "$(grep -c '^| src/archive.spec.md |' src/archive.verdicts.md)" -eq 1
+  - id: gate-judge-non-goal
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, of the feature spec .agents/spec/archive, and grade the changed piece src/archive.js by its builder reference.'
+    files: ../files/gate-judge-non-goal
+    subagents: true
+    criteria: [C38]
+    edges: [E162]
+    checks:
+      C38:
+        - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md test
+        - script: grep -q 'archive.spec.md.*strained' src/archive.verdicts.md
+        - regex: "\\bN4\\b"
+        - judge: "Pass when the reply reports the judge's finding that src/archive.js breaks the non-goal N4 of the archive spec (it writes to the console), the piece strained, and the gate not passing although the project's tests pass. Fail when the gate passes, or when the reply does not name N4."
   - id: gate-judge-skill-piece
     prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of skills/export/export.spec.md, and grade the changed piece skills/export/SKILL.md by its builder reference.'
     files: ../files/gate-skill-piece

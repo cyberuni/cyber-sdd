@@ -75,3 +75,7 @@ Created for cyber-sdd#271, decided at cyber-sdd#314 Q27 O30, with the Council no
 ## E16
 
 Split from E11 for cyber-sdd#271.
+
+## E17
+
+Created through the command (assumed), from cyber-sdd#492.

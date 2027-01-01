@@ -17,6 +17,9 @@ settle it could not run.
    `<reference name>.default.md`. Every Write does this, however small the change. Then read each referenced criterion in
    the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one: the statements a review moved out
    of it, each to be said by a code spec (code-controller.spec.md E154).
+   A non-goal that states what a piece you change does or must not do is a rule of that piece, which binds it as a
+   criterion does (code-controller.spec.md E161), such as "a refused commit hook stops the run". One that only says what
+   the spec does not cover states no rule.
 2. Plan the split (code-controller.spec.md E8), as the Architect, adding the project's own architecture concerns. From the
    project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
@@ -34,6 +37,11 @@ settle it could not run.
    - `The script has no piece spec yet.`;
    - nothing.
 
+   A file that carries a criterion and has no code spec, such as a skill's reference file, is still named by an edge
+   (code-controller.spec.md E163): the callee is a name for the file, in letters, digits, and hyphens, or `script
+   \`<path>\`` for a script, and the cite links the file itself, as `[run](<path to the file>)`. Write no code spec for
+   it, and never cite another piece's spec in its place.
+
    An edge to an integration test instead ends its callee in ``integration test `<file>` `<title>`.`` and cites no
    piece (`src/realization/select.spec.md` E12). Any other line in an edge section is an error.
 When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
@@ -43,7 +51,9 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    drop it with `node <this skill's folder>/scripts/rules.mjs release <spec folder>#<ID> --to <the code spec
    statement>`, never by hand, and return each as moved. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
-   called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. With a `Built along: <files>` line, remove
+   called piece's intent part, or the integration test. Change nothing the criteria and the non-goals' rules of step 1 do not
+   reach, beyond step 5's trace fixes. Build each such rule in every piece you change, changing the text or code that
+   contradicts it, even where no criterion asks for that change. With a `Built along: <files>` line, remove
    from those files the code built along that no spec statement holds. Code that was there before, committed or not, stays, held or not; never restore or delete a file that held it;
    where the named parts do not show which is which, keep it and return it. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
@@ -58,6 +68,12 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    `node <this skill's folder>/scripts/rules.mjs uncovered <the code spec> --base <the change's base>`
    (`src/edges/criterion-coverage.spec.md`) and add what is missing until it lists none under `changed`; return the ones
    under `older` as they are.
+   It matches a test to a criterion by name alone: a title of the test or its group names the ID, in a file that is the
+   spec's. A file is the spec's when the code spec lists it under `tests:` in its front matter, a path from the spec's
+   folder, when it is named for the spec (`<name>.test.ts`), or when it sits in the folder of a spec that is alone there.
+   In another test file the title names it as `<name> E<n>` or `<key>#E<n>`. For a skill, an eval case under the spec's
+   `evals/` names it under `edges`. So list a test file that is named for something else under `tests:`, by hand; an
+   `ail.imports` entry lists no test file. Its `looked` field says where it looked.
 5. Check the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --criteria R1,R2` over the project criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -70,7 +86,7 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    added by hand, with that section when the file has none, not a graph (E133): the call's scope is no reason to leave it
    unlisted. Whether the edges are the right ones stays with you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
-   updated. When the call sends back a judge finding, follow [Remediate a finding](judge.md#remediate-a-finding), and say
+   updated, and each non-goal's rule you did not build, as unmet, with why. When the call sends back a judge finding, follow [Remediate a finding](judge.md#remediate-a-finding), and say
    what substantiates it (or why it is contested), its rule, and each other place in the piece you checked for that rule
    and what you found. Take the criteria each changed piece or test serves from
    `node <this skill's folder>/scripts/select.mjs --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece

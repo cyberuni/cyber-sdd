@@ -21,6 +21,19 @@ export type Uncovered = {
 	changed: { id: string; change: 'added' | 'reworded' }[]
 	/** The uncovered criteria older than the change: reported, and no block. */
 	older: string[]
+	/** Where a test or an eval case was looked for, given when a criterion is uncovered. */
+	looked?: Looked
+}
+
+type Looked = {
+	/** The test files whose titles cover a criterion by its bare ID. */
+	bareId: string[]
+	/** How many other test files there are, whose titles cover one only by a name or a key. */
+	otherTests: number
+	/** The eval files read. */
+	evals: string[]
+	/** How a test is matched to a criterion. */
+	match: string
 }
 
 /** An accepted departure, `CMT-1: <reason>` or `the departure from check CMT-1 ...`: it says which check does not apply, so there is nothing for a test to cover. */
@@ -138,13 +151,27 @@ export function titlesFor(specPath: string, testPath: string, id: string): FileT
 	return { titles: tests, citing: inTests.length > 0 ? inTests : groups }
 }
 
-/** E3 to E9: the covered IDs among `ids`, each with the files, from the package, whose tests or eval cases cover it. */
-function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]): Map<string, string[]> {
+/** E17: how a test is matched to a criterion of the spec `name`. */
+const matching = (name: string): string =>
+	`a title of a test or its group names the ID, in a file listed in \`bareId\`: one the spec lists under \`tests:\` in its front matter, one named for the spec, or one in the folder of a spec that is alone there. In any other test file the title names it as \`${name} E<n>\` or \`<key>#E<n>\`. An eval case names it under \`edges\`. An \`ail.imports\` entry lists no test file.`
+
+/** E3 to E9: the covered IDs among `ids`, each with the files, from the package, whose tests or eval cases cover it, and E17: where it looked. */
+function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]) {
 	const { files, folder, tests, listed, own, citing } = testsAround(root, spec, front)
+	const all = [...new Set([...tests, ...listed])].filter((t) => existsSync(join(root, t)))
+	const bareId = all.filter(own).sort()
+	const evals = files.filter(
+		(f) => f.startsWith(folder === '.' ? 'evals/' : `${folder}/evals/`) && posix.basename(f) === 'evals.yaml',
+	)
+	const looked: Looked = {
+		bareId,
+		otherTests: all.length - bareId.length,
+		evals,
+		match: matching(basename(spec, '.spec.md')),
+	}
 	const covered = new Map<string, string[]>()
 	const add = (id: string, file: string) => covered.set(id, [...new Set([...(covered.get(id) ?? []), file])])
-	for (const t of new Set([...tests, ...listed])) {
-		if (!existsSync(join(root, t))) continue
+	for (const t of all) {
 		const text = readFileSync(join(root, t), 'utf8')
 		if (!SCRIPT.test(t)) {
 			if (own(t)) for (const id of ids) if (mention(id).test(text)) add(id, t)
@@ -154,12 +181,11 @@ function coveredIn(root: string, spec: string, front: string | undefined, ids: s
 		const cites = citing(t, own(t))
 		for (const id of ids) if (titles.some((x) => cites(x.title, id))) add(id, t)
 	}
-	for (const f of files) {
-		if (!f.startsWith(folder === '.' ? 'evals/' : `${folder}/evals/`) || posix.basename(f) !== 'evals.yaml') continue
+	for (const f of evals) {
 		const text = readFileSync(join(root, f), 'utf8')
 		for (const id of [...evalsCoverage(text), ...evalsGraded(text)]) add(id, f)
 	}
-	return covered
+	return { covered, looked }
 }
 
 /** The files whose tests or eval cases cover each criterion of a code spec, as absolute paths. */
@@ -167,7 +193,7 @@ export function checksOf(path: string): Map<string, string[]> {
 	const spec = realpathSync(path)
 	const root = packageOf(spec)
 	const text = readFileSync(spec, 'utf8')
-	const covered = coveredIn(root, spec, read(text).front, criteriaOf(text))
+	const { covered } = coveredIn(root, spec, read(text).front, criteriaOf(text))
 	return new Map([...covered].map(([id, files]) => [id, files.map((f) => join(root, f))]))
 }
 
@@ -190,7 +216,7 @@ export function uncoveredCriteria(path: string, base: string): Uncovered {
 	const file = relative(root, spec).split(sep).join('/')
 	const text = readFileSync(spec, 'utf8')
 	const ids = criteriaOf(text)
-	const covered = coveredIn(root, spec, read(text).front, ids)
+	const { covered, looked } = coveredIn(root, spec, read(text).front, ids)
 	const missing = ids.filter((id) => !covered.has(id))
 	const result: Uncovered = { spec: file, base, criteria: ids.length, changed: [], older: [] }
 	let before = ''
@@ -214,5 +240,6 @@ export function uncoveredCriteria(path: string, base: string): Uncovered {
 			result.changed.push({ id, change: 'reworded' })
 		else result.older.push(id)
 	}
+	if (missing.length > 0) result.looked = looked
 	return result
 }

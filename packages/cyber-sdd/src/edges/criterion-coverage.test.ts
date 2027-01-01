@@ -141,6 +141,7 @@ describe('criterion-coverage.spec.md', () => {
 			criteria: 2,
 			changed: [{ id: 'E1', change: 'reworded' }],
 			older: ['E2'],
+			looked: expect.any(Object),
 		})
 	})
 	it('E13: with no base, or a spec the base does not hold, each criterion is added; a moved spec keeps its words', () => {
@@ -171,5 +172,23 @@ describe('criterion-coverage.spec.md', () => {
 		const labels = commit()
 		put(SPEC, graph('two'))
 		expect(run(labels)).toMatchObject({ changed: [{ id: 'E1', change: 'reworded' }], older: ['E2'] })
+	})
+	it('E17: says where it looked when a criterion is uncovered, and nothing when all are covered', () => {
+		put('src/listed.test.ts', "it('x', () => {})")
+		put('test/helper.test.ts', "it('x', () => {})")
+		put('src/archive.test.ts', "it('E1: x', () => {})")
+		put('evals/a/evals.yaml', 'outcome: []\n')
+		put('src/evals/a/evals.yaml', 'outcome: []\n')
+		put(SPEC, spec(two, '  ail.imports.tests: ./helper.test.ts\ntests:\n  - listed.test.ts\n'))
+		expect(run().looked).toEqual({
+			bareId: ['src/archive.test.ts', 'src/listed.test.ts'],
+			otherTests: 1,
+			evals: ['src/evals/a/evals.yaml'],
+			match: expect.stringContaining('`archive E<n>` or `<key>#E<n>`'),
+		})
+		expect(run().looked?.match).toContain('`tests:`')
+		expect(run().looked?.match).toContain('`ail.imports`')
+		put('src/listed.test.ts', "it('E2: x', () => {})")
+		expect(run()).not.toHaveProperty('looked')
 	})
 })

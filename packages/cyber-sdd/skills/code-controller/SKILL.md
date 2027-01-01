@@ -57,3 +57,6 @@ the call's part links. Report any that fails.
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
   Council the piece was not judged.
 - **C25.** Each statement a Write changed was changed with its record entry, and each it left settled has an entry of one paragraph, compacted through `compact`.
+- **C38.** On a Write, each rule a non-goal states for a piece it changed was built, with text or code that contradicted
+  it changed, or was returned as unmet; and the gate's judge was given the spec's non-goals and reported a changed
+  piece that broke or left out such a rule, by the non-goal's ID.

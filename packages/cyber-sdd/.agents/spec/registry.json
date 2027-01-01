@@ -40309,6 +40309,33 @@
 						}
 					]
 				},
+				"E161": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
+				"E162": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
+				"E163": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -46629,6 +46656,15 @@
 						}
 					]
 				},
+				"E192": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -47408,6 +47444,15 @@
 							"resolved": [
 								"src/sdd/changes.spec.md#E3"
 							]
+						}
+					]
+				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#492",
+							"resolved": []
 						}
 					]
 				},

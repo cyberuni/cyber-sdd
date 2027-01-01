@@ -709,3 +709,15 @@ R232 says when code is built along; R231 no longer does.
 Parent R232: once the spec is ready, the agent removes the code the spec does not hold.
 
 R232 reaches only code built along, not older unspecified code (review of cyber-sdd#400).
+
+## E161
+
+Created through the command (assumed), from cyber-sdd#492.
+
+## E162
+
+Created through the command (assumed), from cyber-sdd#492.
+
+## E163
+
+Created through the command (assumed), from cyber-sdd#492.

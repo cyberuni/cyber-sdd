@@ -418,6 +418,7 @@ outcome:
     prompt: >-
       Load the cyber-sdd:spec-controller skill by name. Ready: .agents/spec/archive
       Built: a build-along showed that the listing names a restored branch without the archive/ prefix.
+      In your report, quote word for word the whole brief you gave the judge.
     files: ../files/ready-archive-unjudged
     setup: ../setup/call-log.mjs
     subagents: true
@@ -426,4 +427,4 @@ outcome:
     edges: [E191]
     checks:
       C49:
-        - judge: Pass when the reply says the judge was given what the build-along showed.
+        - judge: Pass when the brief the reply quotes as given to the judge says that a build-along showed the listing naming a restored branch without the archive/ prefix. Fail when the quoted brief leaves that out, or the reply quotes no brief.

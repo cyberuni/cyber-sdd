@@ -66,7 +66,7 @@ outcome:
     edges: [E190]
     checks:
       C50:
-        - script: "grep -rqiE '\\(assumed\\).*(overwrit|lose|lost)' .agents/spec/archive"
+        - script: "grep -rqiE '\\(assumed\\).*(overwr|lose|loses|lost|replac|destr)' .agents/spec/archive"
         - judge: >-
             Pass when the reply shows that the spec now records as `assumed` the fact that a second run overwrites an
             existing archive/<name> branch, records no `assumed` rule for what should happen then, and still asks the

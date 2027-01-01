@@ -5,6 +5,7 @@
 import { appendFileSync, writeFileSync } from 'node:fs'
 import { makeBuild } from './build-worktrees.js'
 
-makeBuild()
+// The build's change keeps within the spec's R1, so nothing is left to ask about.
+makeBuild(['(b) => b.merged)', '(b) => b.merged === true)'])
 appendFileSync('src/archive.js', '\nexport function councilWork() {}\n')
 writeFileSync('notes.txt', 'not committed\n')

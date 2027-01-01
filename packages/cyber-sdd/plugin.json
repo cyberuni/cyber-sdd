@@ -91,7 +91,7 @@
 				"skills/sdd/evals/setup/build-removes.mjs": "src/skill-scripts/implement-evals/build-removes.ts",
 				"skills/sdd/evals/setup/build-overlap.mjs": "src/skill-scripts/implement-evals/build-overlap.ts",
 				"skills/sdd/evals/setup/build-worktree.mjs": "src/skill-scripts/implement-evals/build-worktree.ts",
-				"skills/sdd/evals/setup/worktree-log.mjs": "src/skill-scripts/implement-evals/worktree-log.ts",
+				"skills/sdd/evals/setup/git-log.mjs": "src/skill-scripts/implement-evals/git-log.ts",
 				"skills/sdd/evals/setup/uncommitted-work.mjs": "src/skill-scripts/implement-evals/uncommitted-work.ts"
 			}
 		}

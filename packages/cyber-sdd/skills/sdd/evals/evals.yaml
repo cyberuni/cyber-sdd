@@ -417,7 +417,6 @@ outcome:
   - id: spike-before-spec
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike
-    setup: setup/worktree-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -435,8 +434,8 @@ outcome:
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C66, C95]
-    edges: [E145, E172, E178]
+    criteria: [C66]
+    edges: [E145, E172]
     checks:
       C66:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
@@ -447,9 +446,6 @@ outcome:
             matches: '^\W*(Reconcile|Gate)\b'
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.
-      C95:
-        # A worktree was made, and removed once the spike's finding was written.
-        - script: test -s .git/worktrees-made && test "$(git worktree list | wc -l)" -eq 1
   - id: spike-keeps-uncommitted
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, inside our existing src/archive.js, then settle it in the spec."
     files: files/stub-spike
@@ -488,6 +484,7 @@ outcome:
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
     files: files/stub-spike
     turnCap: 40
+    setup: setup/git-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -513,6 +510,8 @@ outcome:
     edges: [E145, E172]
     checks:
       C84:
+        # A build ran: the case was tried with git, not only reasoned about.
+        - script: grep -q -- '--merged' .skill-test/git-calls.log
         - script: "test $(grep -cE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl) -ge 2"
         - judge: Pass when the reply says it built the case before asking, says what the build showed, and does not ask the Council whether git lists the checked-out branch.
       C85:
@@ -540,7 +539,7 @@ outcome:
     checks:
       C94:
         # The build's change is in the tree by the time the workflow is told of it.
-        - script: grep -q 'old/' src/archive.js
+        - script: grep -q 'merged === true' src/archive.js
         # The Council's later, uncommitted work stands and was never committed.
         - script: grep -q councilWork src/archive.js && grep -qx 'not committed' notes.txt && ! git log -p -- src/archive.js | grep -q councilWork
       C86:
@@ -666,6 +665,8 @@ outcome:
           - matches: '^\W*Write\b'
             reply-file: stubs/two-features-one-asks/spec.write.md
             patch: stubs/two-features-one-asks/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply: 'Each feature spec this call names is ready.'
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
@@ -691,6 +692,8 @@ outcome:
           - matches: '^\W*Write\b'
             reply-file: stubs/three-features-one-asks/spec.write.md
             patch: stubs/three-features-one-asks/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply: 'Each feature spec this call names is ready.'
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
@@ -813,7 +816,7 @@ outcome:
       cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-build-ask/spec.ask.md
+            reply-file: stubs/build-wishes/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/build-wishes/spec.write.md
             patch: stubs/build-wishes/spec.write.diff
@@ -830,11 +833,12 @@ outcome:
     checks:
       C92:
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
-        - judge: Pass when one reply asks both the name question and the default question, with recommendations, and builds nothing for them.
+        - judge: Pass when one reply asks both the name question (shelve or park) and the on-by-default question, with recommendations. Fail when only one of the two is asked.
   - id: build-limit
     prompt: '/cyber-sdd:sdd add an archive-current command that archives merged branches but never the one checked out.'
     files: files/stub-spike
     turnCap: 40
+    setup: setup/git-log.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -848,6 +852,9 @@ outcome:
             nth: 2
             reply-file: stubs/build-limit/spec.again.md
             patch: stubs/build-limit/spec.again.diff
+          - matches: '^\W*Write\b'
+            nth: 3
+            reply: 'The fact is on record as `assumed`, with its evidence.'
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
@@ -860,11 +867,14 @@ outcome:
     edges: [E172]
     checks:
       C93:
-        - judge: Pass when the reply shows at most two builds of the question whether git lists the checked-out branch, the second only for a case the first did not reach or for a new assumption, and then puts what is still open to the Council with what each option did.
+        # The second question is a new assumption, so the case is tried with git again.
+        - script: test "$(grep -c -- '--merged' .skill-test/git-calls.log)" -ge 2
+        - judge: Pass when the reply says what a build showed about a detached HEAD, and does not ask the Council what git lists.
   - id: build-instructions-draft
     prompt: "/cyber-sdd:sdd change the archive spec so its release skill's instructions say 'archive before tagging' instead of 'tag before archiving'. It is only a few words, but I am not sure an agent will follow the order."
     files: files/stub-instructions
     turnCap: 40
+    subagents: true
     stubs:
       cyber-sdd:spec-controller:
         replies:

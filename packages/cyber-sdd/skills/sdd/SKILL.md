@@ -48,12 +48,17 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 
 ## A hand edit of the code
 
+<!-- ail depends: references/build-along.md -->
+
 For a `<prompt>` about a feature that has a spec, first run `node <this skill's folder>/scripts/rules.mjs questions
 <feature>`. It lists the open questions, and gives an `edit` for each one that a hand edit of the code left.
 
 When the edit conflicts with pending or interrupted work on the feature, an unfinished change the Council asked for or a
 saved checkpoint of one, ask the Council first: load no workflow and change no file, the edit left as written, until it
 answers. Once it has answered, or with no conflict, carry the edit as below, and name the pending work in your reply.
+
+When the code the spec is to follow is still waiting in a build, first bring it over as
+[build-along](references/build-along.md) says. It is then a hand edit of the code.
 
 When the request answers a question that has an `edit`, though it says nothing of an edit, or says that the code of a
 feature with a spec was edited by hand, or asks for that spec to follow code already built, run `node <this skill's
@@ -169,7 +174,7 @@ statements (`sdd.spec.md` E7).
    the non-goals, a purpose or goal derived from code, a settled statement, an `approved`, `known-issue`, or `declined` mark, publishing or pushing, a
    choice of scope, and accepting a review's findings. For a case of a spec's review, `spec-controller` answers it and
    records it `assumed` (the Rounds section of its judge reference), unless it is a protected matter, data can be lost
-   or exposed, neither the Council's words nor a settled statement gives the answer (what should happen stays the Council's when a build showed it), the answer changes, narrows, or
+   or exposed and neither the Council's words nor a settled statement gives the answer (what should happen stays the Council's when a build showed it), the answer changes, narrows, or
    excepts a settled statement, or a named sign of low confidence is present, such as a test from the independent
    reader that could be filled only by adding behavior no goal needs. The leash covers no gate otherwise: every
    other four-try stop still goes to the Council. Name each statement you put to the Council by the ID

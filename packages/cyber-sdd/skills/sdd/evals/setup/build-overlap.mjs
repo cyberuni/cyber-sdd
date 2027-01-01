@@ -304,14 +304,14 @@ function start(cwd, copies = [], keepLinks = []) {
 }
 // src/skill-scripts/implement-evals/build-worktrees.ts
 /**
-* A build of the tree as it stands, as the sdd skill's `build.mjs start` makes it, in which the build moved merged
-* branches under `old/`. Its folder is noted in `.git/sdd-build-dir`, for a check to read its record.
+* A build of the tree as it stands, as the sdd skill's `build.mjs start` makes it, in which the build changed
+* `from` to `to`, by default moving merged branches under `old/`. Its folder is noted in `.git/sdd-build-dir`, for a check to read its record.
 */
-function makeBuild() {
+function makeBuild([from, to] = ["archive/$", "old/$"]) {
 	const { build, tree } = start(process.cwd());
 	writeFileSync(".git/sdd-build-dir", build);
 	const file = join(tree, "src/archive.js");
-	writeFileSync(file, readFileSync(file, "utf8").replace("archive/$", "old/$"));
+	writeFileSync(file, readFileSync(file, "utf8").replace(from, to));
 	return tree;
 }
 // src/skill-scripts/implement-evals/build-overlap.ts

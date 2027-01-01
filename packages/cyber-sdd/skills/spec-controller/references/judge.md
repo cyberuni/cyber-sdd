@@ -102,7 +102,7 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
 4. When `rounds` prints `"rethinkDue":true`, after each second failed round, or second failed closing read of the
    Council's answers, while more may fail, rethink before any further fix. Write down in one sentence the assumption your fixes shared, test it with an observation that would come
    out differently if it were false, and change approach when it was wrong. When a build could test it, the test includes a
-   build, in a scratch folder, that changes nothing outside the workspace. `found` lists the findings so far. They
+   build, which follows The build and Where it builds of `<this skill's folder>/../sdd/references/build-along.md`. `found` lists the findings so far. They
    differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
    the new approach may restructure or cut a section, and step 2 says what may leave the spec. Record it with `record round --assumption "<the sentence>" --showed
    "<what the test showed>"`. The script refuses the next round until then (parent R308).

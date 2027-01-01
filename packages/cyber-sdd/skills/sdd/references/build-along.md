@@ -80,6 +80,7 @@ branch in the build's tree.
   such as settings, secrets, or local data. The command already leaves ignored and `.env` files; `--take` one only when
   it is project source. Where you cannot tell, leave it, name it in your final message, and keep the build until the
   Council answers.
+- Tell the Council of each file `start` lists in `notCopied` and `bring` in `notBrought`, naming them.
 - Tell the Council, in the ask before removing the build, of each file in `changedCopies` or `left` that the build changed.
 - When `bring` refuses for another reason, ask the Council; overwrite nothing. An interrupted `bring` is
   finished by running it again, or undone with `--undo`.

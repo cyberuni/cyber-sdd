@@ -24,9 +24,9 @@ This repo is one package of [civitas](https://cyber-uni.github.io/civitas/), the
 
 SDD v2 (`packages/cyber-sdd`) is built with itself. Changing what it does starts from its spec, not its code:
 
-- **Behavior changes** to SDD v2 go through its `sdd` skill, which updates the spec, the code spec, the tests, and the code in that order. A change to wording, formatting, or tooling that no spec statement covers may be made directly.
+- **Behavior changes** to SDD v2: run its `sdd` skill, which updates the spec, the code spec, the tests, and the code in that order. A change to wording, formatting, or tooling that no spec statement covers may be made directly.
 - **Spec statements** are added, changed, and removed only with `node skills/spec-controller/scripts/rules.mjs` (run in `packages/cyber-sdd`; `code-controller` ships the same script), never by hand: it keeps the record files and `registry.json` in step.
-- **Use this checkout's copy** of the skills, not the installed plugin, which lags behind: start Claude Code with `claude --plugin-dir packages/cyber-sdd`, or read each skill's `SKILL.md` from `packages/cyber-sdd/skills/`.
+- **Run this checkout's copy** of the skills, not the installed plugin, which lags behind. In a session started with `claude --plugin-dir packages/cyber-sdd`, invoke `/cyber-sdd:sdd`. In any other, or if you cannot tell, do not invoke it: open `packages/cyber-sdd/skills/sdd/SKILL.md` and carry it out from its first step, including the separate judge calls, not as background reading; open each skill it loads from `packages/cyber-sdd/skills/` the same way.
 - **A defect found while using it** is a defect in SDD: fix it here, or file an issue. File one for `cyber-agentkit` in [its repository](https://github.com/cyber-uni/cyber-agentkit/issues).
 
 `plugins/sdd`, `plugins/aced`, and `plugins/quill` still keep their specs in the first-generation form, under `.agents/specs/`.

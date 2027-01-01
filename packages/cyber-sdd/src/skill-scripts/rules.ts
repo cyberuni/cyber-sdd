@@ -191,7 +191,7 @@ function statementsOf(flags: Map<string, string[]>): string[] | undefined {
 }
 
 /** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
-const paths = () => pathsFrom(process.cwd())
+const paths = () => guard(() => pathsFrom(process.cwd()))
 
 /** A spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
@@ -298,6 +298,8 @@ export const commands = {
 		})
 		// seal.spec.md E9: the project the call stands in, or else the current folder.
 		const found = defaultRoot(process.cwd())
+		// config R4, R5: a declaration that cannot be used is no reason to check the current folder instead.
+		if (!found.ok && found.declaration !== undefined) throw new UsageError(found.why)
 		const decision = decideGate({
 			verdicts: rest.map((v) => verdict(namedVerdict(v))),
 			rows: flags.has('row') ? rows : undefined,

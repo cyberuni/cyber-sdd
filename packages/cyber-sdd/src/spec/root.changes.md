@@ -10,6 +10,8 @@ Source: the default project of the spec reference graph commands (spec-integrity
 
 Source: spec-integrity R385 (approved by the Council), unit 7a of its build. Induced from `src/spec/root.ts`, with its test `E1`.
 
+Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R385 (approved by the Council), unit 7a of its build. Induced from `src/spec/root.ts`, with its test `E2`.
@@ -39,3 +41,19 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Record before 2026-12-21: the heading `### UC1 — Find the default project (A1)`, now `### **UC1** (induced) — Find the default project (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R385`, whose items moved to sdd.serves.
+
+## E7
+
+Created through the command (derived), from config-design.
+
+## E8
+
+Created through the command (derived), from config-design.
+
+## E9
+
+Created through the command (derived), from config-design.
+
+## E10
+
+Created through the command (derived), from config-design.

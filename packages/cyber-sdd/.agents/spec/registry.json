@@ -242,6 +242,160 @@
 			"retired": []
 		},
 		".agents/spec/config/README.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"A2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"G1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"R1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"R2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"R3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"R4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"R5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd508",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		".agents/spec/config/realization.md": {
+			"statements": {
+				"R1.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						}
+					]
+				},
+				"R2.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						}
+					]
+				},
+				"R3.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						}
+					]
+				},
+				"R4.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						}
+					]
+				},
+				"R5.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		".agents/spec/config/verdicts.md": {
 			"statements": {},
 			"retired": []
 		},
@@ -55472,6 +55626,42 @@
 								".agents/spec/spec-integrity/README.md#R385",
 								".agents/spec/spec-integrity/README.md#R327"
 							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config-design",
+							"resolved": []
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config-design",
+							"resolved": []
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config-design",
+							"resolved": []
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config-design",
+							"resolved": []
 						}
 					]
 				},

@@ -1,9 +1,11 @@
 ---
 tests:
   - root.test.ts
+  - declared-root.test.ts
 metadata:
   ail: "0.1"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.implements.config-design: ../../.agents/spec/config/README.md
   ail.imports.root: ./root.ts
 ---
 
@@ -40,9 +42,13 @@ flowchart TD
   D -->|E4: a folder with no project| o4[Refused, saying so]
   D -->|E5: rules.mjs check-spec with no folder| o5[The check of the default project]
   D -->|E6: another checkout of the repository| o6[Never read]
+  D -->|E7: a repository that declares a project folder| o7[The declared folder]
+  D -->|E8: inside a folder below the root that holds its own spec| o8[That folder]
+  D -->|E9: the declaration cannot be used| o9[Refused, the file and why named]
+  D -->|E10: the root holds a spec and declares another folder| o10[Refused, both folders named]
 ```
 
-- **E1** (derived) when the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, so a command run from a package or a folder of it works on that package (spec-integrity R385).
+- **E1** (derived) when the repository declares no project folder and the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, so a command run from a package or a folder of it works on that package (spec-integrity R385).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
 - **E2** (derived) when no folder at or above the working directory holds `.agents/spec/` and exactly one folder below it does, that folder is the default project, found without entering another checkout of the repository (E6).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
@@ -54,3 +60,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342} -->
 - **E6** (derived) the folders of other checkouts, `.claude/worktrees/` and any folder that holds a `.git` file, a linked git worktree, are never entered when the default is found and never read as spec files of a project.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R327} -->
+- **E7** (derived) when the repository that holds the working directory declares a project folder in `.agents/cyber-sdd/project.json` at its root, as `root`, a path from that root, that folder is the default project, also before it holds `.agents/spec/` (config R1).
+  <!-- ail from: config-design -->
+- **E8** (derived) a folder below the repository root that holds `.agents/spec/` stays the project of a working directory inside it, whatever the repository declares (config R2).
+  <!-- ail from: config-design -->
+- **E9** (derived) a declaration that is not JSON, names no `root`, or names a path that is absolute, leaves the repository, links outside it, or is no folder, refuses the default, names the file and why, and nothing else is used in its place (config R4).
+  <!-- ail from: config-design -->
+- **E10** (derived) when the repository root holds `.agents/spec/` and declares another folder, the default is refused and both folders are named (config R5).
+  <!-- ail from: config-design -->

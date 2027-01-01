@@ -54,6 +54,8 @@ cyber-sdd#315, eval round 2: in a project with no `package.json`, `validate` sai
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.

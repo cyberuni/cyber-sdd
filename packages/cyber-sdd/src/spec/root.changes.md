@@ -24,6 +24,8 @@ Source: spec-integrity R385 (approved by the Council), unit 7a of its build. Ind
 
 Source: spec-integrity R385 (approved by the Council), unit 7a of its build. Induced from `src/spec/root.ts`, with its test `E4`.
 
+Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity R327, R342 (approved by the Council), unit 7a of its build. Induced from `src/spec/root.ts`, with its test `E5`.
@@ -42,18 +44,34 @@ Record before 2026-12-21: the heading `### UC1 — Find the default project (A1)
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R385`, whose items moved to sdd.serves.
 
-## E7
+## E11
 
-Created through the command (derived), from config-design.
+Created through the command (derived), from init.
 
-## E8
+## E12
 
-Created through the command (derived), from config-design.
+Created through the command (derived), from init.
 
-## E9
+## E13
 
-Created through the command (derived), from config-design.
+Created through the command (derived), from init.
 
-## E10
+## E14
 
-Created through the command (derived), from config-design.
+Created through the command (derived), from init.
+
+## E15
+
+Created through the command (derived), from init.
+
+## E16
+
+Created through the command (derived), from init.
+
+## E17
+
+Created through the command (derived), from init.
+
+## E18
+
+Created through the command (derived), from init.

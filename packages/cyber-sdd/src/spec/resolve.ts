@@ -20,16 +20,14 @@ import {
 	issueSource,
 	member,
 } from './reference.js'
-import { declaredIn } from './root.js'
 
-/** The package root of a file: the nearest folder above it that holds a `package.json` or is the folder the repository declares, else the folder that holds its `.agents/spec/`, else the nearest folder above it that holds an `.agents/spec/` or is a repository, else the folder it is in. */
+/** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder that holds its `.agents/spec/`, else the nearest folder above it that holds an `.agents/spec/` or is a repository, else the folder it is in. */
 export function packageRootOf(
 	file: string,
 	holdsPackage: (dir: string) => boolean = (dir) => disk.exists(join(dir, 'package.json')),
 ): string {
-	const declared = declaredIn(dirname(resolve(file)))
 	for (let dir = dirname(resolve(file)); ; dir = dirname(dir)) {
-		if (holdsPackage(dir) || (declared?.ok && dir === declared.root)) return dir
+		if (holdsPackage(dir)) return dir
 		if (dirname(dir) === dir) {
 			const at = resolve(file).split(sep).join('/').indexOf('/.agents/spec/')
 			return at > 0 ? resolve(file).slice(0, at) : (projectAbove(file) ?? dirname(resolve(file)))

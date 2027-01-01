@@ -116,7 +116,7 @@ flowchart TD
   <!-- ail sdd.from: hash -->
 - **E12** (derived) a row with no such entry, no hashes at all, or an entry recorded as `missing` leaves it unknown whether the statement changed; one that hashed its whole code spec shows the statement is the same while that file is.
   <!-- ail sdd.from: hash -->
-- **E13** (derived) a verdict command run from any folder of a project gives what it gives from the project's folder, the nearest folder above it, or it, that holds `.agents/spec/`, or the folder the repository declares (config R1): it reads each row's paths from there and writes them from there. With neither, it works on the current folder, and with a declaration that cannot be used it is refused (config R4, R5).
+- **E13** (derived) a verdict command run from any folder of a repository gives what it gives from the folder of the project that the default-project search finds (`root.spec.md` E1, E2, E11): it reads each row's paths from there and writes them from there. When that search finds no one project, it works on the current folder.
   <!-- ail sdd.from: hash -->
 - **E14** (derived) a path the caller gives, with or without `#<ID>`, may be written from the current folder or from the project folder: it is read from the current folder when it exists there, and from the project folder otherwise.
   <!-- ail sdd.from: hash -->

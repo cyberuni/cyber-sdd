@@ -1,118 +1,121 @@
-// The project a command line works on when the caller names none (root.spec.md, spec-integrity R385): the folder that
-// holds `.agents/spec/`, or the one the repository declares (config R1 to R5), never another checkout of the repository.
-import { realpathSync } from 'node:fs'
+// The project a command line works on when the caller names none (root.spec.md, spec-integrity R385): the package that
+// holds the `.agents/spec/` folder, never another checkout of the repository.
+import { execFileSync } from 'node:child_process'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { disk, type Files, SKIPPED } from './files.js'
 import { isWorktreesFolder } from './resolve.js'
+import { workspacePackages } from './workspace.js'
 
-export type DefaultRoot =
-	| { ok: true; root: string }
-	| { ok: false; why: string; candidates: string[]; declaration?: string }
-
-/** Where a repository declares the folder its project spec is kept in, from the repository root. */
-export const DECLARATION = '.agents/cyber-sdd/project.json'
+export type DefaultRoot = { ok: true; root: string } | { ok: false; why: string; candidates: string[] }
 
 const holdsSpec = (fs: Files, dir: string): boolean => fs.isDir(join(dir, '.agents', 'spec'))
 
-/** The nearest folder at or above `cwd` that holds `.agents/spec/`, or undefined (E1). */
-function projectAbove(cwd: string, fs: Files = disk): string | undefined {
-	for (let dir = resolve(cwd); ; dir = dirname(dir)) {
-		if (holdsSpec(fs, dir)) return dir
-		if (dirname(dir) === dir) return undefined
-	}
-}
-
-/** The nearest folder at or above `cwd` that holds `.git`, a folder or a linked worktree's file. */
-function repositoryOf(cwd: string, fs: Files): string | undefined {
+/** The nearest folder at or above `cwd` that holds `.git`, a repository's folder or a linked worktree's file. */
+function repositoryOf(cwd: string, fs: Files = disk): string | undefined {
 	for (let dir = resolve(cwd); ; dir = dirname(dir)) {
 		if (fs.exists(join(dir, '.git'))) return dir
 		if (dirname(dir) === dir) return undefined
 	}
 }
 
-/** A path with its links followed, or as it is when the disk does not hold it. */
-const real = (path: string): string => {
-	try {
-		return realpathSync(path)
-	} catch {
-		return path
+/** The nearest folder at or above `cwd`, up to the repository `cwd` is in, that holds `.agents/spec/` (E1). */
+function projectAbove(cwd: string, repo: string | undefined, fs: Files): string | undefined {
+	for (let dir = cwd; ; dir = dirname(dir)) {
+		if (holdsSpec(fs, dir)) return dir
+		if (dir === repo || dirname(dir) === dir) return undefined
 	}
 }
 
-const inside = (folder: string, path: string): boolean => {
-	const at = relative(folder, path)
-	return at !== '..' && !at.startsWith(`..${sep}`) && !isAbsolute(at)
-}
-
-/** The folder the repository that holds `cwd` declares, why it cannot be used, or undefined when it declares none. */
-export function declaredIn(cwd: string, fs: Files = disk) {
-	const repo = repositoryOf(cwd, fs)
-	if (repo === undefined) return undefined
-	const file = join(repo, DECLARATION)
-	if (!fs.exists(file)) return undefined
-	const bad = (why: string) => ({ repo, file, ok: false as const, why: `${file} ${why}; nothing was done` })
-	let named: unknown
+/** The folders git ignores among `folders`; none where git cannot answer, as outside a repository. */
+function ignored(repo: string, folders: string[]): Set<string> {
+	if (folders.length === 0) return new Set()
+	const asked = new Map(folders.map((f) => [`${relative(repo, f).split(sep).join('/')}/.agents/spec`, f]))
+	let out = ''
 	try {
-		named = (JSON.parse(fs.read(file)) as { root?: unknown } | null)?.root
+		out = execFileSync('git', ['-C', repo, 'check-ignore', '-z', '--stdin'], {
+			input: [...asked.keys()].join('\0'),
+			encoding: 'utf8',
+			stdio: ['pipe', 'pipe', 'ignore'],
+		})
 	} catch {
-		return bad('cannot be read as JSON')
+		// git exits 1 when it ignores none of them, and fails where it cannot answer; either way none is dropped.
 	}
-	if (typeof named !== 'string' || named === '') return bad('names no folder in "root"')
-	const root = resolve(repo, named)
-	if (isAbsolute(named) || !inside(repo, root)) return bad(`names ${named}, which is not a path inside the repository`)
-	if (!fs.isDir(root)) return bad(`names ${named}, which is no folder`)
-	if (!inside(real(repo), real(root))) return bad(`names ${named}, which links outside the repository`)
-	return { repo, file, ok: true as const, root }
+	return new Set(out.split('\0').flatMap((name) => asked.get(name) ?? []))
 }
 
 /**
- * The project that holds `cwd`: the folder the repository declares, or the nearest one above `cwd` that holds
- * `.agents/spec/`, or undefined when there is neither. A folder below the repository root that holds its own spec stays
- * its own project (config R2), and nothing else is used when the declaration cannot be (config R4, R5).
+ * The folders below `dir` that hold `.agents/spec/`, in name order. The walk enters no `node_modules`, no
+ * `.claude/worktrees/`, and no linked worktree; inside a repository it enters no other checkout either, and drops what
+ * git ignores (E6, E9).
  */
-export function projectHolding(cwd: string, fs: Files = disk): DefaultRoot | undefined {
-	const above = projectAbove(cwd, fs)
-	const declared = declaredIn(cwd, fs)
-	const own = above === undefined ? undefined : { ok: true as const, root: above }
-	if (declared === undefined) return own
-	if (above !== undefined && above !== declared.repo && inside(declared.repo, above)) return own
-	const refused = (why: string) => ({ ok: false as const, why, candidates: [], declaration: declared.file })
-	if (!declared.ok) return refused(declared.why)
-	if (declared.root !== declared.repo && holdsSpec(fs, declared.repo))
-		return refused(
-			`${declared.repo} holds .agents/spec/ and ${declared.file} declares ${declared.root}; move or remove one of the two; nothing was done`,
-		)
-	return { ok: true, root: declared.root }
-}
-
-/**
- * The project folder for a working directory: the one `projectHolding` gives; else the one folder below it that holds
- * `.agents/spec/`, or a refusal that names the candidates when there are several or none. The folders of other
- * checkouts, `.claude/worktrees/` and any linked git worktree, are never entered (E6).
- */
-export function defaultRoot(cwd: string, fs: Files = disk): DefaultRoot {
-	const start = resolve(cwd)
-	const holding = projectHolding(start, fs)
-	if (holding !== undefined) return holding
+function projectsBelow(dir: string, repo: string | undefined, fs: Files): string[] {
 	const found: string[] = []
-	const walk = (dir: string) => {
-		for (const e of fs.list(dir).sort((a, b) => a.name.localeCompare(b.name))) {
-			if (!e.dir || SKIPPED.has(e.name) || isWorktreesFolder(dir, e.name)) continue
-			const p = join(dir, e.name)
-			if (fs.isFile(join(p, '.git'))) continue
+	const walk = (at: string) => {
+		for (const e of fs.list(at).sort((a, b) => a.name.localeCompare(b.name))) {
+			if (!e.dir || SKIPPED.has(e.name) || isWorktreesFolder(at, e.name)) continue
+			const p = join(at, e.name)
+			const checkout = join(p, '.git')
+			if (repo === undefined ? fs.isFile(checkout) : fs.exists(checkout)) continue
 			if (holdsSpec(fs, p)) found.push(p)
 			else walk(p)
 		}
 	}
-	if (fs.isDir(start)) walk(start)
-	const shown = found.map((p) => relative(start, p).split(sep).join('/'))
+	if (fs.isDir(dir)) walk(dir)
+	if (repo === undefined) return found
+	const dropped = ignored(repo, found)
+	return found.filter((p) => !dropped.has(p))
+}
+
+/**
+ * The project folder for a working directory: the nearest folder above it, or it, that holds `.agents/spec/`; else the
+ * one folder below it that does; else, in a git repository, the one folder of the rest of it that does. A refusal names
+ * the candidates when there are several, or says there is none. Nothing outside the repository is read.
+ */
+export function defaultRoot(cwd: string, fs: Files = disk): DefaultRoot {
+	const start = resolve(cwd)
+	const repo = repositoryOf(start, fs)
+	const above = projectAbove(start, repo, fs)
+	if (above !== undefined) return { ok: true, root: above }
+	let found = projectsBelow(start, repo, fs)
+	const below = found.length > 0
+	if (!below && repo !== undefined && repo !== start) found = projectsBelow(repo, repo, fs)
 	if (found.length === 1) return { ok: true, root: found[0] as string }
+	const shown = found.map((p) => relative(start, p).split(sep).join('/'))
 	return {
 		ok: false,
 		candidates: shown,
 		why:
 			found.length === 0
-				? `no project is here: ${start} and the folders above it hold no .agents/spec/ folder, and none below it does; name the project's folder`
-				: `${found.length} projects lie below ${start}, so name one: ${shown.join(', ')}`,
+				? `no project is here: ${repo ?? start} holds no .agents/spec/ folder that can be used; name the project's folder`
+				: `${found.length} projects lie ${below ? `below ${start}` : 'in the repository'}, so name one: ${shown.join(', ')}`,
 	}
+}
+
+/**
+ * What the entry point reads before it places a project spec (E12 to E15): the project found or the ones to pick from,
+ * the places the workspace settings give a new one, and the settings file that cannot be read.
+ */
+export function projectPlaces(cwd: string, fs: Files = disk) {
+	const found = defaultRoot(cwd, fs)
+	const repo = repositoryOf(cwd, fs)
+	const workspace = repo === undefined ? undefined : workspacePackages(repo, fs)
+	const packages = workspace?.ok ? workspace.packages : []
+	return {
+		...(found.ok ? { root: found.root } : { projects: found.candidates }),
+		...(repo === undefined ? {} : { repository: repo }),
+		places: packages.length > 0 ? ['.', ...packages] : [],
+		...(workspace?.ok === false ? { unreadable: workspace.file } : {}),
+	}
+}
+
+/** Why a folder named for a new project spec cannot be used, or undefined when it can (init R18). */
+export function unusableFolder(folder: string, cwd: string, fs: Files = disk): string | undefined {
+	const at = resolve(cwd, folder)
+	if (!fs.isDir(at)) return `${folder} is no folder that exists, so nothing was written`
+	const repo = repositoryOf(cwd, fs)
+	if (repo === undefined) return undefined
+	const from = relative(repo, at)
+	if (from === '..' || from.startsWith(`..${sep}`) || isAbsolute(from))
+		return `${folder} is outside the repository ${repo}, so nothing was written`
+	return undefined
 }

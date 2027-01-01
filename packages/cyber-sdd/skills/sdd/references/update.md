@@ -17,7 +17,7 @@ step 9) also gives each criterion's verdict from the gate beside each statement 
 ## Find the feature
 
 1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
-2. **Find the feature.** The project is the folder the repository declares as `root` in `.agents/cyber-sdd/project.json`, unless the work is inside a folder that holds its own `.agents/spec/`; with no such file, the nearest package, or the repository root. The feature is the folder
+2. **Find the feature.** Run `node <this skill's folder>/scripts/rules.mjs project`: it prints the project's folder as `root`, or the folders to pick from as `projects`. With several, ask the Council which, and stop. With none, the project is the nearest package, or the repository root. The feature is the folder
    `<project>/.agents/spec/<feature>/`, and its implementation is what the feature's code specs and
    `realization.md` point at, which you do not open. When the feature has no spec folder and no implementation, tell
    the Council, write no file, and stop (`sdd.spec.md` E43). When it has an implementation and no spec folder, its

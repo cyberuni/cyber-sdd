@@ -8,13 +8,18 @@ that archives merged branches".
 ## Before any Write
 
 1. **Take the intent.** With no intent in the request, ask the Council what the feature is for, and stop.
-2. **Find the project.** The project is the folder the repository declares as `root` in `.agents/cyber-sdd/project.json`, unless the work is inside a folder that holds its own `.agents/spec/`; with no such file, the nearest package, or the repository root. Its feature specs are the
+2. **Find the project.** Run `node <this skill's folder>/scripts/rules.mjs project`: it prints the project's folder as `root`, or the folders to pick from as `projects`. With several, ask the Council which, and stop. With none, the project is the nearest package, or the repository root. Its feature specs are the
    folders under `<project>/.agents/spec/`, and its root project spec is `spec.md` or `README.md` in that folder.
 3. **Check the intent against what exists.** Read `spec-controller`'s return on the Ask, and send no Write until the Council
    has answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The project has no root project spec, also when `.agents/spec/` holds feature folders of an older form: ask
-     whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). On yes, send its
-     Write to `spec-controller` before the feature's.
+     whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). When `project`
+     printed `places`, ask in the same question where it goes, offering each of them and another folder the Council may
+     name, unless the request already names one (E179). On yes, send its Write to `spec-controller` before the
+     feature's, naming the chosen folder; a folder that does not exist or is outside the repository is said so, and
+     asked again.
+   - `project` printed `unreadable` and no folder was named: tell the Council the file, and create no root project
+     spec.
    - The return names an overlapping feature: ask whether to update that feature or create a new one (`sdd.spec.md`
      E35).
    - The intent conflicts with a settled statement of another spec: name both and ask which holds (E36).

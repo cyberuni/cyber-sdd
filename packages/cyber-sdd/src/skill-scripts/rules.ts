@@ -49,7 +49,7 @@ import { checkProject } from '../spec/project.js'
 import { writeSection } from '../spec/prose.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
-import { defaultRoot } from '../spec/root.js'
+import { defaultRoot, projectPlaces, unusableFolder } from '../spec/root.js'
 import { moveSection } from '../spec/section-move.js'
 import { showStatement } from '../spec/show.js'
 import { createCodeSpec, createProjectSpec, createRealization } from '../spec/spec-create.js'
@@ -191,7 +191,7 @@ function statementsOf(flags: Map<string, string[]>): string[] | undefined {
 }
 
 /** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
-const paths = () => guard(() => pathsFrom(process.cwd()))
+const paths = () => pathsFrom(process.cwd())
 
 /** A spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
@@ -298,8 +298,6 @@ export const commands = {
 		})
 		// seal.spec.md E9: the project the call stands in, or else the current folder.
 		const found = defaultRoot(process.cwd())
-		// config R4, R5: a declaration that cannot be used is no reason to check the current folder instead.
-		if (!found.ok && found.declaration !== undefined) throw new UsageError(found.why)
 		const decision = decideGate({
 			verdicts: rest.map((v) => verdict(namedVerdict(v))),
 			rows: flags.has('row') ? rows : undefined,
@@ -753,6 +751,10 @@ export const commands = {
 		if (!result.created) throw new Failed(result)
 		return result
 	},
+	project: (args: Args) => {
+		if (parse(args).rest.length > 0) throw new UsageError('project takes no argument')
+		return projectPlaces(process.cwd())
+	},
 	'create-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args)
 		const [kind, target] = rest
@@ -760,6 +762,11 @@ export const commands = {
 			if (rest.length > 2)
 				throw new UsageError('create-spec project takes the feature name, none for the root project spec')
 			const hint = flags.has('parent') ? resolve(one(flags, 'parent')) : process.cwd()
+			// init R18: a folder named for a root project spec is one the repository holds.
+			if (target === undefined && flags.has('root')) {
+				const why = unusableFolder(one(flags, 'root'), process.cwd())
+				if (why !== undefined) throw new UsageError(why)
+			}
 			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
 			const result = guard(() =>
 				createProjectSpec(root, {

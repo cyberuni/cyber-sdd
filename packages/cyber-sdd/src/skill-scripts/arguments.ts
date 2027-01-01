@@ -88,6 +88,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] [--unneeded <the words of a finding that say no goal needs it>] | --keep) [--decided-by <item>]... [--record <p>] [--root <dir>]',
 	],
 	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--root <dir>]'],
+	project: ['project'],
 	'create-spec': [
 		'create-spec project [<name>] [--parent <spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>]',
 		'create-spec realization <spec file or folder> [--root <dir>]',

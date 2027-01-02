@@ -46,37 +46,46 @@ flowchart TD
   D -->|E12: a project outside the repository| o8[Never read]
   D -->|E13: an ignored folder or node_modules| o9[Never searched]
   D -->|E14: outside any git repository| o10[At, above, and below only]
-  D -->|E15: rules.mjs project| o11[The project and the places for a new one]
-  D -->|E16: a named folder missing or outside| o12[Refused]
-  D -->|E17: unreadable workspace settings| o13[No place offered, the file named]
+  D -->|E15: rules.mjs project with a name| o11[The one project the name stands for]
+  D -->|E16: a named folder missing, outside, or in another checkout| o12[Refused]
+  D -->|E17: unreadable workspace settings| o13[No package matched, the file named]
   D -->|E18: a nested clone inside the repository| o14[Never entered]
+  D -->|E19: rules.mjs project with no name| o15[The folder a new spec is proposed in]
+  D -->|E20: the project cannot be told| o16[No place proposed]
+  D -->|E21: run in a linked worktree| o17[Only folders of that worktree]
 ```
 
-- **E1** (derived) when the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, looked for no higher than the git repository the working directory is in, so a command run from a package or a folder of it works on that package (spec-integrity R385; init R7, R8).
+- **E1** (derived) when the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, looked for no higher than the git repository the working directory is in, so a command run from a package or a folder of it works on that package (spec-integrity R385; init R19, R22).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
 - **E2** (derived) when no folder at or above the working directory holds `.agents/spec/` and exactly one folder below it does, that folder is the default project, found without entering another checkout of the repository (E6).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
 - **E3** (derived) when several folders below the working directory hold `.agents/spec/`, the default is refused, each candidate is named, and the caller names one.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
-- **E4** (derived) when neither the folders at and above the working directory, those below it, nor the rest of its git repository holds `.agents/spec/`, the default is refused and says that no project is there (init R14).
+- **E4** (derived) when neither the folders at and above the working directory, those below it, nor the rest of its git repository holds `.agents/spec/`, the default is refused and says that no project is there (init R21).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
 - **E5** (derived) `rules.mjs check-spec` with no folder reads the default project, not the working directory: run from a repository root it checks the package that holds `.agents/spec/` and none of the checkouts under `.claude/worktrees/`, and the same for `create` and `read`.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342} -->
 - **E6** (derived) the folders of other checkouts, `.claude/worktrees/` and any folder that holds a `.git` file, a linked git worktree, are never entered when the default is found and never read as spec files of a project.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R327} -->
-- **E11** (derived) when no folder at, above, or below the working directory holds `.agents/spec/`, the rest of its git repository is searched: the one folder found is the default project, and several are refused, each named (init R5, R6).
+- **E11** (derived) when no folder at, above, or below the working directory holds `.agents/spec/`, the rest of its git repository is searched: the one folder found is the default project, and several are refused, each named (init R5, R21).
   <!-- ail from: init -->
-- **E12** (derived) the search for the default never leaves the git repository the working directory is in (init R8).
+- **E12** (derived) the search for the default never leaves the git repository the working directory is in (init R22).
   <!-- ail from: init -->
-- **E13** (derived) inside a git repository, a folder git ignores is never searched, and `node_modules` is never searched anywhere (init R15).
+- **E13** (derived) inside a git repository, a folder git ignores is never searched, and `node_modules` is never searched anywhere.
   <!-- ail from: init -->
-- **E14** (derived) outside any git repository, only the folders at, above, and below the working directory are searched (init R16).
+- **E14** (derived) outside any git repository, only the folders at, above, and below the working directory are searched.
   <!-- ail from: init -->
-- **E15** (derived) `rules.mjs project` prints the project found or the ones to pick from, and the places a new project spec may go: the repository root and each workspace package, or none when no package matches (init R1, R4).
+- **E15** (derived) `rules.mjs project <name>` matches a project a request names among the repository root, the workspace packages, and the projects that hold specs, by path, else by folder or package name, and prints the one match as the project and the place for a new spec (init R19).
   <!-- ail from: init -->
-- **E16** (derived) `rules.mjs create-spec project` for a root project spec refuses a `--root` that is no folder, or is outside the git repository the command is run in, and writes nothing (init R18).
+- **E16** (derived) `rules.mjs create-spec` refuses a `--root` that is no folder, is outside the git repository the command is run in, or is in another checkout inside it, and writes nothing (init R22).
   <!-- ail from: init -->
-- **E17** (derived) workspace settings that cannot be read leave `rules.mjs project` offering no place and naming the file (init R10).
+- **E17** (derived) workspace settings that cannot be read are named by `rules.mjs project`, which matches no workspace package then (init R21).
   <!-- ail from: init -->
-- **E18** (derived) inside a git repository, the search for the default enters no nested clone, a folder that holds a `.git` folder (init R8).
+- **E18** (derived) inside a git repository, the search for the default enters no nested clone, a folder that holds a `.git` folder (init R22).
+  <!-- ail from: init -->
+- **E19** (derived) with no project named, `rules.mjs project` proposes for a new spec the nearest folder at or above the working directory that holds specs or is a workspace package, else the project found, else, with none found anywhere, the repository root (init R19, R20).
+  <!-- ail from: init -->
+- **E20** (derived) a name that matches no project or several, and several projects with the working directory in none of them and in no workspace package, leave `rules.mjs project` proposing no place, for the Council to be asked which (init R21).
+  <!-- ail from: init -->
+- **E21** (derived) in a linked worktree, `rules.mjs project` finds, matches, and proposes only folders of that worktree (init R22).
   <!-- ail from: init -->

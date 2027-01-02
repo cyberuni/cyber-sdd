@@ -47,7 +47,7 @@ afterEach(() => {
 	rmSync(top, { recursive: true, force: true })
 })
 
-describe('the project of a command in a monorepo (init#R5 to init#R16)', () => {
+describe('the project of a command in a monorepo (init#R5)', () => {
 	const folders = ['.', 'packages/apex', 'code', 'code/ts']
 
 	it('E11: with no project above or below, the one project of the rest of the repository is used', () => {
@@ -83,7 +83,7 @@ describe('the project of a command in a monorepo (init#R5 to init#R16)', () => {
 		put('package.json', '{}\n')
 		dir('src')
 		expect(from('src')).toMatchObject({ ok: false, candidates: [] })
-		expect(projectPlaces(top)).toMatchObject({ projects: [], places: [] })
+		expect(projectPlaces(top)).toMatchObject({ projects: [], place: top })
 	})
 	it('E18: the search enters no nested clone, submodule, or linked worktree', () => {
 		monorepo()
@@ -119,15 +119,62 @@ describe('the project of a command in a monorepo (init#R5 to init#R16)', () => {
 	})
 })
 
-describe('where a new project spec may go (init#R1, init#R2, init#R18)', () => {
+describe('where a new project spec may go (init#R19 to init#R22)', () => {
 	const create = (root: string, cwd = '.') =>
 		call('create-spec', ['project', '--title', 'T', '--outcome', 'One.', '--root', root], cwd)
 
-	it('E15: the repository root and each workspace package are offered', () => {
+	const proposed = (cwd: string, named?: string) => projectPlaces(at(cwd), named)
+
+	it('E15: a named project is matched to a workspace package or a project that has specs', () => {
 		monorepo()
-		expect(projectPlaces(at('code/ts'))).toMatchObject({ projects: [], places: ['.', 'packages/apex'] })
+		put('packages/apex/package.json', '{"name":"@acme/apex-app"}\n')
+		spec('tools/gen')
+		for (const name of ['apex', 'packages/apex/', 'apex-app', '@acme/apex-app'])
+			expect(proposed('code/ts', name), name).toMatchObject({ place: at('packages/apex') })
+		expect(proposed('code/ts', 'gen')).toMatchObject({ root: at('tools/gen'), place: at('tools/gen') })
 	})
-	it('E15: the spec is created in the folder chosen, and found from the other folders', () => {
+	it('E19: with no project named, the one the current folder is in is proposed', () => {
+		monorepo()
+		spec('packages/apex')
+		put('packages/web/package.json', '{}\n')
+		dir('packages/web/src')
+		expect(proposed('packages/web/src')).toMatchObject({ root: at('packages/apex'), place: at('packages/web') })
+		expect(proposed('code/ts')).toMatchObject({ place: at('packages/apex') })
+	})
+	it('E19: with no spec anywhere and no package around, the repository root is proposed', () => {
+		monorepo()
+		expect(proposed('code/ts')).toMatchObject({ projects: [], place: top })
+	})
+	it('E20: a name that matches no one project proposes nothing', () => {
+		monorepo()
+		put('libs/apex/package.json', '{}\n')
+		put('pnpm-workspace.yaml', 'packages:\n  - packages/*\n  - libs/*\n')
+		expect(proposed('.', 'apex')).toMatchObject({ projects: ['libs/apex', 'packages/apex'] })
+		expect(proposed('.', 'apex')).not.toHaveProperty('place')
+		expect(proposed('.', 'none')).toMatchObject({ projects: [] })
+		expect(proposed('.', 'none')).not.toHaveProperty('place')
+	})
+	it('E20: several projects and the current folder in none of them proposes nothing', () => {
+		monorepo()
+		spec('packages/apex')
+		spec('tools/gen')
+		expect(proposed('code/ts')).toMatchObject({ projects: expect.any(Array) })
+		expect(proposed('code/ts')).not.toHaveProperty('place')
+	})
+	it('E21: no project of another worktree or clone is proposed or found', () => {
+		monorepo()
+		spec('packages/apex')
+		git('add', '-A')
+		git('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-m', 'x')
+		git('worktree', 'add', '.worktrees/x')
+		rmSync(at('.worktrees/x/packages/apex/.agents'), { recursive: true })
+		expect(proposed('.worktrees/x')).toMatchObject({ projects: [], place: at('.worktrees/x') })
+		expect(proposed('.worktrees/x', 'apex')).toMatchObject({ place: at('.worktrees/x/packages/apex') })
+		expect(proposed('.', 'apex')).toMatchObject({ place: at('packages/apex') })
+		expect(() => create(at('packages/apex'), '.worktrees/x')).toThrow(/outside the repository/)
+		expect(() => create('.worktrees/x/packages/apex')).toThrow(/another checkout/)
+	})
+	it('E16: the spec is created in the folder confirmed, and found from the other folders', () => {
 		monorepo()
 		create('packages/apex')
 		expect(existsSync(at('packages/apex/.agents/spec/spec.md'))).toBe(true)
@@ -140,8 +187,9 @@ describe('where a new project spec may go (init#R1, init#R2, init#R18)', () => {
 		expect(() => create(tmpdir())).toThrow(/outside the repository/)
 		expect(existsSync(at('packages/none'))).toBe(false)
 	})
-	it('E17: workspace settings that cannot be read offer no place and are named', () => {
+	it('E17: workspace settings that cannot be read are named, and projects with specs still match', () => {
 		put('pnpm-workspace.yaml', 'packages: [\n')
-		expect(projectPlaces(top)).toMatchObject({ places: [], unreadable: at('pnpm-workspace.yaml') })
+		spec('tools/gen')
+		expect(proposed('.', 'gen')).toMatchObject({ place: at('tools/gen'), unreadable: at('pnpm-workspace.yaml') })
 	})
 })

@@ -150,6 +150,11 @@ statements (`sdd.spec.md` E7).
    with no root project spec, ask the Council whether to create it, with a proposed one-sentence purpose, and stop
    (`sdd.spec.md` E170). On yes, send the root spec's Write first; on no, tell the Council the feature spec needs it,
    and write nothing.
+   Before any Write or workflow that creates a project or feature spec, confirm where it goes (`sdd.spec.md` E179):
+   run `node <this skill's folder>/scripts/rules.mjs project`, with the project's name when the request names one, show
+   the folder, `<place>/.agents/spec/` for a root project spec and `<place>/.agents/spec/<feature>/` for a feature, and
+   write nothing until the Council says yes. With no `place` printed, ask which project, and guess none. Ask the
+   question above about a missing root project spec in the same reply.
    A request to bring over or drop what a build-along built is handled as [build-along](references/build-along.md)
    says.
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more

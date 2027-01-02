@@ -752,8 +752,9 @@ export const commands = {
 		return result
 	},
 	project: (args: Args) => {
-		if (parse(args).rest.length > 0) throw new UsageError('project takes no argument')
-		return projectPlaces(process.cwd())
+		const { rest } = parse(args)
+		if (rest.length > 1) throw new UsageError('project takes one project name, none for the current folder')
+		return projectPlaces(process.cwd(), rest[0])
 	},
 	'create-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args)
@@ -762,8 +763,8 @@ export const commands = {
 			if (rest.length > 2)
 				throw new UsageError('create-spec project takes the feature name, none for the root project spec')
 			const hint = flags.has('parent') ? resolve(one(flags, 'parent')) : process.cwd()
-			// init R18: a folder named for a root project spec is one the repository holds.
-			if (target === undefined && flags.has('root')) {
+			// init R22: a folder named for a new spec is one of the current checkout.
+			if (flags.has('root')) {
 				const why = unusableFolder(one(flags, 'root'), process.cwd())
 				if (why !== undefined) throw new UsageError(why)
 			}

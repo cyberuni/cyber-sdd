@@ -278,7 +278,7 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail from: project-spec#R314 -->
 - **E171** (derived) the Council's answers to what a review returned go back to `spec-controller` word for word, with where it said them, saying that they answer the review. `spec-controller` decides how to record them, and the entry point counts no rounds.
   <!-- ail from: project-spec#R345; sdd.serves: project-spec#R344 -->
-- **E179** (derived) the project a feature belongs to is the one `rules.mjs project` prints, the Council being asked which when it prints several. Where E170 asks whether to create the root project spec and `project` prints places, the same question offers them, and the spec is created in the one it gives, or in a folder it names unasked; a folder that is missing or outside the repository is said so and asked again (init R1, R2, R5, R6, R12, R18).
+- **E179** (derived) before any Write or workflow that creates a project or feature spec, the entry point runs `rules.mjs project`, with the project the request names when it names one, shows the folder the spec goes in, taken from the `place` it prints, and writes nothing until the Council says yes; with no `place` it asks the Council which project and guesses none. Where E170 asks whether to create the root project spec, the same question shows the folder (init R19 to R22).
   <!-- ail from: init -->
 
 ### Arguments
@@ -505,7 +505,7 @@ flowchart TD
   Cr -->|E37: the intent states no single purpose| np[The Council is asked to narrow it or split it, and nothing is written]
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
   Cr -->|E170: the project has no root project spec| nroot[The Council is asked whether to create it, and nothing is written]
-  Cr -->|E179: the Council is asked to create a project spec| nplace[The question offers the places the project lookup prints]
+  Cr -->|E179: a project or feature spec is about to be created| nplace[The folder the project lookup proposes is shown, and nothing is written before a yes]
 ```
 
 - **E35** (derived) before any Write for a new feature, the intent goes to

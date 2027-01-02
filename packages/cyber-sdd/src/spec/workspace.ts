@@ -12,7 +12,7 @@ type Patterns = { patterns: string[] } | { file: string }
 const strings = (value: unknown): string[] =>
 	Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && v !== '') : []
 
-/** The patterns of the pnpm workspace file when it lists any, else those of the root `package.json` (init R11). */
+/** The patterns of the pnpm workspace file when it lists any, else those of the root `package.json` (workspace.spec.md E3). */
 function patternsOf(repo: string, fs: Files): Patterns {
 	const yaml = join(repo, 'pnpm-workspace.yaml')
 	if (fs.isFile(yaml)) {

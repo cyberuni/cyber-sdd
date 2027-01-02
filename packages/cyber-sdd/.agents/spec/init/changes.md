@@ -6,6 +6,8 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
 
 Record before 2026-12-18: (assumed) on the line "A repository is ready to use SDD.…"
 
+Updated through the command: text.
+
 ## G1
 
 Council 2027-01-01, relayed by d766b4: "The general idea is to follow the monorepo."
@@ -13,6 +15,10 @@ Council 2027-01-01, relayed by d766b4: "The general idea is to follow the monore
 Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." The design it was shown, as relayed by d766b4: "Creating a project spec: SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself." "No project.json."
 
 D1 is Council 2027-01-01, answering "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?". The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself"; "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository"; and, under what is settled, "With no workspace settings it behaves as today."
+
+Updated through the command: text.
+
+Council 2027-01-01, relayed by d766b4, said: "I would say when user ask SDD to create project or feature spec, they probably will mention the project, and based on the project, should be able to find out where to place it, and just report the location and ask confirmation before taking actions." Shown four rules, it answered "yes, cut it down to those four rules". The four rules replace the question that listed every package.
 
 ## G2
 
@@ -30,6 +36,8 @@ Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace pr
 
 Created through the command (derived), from sdd508.
 
+Updated through the command: text.
+
 ## A2
 
 Created through the command (derived), from sdd508.
@@ -44,37 +52,19 @@ Updated through the command: text.
 
 Updated through the command: text.
 
+Updated through the command: text.
+
+Updated through the command: text.
+
+Updated through the command: text.
+
+Updated through the command: text.
+
+Updated through the command: text.
+
 ## UC2
 
 Created through the command (derived), from sdd508.
-
-## R1
-
-Created decided from Council 2027-01-01, who answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." D1 is that answer. The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself", "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository", and, under what is settled, "With no workspace settings it behaves as today." "Once" is once for each spec created. D2 marks a rewording after review on the same answer, with no new words from the Council. D4 is a later Council answer of 2027-01-01, relayed by d766b4 and quoted in the reason on the statement: it removes the choice of another folder from the question, and a folder the Council names unasked is still used.
-
-## R2
-
-Created through the command (decided), from Council 2027-01-01.
-
-Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." The design it was shown, as relayed by d766b4: "Creating a project spec: SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself."
-
-## R3
-
-Created through the command (decided), from Council 2027-01-01.
-
-Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." The design it was shown, as relayed by d766b4: "Creating a project spec: SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself."
-
-## R4
-
-Created through the command (decided), from Council 2027-01-01.
-
-The design, as relayed by d766b4 on 2027-01-01 under what is settled: "With no workspace settings it behaves as today."
-
-D1 is Council 2027-01-01, answering "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?". The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself"; "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository"; and, under what is settled, "With no workspace settings it behaves as today." The order of places is what SDD did before.
-
-D2 marks the rewording after review, on the same answer as D1: no new words from the Council.
-
-D3 marks the rewording after review, on the same answer as D1: no new words from the Council. It limits R4 to a first project spec, so R13 is not contradicted.
 
 ## R5
 
@@ -84,80 +74,58 @@ Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace pr
 
 D1 is Council 2027-01-01, answering "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?". The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself"; "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository"; and, under what is settled, "With no workspace settings it behaves as today." A project is the folder that holds `.agents/spec/` (spec-integrity R385).
 
-## R6
+Removing R15 (.agents/spec/init/README.md#R15) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R15 in .agents/spec/init/realization.md.
+
+Removing R16 (.agents/spec/init/README.md#R16) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R16 in .agents/spec/init/realization.md; the test-name item init#R16 of src/spec/monorepo.test.ts:50.
+
+## R19
 
 Created through the command (decided), from Council 2027-01-01.
 
-Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." The design it was shown, as relayed by d766b4: "Several specs, and the current folder inside none of those projects: list them and ask for one, as today."
+Removing R3 (.agents/spec/init/README.md#R3) (Which settings name the packages is the code spec's to say.), replaced by this statement, dropped the Untraced line R3 in .agents/spec/init/realization.md.
 
-## R7
+Removing R7 (.agents/spec/init/README.md#R7) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R7 in .agents/spec/init/realization.md.
 
-Created through the command (derived), from sdd508.
+Removing R11 (.agents/spec/init/README.md#R11) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R11 in .agents/spec/init/realization.md; the test-name item init#R11 of src/spec/workspace.test.ts:22.
 
-Updated through the command: text.
+Removing R12 (.agents/spec/init/README.md#R12) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R12 in .agents/spec/init/realization.md.
 
-## R8
+Council 2027-01-01, relayed by d766b4, said: "I would say when user ask SDD to create project or feature spec, they probably will mention the project, and based on the project, should be able to find out where to place it, and just report the location and ask confirmation before taking actions." Shown four rules, it answered "yes, cut it down to those four rules". Rule 1: "Work out the project. SDD matches what you said against the workspace packages and the projects that already have specs. If you did not mention one, it uses the project you are in."
 
-Created through the command (derived), from sdd508.
+## R20
 
-## R10
+Created through the command (decided), from Council 2027-01-01.
 
-Created through the command (derived), from sdd508.
+Removing R1 (.agents/spec/init/README.md#R1) (The question listing every package is replaced by one proposed location to confirm.), replaced by this statement, dropped the Untraced line R1 in .agents/spec/init/realization.md.
 
-Updated through the command: text.
+Removing R2 (.agents/spec/init/README.md#R2) (The spec goes in the folder confirmed.), replaced by this statement, dropped the Untraced line R2 in .agents/spec/init/realization.md.
 
-Updated through the command: text.
+Removing R4 (.agents/spec/init/README.md#R4) (Every creation is confirmed, with or without workspace packages.), replaced by this statement, dropped the Untraced line R4 in .agents/spec/init/realization.md.
 
-## R11
+Removing R13 (.agents/spec/init/README.md#R13) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R13 in .agents/spec/init/realization.md.
 
-pnpm reads its own file and not package.json workspaces.
+Removing R17 (.agents/spec/init/README.md#R17) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R17 in .agents/spec/init/realization.md.
 
-Updated through the command: text.
+Council 2027-01-01, relayed by d766b4, said: "I would say when user ask SDD to create project or feature spec, they probably will mention the project, and based on the project, should be able to find out where to place it, and just report the location and ask confirmation before taking actions." Shown four rules, it answered "yes, cut it down to those four rules". Rule 2: "Show the location and ask. Nothing is written until you say yes."
 
-## R12
+## R21
 
-The design shown offers another folder the user names.
+Created through the command (decided), from Council 2027-01-01.
 
-Updated through the command: text.
+Removing R6 (.agents/spec/init/README.md#R6) (Several projects are one case of a project that cannot be told.), replaced by this statement, dropped the Untraced line R6 in .agents/spec/init/realization.md.
 
-## R13
+Removing R10 (.agents/spec/init/README.md#R10) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R10 in .agents/spec/init/realization.md.
 
-Found work goes to the spec there is.
+Removing R14 (.agents/spec/init/README.md#R14) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R14 in .agents/spec/init/realization.md.
 
-Updated through the command: text.
+Council 2027-01-01, relayed by d766b4, said: "I would say when user ask SDD to create project or feature spec, they probably will mention the project, and based on the project, should be able to find out where to place it, and just report the location and ask confirmation before taking actions." Shown four rules, it answered "yes, cut it down to those four rules". Rule 3: "If it cannot tell, it asks which project instead of guessing."
 
-Updated through the command: text.
+## R22
 
-Updated through the command: text.
+Created through the command (decided), from Council 2027-01-01.
 
-## R14
+Removing R18 (.agents/spec/init/README.md#R18) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R18 in .agents/spec/init/realization.md.
 
-Finding never writes.
+Removing R8 (.agents/spec/init/README.md#R8) (Cut to the four rules the Council chose, the detail left to the code spec.), replaced by this statement, dropped the Untraced line R8 in .agents/spec/init/realization.md.
 
-## R15
-
-Answered from the words 'searches the rest of the same git repository': both are git-ignored, so they are no part of it.
-
-Updated through the command: text.
-
-Updated through the command: text.
-
-## R16
-
-Replaces R9: the words extend the search only within a git repository.
-
-R9 (.agents/spec/init/README.md#R9) was removed through the command (restated as what stays unchanged outside a repository) and replaced by this statement.
-
-Updated through the command: text.
-
-## R17
-
-Created through the command (derived), from sdd508.
-
-Updated through the command: text.
-
-Updated through the command: text.
-
-## R18
-
-Created through the command (derived), from sdd508.
+Council 2027-01-01, relayed by d766b4, said: "I would say when user ask SDD to create project or feature spec, they probably will mention the project, and based on the project, should be able to find out where to place it, and just report the location and ask confirmation before taking actions." Shown four rules, it answered "yes, cut it down to those four rules". Rule 4: "It stays in your current checkout. It never picks a location in another worktree or clone."

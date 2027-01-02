@@ -1,7 +1,7 @@
 // The project a command line works on when the caller names none (root.spec.md, spec-integrity R385): the package that
 // holds the `.agents/spec/` folder, never another checkout of the repository.
 import { execFileSync } from 'node:child_process'
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { disk, type Files, SKIPPED } from './files.js'
 import { isWorktreesFolder } from './resolve.js'
 import { workspacePackages } from './workspace.js'
@@ -91,24 +91,75 @@ export function defaultRoot(cwd: string, fs: Files = disk): DefaultRoot {
 	}
 }
 
-/**
- * What the entry point reads before it places a project spec (E12 to E15): the project found or the ones to pick from,
- * the places the workspace settings give a new one, and the settings file that cannot be read.
- */
-export function projectPlaces(cwd: string, fs: Files = disk) {
-	const found = defaultRoot(cwd, fs)
-	const repo = repositoryOf(cwd, fs)
-	const workspace = repo === undefined ? undefined : workspacePackages(repo, fs)
-	const packages = workspace?.ok ? workspace.packages : []
-	return {
-		...(found.ok ? { root: found.root } : { projects: found.candidates }),
-		...(repo === undefined ? {} : { repository: repo }),
-		places: packages.length > 0 ? ['.', ...packages] : [],
-		...(workspace?.ok === false ? { unreadable: workspace.file } : {}),
+/** The folder's path from `top`, as a command prints it. */
+const shownFrom = (top: string, folder: string): string => relative(top, folder).split(sep).join('/') || '.'
+
+/** The name the folder's `package.json` gives; none where it has no readable one. */
+function packageName(folder: string, fs: Files): string | undefined {
+	try {
+		const { name } = JSON.parse(fs.read(join(folder, 'package.json'))) as { name?: unknown }
+		return typeof name === 'string' ? name : undefined
+	} catch {
+		return undefined
 	}
 }
 
-/** Why a folder named for a new project spec cannot be used, or undefined when it can (init R18). */
+/**
+ * The folders a request's name of a project stands for, among the repository root, the workspace packages, and the
+ * projects that hold specs (E15): those at that path, else those whose folder or package name it is.
+ */
+function matching(named: string, cwd: string, top: string, folders: string[], fs: Files): string[] {
+	const want = named.replace(/^\.\//, '').replace(/\/+$/, '')
+	const atPath = folders.filter((f) => f === resolve(cwd, want) || shownFrom(top, f) === want)
+	if (atPath.length > 0) return atPath
+	return folders.filter((f) => {
+		const name = packageName(f, fs)
+		return basename(f) === want || name === want || name?.replace(/^@[^/]+\//, '') === want
+	})
+}
+
+/** The nearest folder at or above `cwd`, inside the checkout, that holds specs or is a workspace package (E12). */
+function standingIn(cwd: string, repo: string | undefined, packages: string[], fs: Files): string | undefined {
+	for (let dir = cwd; ; dir = dirname(dir)) {
+		if (holdsSpec(fs, dir) || packages.includes(dir)) return dir
+		if (dir === repo || dirname(dir) === dir) return undefined
+	}
+}
+
+/**
+ * What the entry point reads to name one location for the Council to confirm (E12 to E15): `root`, the project a
+ * command works on, or `projects`, the ones to pick from, and `place`, the folder a new spec is proposed in, absent
+ * when it cannot be told. With a project named, both are the one folder the name stands for.
+ */
+export function projectPlaces(cwd: string, named?: string, fs: Files = disk) {
+	const start = resolve(cwd)
+	const repo = repositoryOf(start, fs)
+	const workspace = repo === undefined ? undefined : workspacePackages(repo, fs)
+	const packages = repo !== undefined && workspace?.ok ? workspace.packages.map((p) => join(repo, p)) : []
+	const known = {
+		...(repo === undefined ? {} : { repository: repo }),
+		...(workspace?.ok === false ? { unreadable: workspace.file } : {}),
+	}
+	if (named !== undefined) {
+		const top = repo ?? start
+		const folders = [...new Set([top, ...packages, ...projectsBelow(top, repo, fs)])]
+		const found = matching(named, start, top, folders, fs)
+		const [only] = found
+		return found.length === 1 && only !== undefined
+			? { root: only, place: only, ...known }
+			: { projects: found.map((f) => shownFrom(top, f)), ...known }
+	}
+	const found = defaultRoot(start, fs)
+	const none = !found.ok && found.candidates.length === 0
+	const place = standingIn(start, repo, packages, fs) ?? (found.ok ? found.root : none ? (repo ?? start) : undefined)
+	return {
+		...(found.ok ? { root: found.root } : { projects: found.candidates }),
+		...(place === undefined ? {} : { place }),
+		...known,
+	}
+}
+
+/** Why a folder named for a new spec cannot be used, or undefined when it can (init R22). */
 export function unusableFolder(folder: string, cwd: string, fs: Files = disk): string | undefined {
 	const at = resolve(cwd, folder)
 	if (!fs.isDir(at)) return `${folder} is no folder that exists, so nothing was written`
@@ -117,5 +168,6 @@ export function unusableFolder(folder: string, cwd: string, fs: Files = disk): s
 	const from = relative(repo, at)
 	if (from === '..' || from.startsWith(`..${sep}`) || isAbsolute(from))
 		return `${folder} is outside the repository ${repo}, so nothing was written`
+	if (repositoryOf(at, fs) !== repo) return `${folder} is in another checkout than ${repo}, so nothing was written`
 	return undefined
 }

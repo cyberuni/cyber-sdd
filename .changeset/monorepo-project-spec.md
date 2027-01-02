@@ -2,4 +2,4 @@
 "cyber-sdd": minor
 ---
 
-In a monorepo, ask where a new project spec goes, offering the repository root and each workspace package, and find a project spec from any folder of the repository.
+Before creating a project or feature spec, show the folder it goes in, worked out from the project you name or the one you are in, and write nothing until you agree. Find a project spec from any folder of a monorepo.

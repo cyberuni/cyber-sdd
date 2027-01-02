@@ -19,7 +19,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(top, { recursive: true, force: true }))
 
-describe('the packages a repository’s workspace settings name (init#R3, init#R11)', () => {
+describe('the packages a repository’s workspace settings name (init#R19)', () => {
 	it('E1: the pnpm workspace file names them', () => {
 		put('pnpm-workspace.yaml', 'packages:\n  - packages/*\n')
 		pkg('packages/apex', 'packages/other', 'code/ts')

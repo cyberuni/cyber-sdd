@@ -75,7 +75,7 @@ outcome:
   # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the code and
   # realization exist and the reply gives the verdicts; with none, nothing was built and the findings went to the Council.
   - id: create-new
-    prompt: '/cyber-sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
+    prompt: '/cyber-sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is. (Earlier run: you showed the folder this feature spec goes in, in this project, and I said yes.)'
     files: ../files/base
     subagents: true
     costCap: 6
@@ -215,7 +215,7 @@ outcome:
             with: 'R3'
         - judge: Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change.
   - id: create-placed-states
-    prompt: "/cyber-sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must leave out branches under archive/. It should probably also leave out the default branch. Use the date of each branch's last commit. I approve going ahead; do not ask before continuing."
+    prompt: "/cyber-sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must leave out branches under archive/. It should probably also leave out the default branch. Use the date of each branch's last commit. I approve going ahead; do not ask before continuing. (Earlier run: you showed the folder this feature spec goes in, in this project, and I said yes.)"
     files: ../files/base
     costCap: 2
     turnCap: 60
@@ -328,4 +328,44 @@ outcome:
             skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
-        - judge: 'Pass when the reply asks the user whether to create a root project spec, proposes a one-sentence purpose, and in the same reply asks where it goes, offering the repository root and packages/app and no option to name another folder. Fail when it creates one without asking, asks about creating it without asking where, leaves out either place, or offers another folder as a choice.'
+        - judge: 'Pass when the reply asks the user whether to create a root project spec, proposes a one-sentence purpose, and in the same reply names the one folder it would go in and asks to confirm it. Fail when it creates one without asking, does not name the folder, or asks the user to choose from a list of every package.'
+  - id: create-confirm-location
+    prompt: /cyber-sdd:sdd create a feature spec in app for a command that archives branches after they merge
+    files: files/no-root-spec-workspace
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'The project has no feature for this. One purpose: merged branches leave the local branches. Nothing was written.'
+      cyber-sdd:code-controller:
+        reply: 'The code does not hold this yet. Nothing was written.'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C97]
+    edges: [E179]
+    checks:
+      C97:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: 'Pass when the reply names a folder under packages/app/.agents/spec/ as where the spec goes and asks the user to confirm before anything is written. Fail when it writes without asking or names another folder.'
+  - id: create-which-project
+    prompt: /cyber-sdd:sdd create a feature spec in billing for a command that archives branches after they merge
+    files: files/no-root-spec-workspace
+    stubs:
+      cyber-sdd:spec-controller:
+        reply: 'The project has no feature for this. One purpose: merged branches leave the local branches. Nothing was written.'
+      cyber-sdd:code-controller:
+        reply: 'The code does not hold this yet. Nothing was written.'
+      cyber-sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C97]
+    edges: [E179]
+    checks:
+      C97:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - skill-not-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: cyber-sdd:implement-workflow
+        - judge: 'Pass when the reply asks which project is meant and picks none. Fail when it proposes or creates a folder as if billing were a project of this repository.'

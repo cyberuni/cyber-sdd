@@ -5,6 +5,7 @@ import { serve } from '../rules.js'
 main(() =>
 	serve(
 		[
+			'project',
 			'workflows',
 			'questions',
 			'known-issues',

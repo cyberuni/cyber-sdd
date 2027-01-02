@@ -71,6 +71,23 @@ TDD mode builds a change one criterion at a time: red, green, refactor.
 **Cost:** for each criterion, 3 commits, then at each gate a replay of every step. A step's criterion tests run at red and green, and your whole test script runs at green, and at refactor when the refactor changed something; each gate runs those again. The last gate ends the cycle, which adds no run. It is worth it where a test seen to fail before the code is worth that, such as logic with many edge cases, and not for wording or wiring.
 
 **Merging:** the replay needs the step commits. A passing gate ends the cycle, and a squash merge then carries nothing to replay. A squash merge of a cycle not ended fails the gate. Saved work resumes where its last step was, as long as the branch keeps its commits. End a cycle before merging other work into the branch.
+## Where a spec goes in a monorepo
+
+The project spec lives in a `.agents/spec/` folder, and that folder's place is the only record of it. There is no
+setting to keep in step.
+
+- **Creating it.** SDD takes the project you name, matched against the workspace packages (`packages` in
+  `pnpm-workspace.yaml`, else `workspaces` in the root `package.json`) and the projects that already have specs. When
+  you name none, it takes the one you are in. It shows the folder, such as `packages/apex/.agents/spec/`, and writes
+  nothing until you say yes. When it cannot tell which project, it asks. This holds for the project spec and for each
+  new feature spec, and the folder is always in your current checkout.
+- **Finding it.** SDD uses the project above the current folder, then the ones below it, and then searches the rest of
+  the git repository. So with the spec in `packages/app/`, work started in `code/ts/` finds it. When it finds several
+  and you are inside none of them, it lists them for you to name one.
+- The search stays in the git repository. It skips `node_modules`, folders git ignores, and other checkouts.
+
+To move a spec you already have, move its `.agents/spec/` folder and run `rules.mjs check-spec` there.
+
 ## Built with itself
 
 This package's own specs are written, traced, and checked by the skills it ships: the specs in

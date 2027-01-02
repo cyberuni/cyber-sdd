@@ -8,13 +8,21 @@ that archives merged branches".
 ## Before any Write
 
 1. **Take the intent.** With no intent in the request, ask the Council what the feature is for, and stop.
-2. **Find the project.** The project is the nearest package, or the repository root. Its feature specs are the
-   folders under `<project>/.agents/spec/`, and its root project spec is `spec.md` or `README.md` in that folder.
+2. **Find the project.** Run `node <this skill's folder>/scripts/rules.mjs project`, with the project's name when the
+   request names one. It prints `place`, the folder a new spec is proposed in; `root`, the project a command works on;
+   or `projects`, the ones to pick from. The new feature goes under `<place>/.agents/spec/`, and that project's root
+   project spec is `spec.md` or `README.md` in that folder.
 3. **Check the intent against what exists.** Read `spec-controller`'s return on the Ask, and send no Write until the Council
    has answered every question below. Ask the Council and stop, writing no file, when any of these holds:
-   - The project has no root project spec, also when `.agents/spec/` holds feature folders of an older form: ask
-     whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). On yes, send its
-     Write to `spec-controller` before the feature's.
+   - `project` printed no `place`: ask which project, naming the `projects` it printed, and guess none. Run it again
+     with the answer.
+   - The Council has not yet said yes to the folder: show it, as `<place>/.agents/spec/<feature>/`, and ask. One yes
+     covers the spec it names (`sdd.spec.md` E179). A folder the Council gives instead that `create-spec` refuses, as
+     missing, outside the repository, or in another checkout, is said so and asked again.
+   - The project has no root project spec, also when `.agents/spec/` holds feature folders of an older form: ask in the
+     same reply whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). On yes,
+     send its Write to `spec-controller` before the feature's, naming the folder confirmed.
+   - `project` printed `unreadable`: tell the Council the file, whose packages could not be matched.
    - The return names an overlapping feature: ask whether to update that feature or create a new one (`sdd.spec.md`
      E35).
    - The intent conflicts with a settled statement of another spec: name both and ask which holds (E36).
@@ -23,7 +31,7 @@ that archives merged branches".
 
 ## Write the spec
 
-1. **Place the words.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for
+1. **Place the words.** Make the folder confirmed, `<place>/.agents/spec/<feature>/`, named for what an actor gets, never for
    a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `spec.md`, in the `spec-controller` skill's layout, its
    Goals section included; write no spec file yourself. Send the Council's words to `spec-controller` as `SKILL.md`'s step 5
    says. Do not stop to show the purpose, goals, or
@@ -47,6 +55,8 @@ feature (E42).
 - **C3.** A spec folder for the feature exists under the project's `.agents/spec/`, and its `spec.md` opens with a
   one-sentence purpose carrying a state, followed by a Goals section.
 - **C4.** No statement in the spec is approved unless the Council wrote, edited, or approved it in the run.
+- **C97.** Before a project or feature spec was created, the reply showed the folder it goes in and asked, or asked
+  which project when it could not tell, and the run wrote no file before the yes.
 - **C82.** In a project with no root project spec, the reply asked the Council whether to create one, with a proposed
   purpose, and the run wrote no file before the answer.
 - **C5.** When the intent overlaps an existing feature, conflicts with a settled statement of another spec, or cannot

@@ -49,7 +49,7 @@ import { checkProject } from '../spec/project.js'
 import { writeSection } from '../spec/prose.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
-import { defaultRoot } from '../spec/root.js'
+import { defaultRoot, projectPlaces, unusableFolder } from '../spec/root.js'
 import { moveSection } from '../spec/section-move.js'
 import { showStatement } from '../spec/show.js'
 import { createCodeSpec, createProjectSpec, createRealization } from '../spec/spec-create.js'
@@ -751,6 +751,11 @@ export const commands = {
 		if (!result.created) throw new Failed(result)
 		return result
 	},
+	project: (args: Args) => {
+		const { rest } = parse(args)
+		if (rest.length > 1) throw new UsageError('project takes one project name, none for the current folder')
+		return projectPlaces(process.cwd(), rest[0])
+	},
 	'create-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args)
 		const [kind, target] = rest
@@ -758,6 +763,11 @@ export const commands = {
 			if (rest.length > 2)
 				throw new UsageError('create-spec project takes the feature name, none for the root project spec')
 			const hint = flags.has('parent') ? resolve(one(flags, 'parent')) : process.cwd()
+			// init R22: a folder named for a new spec is one of the current checkout.
+			if (flags.has('root')) {
+				const why = unusableFolder(one(flags, 'root'), process.cwd())
+				if (why !== undefined) throw new UsageError(why)
+			}
 			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
 			const result = guard(() =>
 				createProjectSpec(root, {

@@ -82,6 +82,8 @@ Created for cyber-sdd#299.
 
 An eval run of 2026-12 called the commands from a skill folder: a standing row read stale, and record code wrote missing hashes, with no warning.
 
+Updated through the command: text.
+
 ## E14
 
 Callers write paths from where they are.

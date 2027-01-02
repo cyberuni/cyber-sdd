@@ -4,7 +4,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import { isTest } from '../edges/criterion-coverage.js'
-import { projectAbove } from '../spec/root.js'
+import { defaultRoot } from '../spec/root.js'
 import { STATEMENTS } from './hash.js'
 import { specBeside } from './record.js'
 
@@ -12,8 +12,9 @@ const PART = /#[A-Za-z][\w-]*$/
 
 export function pathsFrom(cwd: string) {
 	const here = resolve(cwd)
-	/** With no project above, the current folder, as before. */
-	const root = projectAbove(here) ?? here
+	/** With no one project to find, the current folder, as before. */
+	const found = defaultRoot(here)
+	const root = found.ok ? found.root : here
 	const atRoot = here === root
 	const fromRoot = (found: string): string => relative(root, found).split(sep).join('/') || '.'
 

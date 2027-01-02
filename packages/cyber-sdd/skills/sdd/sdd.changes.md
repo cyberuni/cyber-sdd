@@ -701,3 +701,11 @@ Parent R260, UC15.6.
 ## E178
 
 The entry point states the build worktree rules once, in its build-along reference.
+
+## E179
+
+Created through the command (derived), from init.
+
+Updated through the command: text.
+
+Updated through the command: text.

@@ -25,7 +25,7 @@
 		"CHANGELOG.md"
 	],
 	"dependencies": {
-		"cyber-agentkit": "^3.5.0"
+		"cyber-agentkit": "^3.10.0"
 	},
 	"scripts": {
 		"build": "tsdown",

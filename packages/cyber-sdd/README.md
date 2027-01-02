@@ -77,8 +77,8 @@ The project spec lives in a `.agents/spec/` folder, and that folder's place is t
 setting to keep in step.
 
 - **Creating it.** When the repository's workspace settings (`packages` in `pnpm-workspace.yaml`, else `workspaces` in
-  the root `package.json`) match at least one package, SDD asks where the spec goes: the repository root, one of the
-  packages, or another folder you name. With no workspace packages, it goes in the nearest package or at the root, as
+  the root `package.json`) match at least one package, SDD asks where the spec goes: the repository root or one of the
+  packages. A folder you name without being offered it is used too. With no workspace packages, it goes in the nearest package or at the root, as
   before.
 - **Finding it.** SDD uses the project above the current folder, then the ones below it, and then searches the rest of
   the git repository. So with the spec in `packages/app/`, work started in `code/ts/` finds it. When it finds several

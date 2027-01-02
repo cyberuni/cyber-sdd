@@ -14,8 +14,8 @@ that archives merged branches".
    has answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The project has no root project spec, also when `.agents/spec/` holds feature folders of an older form: ask
      whether to create it, with a proposed one-sentence purpose of the project (`sdd.spec.md` E170). When `project`
-     printed `places`, ask in the same question where it goes, offering each of them and another folder the Council may
-     name, unless the request already names one (E179). On yes, send its Write to `spec-controller` before the
+     printed `places`, ask in the same question where it goes, offering each of them and nothing else,
+     unless the request already names a folder; a folder the Council names unasked is used, offered or not (E179). On yes, send its Write to `spec-controller` before the
      feature's, naming the chosen folder; a folder that does not exist or is outside the repository is said so, and
      asked again.
    - `project` printed `unreadable` and no folder was named: tell the Council the file, and create no root project

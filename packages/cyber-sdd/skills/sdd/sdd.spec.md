@@ -278,7 +278,7 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail from: project-spec#R314 -->
 - **E171** (derived) the Council's answers to what a review returned go back to `spec-controller` word for word, with where it said them, saying that they answer the review. `spec-controller` decides how to record them, and the entry point counts no rounds.
   <!-- ail from: project-spec#R345; sdd.serves: project-spec#R344 -->
-- **E179** (derived) the project a feature belongs to is the one `rules.mjs project` prints, the Council being asked which when it prints several. Where E170 asks whether to create the root project spec and `project` prints places, the same question offers them and another folder the Council may name, and the spec is created in the one it gives; a folder that is missing or outside the repository is said so and asked again (init R1, R2, R5, R6, R12, R18).
+- **E179** (derived) the project a feature belongs to is the one `rules.mjs project` prints, the Council being asked which when it prints several. Where E170 asks whether to create the root project spec and `project` prints places, the same question offers them, and the spec is created in the one it gives, or in a folder it names unasked; a folder that is missing or outside the repository is said so and asked again (init R1, R2, R5, R6, R12, R18).
   <!-- ail from: init -->
 
 ### Arguments

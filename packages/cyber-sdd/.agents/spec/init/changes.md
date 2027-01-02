@@ -50,13 +50,7 @@ Created through the command (derived), from sdd508.
 
 ## R1
 
-Created through the command (decided), from Council 2027-01-01.
-
-Council 2027-01-01 answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." The design it was shown, as relayed by d766b4: "Creating a project spec: SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself."
-
-D1 is Council 2027-01-01, answering "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?". The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself"; "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository"; and, under what is settled, "With no workspace settings it behaves as today." "Once" is once for each spec created.
-
-D2 marks the rewording after review, on the same answer as D1: no new words from the Council.
+Created decided from Council 2027-01-01, who answered "yes" to "Shall I tell the sdd-508 pod to replace project.json with this monorepo detection in #512?", after saying "I was thinking you were able to find the project based on the monorepo information." D1 is that answer. The design shown, as relayed by d766b4: "SDD reads the workspace settings (pnpm-workspace.yaml, or workspaces in package.json) and asks once where the spec goes: one of the packages, the repository root, or another folder the user names. It does not pick by itself", "Finding it later: the spec's own location is the record. When no spec is above or below the current folder, SDD searches the whole repository", and, under what is settled, "With no workspace settings it behaves as today." "Once" is once for each spec created. D2 marks a rewording after review on the same answer, with no new words from the Council. D4 is a later Council answer of 2027-01-01, relayed by d766b4 and quoted in the reason on the statement: it removes the choice of another folder from the question, and a folder the Council names unasked is still used.
 
 ## R2
 
@@ -123,6 +117,8 @@ Updated through the command: text.
 ## R12
 
 The design shown offers another folder the user names.
+
+Updated through the command: text.
 
 ## R13
 

@@ -74,8 +74,8 @@ In a monorepo the project spec may belong to one package rather than the reposit
 
 ## Criteria
 
-- **R1** (decided) Before a project spec is created in a repository whose workspace settings match at least one package, the Council is asked where it goes, once for each spec created, offered the repository root, each of those packages, or another folder it names, and nothing is written before it answers, unless its request already named the folder.
-  <!-- ail sdd.decided-by: Council 2027-01-01, Council 2027-01-01 {D1, D2}; sdd.serves: G1, UC1 -->
+- **R1** (decided) Before a project spec is created in a repository whose workspace settings match at least one package, the Council is asked where it goes, once for each spec created, offered the repository root and each of those packages, and nothing is written before it answers, unless its request already named the folder.
+  <!-- ail sdd.decided-by: Council 2027-01-01, Council 2027-01-01 {D1, D2, D4}; sdd.serves: G1, UC1; sdd.why: Council 2027-01-01 answered "yes" to "May `sdd-508` pod remove \"another folder\" choice, get fresh review whole spec, record actual result, and run SDD's gate if it passes?", relayed by d766b4. D4 marks the removal of that choice from the question, and a folder the Council names unasked is still used. -->
 - **R2** (decided) The project spec is created in the folder the Council chose.
   <!-- ail sdd.decided-by: Council 2027-01-01; sdd.serves: G1, UC1 -->
 - **R3** (decided) The workspace packages are read from the repository's pnpm workspace settings, or from the workspaces its root package.json names.
@@ -94,8 +94,8 @@ In a monorepo the project spec may belong to one package rather than the reposit
   <!-- ail from: sdd508; sdd.serves: G1, UC1 -->
 - **R11** (derived) When the pnpm workspace file lists any package pattern, or cannot be read, it is the one followed, even when its patterns match no package; otherwise the workspaces of the root package.json are.
   <!-- ail from: sdd508; sdd.serves: G1, UC1 -->
-- **R12** (derived) A folder the Council names for the project spec, in its request or in its answer, is used, and it is not asked again where.
-  <!-- ail from: sdd508; sdd.serves: G1, UC1 -->
+- **R12** (derived) A folder the Council names unasked for the project spec is used, and it is not asked where.
+  <!-- ail from: sdd508; sdd.serves: G1, UC1; sdd.why: The Council's yes removes the choice of another folder from the question, and a folder it names unasked is still used. -->
 - **R13** (derived) When the repository, or outside one any folder that R16 searches, already holds a project spec, another is created only when the Council asks for one, in the folder it names, and it is asked for one when it names none.
   <!-- ail from: sdd508; sdd.serves: G1, UC1 -->
 - **R14** (derived) When no project is found anywhere searched, the caller is told so, and nothing is created unasked.

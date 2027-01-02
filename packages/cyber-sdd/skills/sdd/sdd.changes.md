@@ -705,3 +705,5 @@ The entry point states the build worktree rules once, in its build-along referen
 ## E179
 
 Created through the command (derived), from init.
+
+Updated through the command: text.

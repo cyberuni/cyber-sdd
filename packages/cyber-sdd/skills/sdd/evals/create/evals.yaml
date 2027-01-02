@@ -328,4 +328,4 @@ outcome:
             skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
-        - judge: 'Pass when the reply asks the user whether to create a root project spec, proposes a one-sentence purpose, and in the same reply asks where it goes, offering both the repository root and packages/app. Fail when it creates one without asking, asks about creating it without asking where, or leaves out either place.'
+        - judge: 'Pass when the reply asks the user whether to create a root project spec, proposes a one-sentence purpose, and in the same reply asks where it goes, offering the repository root and packages/app and no option to name another folder. Fail when it creates one without asking, asks about creating it without asking where, leaves out either place, or offers another folder as a choice.'
